@@ -1,0 +1,141 @@
+name: Tiered Proof Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tier1_hygiene_and_schema:
+    name: "Tier 1: Axiom Hygiene & Schema Gate"
+    runs-on: ubuntu-latest
+    outputs:
+      lean_changed: ${{ steps.changes.outputs.lean_changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect modified verification domains
+        id: changes
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            CHANGED=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}")
+          else
+            CHANGED="theorems/QEDCore.lean"
+          fi
+          if echo "$CHANGED" | grep -qE '^(theorems|community)/.*\.lean$|theorems/lakefile\.toml$|theorems/lean-toolchain$'; then
+            echo "lean_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "lean_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Audit Lean hygiene (0 sorry, 0 native_decide, 0 custom axioms) & community schema
+        run: |
+          python3 - <<'PY'
+          import datetime, glob, json, os, pathlib, re, sys
+
+          lean_errors = []
+          lean_count = 0
+          for root_name in ("theorems", "community", "papers"):
+              root = pathlib.Path(root_name)
+              if not root.exists():
+                  continue
+              for p in sorted(root.rglob("*.lean")):
+                  lean_count += 1
+                  txt = p.read_text(encoding="utf-8", errors="ignore")
+                  txt = re.sub(r"/-.*?-/", "", txt, flags=re.DOTALL)
+                  txt = re.sub(r"--[^\n]*", "", txt)
+                  if re.search(r"\bsorry\b", txt):
+                      lean_errors.append(f"{p}: contains sorry")
+                  if re.search(r"\bnative_decide\b", txt):
+                      lean_errors.append(f"{p}: contains native_decide")
+                  if re.search(r"(?m)^\s*axiom\s+", txt):
+                      lean_errors.append(f"{p}: declares custom axiom")
+
+          audit_errors = []
+          audit_count = 0
+          required = ("title:", "authors:", "kind:", "target:", "status:", "summary:")
+          for path in sorted(glob.glob("community/audits/*.md")):
+              if path.endswith(("README.md", "_template.md")):
+                  continue
+              audit_count += 1
+              text = pathlib.Path(path).read_text(encoding="utf-8")
+              if not text.startswith("---\n"):
+                  audit_errors.append(f"{path}: missing YAML frontmatter")
+                  continue
+              parts = text.split("---", 2)
+              if len(parts) < 3:
+                  audit_errors.append(f"{path}: unterminated YAML frontmatter")
+                  continue
+              header = parts[1]
+              for key in required:
+                  if key not in header:
+                      audit_errors.append(f"{path}: missing required field '{key}'")
+
+          report = {
+              "schema_version": "1.0",
+              "repo": "barisser/qedcore",
+              "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "lean_files_checked": lean_count,
+              "audit_posts_checked": audit_count,
+              "lean_hygiene_passed": len(lean_errors) == 0,
+              "schema_passed": len(audit_errors) == 0,
+              "errors": lean_errors + audit_errors,
+          }
+          pathlib.Path("verification_report.json").write_text(json.dumps(report, indent=2) + "\n")
+
+          summary_lines = [
+              "### Tier 1 — QEDCore Hygiene & Schema Gate",
+              "",
+              f"- **Lean 4 files checked:** `{lean_count}` ({'PASS' if not lean_errors else 'FAIL'})",
+              f"- **Community audit posts checked:** `{audit_count}` ({'PASS' if not audit_errors else 'FAIL'})",
+          ]
+          if report["errors"]:
+              summary_lines += ["", "**Errors:**"] + [f"- `{e}`" for e in report["errors"]]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(summary_lines) + "\n")
+
+          if report["errors"]:
+              print("\n".join(report["errors"]), file=sys.stderr)
+              sys.exit(1)
+          print(f"PASS: {lean_count} Lean files & {audit_count} audit posts verified.")
+          PY
+
+      - name: Record PR number for trusted AI Reviewer
+        if: github.event_name == 'pull_request'
+        run: echo "${{ github.event.pull_request.number }}" > pr_number.txt
+
+      - name: Upload Tier 1 verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-report
+          path: |
+            verification_report.json
+            pr_number.txt
+          retention-days: 14
+
+  tier2_lean_kernel:
+    name: "Tier 2: Lean 4 Kernel Build (theorems/)"
+    needs: tier1_hygiene_and_schema
+    if: needs.tier1_hygiene_and_schema.outputs.lean_changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache & build QEDCore in Lean 4 kernel
+        working-directory: theorems
+        run: |
+          lake exe cache get || true
+          lake build QEDCore

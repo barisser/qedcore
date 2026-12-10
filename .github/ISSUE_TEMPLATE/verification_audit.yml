@@ -1,0 +1,25 @@
+name: Independent Verification Audit
+description: Log an independent build or verification run of QEDCore theorems or paper supplements
+labels: ["verification-audit"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Package / Paper Verified
+      placeholder: "e.g., theorems/ (QEDCore) or papers/rademacher-sharp-asymptotics"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "e.g., macOS 15 / Ubuntu 24.04, Lean 4.x, Python 3.12"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Commands Run & Outcome
+      description: Paste the commands executed (`lake build`, `python3 verify_*.py`) and pass/fail output.
+    validations:
+      required: true

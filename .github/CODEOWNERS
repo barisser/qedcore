@@ -1,0 +1,13 @@
+# Protect CI/CD, exporter-managed core files, papers, and the theorem atlas.
+# External and AI-generated PRs can target `community/` freely, while changes to
+# protected core paths require maintainer approval.
+
+/.github/                 @barisser
+/.qedcore-managed.json    @barisser
+/theorems/                @barisser
+/papers/                  @barisser
+/atlas/                   @barisser
+/README.md                @barisser
+/CONTRIBUTING.md          @barisser
+/LICENSE                  @barisser
+/CODE_OF_CONDUCT.md       @barisser

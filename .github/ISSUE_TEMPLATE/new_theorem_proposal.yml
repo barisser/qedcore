@@ -1,0 +1,23 @@
+name: New Theorem / Extension Proposal
+description: Propose a new Lean 4 theorem module, generalization, or verified paper
+labels: ["enhancement", "good first issue"]
+body:
+  - type: input
+    id: domain
+    attributes:
+      label: Mathematical / Scientific Domain
+      placeholder: "e.g., Spectral Graph Theory, Fluid Dynamics, Optimization, Probability"
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Proposed Statement(s)
+      description: State the theorem(s) informally or in Lean 4 syntax.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Motivation & Dependencies
+      description: Why is this useful, and how does it connect to existing QEDCore modules or Mathlib?

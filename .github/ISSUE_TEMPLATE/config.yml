@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: QEDCore Contribution & Paper Schema Guide
+    url: https://qedcore.com/contribute/
+    about: Schema and submission guidelines for new verified papers and Lean 4 modules.
+  - name: QEDCore Discussions (Q&A & Ideas)
+    url: https://github.com/barisser/qedcore/discussions
+    about: Ask questions, share conjectures, or discuss formalization strategies before opening an issue.

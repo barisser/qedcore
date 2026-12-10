@@ -1,0 +1,24 @@
+name: Formal Refutation / Bug Report
+description: Report a mathematical error, vacuous hypothesis, edge case, or prose-to-Lean mismatch
+labels: ["refutation", "bug"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Affected Theorem, Module, or Paper
+      placeholder: "e.g., QEDCore.Principles.LyapunovAndSOS or papers/mfe9-global-stability"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of Issue or Mismatch
+      description: Explain the error, edge case, missing hypothesis, or prose-to-Lean discrepancy clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Counterexample or Reproduction Snippet
+      description: Optional Lean 4 or Python snippet demonstrating the issue.
+      render: lean
