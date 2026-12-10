@@ -343,9 +343,24 @@ def eval_polyz(p: dict[int, int], x: np.ndarray) -> float:
     return tot
 
 
-# Exact enclosure of pi (35 digits) for rational checks of the viscous-rate codes.
+# Exact enclosure of pi (35 digits), self-verified from Machin's formula pi = 16 arctan(1/5) - 4 arctan(1/239)
+# using alternating-series truncation bounds in exact Fraction arithmetic (zero floats).
+def _atan_inv_bounds(n: int, pairs: int) -> tuple[Fraction, Fraction]:
+    """Certified exact rational bracket [lo, hi] for arctan(1/n) (n >= 2) via alternating Taylor series."""
+    s = Fraction(0)
+    for k in range(2 * pairs):
+        term = Fraction(1, (2 * k + 1) * (n ** (2 * k + 1)))
+        s = s + term if (k % 2 == 0) else s - term
+    lo = s  # stopped after negative term (k = 2*pairs - 1)
+    hi = s + Fraction(1, (4 * pairs + 1) * (n ** (4 * pairs + 1)))
+    return lo, hi
+
+
 PI_LO = Fraction(314159265358979323846264338327950288, 10**35)
 PI_HI = Fraction(314159265358979323846264338327950289, 10**35)
+_a5_lo, _a5_hi = _atan_inv_bounds(5, 30)
+_a239_lo, _a239_hi = _atan_inv_bounds(239, 10)
+assert PI_LO < 16 * _a5_lo - 4 * _a239_hi < 16 * _a5_hi - 4 * _a239_lo < PI_HI, "Machin pi bracket failed"
 
 
 def lam_exact_bounds() -> list[tuple[Fraction, Fraction]]:
