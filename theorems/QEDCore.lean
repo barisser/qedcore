@@ -10,3 +10,11 @@ import QEDCore.Principles.SmoothPLOptimization
 import QEDCore.Principles.ThermodynamicsAndNetworks
 import QEDCore.Algebra.EllipticCurveECDSA
 import QEDCore.Canon.MathlibCanon
+import QEDCore.DynamicalSystems.ChebIntGram
+import QEDCore.DynamicalSystems.LorenzCert01
+import QEDCore.DynamicalSystems.LorenzCert02
+import QEDCore.DynamicalSystems.LorenzCert03
+import QEDCore.DynamicalSystems.LorenzCert04
+import QEDCore.DynamicalSystems.LorenzGradientLike
+import QEDCore.DynamicalSystems.LorenzIntervalCert
+import QEDCore.DynamicalSystems.LorenzMainTheorems
