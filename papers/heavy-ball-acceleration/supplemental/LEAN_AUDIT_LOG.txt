@@ -1,0 +1,84 @@
+# Standalone Lean 4 Clean Build & Axiom Audit Log
+# Package: HeavyBallPEP (publications/09_heavy_ball_acceleration/supplemental)
+# Date (UTC): 2026-12-10T03:56:38Z
+# Lean version: Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+$ lake build HeavyBallPEP
+⚠ [4032/4042] Built HeavyBallPEP.RecursiveGluing (6.1s)
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4033/4042] Ran HeavyBallPEP.RecursiveGluing:irArts
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/RecursiveGluing.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4034/4042] Built HeavyBallPEP.Verifier (3.3s)
+warning: HeavyBallPEP/Verifier.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Verifier.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Verifier.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Verifier.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Verifier.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4035/4042] Ran HeavyBallPEP.Verifier:irArts
+warning: HeavyBallPEP/Verifier.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Verifier.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Verifier.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Verifier.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Verifier.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [4036/4042] Built HeavyBallPEP.CertData (2.6s)
+⚠ [4038/4042] Built HeavyBallPEP.Theorems (84s)
+warning: HeavyBallPEP/Theorems.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Theorems.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Theorems.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Theorems.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Theorems.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Theorems.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4039/4042] Ran HeavyBallPEP.Theorems:irArts
+warning: HeavyBallPEP/Theorems.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Theorems.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Theorems.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Theorems.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Theorems.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HeavyBallPEP/Theorems.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [4040/4042] Built HeavyBallPEP (1.4s)
+Build completed successfully (4042 jobs).
+
+$ lake env lean HeavyBallPEP/Audit.lean
+'HeavyBallPEP.RecursiveGluing.id_univ_s_composable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.RecursiveGluing.univ_s_composable_obj_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.RecursiveGluing.univ_s_composable_sjoin_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeavyBallPEP.RecursiveGluing.univ_s_composable_sjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.RecursiveGluing.univ_s_composable_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.RecursiveGluing.univ_s_composable_fjoin_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeavyBallPEP.RecursiveGluing.univ_s_composable_fjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.RecursiveGluing.univ_s_composable_fjoin_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.RecursiveGluing.univ_s_composable_sjoin_asym_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeavyBallPEP.RecursiveGluing.univ_s_composable_sjoin_asym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.checkHBUnivSCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.checkHBFullPepCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_n2_fullpep_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_b2_univ_s_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_b4_univ_s_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_b8_univ_s_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_b12_univ_s_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_b16_univ_s_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_b16_iterated_s_composable_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_b16_fjoin_last_iterate_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.regression_m0_fjoin_recovers_optimal_1step_gd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_all_N_univ_s_composable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_all_N_last_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_all_N_odd_fjoin_last_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_all_N_strictly_beats_gsw_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
