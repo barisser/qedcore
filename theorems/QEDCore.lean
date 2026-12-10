@@ -9,3 +9,4 @@ import QEDCore.Principles.ShellsAndSpectra
 import QEDCore.Principles.SmoothPLOptimization
 import QEDCore.Principles.ThermodynamicsAndNetworks
 import QEDCore.Algebra.EllipticCurveECDSA
+import QEDCore.Canon.MathlibCanon

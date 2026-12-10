@@ -1,0 +1,92 @@
+import Mathlib.Analysis.ODE.Gronwall
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.LHopital
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.MeanInequalities
+import Mathlib.Analysis.MeanInequalitiesPow
+import Mathlib.Analysis.Convex.Jensen
+import Mathlib.Analysis.Convex.Deriv
+import Mathlib.Analysis.Convex.Cone.Extension
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Probability.Moments.SubGaussian
+
+/-!
+# Canonical Mathlib4 Theorem Anchors (`MathlibCanon`)
+
+Compile-time verified registry of high-leverage classical mathematical theorems from Mathlib4.
+Every theorem registered here is indexed in the QEDCore Theorem Graph as a uniform
+`theorem` node (`tier = "mathlib_canon"`) with its exact Lean 4 type signature, docstring,
+Mathlib module, and real kernel `depends_on` edges from downstream formalizations.
+-/
+
+-- ODEs & Contraction Mapping
+register_mathlib_canon le_gronwallBound_of_liminf_deriv_right_le
+register_mathlib_canon norm_le_gronwallBound_of_norm_deriv_right_le
+register_mathlib_canon dist_le_of_trajectories_ODE
+register_mathlib_canon ContractingWith.fixedPoint_isFixedPt
+register_mathlib_canon ContractingWith.fixedPoint_unique
+register_mathlib_canon ContractingWith.tendsto_iterate_fixedPoint
+
+-- Real Calculus, Mean Value, IVT, FTC, L'Hopital, Taylor
+register_mathlib_canon exists_hasDerivAt_eq_slope
+register_mathlib_canon exists_deriv_eq_slope
+register_mathlib_canon monotoneOn_of_deriv_nonneg
+register_mathlib_canon antitoneOn_of_deriv_nonpos
+register_mathlib_canon strictMonoOn_of_deriv_pos
+register_mathlib_canon strictAntiOn_of_deriv_neg
+register_mathlib_canon is_const_of_deriv_eq_zero
+register_mathlib_canon intermediate_value_Icc
+register_mathlib_canon intermediate_value_Ioo
+register_mathlib_canon intervalIntegral.integral_eq_sub_of_hasDerivAt
+register_mathlib_canon intervalIntegral.integral_deriv_eq_sub
+register_mathlib_canon HasDerivAt.lhopital_zero_right_on_Ioo
+register_mathlib_canon HasDerivAt.lhopital_zero_atTop
+register_mathlib_canon taylor_isLittleO
+register_mathlib_canon taylor_mean_remainder_lagrange
+register_mathlib_canon taylor_mean_remainder_bound
+
+-- Inner Product Spaces, Cauchy-Schwarz & Parallelogram Law
+register_mathlib_canon abs_real_inner_le_norm
+register_mathlib_canon real_inner_le_norm
+register_mathlib_canon norm_add_sq_real
+register_mathlib_canon norm_sub_sq_real
+register_mathlib_canon parallelogram_law_with_norm
+
+-- Classical Inequalities, Means & Convexity
+register_mathlib_canon Real.geom_mean_le_arith_mean_weighted
+register_mathlib_canon Real.geom_mean_le_arith_mean2_weighted
+register_mathlib_canon Real.rpow_arith_mean_le_arith_mean_rpow
+register_mathlib_canon ConvexOn.map_sum_le
+register_mathlib_canon ConcaveOn.le_map_sum
+register_mathlib_canon ConvexOn.map_centerMass_le
+register_mathlib_canon MonotoneOn.convexOn_of_deriv
+register_mathlib_canon convexOn_of_deriv2_nonneg
+register_mathlib_canon concaveOn_of_deriv2_nonpos
+register_mathlib_canon strictConvexOn_of_deriv2_pos
+register_mathlib_canon Real.add_one_le_exp
+register_mathlib_canon Real.log_le_sub_one_of_pos
+register_mathlib_canon Complex.exp_bound_sq
+
+-- Linear Algebra, Spectral Theory & Positive Definiteness
+register_mathlib_canon Matrix.IsHermitian.spectral_theorem
+register_mathlib_canon Matrix.IsHermitian.eigenvalues_mem_spectrum_real
+register_mathlib_canon Matrix.IsHermitian.posSemidef_iff_eigenvalues_nonneg
+register_mathlib_canon Matrix.IsHermitian.posDef_iff_eigenvalues_pos
+register_mathlib_canon Matrix.PosSemidef.det_nonneg
+
+-- Functional Analysis & Probability Concentration
+register_mathlib_canon exists_extension_norm_eq
+register_mathlib_canon exists_dual_vector
+register_mathlib_canon exists_extension_of_le_sublinear
+register_mathlib_canon ProbabilityTheory.HasSubgaussianMGF.measure_ge_le
+register_mathlib_canon ProbabilityTheory.measure_ge_le_exp_mul_mgf
