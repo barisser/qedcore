@@ -1,0 +1,35 @@
+# Standalone Lean 4 Build & Axiom Audit Log for MFE9Stability
+# Generated: 2026-12-09 (leanprover/lean4:v4.36.0 + Mathlib v4.36.0, arm64-apple-darwin)
+
+$ lake build MFE9Stability
+⚠ [4588/4602] Built MFE9Stability.IntGramCert (3.1s)
+✔ [4590/4602] Built MFE9Stability.CertData (12s)
+✔ [4592/4602] Built MFE9Stability.IntervalCertData (23s)
+⚠ [4594/4602] Built MFE9Stability.Theorems (52s)
+⚠ [4596/4602] Built MFE9Stability.ExactODE (12s)
+⚠ [4598/4602] Built MFE9Stability.Interval (87s)
+✔ [4600/4602] Built MFE9Stability (1.7s)
+Build completed successfully (4602 jobs).
+
+$ lake env lean MFE9Stability/Audit.lean
+'MFE9Stability.IntGramCert.int_gram_cert_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFE9Stability.IntGramCert.hasDerivAt_evalPolyZ_lieDerivZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFE9Stability.Theorems.exp_energy_lifting_global_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFE9Stability.Theorems.mfe9_global_absorbing_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFE9Stability.Theorems.mfe9_shifted_energy_ge_neg_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFE9Stability.Theorems.young_r_deg_le_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFE9Stability.Theorems.irrational_ode_perturbation_global_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MFE9Stability.Theorems.mfe9_d1_Re64_V_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFE9Stability.Theorems.mfe9_d1_Re64_D_dissipative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFE9Stability.Theorems.mfe9_d1_Re64_global_exponential_stability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MFE9Stability.ExactODE.mfe9_d1_Re64_exact_irrational_global_exponential_stability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MFE9Stability.Interval.mfe9_int_D_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFE9Stability.Interval.mfe9_interval_exact_global_exponential_stability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

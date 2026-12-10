@@ -7,8 +7,8 @@
 
 Open-source flagship repository of **QEDCore** ([`qedcore.com`](https://qedcore.com)), unifying:
 1. **`theorems/`** — Standalone Mathlib-only **Lean 4** library (`11` modules, **`126` machine-checked theorems**, `0 sorry`, `0 native_decide`) spanning analysis, algebra/ECDSA, optimization, dynamical systems, spectral graph theory, thermodynamics, and power-grid stability.
-2. **`papers/`** — All **Stage 7+ (`AI_VETTED` / `EXPERT_VETTED`)** manuscripts (`manuscript.pdf`) and minimal standalone verification packages.
-3. **`atlas/`** — Sanitized Lean 4 dependency graph (**`1609` statements**, **`747` theorems**, **`3551` verified kernel edges** across **`62` modules**), visualized interactively at [`qedcore.com/atlas/`](https://qedcore.com/atlas/).
+2. **`papers/`** — Published manuscripts (`manuscript.pdf`) and minimal standalone verification packages.
+3. **`atlas/`** — Lean 4 theorem dependency graph (**`1609` statements**, **`747` theorems**, **`3551` verified kernel edges** across **`62` modules**), visualized interactively at [`qedcore.com/atlas/`](https://qedcore.com/atlas/).
 4. **`community/`** — Community-contributed Lean 4 theorems, verification audits, and extensions (never overwritten by automated upstream syncs).
 
 ## Standalone Lean 4 Mathematical Library (`theorems/`)
@@ -32,9 +32,11 @@ lake build QEDCore
 | [`QEDCore.Principles.ThermodynamicsAndNetworks`](theorems/QEDCore/Principles/ThermodynamicsAndNetworks.lean) | `8` |
 | [`QEDCore.Algebra.EllipticCurveECDSA`](theorems/QEDCore/Algebra/EllipticCurveECDSA.lean) | `10` |
 
-## Published Papers (`papers/`, Stage 7+)
+## Published Papers (`papers/`)
 
-_No manuscripts have cleared Stage 7 (`AI_VETTED`: primary-source citations verified, line-by-line prose-to-Lean alignment audited, and `>= 2` independent cross-model adversarial referee rounds resolved) yet. Verified papers and their standalone Lean 4 / Python verification packages are exported here automatically the moment they clear Stage 7._
+| ID | Publication | Domain | Links |
+| :---: | :--- | :--- | :--- |
+| **QED-04A** | [Global Stability of Nine-Mode Shear Flow for All Reynolds Numbers up to 75 via Exponential-Energy Lifting](papers/mfe9-global-stability/) | Fluid Dynamics | [PDF](papers/mfe9-global-stability/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/mfe9-global-stability/) |
 
 ## Open-Source Collaboration
 
