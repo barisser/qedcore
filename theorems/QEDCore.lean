@@ -7,6 +7,7 @@ import QEDCore.Principles.PowerGridStability
 import QEDCore.Principles.RecursiveGluing
 import QEDCore.Principles.ShellsAndSpectra
 import QEDCore.Principles.SmoothPLOptimization
+import QEDCore.Principles.StronglyConvexGluing
 import QEDCore.Principles.ThermodynamicsAndNetworks
 import QEDCore.Algebra.EllipticCurveECDSA
 import QEDCore.Canon.MathlibCanon

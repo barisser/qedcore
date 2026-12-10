@@ -6,24 +6,39 @@ Independently verifies all exact rational certificates and numerical tables
 reported in:
 
   "Machine-Verified Deterministic Heavy-Ball Acceleration Beyond Silver
-   Stepsizes on Smooth Convex Functions"
+   Stepsizes on Smooth Convex and Strongly Convex Functions"
   Author: Andrew Barisser (barisser@alum.mit.edu)
 
 What this script checks (using Python's exact `fractions.Fraction` arithmetic
 for all rational certificates, with zero floating-point rounding):
-  1. Exact rational N = 2 full-PEP Heavy-Ball certificate (tau_2 = 64931/1048576
-     < 31/500 = 0.062 < tau_2^GD ~ 0.065946): verifies lambda >= 0, exact
-     function-value balance, and S = R^T R + Delta_SDD with strictly
+  1. Smooth convex (mu = 0) N = 2 full-PEP Heavy-Ball certificate (tau_2 =
+     64931/1048576 < 31/500 = 0.062 < tau_2^GD ~ 0.065946): verifies lambda >= 0,
+     exact function-value balance, and S = R^T R + Delta_SDD with strictly
      diagonally dominant Delta_SDD.
-  2. All five exact rational *-sparse UnivSComposable Heavy-Ball base blocks
-     B_2, B_4, B_8, B_12, B_16: verifies every multiplier >= 0, exact
-     function-value balance, exact Huber nullspace S_grad * 1 = 0, and
-     S_tilde = R^T R + Delta_SDD with strictly diagonally dominant Delta_SDD.
-  3. All-integer horizon N = 1..200 asymmetric (alpha, beta) s-Join DP and
-     balanced-tree schedules seeded by {id, B_2, B_4, B_8, B_12, B_16},
-     verifying strict dominance over Grimmer-Shu-Wang OBS-S at every N >= 2.
+  2. All five smooth convex (mu = 0) exact rational *-sparse UnivSComposable
+     Heavy-Ball base blocks B_2, B_4, B_8, B_12, B_16: verifies every multiplier
+     >= 0, exact function-value balance, exact Huber nullspace S_grad * 1 = 0,
+     and S_tilde = R^T R + Delta_SDD with strictly diagonally dominant Delta_SDD.
+  3. All-integer horizon N = 2..200 asymmetric s-Join DP and balanced-tree
+     schedules seeded by {id, B_2, B_4, B_8, B_12, B_16}, certifying strict
+     dominance over Grimmer-Shu-Wang OBS-S at every N >= 2 in exact Fraction
+     interval arithmetic (zero floats).
   4. Independent 1D/quadratic adversarial sanity check confirming empirical
      worst-case tightness of B_16 and zero counterexamples.
+  5. Smooth strongly convex (mu > 0, q = mu/L = 1/kappa) exact rational
+     certificates (sc_certificates_data.json): all 7 exact-rational B_4 and B_8
+     blocks across kappa in {10, 10^2, 10^3, 10^4} via exact spectral identity
+     p_m(q) = (1-t)/(1-q), exact function balance, exact 3D structural nullspace
+     S v_1 = S v_2 = S v_3 = 0 (det = -q(1-q)), exact Fraction LDL^T strict
+     positive definiteness on S[{2..m+1},{2..m+1}], and exact Fraction interval
+     certification t_HB > t_SilDP (zero floats); plus exact-Q polynomial
+     verification of the N = 2 ITEM algebraic identity, exact rational bisection
+     of B_2(q), and a cancellation-free (eps_k = 1 - t_k) restarted c_eff table
+     vs. Const-GD, Hernanz (2026) exact log-rate bound -kappa*log(1 - 8/kappa),
+     and Altschuler-Parrilo Silver GD across kappa = 10..10^6.
+     (Note on dual key convention: in certificates_data.json [mu = 0], "i,j"
+      indexes I(x_i, x_j); in sc_certificates_data.json [mu > 0], "i,j" indexes
+      I_{q,1}(x_j, x_i) so reference-point constraints appear as "m+1,k".)
 
 Dependencies: Python >= 3.9 standard library only (`json`, `math`, `fractions`).
 """
@@ -366,26 +381,382 @@ def verify_quadratic_adversary(blk16: dict) -> None:
           f"worst ratio = {worst_ratio:.7f} <= certified bound {bound:.7f} (0 violations)")
 
 
+def _exact_rational_ldlt_pd(M_frac: list[list[Fraction]]) -> tuple[bool, float]:
+    """Exact LDL^T over Q (fractions.Fraction, zero floats). True iff all pivots D_j > 0."""
+    n = len(M_frac)
+    A = [[M_frac[i][j] for j in range(n)] for i in range(n)]
+    D = [Fraction(0)] * n
+    L = [[Fraction(1 if i == j else 0) for j in range(n)] for i in range(n)]
+    for j in range(n):
+        s = A[j][j] - sum(L[j][k] * L[j][k] * D[k] for k in range(j))
+        if s <= 0:
+            return False, float(s)
+        D[j] = s
+        for i in range(j + 1, n):
+            num = A[i][j] - sum(L[i][k] * L[j][k] * D[k] for k in range(j))
+            L[i][j] = num / D[j]
+    return True, float(min(D))
+
+
+def _sc_psi_asym_iv(
+    t1_iv: tuple[Fraction, Fraction], t2_iv: tuple[Fraction, Fraction], bits: int = 100
+) -> tuple[Fraction, Fraction]:
+    """Exact rational interval enclosure for scPsiAsym(t1, t2) = (b + sqrt(b^2 + 4 t1 t2)) / 2,
+    where b = t1 + t2 - 2 t1 t2. Strictly increasing in both t1, t2 in (0, 1)."""
+    def eval_lo(a: Fraction, b: Fraction) -> Fraction:
+        bb = a + b - 2 * a * b
+        rad = bb * bb + 4 * a * b
+        s_lo, _ = _sqrt_iv(rad, rad, bits=bits)
+        return _round_down_dyadic((bb + s_lo) / 2, bits=bits)
+
+    def eval_hi(a: Fraction, b: Fraction) -> Fraction:
+        bb = a + b - 2 * a * b
+        rad = bb * bb + 4 * a * b
+        _, s_hi = _sqrt_iv(rad, rad, bits=bits)
+        return _round_up_dyadic((bb + s_hi) / 2, bits=bits)
+
+    lo = eval_lo(t1_iv[0], t2_iv[0])
+    hi = eval_hi(t1_iv[1], t2_iv[1])
+    assert Fraction(0) < lo <= hi < Fraction(1)
+    return lo, hi
+
+
+def _sc_silver_dp_iv(q: Fraction, m_max: int) -> list[tuple[Fraction, Fraction]]:
+    """Exact rational interval enclosure of Strongly-Convex Silver GD DP rates t_Sil(q, m)."""
+    dp: list[tuple[Fraction, Fraction]] = [(q, q)] * (m_max + 1)
+    for m in range(1, m_max + 1):
+        cands = [_sc_psi_asym_iv(dp[a], dp[m - 1 - a]) for a in range(m)]
+        dp[m] = (max(c[0] for c in cands), max(c[1] for c in cands))
+    return dp
+
+
+def _P_B2_exact(q: Fraction, t: Fraction) -> Fraction:
+    """Exact rational evaluation of the all-kappa B_2(q) quintic P_{B_2}(q, t)."""
+    q2 = q * q
+    q3 = q2 * q
+    q4 = q3 * q
+    q5 = q4 * q
+    t2 = t * t
+    t3 = t2 * t
+    t4 = t3 * t
+    t5 = t4 * t
+    return (
+        t5 - 5 * q * t4 + 2 * q2 * t3 + 8 * q2 * t4 + 6 * q3 * t2
+        - 12 * q3 * t3 - 4 * q3 * t4 + q4 * t - 8 * q4 * t2 + 12 * q4 * t3
+        - q5 + 4 * q5 * t - 4 * q5 * t2
+    )
+
+
+def _bisect_b2_root(q: Fraction, bits: int = 80) -> tuple[Fraction, Fraction]:
+    """Exact rational bisection of the unique root t*(q) of P_{B_2}(q, t) = 0 in (t_Sil2(q), 1)."""
+    t1_iv = _sc_psi_asym_iv((q, q), (q, q))
+    t2_iv = _sc_psi_asym_iv((q, q), t1_iv)
+    lo = t2_iv[1]  # strictly above t_Sil2(q) if P_B2(q, lo) < 0; verify sign!
+    if _P_B2_exact(q, lo) >= 0:
+        lo = t2_iv[0]
+    hi = Fraction(1)
+    assert _P_B2_exact(q, lo) < 0 < _P_B2_exact(q, hi), f"Bracket failed at q={q}"
+    for _ in range(bits):
+        mid = (lo + hi) / 2
+        val = _P_B2_exact(q, mid)
+        if val < 0:
+            lo = mid
+        elif val > 0:
+            hi = mid
+        else:
+            lo = hi = mid
+            break
+    assert lo > t2_iv[1], f"B_2 root not strictly above t_Sil2 at q={q}"
+    return lo, hi
+
+
+def verify_sc_block_exact(blk: dict) -> tuple[int, int, Fraction, Fraction]:
+    """100% exact rational (fractions.Fraction, zero floats) verification of an m-step
+    strongly convex Heavy-Ball block under U_{q,t}(x_0, x_m; z) >= 0."""
+    kappa = int(blk["kappa"])
+    m = int(blk["m"])
+    q = to_frac(blk["q_rat"])
+    t = to_frac(blk["t_rat"])
+    assert q == Fraction(1, kappa)
+    assert Fraction(0) < q < t < Fraction(1)
+
+    gammas = [to_frac(x) for x in blk["gamma_rat"]]
+    betas = [to_frac(x) for x in blk["beta_rat"]]
+    assert len(gammas) == m and len(betas) == m and betas[0] == Fraction(0)
+
+    lams: dict[tuple[int, int], Fraction] = {}
+    for key, val in blk["lam_rat"].items():
+        lam = to_frac(val)
+        assert lam >= 0, f"[SC kappa={kappa} B_{m}] negative multiplier {key}"
+        i, j = map(int, key.split(","))
+        lams[(i, j)] = lam
+
+    # 1. Exact spectral identity p_m(q) == (1 - t)/(1 - q) on f(x) = (q/2) x^2
+    xq = [Fraction(1)]
+    for k in range(m):
+        xp = xq[k - 1] if k > 0 else xq[0]
+        xq.append(xq[k] + betas[k] * (xq[k] - xp) - gammas[k] * q * xq[k])
+    assert xq[-1] == (Fraction(1) - t) / (Fraction(1) - q), (
+        f"[SC kappa={kappa} B_{m}] spectral identity p_m(q)=(1-t)/(1-q) failed"
+    )
+
+    # 2. Exact function-value balance: sum lam_{ij} (e_i - e_j) == e_z - e_m
+    f_bal = [Fraction(0)] * (m + 2)
+    for (i, j), lam in lams.items():
+        f_bal[i] += lam
+        f_bal[j] -= lam
+    for k in range(m + 2):
+        expected = Fraction(-1) if k == m else (Fraction(1) if k == m + 1 else Fraction(0))
+        assert f_bal[k] == expected, f"[SC kappa={kappa} B_{m}] f-balance mismatch at {k}"
+
+    # 3. Exact Gram matrix S on basis (x_0 - z, g_0, ..., g_m, g_z) (dim = m + 3)
+    dim = m + 3
+    X = [[Fraction(0)] * dim for _ in range(m + 1)]
+    X[0][0] = Fraction(1)
+    for k in range(m):
+        xp = X[k - 1] if k > 0 else X[0]
+        b = betas[k]
+        for d in range(dim):
+            X[k + 1][d] = X[k][d] + b * (X[k][d] - xp[d])
+        X[k + 1][1 + k] -= gammas[k]
+
+    pts_X = [X[k] for k in range(m + 1)] + [[Fraction(0)] * dim]
+    pts_G = [
+        [Fraction(1 if d == 1 + k else 0) for d in range(dim)] for k in range(m + 1)
+    ] + [[Fraction(1 if d == m + 2 else 0) for d in range(dim)]]
+
+    S = [[Fraction(0)] * dim for _ in range(dim)]
+
+    def add_outer(coeff: Fraction, u: list[Fraction], v: list[Fraction]) -> None:
+        if coeff == 0:
+            return
+        for a in range(dim):
+            ua = u[a]
+            if ua == 0:
+                continue
+            for b in range(dim):
+                vb = v[b]
+                if vb != 0:
+                    S[a][b] += coeff * ua * vb
+
+    def add_sym_outer(coeff: Fraction, u: list[Fraction], v: list[Fraction]) -> None:
+        if coeff == 0:
+            return
+        half = coeff / 2
+        add_outer(half, u, v)
+        add_outer(half, v, u)
+
+    al = q * (1 - t) / (2 * (1 - q) * (t - q))
+    ale = q / (2 * (t - q))
+    be = t / (2 * q * (1 - t))
+    inv = Fraction(1, 2) / (1 - q)
+
+    add_outer(al, X[0], X[0])
+    add_sym_outer(2 * al, X[0], pts_G[m + 1])
+    add_outer(-ale, X[m], X[m])
+    add_sym_outer(-2 * ale, X[m], pts_G[m + 1])
+    add_outer(-be, pts_G[m], pts_G[m])
+    add_outer(-inv, pts_G[m + 1], pts_G[m + 1])
+
+    for (i, j), lam in lams.items():
+        if lam == 0:
+            continue
+        dx = [pts_X[i][d] - pts_X[j][d] for d in range(dim)]
+        dg = [pts_G[i][d] - pts_G[j][d] for d in range(dim)]
+        add_sym_outer(lam, pts_G[j], dx)
+        add_outer(lam * inv, dg, dg)
+        add_outer(lam * inv * q, dx, dx)
+        add_sym_outer(-2 * lam * inv * q, dg, dx)
+
+    for a in range(dim):
+        for b in range(a + 1, dim):
+            assert S[a][b] == S[b][a], f"[SC kappa={kappa} B_{m}] asymmetry at ({a},{b})"
+
+    # 4. Exact 3D structural nullspace: v1, v2, v3 with det_{0, 1, m+2} = -q(1-q) != 0
+    v1 = [Fraction(0)] * dim
+    v1[0] = Fraction(-1)
+    v1[m + 2] = Fraction(1)
+    v2 = [Fraction(0)] * dim
+    v2[0] = Fraction(-1)
+    v2[m + 2] = q
+    v3 = [Fraction(0)] * dim
+    v3[0] = Fraction(1)
+    for k in range(m + 1):
+        v3[1 + k] = q * xq[k]
+    det01z = (
+        v1[0] * (v2[1] * v3[m + 2] - v2[m + 2] * v3[1])
+        - v2[0] * (v1[1] * v3[m + 2] - v1[m + 2] * v3[1])
+        + v3[0] * (v1[1] * v2[m + 2] - v1[m + 2] * v2[1])
+    )
+    assert det01z == -q * (1 - q) and det01z != 0
+    for idx, v in enumerate([v1, v2, v3], start=1):
+        for r in range(dim):
+            assert sum(S[r][c] * v[c] for c in range(dim)) == 0, (
+                f"[SC kappa={kappa} B_{m}] nullspace S v_{idx}[{r}] != 0"
+            )
+
+    # 5. Exact rational LDL^T strict positive definiteness on S[{2..m+1}, {2..m+1}]
+    S_red = [[S[2 + a][2 + b] for b in range(m)] for a in range(m)]
+    is_pd, min_piv = _exact_rational_ldlt_pd(S_red)
+    assert is_pd, f"[SC kappa={kappa} B_{m}] exact LDL^T failed: min_piv={min_piv}"
+
+    # 6. Exact rational interval certification that t_HB > t_Silver_DP(q, m)
+    t_sil_iv = _sc_silver_dp_iv(q, m)[m]
+    assert t > t_sil_iv[1], f"[SC kappa={kappa} B_{m}] t_HB <= t_Silver_DP upper bound"
+    ratio = float(t) / float(t_sil_iv[1])
+    print(
+        f"  [PASS] kappa={kappa:5d} B_{m}: t_HB = {float(t):.7f} > t_SilDP = {float(t_sil_iv[1]):.7f} "
+        f"({ratio:.4f}x, nnz={len(lams):2d}, min_piv={min_piv:.3e}; 0 residual in Q)"
+    )
+    return kappa, m, q, t
+
+
+def _verify_n2_item_identity_exact_Q() -> None:
+    """Exact polynomial verification over Q[q][s] / (s^2 - (5 - 2q + q^2)) (zero floats, all q in (0, 1))
+    proving ((1-q)(s-q-1)/D)^2 == 1 / (1 + q A_2(q)) identically."""
+    def p_add(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
+        n = max(len(a), len(b))
+        return [(a[i] if i < len(a) else Fraction(0)) + (b[i] if i < len(b) else Fraction(0)) for i in range(n)]
+
+    def p_sub(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
+        n = max(len(a), len(b))
+        return [(a[i] if i < len(a) else Fraction(0)) - (b[i] if i < len(b) else Fraction(0)) for i in range(n)]
+
+    def p_mul(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
+        out = [Fraction(0)] * (len(a) + len(b) - 1)
+        for i, ca in enumerate(a):
+            for j, cb in enumerate(b):
+                out[i + j] += ca * cb
+        return out
+
+    # Elements of Q[q][s] / (s^2 - (5 - 2q + q^2)) represented as (p0(q), p1(q)) = p0(q) + p1(q) * s
+    s_sq = [Fraction(5), Fraction(-2), Fraction(1)]
+
+    def qs_add(x, y):
+        return (p_add(x[0], y[0]), p_add(x[1], y[1]))
+
+    def qs_sub(x, y):
+        return (p_sub(x[0], y[0]), p_sub(x[1], y[1]))
+
+    def qs_mul(x, y):
+        a0, a1 = x
+        b0, b1 = y
+        c0 = p_add(p_mul(a0, b0), p_mul(p_mul(a1, b1), s_sq))
+        c1 = p_add(p_mul(a0, b1), p_mul(a1, b0))
+        return (c0, c1)
+
+    one_m_q = ([Fraction(1), Fraction(-1)], [Fraction(0)])
+    one_m_q_sq = qs_mul(one_m_q, one_m_q)
+    one_m_q_4 = qs_mul(one_m_q_sq, one_m_q_sq)
+    s_m_q_m_1 = ([Fraction(-1), Fraction(-1)], [Fraction(1)])
+    D = ([Fraction(-1), Fraction(2), Fraction(-1)], [Fraction(1), Fraction(1)])
+    # (1 - q)^4 + 2q(3 + q^2 + (1 + q)s)
+    num_item = qs_add(one_m_q_4, ([Fraction(0), Fraction(6), Fraction(0), Fraction(2)], [Fraction(0), Fraction(2), Fraction(2)]))
+    lhs = qs_mul(qs_mul(one_m_q_sq, qs_mul(s_m_q_m_1, s_m_q_m_1)), num_item)
+    rhs = qs_mul(one_m_q_4, qs_mul(D, D))
+    diff = qs_sub(lhs, rhs)
+    assert all(c == 0 for c in diff[0]) and all(c == 0 for c in diff[1]), "Exact N=2 ITEM identity failed!"
+
+
+def verify_strongly_convex_suite(sc_data: dict) -> None:
+    """Verify all 7 exact-rational SC blocks, exact-Q N=2 ITEM identity, C_2(q,t) over-momentum,
+    exact B_2(q) bisection, and cancellation-free restarted c_eff table."""
+    certified: dict[tuple[int, int], Fraction] = {}
+    for blk in sc_data["strongly_convex_blocks"]:
+        kap, m, _, t_q = verify_sc_block_exact(blk)
+        certified[(kap, m)] = t_q
+
+    # Exact-Q polynomial identity for N = 2 ITEM-matching Heavy-Ball (all q in (0, 1), 0 floats)
+    _verify_n2_item_identity_exact_Q()
+    # Check C_2(q, t) over-momentum beta_1 > 1 at t = t_B8(kap) for kap >= 100
+    for kap in [10, 100, 1000, 10000]:
+        q = 1.0 / kap
+        t_b8 = float(certified[(kap, 8)])
+        s_c2 = math.sqrt((1.0 - t_b8) ** 2 + 4.0 * t_b8 / q)
+        D_c2 = s_c2 * (1.0 + t_b8) + 2.0 * t_b8 - t_b8 * t_b8 - 1.0
+        b1_c2 = ((s_c2 - t_b8 - 1.0) ** 3) / (2.0 * (s_c2 - t_b8 + 1.0) * D_c2)
+        tau_c2 = ((1.0 - t_b8) * (s_c2 - t_b8 - 1.0) / D_c2) ** 2
+        tau_c1 = ((1.0 - t_b8) / (1.0 + t_b8)) ** 2
+        assert tau_c2 < tau_c1
+        if kap >= 100:
+            assert b1_c2 > 1.0
+    print("  [PASS] N = 2 ITEM algebraic identity verified identically in Q[q][s]/(s^2-(5-2q+q^2)) (0 floats) & C_2(q,t) over-momentum confirmed")
+
+    # Cancellation-free recurrence in eps_k = 1 - t_k:
+    #   eps_{k+1} = eps_k^2 / ((1 - eps_k + eps_k^2) + (1 - eps_k) * sqrt(1 + eps_k^2))
+    def eps_next(e: float) -> float:
+        return (e * e) / ((1.0 - e + e * e) + (1.0 - e) * math.sqrt(1.0 + e * e))
+
+    def best_restarted_c(q_f: float, m_base: int, t_base: float) -> tuple[float, int, float]:
+        e = 1.0 - t_base
+        best_c, best_N = 0.0, m_base + 1
+        c_fin = 0.0
+        for k in range(35):
+            N = (m_base + 1) * (1 << k)
+            if e < 1e-100:
+                break
+            c_eff = (1.0 / q_f) * (math.log(2.0 - e) - math.log(e)) / N
+            if c_eff > best_c:
+                best_c, best_N = c_eff, N
+            if c_fin == 0.0 and e <= 1e-3:
+                c_fin = c_eff
+            e = eps_next(e)
+        return best_c, best_N, c_fin
+
+    print("\n  Restarted Effective Log-Rate Constant c_eff = kappa * log((1+t)/(1-t)) / N")
+    print("  (distance iterations per log(1/eps) = kappa / c_eff; Hernanz log ceiling = -kappa * log(1 - 8/kappa)):")
+    print("    kappa  | ConstGD | HernLog | AP-Silv | HB-B2(q) |  HB-Best   | vs Silv | vs HernLog")
+    print("    " + "-" * 83)
+    for kap in [10, 100, 1000, 10000, 100000, 1000000]:
+        q_frac = Fraction(1, kap)
+        q_f = 1.0 / kap
+        lo_b2, _ = _bisect_b2_root(q_frac, bits=80)
+        t_b2 = float(lo_b2)
+        c_gd = kap * math.log((kap + 1.0) / (kap - 1.0))
+        c_hern_log = -kap * math.log(1.0 - 8.0 / kap)
+        c_sil, _, c_sil_fin = best_restarted_c(q_f, 0, q_f)
+        c_b2, _, c_b2_fin = best_restarted_c(q_f, 2, t_b2)
+        assert abs(c_sil - c_sil_fin) < 1e-4 and abs(c_b2 - c_b2_fin) < 1e-4
+        assert c_b2 > c_sil
+        c_best, tag = c_b2, "B2"
+        for m_cand in [4, 8]:
+            if (kap, m_cand) in certified:
+                cb, _, cb_fin = best_restarted_c(q_f, m_cand, float(certified[(kap, m_cand)]))
+                assert abs(cb - cb_fin) < 1e-4
+                if cb > c_best:
+                    c_best, tag = cb, f"B{m_cand}"
+        print(
+            f"   {kap:7d} |  {c_gd:6.3f} | {c_hern_log:7.3f} |  {c_sil:6.3f} |   {c_b2:6.3f} | "
+            f"{c_best:6.3f}({tag}) | {c_best / c_sil:6.4f}x |    {c_best / c_hern_log:6.3f}x"
+        )
+
+
 def main() -> None:
     here = Path(__file__).resolve().parent
     data_path = here / "certificates_data.json"
     with open(data_path) as f:
         data = json.load(f)
 
-    print("=== Stage 1: Exact Q Verification of N = 2 Full-PEP Certificate ===")
+    print("=== Stage 1: Exact Q Verification of N = 2 Full-PEP Certificate (mu = 0) ===")
     verify_n2_full_pep(data["n2_full_pep"])
 
-    print("\n=== Stage 2: Exact Q Verification of B_2, B_4, B_8, B_12, B_16 UnivSComposable Blocks ===")
+    print("\n=== Stage 2: Exact Q Verification of B_2, B_4, B_8, B_12, B_16 UnivSComposable Blocks (mu = 0) ===")
     eta_map: dict[int, Fraction] = {0: Fraction(1)}
     for m_str in ["2", "4", "8", "12", "16"]:
         eta_q = verify_univ_s_block(m_str, data["univ_s_blocks"][m_str])
         eta_map[int(m_str)] = eta_q
 
-    print("\n=== Stage 3: All-Integer Horizon N = 2..200 Asymmetric s-Join Dominance ===")
+    print("\n=== Stage 3: All-Integer Horizon N = 2..200 Asymmetric s-Join Dominance (mu = 0) ===")
     verify_all_N_dominance(eta_map, Nmax=200)
 
-    print("\n=== Stage 4: Independent 1D Quadratic Adversarial Sanity Check ===")
+    print("\n=== Stage 4: Independent 1D Quadratic Adversarial Sanity Check (mu = 0) ===")
     verify_quadratic_adversary(data["univ_s_blocks"]["16"])
+
+    print("\n=== Stage 5: Exact Q Verification of Strongly Convex (mu > 0) Certificates & c_eff Table ===")
+    sc_path = here / "sc_certificates_data.json"
+    with open(sc_path) as f:
+        sc_data = json.load(f)
+    verify_strongly_convex_suite(sc_data)
 
     print("\nALL STANDALONE VERIFICATION CHECKS PASSED (0 RESIDUALS, 0 VIOLATIONS).")
 

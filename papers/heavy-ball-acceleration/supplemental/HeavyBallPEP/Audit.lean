@@ -36,3 +36,13 @@ zero `Lean.ofReduceBool`, zero `Lean.trustCompiler`).
 #print axioms HeavyBallPEP.hb_all_N_last_iterate
 #print axioms HeavyBallPEP.hb_all_N_odd_fjoin_last_iterate
 #print axioms HeavyBallPEP.hb_all_N_strictly_beats_gsw_balanced
+#print axioms HeavyBallPEP.StronglyConvexGluing.sc_univ_sjoin_asym
+#print axioms HeavyBallPEP.StronglyConvexGluing.sc_univ_iterated
+#print axioms HeavyBallPEP.StronglyConvexGluing.gd1_sc_univ_composable
+#print axioms HeavyBallPEP.StronglyConvexGluing.sc_univ_closing
+#print axioms HeavyBallPEP.StronglyConvexGluing.sc_univ_c2_closing
+#print axioms HeavyBallPEP.StronglyConvexGluing.hb_n2_item_matching
+#print axioms HeavyBallPEP.StronglyConvexHB.exists_b2_root_gt_sil2
+#print axioms HeavyBallPEP.StronglyConvexHB.b2_params_and_duals_pos
+#print axioms HeavyBallPEP.StronglyConvexHB.hb_b2_sc_univ_composable
+#print axioms HeavyBallPEP.StronglyConvexHB.hb_b2_all_kappa_all_k_dominates_silver
