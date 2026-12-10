@@ -767,4 +767,61 @@ theorem hb_b2_all_kappa_all_k_dominates_silver {q : ℝ} (hq0 : 0 < q) (hq1 : q 
     obtain ⟨hqk, hk1⟩ := scPsiIter_bounds hq0 hqt ht1 k
     exact sc_univ_closing hconv hiter hq0 hqk hk1 x₀ xstar hg
 
+/-- **Descartes Root-Uniqueness Coefficient Factorizations for `P_B2(Q, a + y)`:**
+    Under the Weierstrass substitution `u ∈ (√2 - 1, 1) ⊂ (2/5, 1)`, `U = u² + 2u - 1`,
+    `Q = U / (2u)`, `a = Q / u`, the polynomial `P_B2(Q, a + y)` has exact coefficients in `y`
+    with sign pattern `+, +, +, ?, -, -` (degrees `5, 4, 3, 2, 1, 0`). By Descartes' rule of
+    signs, regardless of the degree-2 sign, `P_B2(Q, t)` has a unique root in `(a, ∞)` and hence
+    a unique root `t*(q) ∈ (a, 1)`. -/
+theorem b2_descartes_coeffs {u y : ℝ} (hu_gt : (2 / 5 : ℝ) < u) (hu_lt : u < 1)
+    (hU_pos : 0 < u ^ 2 + 2 * u - 1) :
+    let U := u ^ 2 + 2 * u - 1
+    let Q := U / (2 * u)
+    let a := Q / u
+    let c4 := U * (5 * u - 1 + u ^ 2 - u ^ 4) / (2 * u ^ 3)
+    let c3 := (3 * u - 1) * U ^ 2 * (u ^ 4 + u ^ 3 - u ^ 2 - u + 4) / (4 * u ^ 5)
+    let c1 := -(u - 1) ^ 4 * (u + 2) * U ^ 4 / (8 * u ^ 9)
+    let c0 := -(u - 1) ^ 4 * U ^ 5 / (32 * u ^ 11)
+    (0 < c4 ∧ 0 < c3 ∧ c1 < 0 ∧ c0 < 0) ∧
+    (∃ k2 : ℝ, P_B2 Q (a + y) = y ^ 5 + c4 * y ^ 4 + c3 * y ^ 3 + k2 * y ^ 2 + c1 * y + c0) := by
+  intro U Q a c4 c3 c1 c0
+  have hu_pos : 0 < u := by linarith
+  have hu_ne : u ≠ 0 := ne_of_gt hu_pos
+  have h1mu : 0 < 1 - u := by linarith
+  have h_c4 : 0 < c4 := by
+    dsimp only [c4]
+    have hpos : 0 < 5 * u - 1 + u ^ 2 - u ^ 4 := by
+      have hu2 : u ^ 2 < 1 := by nlinarith
+      have hu4 : u ^ 4 < 1 := by nlinarith
+      nlinarith
+    positivity
+  have h_c3 : 0 < c3 := by
+    dsimp only [c3]
+    have h3u : 0 < 3 * u - 1 := by linarith
+    have h4 : 0 < u ^ 4 + u ^ 3 - u ^ 2 - u + 4 := by nlinarith
+    positivity
+  have h_c1 : c1 < 0 := by
+    dsimp only [c1]
+    have hpow : 0 < (u - 1) ^ 4 := by
+      have : u - 1 ≠ 0 := by linarith
+      positivity
+    have hpos : 0 < (u - 1) ^ 4 * (u + 2) * U ^ 4 / (8 * u ^ 9) := by positivity
+    have heq : -((u - 1) ^ 4) * (u + 2) * U ^ 4 / (8 * u ^ 9) =
+        -((u - 1) ^ 4 * (u + 2) * U ^ 4 / (8 * u ^ 9)) := by ring
+    linarith
+  have h_c0 : c0 < 0 := by
+    dsimp only [c0]
+    have hpow : 0 < (u - 1) ^ 4 := by
+      have : u - 1 ≠ 0 := by linarith
+      positivity
+    have hpos : 0 < (u - 1) ^ 4 * U ^ 5 / (32 * u ^ 11) := by positivity
+    have heq : -((u - 1) ^ 4) * U ^ 5 / (32 * u ^ 11) =
+        -((u - 1) ^ 4 * U ^ 5 / (32 * u ^ 11)) := by ring
+    linarith
+  refine ⟨⟨h_c4, h_c3, h_c1, h_c0⟩, ?_⟩
+  refine ⟨U ^ 3 * (-u ^ 6 + u ^ 5 + 8 * u ^ 4 - 4 * u ^ 3 - 13 * u ^ 2 + 19 * u - 6) / (8 * u ^ 7), ?_⟩
+  dsimp only [P_B2, U, Q, a, c4, c3, c1, c0]
+  field_simp [hu_ne]
+  ring
+
 end HeavyBallPEP.StronglyConvexHB

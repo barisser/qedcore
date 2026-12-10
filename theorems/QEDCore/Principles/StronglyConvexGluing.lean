@@ -1027,6 +1027,367 @@ theorem hb_n2_item_matching {f : E → ℝ} {g : E → E} {q : ℝ}
   nlinarith [hid, mul_nonneg hl01 hI1, mul_nonneg (add_nonneg hl01 hl21) hI2,
     mul_nonneg hl01 hI3, mul_nonneg hl21 hI4]
 
+/-! ### Pole-Free Scaled Functional `V_t = (t - q) U_{q,t}` and Exact $N = 2$ Dominance over GD -/
+
+/-- **Pole-Free Scaled Strongly-Convex Functional** `V_t(x_s, x_e; z) = (t - q) U_{q, t}(x_s, x_e; z)`:
+    removes the removable factor `(t - q)` from the denominators of `scUnivFunctional`, remaining
+    well-defined and finite at the identity endpoint `t = q`. -/
+noncomputable def scScaledFunctional (f : E → ℝ) (g : E → E) (q t : ℝ) (xs xe z : E) : ℝ :=
+  let zp : E := z - g z
+  (q * (1 - t) / (2 * (1 - q))) * ‖xs - zp‖ ^ 2 -
+  (q / 2) * ‖xe - zp‖ ^ 2 -
+  (t - q) * (f xe - f z) -
+  (t * (t - q) / (2 * q * (1 - t))) * ‖g xe‖ ^ 2 -
+  ((t - q) / 2) * ‖g z‖ ^ 2
+
+/-- For `t ≠ q` and `q ≠ 1`, `scScaledFunctional` equals `(t - q) * scUnivFunctional` identically. -/
+theorem scScaledFunctional_eq_mul (f : E → ℝ) (g : E → E) (q t : ℝ)
+    (hq1 : q ≠ 1) (htq : t ≠ q) (xs xe z : E) :
+    scScaledFunctional f g q t xs xe z = (t - q) * scUnivFunctional f g q t xs xe z := by
+  rw [scUnivFunctional_eq_completed_square f g q t hq1 htq xs xe z]
+  unfold scScaledFunctional
+  dsimp only
+  have htq' : (t - q : ℝ) ≠ 0 := sub_ne_zero.mpr htq
+  have h1mq : (1 - q : ℝ) ≠ 0 := sub_ne_zero.mpr hq1.symm
+  field_simp [htq', h1mq]
+
+omit [InnerProductSpace ℝ E] in
+/-- At the identity endpoint `t = q` with `x_e = x_s`, `V_q(x, x; z) = 0` identically (no pole). -/
+theorem scScaledFunctional_id_at_q (f : E → ℝ) (g : E → E) (q : ℝ) (hq1 : q ≠ 1) (x z : E) :
+    scScaledFunctional f g q q x x z = 0 := by
+  unfold scScaledFunctional
+  dsimp only
+  have h1mq : (1 - q : ℝ) ≠ 0 := sub_ne_zero.mpr hq1.symm
+  field_simp [h1mq]
+  ring
+
+/-- **Pole-Free Scaled Strongly-Convex Operator Composable Predicate (`q ≤ t < 1`):** -/
+def SCScaledComposable (f : E → ℝ) (g : E → E) (q : ℝ) (T : E → E) (t : ℝ) : Prop :=
+  ∀ x z : E, 0 ≤ scScaledFunctional f g q t x (T x) z
+
+omit [InnerProductSpace ℝ E] in
+/-- The identity operator `id` is `SCScaledComposable` at `t = q` with zero residual. -/
+theorem id_sc_scaled_composable (f : E → ℝ) (g : E → E) {q : ℝ} (hq1 : q ≠ 1) :
+    SCScaledComposable f g q id q := by
+  intro x z
+  simp only [id, scScaledFunctional_id_at_q f g q hq1 x z, le_refl]
+
+/-- **Pole-Free Scaled 7-Weight `s-Join` Identity (Regular at Either Identity Child `t₁ = q` or `t₂ = q`):**
+    Multiplying the 7-term identity by `(s - q)` cancels all `(t₁ - q)` and `(t₂ - q)` denominators,
+    leaving four regular weights on `V` and three regular weights on `I_{q, 1}` valid for all
+    `q ≤ t₁ < s < 1` and `t₂ = s(s - t₁)/(s + t₁ - 2 s t₁)`. -/
+theorem sc_scaled_sjoin_identity (f : E → ℝ) (g : E → E) (q t₁ s : ℝ)
+    (hq0 : q ≠ 0) (hq1 : q ≠ 1) (ht₁1 : t₁ ≠ 1) (hs1 : s ≠ 1)
+    (hst₁ : s ≠ t₁) (hspt₁ : s + t₁ ≠ 0) (hden : s + t₁ - 2 * s * t₁ ≠ 0)
+    (x₀ x₁ x₃ z : E) :
+    let t₂ := s * (s - t₁) / (s + t₁ - 2 * s * t₁)
+    let a := scSJoinBridgeStep q t₁ s
+    let x₂ := x₁ - a • g x₁
+    let v₀ := (1 - s) / (1 - t₁)
+    let v₁ := (1 : ℝ)
+    let v₂ := 2 * s * t₁ * (1 - s) / (s - t₁) ^ 2
+    let v₃ := 2 * s * t₁ * (1 - t₁) / (s - t₁) ^ 2
+    let d₅ := 2 * q * s * t₁ * (1 - s) / (s - t₁) ^ 2
+    let d₆ := 2 * s * t₁ ^ 2 * (1 - s) / ((s - t₁) * (s + t₁ - 2 * s * t₁))
+    let d₇ := (1 - s) * (q * (s + t₁ - 2 * s * t₁) + t₁ * (s - t₁)) /
+              ((1 - t₁) * (s + t₁ - 2 * s * t₁))
+    scScaledFunctional f g q s x₀ x₃ z =
+      v₀ * scScaledFunctional f g q t₁ x₀ x₁ z +
+      v₁ * scScaledFunctional f g q t₂ x₂ x₃ z +
+      v₂ * scScaledFunctional f g q t₂ x₂ x₃ x₁ +
+      v₃ * scScaledFunctional f g q t₂ x₂ x₃ x₃ +
+      d₅ * scDefect f g q x₃ x₁ +
+      d₆ * scDefect f g q x₁ x₃ +
+      d₇ * scDefect f g q x₁ z := by
+  intro t₂ a x₂ v₀ v₁ v₂ v₃ d₅ d₆ d₇
+  unfold scScaledFunctional scDefect
+  dsimp only
+  set u₀ : E := x₀ - z
+  set u₁ : E := x₁ - z
+  set u₃ : E := x₃ - z
+  set g₁ : E := g x₁
+  set g₃ : E := g x₃
+  set gz : E := g z
+  have h0z : x₀ - (z - gz) = u₀ + gz := by dsimp only [u₀, gz]; abel
+  have h1z : x₁ - (z - gz) = u₁ + gz := by dsimp only [u₁, gz]; abel
+  have h3z : x₃ - (z - gz) = u₃ + gz := by dsimp only [u₃, gz]; abel
+  have h2z : x₂ - (z - gz) = u₁ - a • g₁ + gz := by dsimp only [x₂, u₁, g₁, gz]; abel
+  have h21 : x₂ - (x₁ - g₁) = (1 - a) • g₁ := by dsimp only [x₂, g₁]; module
+  have h31 : x₃ - (x₁ - g₁) = u₃ - u₁ + g₁ := by dsimp only [u₃, u₁, g₁]; abel
+  have h23 : x₂ - (x₃ - g₃) = u₁ - u₃ - a • g₁ + g₃ := by dsimp only [x₂, u₁, u₃, g₁, g₃]; abel
+  have h33 : x₃ - (x₃ - g₃) = g₃ := by dsimp only [g₃]; abel
+  have hx13 : x₁ - x₃ = u₁ - u₃ := by dsimp only [u₁, u₃]; abel
+  have hx31 : x₃ - x₁ = u₃ - u₁ := by dsimp only [u₁, u₃]; abel
+  have hzx1 : z - x₁ = -u₁ := by dsimp only [u₁]; abel
+  rw [h0z, h1z, h3z, h2z, h21, h31, h23, h33, hx13, hx31, hzx1]
+  simp only [← real_inner_self_eq_norm_sq, inner_add_left, inner_add_right,
+    inner_sub_left, inner_sub_right, inner_neg_right,
+    real_inner_smul_left, real_inner_smul_right]
+  simp only [
+    real_inner_comm u₀ gz, real_inner_comm u₁ u₃, real_inner_comm u₁ g₁, real_inner_comm u₁ g₃,
+    real_inner_comm u₁ gz, real_inner_comm u₃ g₁, real_inner_comm u₃ g₃, real_inner_comm u₃ gz,
+    real_inner_comm g₁ g₃, real_inner_comm g₁ gz]
+  have h1mq : (1 - q : ℝ) ≠ 0 := sub_ne_zero.mpr hq1.symm
+  have h1mt₁ : (1 - t₁ : ℝ) ≠ 0 := sub_ne_zero.mpr ht₁1.symm
+  have h1ms : (1 - s : ℝ) ≠ 0 := sub_ne_zero.mpr hs1.symm
+  have hsmt₁ : (s - t₁ : ℝ) ≠ 0 := sub_ne_zero.mpr hst₁
+  let d_den := s + t₁ - 2 * s * t₁
+  have hden_d : d_den ≠ 0 := hden
+  have ht2_dd : t₂ = s * (s - t₁) / d_den := rfl
+  have hd6_dd : d₆ = 2 * s * t₁ ^ 2 * (1 - s) / ((s - t₁) * d_den) := rfl
+  have hd7_dd : d₇ = (1 - s) * (q * d_den + t₁ * (s - t₁)) / ((1 - t₁) * d_den) := rfl
+  have h1mt₂ : (1 - t₂ : ℝ) = (1 - s) * (s + t₁) / d_den := by
+    rw [ht2_dd]; field_simp; dsimp only [d_den]; ring
+  set al_s := q * (1 - s) / (2 * (1 - q))
+  set ale := q / 2
+  set be_s := s * (s - q) / (2 * q * (1 - s))
+  set al_1 := q * (1 - t₁) / (2 * (1 - q))
+  set be_1 := t₁ * (t₁ - q) / (2 * q * (1 - t₁))
+  set al_2 := q * (1 - t₂) / (2 * (1 - q))
+  set be_2 := t₂ * (t₂ - q) / (2 * q * (1 - t₂))
+  set invq := 1 / (2 * (1 - q))
+  have hal_2 : al_2 = q * (1 - s) * (s + t₁) / (2 * (1 - q) * d_den) := by
+    dsimp only [al_2]; rw [h1mt₂]; field_simp
+  have hbe_2 : be_2 = s * (s - t₁) * (s * (s - t₁) - q * d_den) /
+      (2 * q * (1 - s) * (s + t₁) * d_den) := by
+    dsimp only [be_2]; rw [h1mt₂, ht2_dd]; field_simp
+  have ha_dd : a = (q * d_den + t₁ * (s - t₁)) / (q * (s + t₁) * (1 - t₁)) := rfl
+  have hc_u0 : al_s - al_1 * v₀ = 0 := by
+    dsimp only [al_s, al_1, v₀]; field_simp; ring
+  have hc_u3gz : ale * v₁ - ale = 0 := by
+    dsimp only [ale, v₁]; ring
+  have hc_fz : (t₁ - q) * v₀ + (t₂ - q) * v₁ + d₇ - (s - q) = 0 := by
+    rw [ht2_dd, hd7_dd]; dsimp only [v₀, v₁]; field_simp; dsimp only [d_den]; ring
+  have hc_f1 : (t₁ - q) * v₀ - (t₂ - q) * v₂ - d₅ + d₆ + d₇ = 0 := by
+    rw [ht2_dd, hd6_dd, hd7_dd]; dsimp only [v₀, v₂, d₅]; field_simp; dsimp only [d_den]; ring
+  have hc_u1gz : -al_2 * v₁ + ale * v₀ + invq * q * d₇ = 0 := by
+    rw [hal_2, hd7_dd]; dsimp only [ale, invq, v₀, v₁]; field_simp; dsimp only [d_den]; ring
+  have hc_u1u3 : -al_2 * v₃ + ale * v₂ + invq * q * (d₅ + d₆) = 0 := by
+    rw [hal_2, hd6_dd]; dsimp only [ale, invq, v₂, v₃, d₅]; field_simp; dsimp only [d_den]; ring
+  have hc_u3g3 : 2 * al_2 * v₃ - 2 * invq * q * (d₅ + d₆) - d₅ = 0 := by
+    rw [hal_2, hd6_dd]; dsimp only [invq, v₃, d₅]; field_simp; dsimp only [d_den]; ring
+  have hc_g1g3 : a * al_2 * v₃ - invq * (d₅ + d₆) = 0 := by
+    rw [ha_dd, hal_2, hd6_dd]; dsimp only [invq, v₃, d₅]
+    field_simp; dsimp only [d_den]; ring
+  have hc_g1gz : a * al_2 * v₁ - invq * d₇ = 0 := by
+    rw [ha_dd, hal_2, hd7_dd]; dsimp only [invq, v₁]
+    field_simp; dsimp only [d_den]; ring
+  have hc_u3g1 : -2 * a * al_2 * v₃ + 2 * ale * v₂ + 2 * invq * q * (d₅ + d₆) + d₆ = 0 := by
+    rw [ha_dd, hal_2, hd6_dd]; dsimp only [ale, invq, v₂, v₃, d₅]
+    field_simp; dsimp only [d_den]; ring
+  have hc_u1g1 : 2 * a * al_2 * (v₁ + v₃) - 2 * ale * v₂ - 2 * invq * q * (d₅ + d₆ + d₇) - d₆ - d₇ = 0 := by
+    rw [ha_dd, hal_2, hd6_dd, hd7_dd]; dsimp only [ale, invq, v₁, v₂, v₃, d₅]
+    field_simp; dsimp only [d_den]; ring
+  have hc_g1sq : -(a ^ 2) * al_2 * (v₁ + v₂ + v₃) + 2 * a * al_2 * v₂ + be_1 * v₀ +
+      invq * (d₅ + d₆ + d₇) + (t₂ - q) / 2 * v₂ - al_2 * v₂ + ale * v₂ = 0 := by
+    rw [ha_dd, hal_2, ht2_dd, hd6_dd, hd7_dd]; dsimp only [be_1, ale, invq, v₀, v₁, v₂, v₃, d₅]
+    field_simp; dsimp only [d_den]; ring
+  have hc_g3sq : be_2 * (v₁ + v₂ + v₃) - be_s + invq * (d₅ + d₆) + (t₂ - q) / 2 * v₃ - al_2 * v₃ + ale * v₃ = 0 := by
+    rw [hbe_2, hal_2, ht2_dd, hd6_dd]; dsimp only [be_s, ale, invq, v₁, v₂, v₃, d₅]
+    field_simp; dsimp only [d_den]; ring
+  have hc_gzsq : (al_s - ale - (s - q) / 2) -
+      v₀ * (al_1 - ale - (t₁ - q) / 2) -
+      v₁ * (al_2 - ale - (t₂ - q) / 2) + invq * d₇ = 0 := by
+    have h_al : ∀ r : ℝ, q * (1 - r) / (2 * (1 - q)) - q / 2 - (r - q) / 2 = -(r - q) * invq := by
+      intro r; dsimp only [invq]; field_simp [h1mq]; ring
+    change (q * (1 - s) / (2 * (1 - q)) - q / 2 - (s - q) / 2) -
+      v₀ * (q * (1 - t₁) / (2 * (1 - q)) - q / 2 - (t₁ - q) / 2) -
+      v₁ * (q * (1 - t₂) / (2 * (1 - q)) - q / 2 - (t₂ - q) / 2) + invq * d₇ = 0
+    rw [h_al s, h_al t₁, h_al t₂]
+    linear_combination invq * hc_fz
+  rw [← sub_eq_zero]
+  have hring : ∀ (A_s Ae_s B_s A_1 Ae_1 B_1 A_2 Ae_2 B_2 IQ Q_ S_ T1_ T2_ Av V0 V1 V2 V3 D5 D6 D7
+      U00 U0z U11 U13 U1g1 U1g3 U1z U33 U3g1 U3g3 U3z G11 G13 G1z G33 G3z Gzz F1 F3 Fz : ℝ),
+      (A_s * (U00 + 2 * U0z + Gzz) - Ae_s * (U33 + 2 * U3z + Gzz) - (S_ - Q_) * (F3 - Fz) - B_s * G33 - (S_ - Q_) / 2 * Gzz) -
+      (V0 * (A_1 * (U00 + 2 * U0z + Gzz) - Ae_1 * (U11 + 2 * U1z + Gzz) - (T1_ - Q_) * (F1 - Fz) - B_1 * G11 - (T1_ - Q_) / 2 * Gzz) +
+       V1 * (A_2 * (U11 - 2 * Av * U1g1 + 2 * U1z + Av ^ 2 * G11 - 2 * Av * G1z + Gzz) - Ae_2 * (U33 + 2 * U3z + Gzz) - (T2_ - Q_) * (F3 - Fz) - B_2 * G33 - (T2_ - Q_) / 2 * Gzz) +
+       V2 * (A_2 * ((1 - Av) ^ 2 * G11) - Ae_2 * (U33 - 2 * U13 + 2 * U3g1 + U11 - 2 * U1g1 + G11) - (T2_ - Q_) * (F3 - F1) - B_2 * G33 - (T2_ - Q_) / 2 * G11) +
+       V3 * (A_2 * (U11 - 2 * U13 - 2 * Av * U1g1 + 2 * U1g3 + U33 + 2 * Av * U3g1 - 2 * U3g3 + Av ^ 2 * G11 - 2 * Av * G13 + G33) - Ae_2 * G33 - (T2_ - Q_) * 0 - B_2 * G33 - (T2_ - Q_) / 2 * G33) +
+       D5 * (F1 - F3 - (U1g3 - U3g3) - IQ * (G33 - 2 * G13 + G11 + Q_ * (U33 - 2 * U13 + U11) - 2 * Q_ * (U3g3 - U1g3 - U3g1 + U1g1))) +
+       D6 * (F3 - F1 - (U3g1 - U1g1) - IQ * (G11 - 2 * G13 + G33 + Q_ * (U11 - 2 * U13 + U33) - 2 * Q_ * (U1g1 - U3g1 - U1g3 + U3g3))) +
+       D7 * (Fz - F1 - (-U1g1) - IQ * (G11 - 2 * G1z + Gzz + Q_ * U11 - 2 * Q_ * (U1g1 - U1z)))) =
+      (A_s - A_1 * V0) * (U00 + 2 * U0z) +
+      (-A_2 * V1 + Ae_1 * V0 + IQ * Q_ * D7) * (U11 + 2 * U1z) +
+      (-A_2 * V3 + Ae_2 * V2 + IQ * Q_ * (D5 + D6)) * (U11 - 2 * U13 + U33) +
+      (Ae_2 * V1 - Ae_s) * (U33 + 2 * U3z) +
+      (2 * Av * A_2 * (V1 + V3) - 2 * Ae_2 * V2 - 2 * IQ * Q_ * (D5 + D6 + D7) - D6 - D7) * U1g1 +
+      (-2 * Av * A_2 * V3 + 2 * Ae_2 * V2 + 2 * IQ * Q_ * (D5 + D6) + D6) * U3g1 +
+      (2 * A_2 * V3 - 2 * IQ * Q_ * (D5 + D6) - D5) * (U3g3 - U1g3) +
+      2 * (Av * A_2 * V3 - IQ * (D5 + D6)) * G13 +
+      2 * (Av * A_2 * V1 - IQ * D7) * G1z +
+      (-(Av ^ 2) * A_2 * (V1 + V2 + V3) + 2 * Av * A_2 * V2 + B_1 * V0 +
+        IQ * (D5 + D6 + D7) + (T2_ - Q_) / 2 * V2 - A_2 * V2 + Ae_2 * V2) * G11 +
+      (B_2 * (V1 + V2 + V3) - B_s + IQ * (D5 + D6) + (T2_ - Q_) / 2 * V3 - A_2 * V3 + Ae_2 * V3) * G33 +
+      ((A_s - Ae_s - (S_ - Q_) / 2) - V0 * (A_1 - Ae_1 - (T1_ - Q_) / 2) -
+        V1 * (A_2 - Ae_2 - (T2_ - Q_) / 2) + IQ * D7) * Gzz +
+      ((T1_ - Q_) * V0 + (T2_ - Q_) * V1 + D7 - (S_ - Q_)) * (F3 - Fz) +
+      ((T1_ - Q_) * V0 - (T2_ - Q_) * V2 - D5 + D6 + D7) * (F1 - F3) := by intros; ring
+  have hgoal := hring al_s ale be_s al_1 ale be_1 al_2 ale be_2 invq q s t₁ t₂ a v₀ v₁ v₂ v₃ d₅ d₆ d₇
+    ⟪u₀, u₀⟫ ⟪u₀, gz⟫ ⟪u₁, u₁⟫ ⟪u₁, u₃⟫ ⟪u₁, g₁⟫ ⟪u₁, g₃⟫ ⟪u₁, gz⟫
+    ⟪u₃, u₃⟫ ⟪u₃, g₁⟫ ⟪u₃, g₃⟫ ⟪u₃, gz⟫ ⟪g₁, g₁⟫ ⟪g₁, g₃⟫ ⟪g₁, gz⟫ ⟪g₃, g₃⟫ ⟪g₃, gz⟫ ⟪gz, gz⟫
+    (f x₁) (f x₃) (f z)
+  rw [hc_u0, hc_u1gz, hc_u1u3, hc_u3gz, hc_u1g1, hc_u3g1, hc_u3g3,
+    hc_g1g3, hc_g1gz, hc_g1sq, hc_g3sq, hc_gzsq, hc_fz, hc_f1] at hgoal
+  have hzero : (0 : ℝ) * (⟪u₀, u₀⟫ + 2 * ⟪u₀, gz⟫) + 0 * (⟪u₁, u₁⟫ + 2 * ⟪u₁, gz⟫) +
+      0 * (⟪u₁, u₁⟫ - 2 * ⟪u₁, u₃⟫ + ⟪u₃, u₃⟫) + 0 * (⟪u₃, u₃⟫ + 2 * ⟪u₃, gz⟫) +
+      0 * ⟪u₁, g₁⟫ + 0 * ⟪u₃, g₁⟫ + 0 * (⟪u₃, g₃⟫ - ⟪u₁, g₃⟫) + 2 * 0 * ⟪g₁, g₃⟫ +
+      2 * 0 * ⟪g₁, gz⟫ + 0 * ⟪g₁, g₁⟫ + 0 * ⟪g₃, g₃⟫ + 0 * ⟪gz, gz⟫ +
+      0 * (f x₃ - f z) + 0 * (f x₁ - f x₃) = 0 := by ring
+  rw [hzero] at hgoal
+  clear h1mt₂ hal_2 hbe_2 ha_dd hc_u0 hc_u3gz hc_fz hc_f1 hc_u1gz hc_u1u3 hc_u3g3
+    hc_g1g3 hc_g1gz hc_u3g1 hc_u1g1 hc_g1sq hc_g3sq hc_gzsq hring hzero
+  clear_value al_s ale be_s al_1 be_1 al_2 be_2 invq t₂ a v₀ v₁ v₂ v₃ d₅ d₆ d₇
+  convert hgoal using 1
+  simp only [sub_self, mul_zero, sub_zero]
+  ring
+
+/-- **Pole-Free Scaled Strongly-Convex Asymmetric `s-Join` (Covers `t₁ = q` and `t₂ = q` Cleanly):** -/
+theorem sc_scaled_sjoin {f : E → ℝ} {g : E → E} {q t₁ t₂ : ℝ} {T₁ T₂ : E → E}
+    (hconv : IsStronglyConvexSmooth f g q)
+    (hT₁ : SCScaledComposable f g q T₁ t₁) (hT₂ : SCScaledComposable f g q T₂ t₂)
+    (hq0 : 0 < q) (hq1 : q < 1) (ht₁q : q ≤ t₁) (ht₁1 : t₁ < 1)
+    (ht₂q : q ≤ t₂) (ht₂1 : t₂ < 1) :
+    let s := scPsiAsym t₁ t₂
+    SCUnivComposable f g q (scBridgeMap g T₁ T₂ (scSJoinBridgeStep q t₁ s)) s := by
+  intro s
+  have ht₁0 : 0 < t₁ := lt_of_lt_of_le hq0 ht₁q
+  have ht₂0 : 0 < t₂ := lt_of_lt_of_le hq0 ht₂q
+  obtain ⟨hst₁, hst₂, hs1⟩ := scPsiAsym_bounds ht₁0 ht₁1 ht₂0 ht₂1
+  have hsq : q < s := lt_of_le_of_lt ht₁q hst₁
+  have hs0 : 0 < s := lt_trans hq0 hsq
+  have hquad : s ^ 2 - (t₁ + t₂ - 2 * t₁ * t₂) * s - t₁ * t₂ = 0 := scPsiAsym_sq t₁ t₂ ht₁0 ht₂0
+  have hden_pos : 0 < s + t₁ - 2 * s * t₁ := by nlinarith
+  have ht₂_eq : t₂ = s * (s - t₁) / (s + t₁ - 2 * s * t₁) := by
+    rw [eq_div_iff (ne_of_gt hden_pos)]; linarith
+  intro x₀ z
+  have hscaled : 0 ≤ scScaledFunctional f g q s x₀ (scBridgeMap g T₁ T₂ (scSJoinBridgeStep q t₁ s) x₀) z := by
+    unfold scBridgeMap
+    set x₁ := T₁ x₀
+    set x₂ := x₁ - scSJoinBridgeStep q t₁ s • g x₁
+    set x₃ := T₂ x₂
+    rw [sc_scaled_sjoin_identity f g q t₁ s (ne_of_gt hq0) (ne_of_lt hq1) (ne_of_lt ht₁1)
+      (ne_of_lt hs1) (ne_of_gt hst₁) (by linarith) (ne_of_gt hden_pos) x₀ x₁ x₃ z]
+    rw [← ht₂_eq]
+    have h1ms : 0 < 1 - s := by linarith
+    have h1mt1 : 0 < 1 - t₁ := by linarith
+    have hsmt1 : 0 < s - t₁ := by linarith
+    have hv₀ : 0 ≤ (1 - s) / (1 - t₁) := by positivity
+    have hv₂ : 0 ≤ 2 * s * t₁ * (1 - s) / (s - t₁) ^ 2 := by positivity
+    have hv₃ : 0 ≤ 2 * s * t₁ * (1 - t₁) / (s - t₁) ^ 2 := by positivity
+    have hd₅ : 0 ≤ 2 * q * s * t₁ * (1 - s) / (s - t₁) ^ 2 := by positivity
+    have hd₆ : 0 ≤ 2 * s * t₁ ^ 2 * (1 - s) / ((s - t₁) * (s + t₁ - 2 * s * t₁)) := by positivity
+    have hd₇ : 0 ≤ (1 - s) * (q * (s + t₁ - 2 * s * t₁) + t₁ * (s - t₁)) /
+        ((1 - t₁) * (s + t₁ - 2 * s * t₁)) := by
+      have hnum : 0 ≤ q * (s + t₁ - 2 * s * t₁) + t₁ * (s - t₁) := by positivity
+      positivity
+    nlinarith [mul_nonneg hv₀ (hT₁ x₀ z), hT₂ x₂ z, mul_nonneg hv₂ (hT₂ x₂ x₁),
+      mul_nonneg hv₃ (hT₂ x₂ x₃), mul_nonneg hd₅ (hconv x₃ x₁),
+      mul_nonneg hd₆ (hconv x₁ x₃), mul_nonneg hd₇ (hconv x₁ z)]
+  rw [scScaledFunctional_eq_mul f g q s (ne_of_lt hq1) (ne_of_gt hsq)] at hscaled
+  have hsmq : 0 < s - q := by linarith
+  nlinarith
+
+/-- **Exact $N = 2$ Strongly-Convex Strict Dominance of ITEM-Matching Heavy-Ball over 2-Step GD:**
+    For every `q ∈ (0, 1)`, letting `a = scPsiSym q` (1-step Silver GD rate), the 2-step GD
+    squared-distance coefficient `A_G = 4 a / (q (1 - a)²)` is strictly smaller than the
+    2-step ITEM-matching Heavy-Ball coefficient `A₂(q) = 2(3 + q² + (1 + q)√(5 - 2q + q²)) / (1 - q)⁴`. -/
+theorem sc_n2_item_beats_gd2 {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
+    let a := scPsiSym q
+    4 * a / (q * (1 - a) ^ 2) <
+      2 * (3 + q ^ 2 + (1 + q) * Real.sqrt (5 - 2 * q + q ^ 2)) / (1 - q) ^ 4 := by
+  intro a
+  set u := Real.sqrt (2 - 2 * q + q ^ 2) - (1 - q)
+  have hrad_pos : 0 < 2 - 2 * q + q ^ 2 := by nlinarith
+  have hsq_u : (Real.sqrt (2 - 2 * q + q ^ 2)) ^ 2 = 2 - 2 * q + q ^ 2 := Real.sq_sqrt (le_of_lt hrad_pos)
+  have hu_gt_25 : (2 / 5 : ℝ) < u := by
+    dsimp only [u]
+    have h1 : (7 / 5 : ℝ) - q < Real.sqrt (2 - 2 * q + q ^ 2) := by
+      rw [← Real.sqrt_sq (by linarith : (0 : ℝ) ≤ 7 / 5 - q)]
+      apply Real.sqrt_lt_sqrt (sq_nonneg _)
+      nlinarith
+    linarith
+  have hu_lt1 : u < 1 := by
+    dsimp only [u]
+    have h1 : Real.sqrt (2 - 2 * q + q ^ 2) < 2 - q := by
+      rw [← Real.sqrt_sq (by linarith : (0 : ℝ) ≤ 2 - q)]
+      apply Real.sqrt_lt_sqrt (le_of_lt hrad_pos)
+      nlinarith
+    linarith
+  have hu_pos : 0 < u := by linarith
+  have hq_u : q = (u ^ 2 + 2 * u - 1) / (2 * u) := by
+    have h1 : (u + (1 - q)) ^ 2 = 2 - 2 * q + q ^ 2 := by
+      have : u + (1 - q) = Real.sqrt (2 - 2 * q + q ^ 2) := by dsimp only [u]; ring
+      rw [this]; exact hsq_u
+    rw [eq_div_iff (by linarith : (2 * u : ℝ) ≠ 0)]
+    nlinarith
+  have ha_u : a = q / u := by
+    have h1 : Real.sqrt (2 - 2 * q + q ^ 2) = u + 1 - q := by dsimp only [u]; ring
+    have ha_eq : a = q * (2 - 2 * q + u) := by
+      dsimp only [a, scPsiSym]; rw [h1]; ring
+    rw [eq_div_iff (ne_of_gt hu_pos)]
+    have hu_eq : 2 * u * q = u ^ 2 + 2 * u - 1 := by
+      rw [hq_u]; field_simp [ne_of_gt hu_pos]
+    nlinarith [ha_eq, hu_eq]
+  have h1ma_pos : 0 < 1 - a := by
+    obtain ⟨_, _, hlt⟩ := scPsiAsym_bounds hq0 hq1 hq0 hq1
+    rw [scPsiAsym_self hq0] at hlt; linarith
+  have h1mq_pos : 0 < 1 - q := by linarith
+  -- Multiply both sides by (1 - q)^4 / 2 > 0
+  have hAg_simp : (4 * a / (q * (1 - a) ^ 2)) * ((1 - q) ^ 4 / 2) = (1 + u) ^ 4 / (2 * u) := by
+    have hq_ne : q ≠ 0 := ne_of_gt hq0
+    have hq_cancel : 4 * (q / u) / (q * (1 - q / u) ^ 2) = 4 / (u * (1 - q / u) ^ 2) := by
+      field_simp [hq_ne, ne_of_gt hu_pos]
+    rw [ha_u, hq_cancel, hq_u]
+    have h1m : (1 - (u ^ 2 + 2 * u - 1) / (2 * u) / u) = (1 - u) ^ 2 / (2 * u ^ 2) := by
+      field_simp [ne_of_gt hu_pos]; ring
+    rw [h1m]
+    have hu_ne : u ≠ 0 := ne_of_gt hu_pos
+    have h1mu_ne : (1 - u : ℝ) ≠ 0 := by linarith
+    field_simp [hu_ne, h1mu_ne]
+    ring
+  set H := (1 + u) ^ 4 / (2 * u) - 3 - q ^ 2
+  have hLHS_pos : 0 < (1 + q) * Real.sqrt (5 - 2 * q + q ^ 2) := by
+    have : 0 < 5 - 2 * q + q ^ 2 := by nlinarith
+    positivity
+  have hJ_pos : 0 < u ^ 6 + 6 * u ^ 5 + 15 * u ^ 4 + 12 * u ^ 3 + 3 * u ^ 2 - 6 * u + 1 := by
+    set y := u - 2 / 5
+    have hy : 0 < y := by dsimp only [y]; linarith
+    have hu_y : u = y + 2 / 5 := by dsimp only [y]; ring
+    rw [hu_y]
+    have hexp : (y + 2 / 5) ^ 6 + 6 * (y + 2 / 5) ^ 5 + 15 * (y + 2 / 5) ^ 4 +
+        12 * (y + 2 / 5) ^ 3 + 3 * (y + 2 / 5) ^ 2 - 6 * (y + 2 / 5) + 1 =
+        y ^ 6 + (42 / 5) * y ^ 5 + (147 / 5) * y ^ 4 + (1172 / 25) * y ^ 3 +
+        (4503 / 125) * y ^ 2 + (21342 / 3125) * y + 4649 / 15625 := by ring
+    rw [hexp]; positivity
+  have hdiff_sq : ((1 + q) * Real.sqrt (5 - 2 * q + q ^ 2)) ^ 2 - H ^ 2 =
+      (1 - u) * (1 + u) ^ 2 * (u ^ 6 + 6 * u ^ 5 + 15 * u ^ 4 + 12 * u ^ 3 + 3 * u ^ 2 - 6 * u + 1) /
+      (4 * u ^ 3) := by
+    have hsq5 : (Real.sqrt (5 - 2 * q + q ^ 2)) ^ 2 = 5 - 2 * q + q ^ 2 :=
+      Real.sq_sqrt (by nlinarith)
+    have h1 : ((1 + q) * Real.sqrt (5 - 2 * q + q ^ 2)) ^ 2 = (1 + q) ^ 2 * (5 - 2 * q + q ^ 2) := by
+      rw [mul_pow, hsq5]
+    rw [h1]
+    dsimp only [H]
+    rw [hq_u]
+    field_simp [ne_of_gt hu_pos]
+    ring
+  have hH_lt : H < (1 + q) * Real.sqrt (5 - 2 * q + q ^ 2) := by
+    have hpos_diff : 0 < ((1 + q) * Real.sqrt (5 - 2 * q + q ^ 2)) ^ 2 - H ^ 2 := by
+      rw [hdiff_sq]
+      have : 0 < 1 - u := by linarith
+      positivity
+    nlinarith [hLHS_pos]
+  have hmul_lt : (4 * a / (q * (1 - a) ^ 2)) * ((1 - q) ^ 4 / 2) <
+      (2 * (3 + q ^ 2 + (1 + q) * Real.sqrt (5 - 2 * q + q ^ 2)) / (1 - q) ^ 4) * ((1 - q) ^ 4 / 2) := by
+    rw [hAg_simp]
+    have hsimp2 : (2 * (3 + q ^ 2 + (1 + q) * Real.sqrt (5 - 2 * q + q ^ 2)) / (1 - q) ^ 4) *
+        ((1 - q) ^ 4 / 2) = 3 + q ^ 2 + (1 + q) * Real.sqrt (5 - 2 * q + q ^ 2) := by
+      field_simp [ne_of_gt h1mq_pos]
+    rw [hsimp2]
+    dsimp only [H] at hH_lt
+    linarith
+  exact lt_of_mul_lt_mul_right hmul_lt (by positivity : (0 : ℝ) ≤ (1 - q) ^ 4 / 2)
+
 end HilbertSpace
 
 end QEDCore.Principles.StronglyConvexGluing

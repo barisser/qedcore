@@ -708,6 +708,241 @@ theorem univ_s_composable_sjoin_asym {f : E → ℝ} {g : E → E} {T₁ T₂ : 
   nlinarith [mul_nonneg hw1 hU1, mul_nonneg hw2 hU2, mul_nonneg hw3 hU3, mul_nonneg hw3 hU4,
     mul_nonneg hw5 hI1, mul_nonneg hw6 hI2, mul_nonneg hw7 hI3]
 
+/-! ### Sharp Last-Iterate Objective Conversion, Recursive Objective Witness `F_D`, and Compact Worked `B₂` -/
+
+/-- Sharp last-iterate objective coefficient `τ(η) = η / (2 * (2 - η))` (Grimmer–Shu–Wang Prop. 1). -/
+noncomputable def sharpObjCoeff (η : ℝ) : ℝ :=
+  η / (2 * (2 - η))
+
+/-- Strict monotonicity of `sharpObjCoeff` on `(0, 1]`. -/
+theorem sharpObjCoeff_strictMono {η₁ η₂ : ℝ} (h1 : 0 < η₁) (hlt : η₁ < η₂) (h2 : η₂ ≤ 1) :
+    sharpObjCoeff η₁ < sharpObjCoeff η₂ := by
+  unfold sharpObjCoeff
+  have hd1 : 0 < 2 * (2 - η₁) := by linarith
+  have hd2 : 0 < 2 * (2 - η₂) := by linarith
+  rw [div_lt_div_iff₀ hd1 hd2]
+  nlinarith
+
+/-- **Sharp Last-Iterate Objective Bound from `UnivSComposable`:**
+    Adding `η * I(T x₀, x_\star) ≥ 0` to `U_η(x₀, T x₀; x_\star) ≥ 0` and completing the square
+    gives `η(2 - η)(f(T x₀) - f(x_\star)) + ½‖η(T x₀ - x_\star) - g(T x₀)‖² ≤ (η²/2)‖x₀ - x_\star‖²`,
+    yielding the sharp objective bound `f(T x₀) - f(x_\star) ≤ (η / (2 * (2 - η))) * ‖x₀ - x_\star‖²`
+    for all `0 < η ≤ 1`. -/
+theorem univ_s_composable_obj_bound_sharp {f : E → ℝ} {g : E → E} {T : E → E} {η : ℝ}
+    (hconv : IsOneSmoothConvex f g) (hT : UnivSComposable f g T η)
+    (hη0 : 0 < η) (hη1 : η ≤ 1) (x₀ xstar : E) (hg : g xstar = 0) :
+    f (T x₀) - f xstar ≤ sharpObjCoeff η * ‖x₀ - xstar‖ ^ 2 := by
+  have hU := hT x₀ xstar
+  have hI := hconv (T x₀) xstar
+  unfold univSFunctional at hU
+  unfold coerciveDefect at hI
+  rw [hg, norm_zero, inner_zero_right] at hU
+  rw [hg, sub_zero] at hI
+  set d : E := T x₀ - xstar
+  set h : E := g (T x₀)
+  have hsub : xstar - T x₀ = -d := by dsimp only [d]; abel
+  rw [hsub, inner_neg_right] at hI
+  have hsq : 0 ≤ (1 / 2 : ℝ) * ‖η • d - h‖ ^ 2 := by positivity
+  have hnorm : ‖η • d - h‖ ^ 2 = η ^ 2 * ‖d‖ ^ 2 - 2 * η * ⟪h, d⟫ + ‖h‖ ^ 2 := by
+    simp only [← real_inner_self_eq_norm_sq, inner_sub_left, inner_sub_right,
+      real_inner_smul_left, real_inner_smul_right, real_inner_comm d h]
+    ring
+  have hcomb : (η * (2 - η)) * (f (T x₀) - f xstar) + (1 / 2 : ℝ) * ‖η • d - h‖ ^ 2 ≤
+      (η ^ 2 / 2) * ‖x₀ - xstar‖ ^ 2 := by
+    rw [hnorm]
+    have hmul : 0 ≤ η * (f xstar - f (T x₀) + ⟪h, d⟫ - (1 / 2 : ℝ) * ‖h‖ ^ 2) :=
+      mul_nonneg (le_of_lt hη0) (by linarith [hI])
+    linarith [hU, hmul]
+  have hle : (η * (2 - η)) * (f (T x₀) - f xstar) ≤ (η ^ 2 / 2) * ‖x₀ - xstar‖ ^ 2 := by linarith
+  unfold sharpObjCoeff
+  rw [div_mul_eq_mul_div, le_div_iff₀ (by linarith : (0 : ℝ) < 2 * (2 - η))]
+  have hmul2 : (f (T x₀) - f xstar) * (2 * (2 - η)) * η ≤ (η * ‖x₀ - xstar‖ ^ 2) * η := by linarith
+  exact le_of_mul_le_mul_right hmul2 hη0
+
+/-- **Recursive Objective Witness Functional** `F_D(y, e, w; z)`:
+    `F_D(y, e, w; z) = (‖y - z⁺‖² - ‖w - z⁺‖²) / 2 - D (f(e) - f(z) + ½‖g(z)‖²)` where `z⁺ = z - g(z)`.
+    Enables asymmetric recursive `f-Join` composition against the full `OBS-F` dynamic program. -/
+noncomputable def objWitnessFunctional (f : E → ℝ) (g : E → E) (D : ℝ) (y e w z : E) : ℝ :=
+  let zp := z - g z
+  (‖y - zp‖ ^ 2 - ‖w - zp‖ ^ 2) / 2 - D * (f e - f z + (1 / 2 : ℝ) * ‖g z‖ ^ 2)
+
+/-- Base case (`D = 1, e = y, w = y - g y`): `F₁(y, y, y - g y; z) = I(y, z)` identically. -/
+theorem objWitness_base (f : E → ℝ) (g : E → E) (y z : E) :
+    objWitnessFunctional f g 1 y y (y - g y) z = coerciveDefect f g y z := by
+  unfold objWitnessFunctional coerciveDefect
+  dsimp only
+  set u : E := y - z
+  set gy : E := g y
+  set gz : E := g z
+  have h1 : y - (z - gz) = u + gz := by dsimp only [u, gz]; abel
+  have h2 : (y - gy) - (z - gz) = u - (gy - gz) := by dsimp only [u, gy, gz]; abel
+  have h3 : z - y = -u := by dsimp only [u]; abel
+  rw [h1, h2, h3]
+  simp only [← real_inner_self_eq_norm_sq, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, inner_neg_right, real_inner_comm gz u, real_inner_comm gy u,
+    real_inner_comm gz gy]
+  ring
+
+/-- Specializing `F_D(y, e, w; z) ≥ 0` at a stationary point `xstar` (`g xstar = 0`) yields
+    `f e - f xstar ≤ (1 / (2 * D)) * ‖y - xstar‖²`. -/
+theorem objWitness_obj_bound {f : E → ℝ} {g : E → E} {D : ℝ} {y e w xstar : E}
+    (hF : 0 ≤ objWitnessFunctional f g D y e w xstar) (hD : 0 < D) (hg : g xstar = 0) :
+    f e - f xstar ≤ (1 / (2 * D)) * ‖y - xstar‖ ^ 2 := by
+  unfold objWitnessFunctional at hF
+  dsimp only at hF
+  rw [hg, sub_zero, norm_zero] at hF
+  have hwn : 0 ≤ ‖w - xstar‖ ^ 2 := sq_nonneg _
+  have hle : D * (f e - f xstar) ≤ ‖y - xstar‖ ^ 2 / 2 := by linarith
+  rw [div_mul_eq_mul_div, one_mul, le_div_iff₀ (by positivity : (0 : ℝ) < 2 * D)]
+  linarith
+
+/-- **Exact 4-Term Zero-Remainder Recursive Objective `f-Join` Identity:**
+    For any `A > 0, D > 0` and `r > 1` solving `D * r * (r - 1) = 2 * A`, setting
+    `y = a - (1 + A / r) • g a` and `v = r • w + (1 - r) • (a - g a)`,
+    `F_{r² D}(x, e, v; z) = A² U_{1/A}(x, a; z) + (A + 1) I(a, z) + r F_D(y, e, w; z) + (r² - r) F_D(y, e, w; a)`. -/
+theorem objWitness_fjoin_identity (f : E → ℝ) (g : E → E) (A D r : ℝ)
+    (hA : A ≠ 0) (hr : r ≠ 0) (hquad : D * r * (r - 1) = 2 * A)
+    (x a e w z : E) :
+    let y := a - (1 + A / r) • g a
+    let v := r • w + (1 - r) • (a - g a)
+    objWitnessFunctional f g (r ^ 2 * D) x e v z =
+      A ^ 2 * univSFunctional f g (1 / A) x a z +
+      (A + 1) * coerciveDefect f g a z +
+      r * objWitnessFunctional f g D y e w z +
+      (r ^ 2 - r) * objWitnessFunctional f g D y e w a := by
+  intro y v
+  unfold objWitnessFunctional univSFunctional coerciveDefect
+  dsimp only
+  set ux : E := x - z
+  set ua : E := a - z
+  set uw : E := w - z
+  set ga : E := g a
+  set gz : E := g z
+  have hx_zp : x - (z - gz) = ux + gz := by dsimp only [ux, gz]; abel
+  have hv_zp : v - (z - gz) = r • uw + (1 - r) • ua - (1 - r) • ga + gz := by
+    dsimp only [v, uw, ua, ga, gz]; module
+  have hx_a : x - a = ux - ua := by dsimp only [ux, ua]; abel
+  have hz_a : z - a = -ua := by dsimp only [ua]; abel
+  have hy_zp : y - (z - gz) = ua - (1 + A / r) • ga + gz := by
+    dsimp only [y, ua, ga, gz]; abel
+  have hw_zp : w - (z - gz) = uw + gz := by dsimp only [uw, gz]; abel
+  have hy_ap : y - (a - ga) = -((A / r) • ga) := by
+    dsimp only [y, ga]; module
+  have hw_ap : w - (a - ga) = uw - ua + ga := by dsimp only [uw, ua, ga]; abel
+  rw [hx_zp, hv_zp, hx_a, hz_a, hy_zp, hw_zp, hy_ap, hw_ap]
+  simp only [← real_inner_self_eq_norm_sq, inner_add_left, inner_add_right,
+    inner_sub_left, inner_sub_right, inner_neg_left, inner_neg_right,
+    real_inner_smul_left, real_inner_smul_right]
+  simp only [real_inner_comm ua ux, real_inner_comm uw ux, real_inner_comm ga ux, real_inner_comm gz ux,
+    real_inner_comm uw ua, real_inner_comm ga ua, real_inner_comm gz ua,
+    real_inner_comm ga uw, real_inner_comm gz uw, real_inner_comm gz ga]
+  have hrm1 : r - 1 ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at hquad; exact hA (by linarith)
+  have hD_eq : D = 2 * A / (r * (r - 1)) := by
+    field_simp [hr, hrm1]; linarith
+  rw [hD_eq]
+  field_simp [hA, hr, hrm1]
+  ring
+
+/-- **Recursive Objective `f-Join` Theorem:**
+    Composing a `UnivSComposable` prefix of rate `1 / A` (`A > 0`) with a suffix admitting
+    a witness `F_D(y, e, w; z) ≥ 0` (`∀ z`) yields a witness of rate `r² D = (4A + D + √(D² + 8AD)) / 2`. -/
+theorem objWitness_fjoin {f : E → ℝ} {g : E → E} {T₁ : E → E} {A D : ℝ}
+    (hconv : IsOneSmoothConvex f g) (hT₁ : UnivSComposable f g T₁ (1 / A))
+    (hA : 0 < A) (hD : 0 < D) (x e w : E)
+    (hF : ∀ z : E, 0 ≤ objWitnessFunctional f g D
+      (T₁ x - (1 + A / ((1 + Real.sqrt (1 + 8 * A / D)) / 2)) • g (T₁ x)) e w z) :
+    let r := (1 + Real.sqrt (1 + 8 * A / D)) / 2
+    let a := T₁ x
+    let v := r • w + (1 - r) • (a - g a)
+    ∀ z : E, 0 ≤ objWitnessFunctional f g (r ^ 2 * D) x e v z := by
+  intro r a v z
+  have h8AD : 0 < 8 * A / D := by positivity
+  have hdisc : 0 < 1 + 8 * A / D := by linarith
+  have hsq : (Real.sqrt (1 + 8 * A / D)) ^ 2 = 1 + 8 * A / D := Real.sq_sqrt (le_of_lt hdisc)
+  have hgt1 : 1 < Real.sqrt (1 + 8 * A / D) := by
+    calc (1 : ℝ) = Real.sqrt 1 := Real.sqrt_one.symm
+      _ < Real.sqrt (1 + 8 * A / D) := Real.sqrt_lt_sqrt (by norm_num) (by linarith)
+  have hr1 : 1 < r := by dsimp only [r]; linarith
+  have hr0 : 0 < r := by linarith
+  have hquad : D * r * (r - 1) = 2 * A := by
+    have hD_ne : D ≠ 0 := ne_of_gt hD
+    have h1 : 4 * (r * (r - 1)) = (Real.sqrt (1 + 8 * A / D)) ^ 2 - 1 := by dsimp only [r]; ring
+    rw [hsq] at h1
+    have h2 : 4 * D * (r * (r - 1)) = D * (8 * A / D) := by nlinarith
+    have h3 : D * (8 * A / D) = 8 * A := mul_div_cancel₀ (8 * A) hD_ne
+    linarith
+  rw [objWitness_fjoin_identity f g A D r (ne_of_gt hA) (ne_of_gt hr0) hquad x a e w z]
+  have hw1 : 0 ≤ A ^ 2 := by positivity
+  have hw2 : 0 ≤ A + 1 := by linarith
+  have hw3 : 0 ≤ r := le_of_lt hr0
+  have hw4 : 0 ≤ r ^ 2 - r := by nlinarith
+  have hFz : 0 ≤ objWitnessFunctional f g D (a - (1 + A / r) • g a) e w z := hF z
+  have hFa : 0 ≤ objWitnessFunctional f g D (a - (1 + A / r) • g a) e w a := hF a
+  nlinarith [mul_nonneg hw1 (hT₁ x z), mul_nonneg hw2 (hconv a z),
+    mul_nonneg hw3 hFz, mul_nonneg hw4 hFa]
+
+/-- **Compact Hand-Checkable 2-Step Convex Base Block (`γ₀ = γ₁ = 54/35, β₁ = 1/27, η = 7/29`):**
+    Direct exact Hilbert-space proof of universal `s`-composability for the worked illustrative
+    certificate in Section 4.1 (`0` matrix encoding, verified purely by polynomial expansion). -/
+theorem hb_b2_compact_worked_certified {f : E → ℝ} {g : E → E}
+    (hconv : IsOneSmoothConvex f g) (x₀ z : E) :
+    let x₁ := x₀ - (54 / 35 : ℝ) • g x₀
+    let x₂ := x₁ + (1 / 27 : ℝ) • (x₁ - x₀) - (54 / 35 : ℝ) • g x₁
+    0 ≤ univSFunctional f g (7 / 29 : ℝ) x₀ x₂ z := by
+  intro x₁ x₂
+  set g₀ : E := g x₀
+  set g₁ : E := g x₁
+  set g₂ : E := g x₂
+  set gz : E := g z
+  set v : E := g₀ - g₂
+  set w : E := g₁ - g₂
+  have hx1_eq : x₁ = x₀ - (54 / 35 : ℝ) • g₀ := rfl
+  have hx2_eq : x₂ = x₀ - (8 / 5 : ℝ) • g₀ - (54 / 35 : ℝ) • g₁ := by
+    dsimp only [x₂, x₁, g₀, g₁]; module
+  have hid : univSFunctional f g (7 / 29 : ℝ) x₀ x₂ z / ((7 / 29 : ℝ) ^ 2) =
+      (8 / 5 : ℝ) * coerciveDefect f g x₀ z +
+      (54 / 35 : ℝ) * coerciveDefect f g x₁ z +
+      (116 / 55 : ℝ) * coerciveDefect f g x₁ x₀ +
+      (28 / 55 : ℝ) * coerciveDefect f g x₀ x₂ +
+      (48357 / 10780 : ℝ) * coerciveDefect f g x₁ x₂ +
+      (1595 / 196 : ℝ) * coerciveDefect f g x₂ x₁ +
+      (5488 * ‖v‖ ^ 2 + 5654 * ⟪v, w⟫ + 10033 * ‖w‖ ^ 2) / 377300 := by
+    unfold univSFunctional coerciveDefect
+    set u : E := x₀ - z
+    have h0z : z - x₀ = -u := by dsimp only [u]; abel
+    have h1z : z - x₁ = -u + (54 / 35 : ℝ) • g₀ := by rw [hx1_eq]; dsimp only [u]; module
+    have h01 : x₀ - x₁ = (54 / 35 : ℝ) • g₀ := by rw [hx1_eq]; module
+    have h20 : x₂ - x₀ = -((8 / 5 : ℝ) • g₀) - (54 / 35 : ℝ) • g₁ := by rw [hx2_eq]; module
+    have h21 : x₂ - x₁ = -((2 / 35 : ℝ) • g₀) - (54 / 35 : ℝ) • g₁ := by rw [hx2_eq, hx1_eq]; module
+    have h12 : x₁ - x₂ = (2 / 35 : ℝ) • g₀ + (54 / 35 : ℝ) • g₁ := by rw [hx2_eq, hx1_eq]; module
+    have h2z : x₂ - z = u - (8 / 5 : ℝ) • g₀ - (54 / 35 : ℝ) • g₁ := by rw [hx2_eq]; dsimp only [u]; module
+    have h02 : x₀ - x₂ = (8 / 5 : ℝ) • g₀ + (54 / 35 : ℝ) • g₁ := by rw [hx2_eq]; module
+    rw [h0z, h1z, h01, h20, h21, h12, h2z, h02]
+    dsimp only [v, w, g₀, g₁, g₂, gz]
+    simp only [← real_inner_self_eq_norm_sq, inner_add_left, inner_add_right,
+      inner_sub_left, inner_sub_right, inner_neg_right,
+      real_inner_smul_left, real_inner_smul_right]
+    simp only [real_inner_comm (g x₀) u, real_inner_comm (g x₁) u,
+      real_inner_comm (g x₁) (g x₀), real_inner_comm (g x₂) (g x₀),
+      real_inner_comm (g z) (g x₀), real_inner_comm (g x₂) (g x₁), real_inner_comm (g z) (g x₁)]
+    ring
+  have hquad : 0 ≤ (5488 * ‖v‖ ^ 2 + 5654 * ⟪v, w⟫ + 10033 * ‖w‖ ^ 2) / 377300 := by
+    have hcs : 0 ≤ ‖(2827 : ℝ) • v + (5488 : ℝ) • w‖ ^ 2 := sq_nonneg _
+    have hexp : ‖(2827 : ℝ) • v + (5488 : ℝ) • w‖ ^ 2 =
+        2827 ^ 2 * ‖v‖ ^ 2 + 2 * 2827 * 5488 * ⟪v, w⟫ + 5488 ^ 2 * ‖w‖ ^ 2 := by
+      simp only [← real_inner_self_eq_norm_sq, inner_add_left, inner_add_right,
+        real_inner_smul_left, real_inner_smul_right, real_inner_comm w v]
+      ring
+    have hvn : 0 ≤ ‖v‖ ^ 2 := sq_nonneg _
+    have hwn : 0 ≤ ‖w‖ ^ 2 := sq_nonneg _
+    nlinarith [hcs, hexp]
+  have hdiv : 0 ≤ univSFunctional f g (7 / 29 : ℝ) x₀ x₂ z / ((7 / 29 : ℝ) ^ 2) := by
+    rw [hid]
+    nlinarith [hconv x₀ z, hconv x₁ z, hconv x₁ x₀, hconv x₀ x₂, hconv x₁ x₂, hconv x₂ x₁, hquad]
+  have hpos : (0 : ℝ) < (7 / 29 : ℝ) ^ 2 := by positivity
+  exact (div_nonneg_iff.mp hdiv).elim (fun h => h.1) (fun h => by linarith)
+
 end HilbertSpace
 
 end HeavyBallPEP.RecursiveGluing

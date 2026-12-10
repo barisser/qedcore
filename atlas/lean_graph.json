@@ -1,10 +1,10 @@
 {
   "stats": {
-    "nodes": 2067,
-    "theorems": 1082,
-    "defs": 985,
-    "foundations": 406,
-    "edges": 6486,
+    "nodes": 2086,
+    "theorems": 1097,
+    "defs": 989,
+    "foundations": 407,
+    "edges": 6602,
     "bridge_edges": 0,
     "modules": 82
   },
@@ -282,7 +282,7 @@
     {
       "key": "PepOptBounds",
       "label": "Pep Opt Bounds",
-      "count": 24
+      "count": 25
     },
     {
       "key": "PepOptBoundsCertData",
@@ -327,7 +327,7 @@
     {
       "key": "RecursiveGluing",
       "label": "Recursive Gluing & PEP",
-      "count": 38
+      "count": 47
     },
     {
       "key": "RedlichKwong",
@@ -337,7 +337,7 @@
     {
       "key": "SCHeavyBall",
       "label": "SCHeavy Ball",
-      "count": 17
+      "count": 18
     },
     {
       "key": "SPARC",
@@ -372,7 +372,7 @@
     {
       "key": "StronglyConvexGluing",
       "label": "Strongly Convex Gluing",
-      "count": 34
+      "count": 42
     },
     {
       "key": "SuperconEnvelopes",
@@ -16897,7 +16897,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 244,
-      "in_deg": 2,
+      "in_deg": 3,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -16915,7 +16915,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 23,
-      "in_deg": 1,
+      "in_deg": 2,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -17187,7 +17187,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 884,
-      "in_deg": 3,
+      "in_deg": 4,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -17205,7 +17205,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 726,
-      "in_deg": 8,
+      "in_deg": 9,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -17259,7 +17259,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 23,
-      "in_deg": 6,
+      "in_deg": 7,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -17332,6 +17332,24 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "short_name": "hb_all_N_sharp_obj_beats_gsw_balanced",
+      "module_key": "PepOptBounds",
+      "module_label": "Pep Opt Bounds",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {f : E \u2192 \u211d}\n  {g : E \u2192 E},\n  QEDCore.Principles.RecursiveGluing.IsOneSmoothConvex f g \u2192\n    \u2200 (N : \u2115),\n      2 \u2264 N \u2192\n        \u2200 (x\u2080 xstar : E),\n          g xstar = 0 \u2192\n            f (QEDCore.PepOptBounds.hbTreeOp g N x\u2080) - f xstar \u2264\n                QEDCore.Principles.RecursiveGluing.sharpObjCoeff\n                    (QEDCore.PepOptBounds.hbTreeRate N) *\n                  \u2016x\u2080 - xstar\u2016 ^ 2 \u2227\n              QEDCore.Principles.RecursiveGluing.sharpObjCoeff\n                  (QEDCore.PepOptBounds.hbTreeRate N) <\n                QEDCore.Principles.RecursiveGluing.sharpObjCoeff\n                  (QEDCore.PepOptBounds.gswBalancedRate N)",
+      "docstring": "**Sharp Last-Iterate Objective Bound and Strict Dominance over `OBS-S` for All $N \\ge 2$:**\nCombining `univ_s_composable_obj_bound_sharp` (`\u03c4(\u03b7) = \u03b7 / (2 * (2 - \u03b7))`) with\n`hb_all_N_strictly_beats_gsw_balanced` proves that for every integer `N \u2265 2`, the certified\noperator `hbTreeOp g N` satisfies the sharp objective guarantee with coefficient strictly\nsmaller than the sharp balanced `OBS-S` guarantee `\u03c4(gswBalancedRate N)`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 261,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.PepOptBounds.hb_all_N_strictly_beats_gsw_balanced",
       "short_name": "hb_all_N_strictly_beats_gsw_balanced",
       "module_key": "PepOptBounds",
@@ -17345,8 +17363,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 33,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -17363,7 +17381,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 65,
-      "in_deg": 2,
+      "in_deg": 3,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -21211,7 +21229,7 @@
       "docstring": "The quintic algebraic curve `P_{B_2}(q, t) = 0` defining the exact 2-step Heavy-Ball base block.",
       "kernel_axioms": [],
       "ast_nodes": 1392,
-      "in_deg": 8,
+      "in_deg": 9,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -21363,6 +21381,24 @@
       "ast_nodes": 170,
       "in_deg": 5,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.SCHeavyBall.b2_descartes_coeffs",
+      "short_name": "b2_descartes_coeffs",
+      "module_key": "SCHeavyBall",
+      "module_label": "SCHeavy Ball",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {u y : \u211d},\n  2 / 5 < u \u2192\n    u < 1 \u2192\n      0 < u ^ 2 + 2 * u - 1 \u2192\n        have U := u ^ 2 + 2 * u - 1;\n        have Q := U / (2 * u);\n        have a := Q / u;\n        have c4 := U * (5 * u - 1 + u ^ 2 - u ^ 4) / (2 * u ^ 3);\n        have c3 := (3 * u - 1) * U ^ 2 * (u ^ 4 + u ^ 3 - u ^ 2 - u + 4) / (4 * u ^ 5);\n        have c1 := -(u - 1) ^ 4 * (u + 2) * U ^ 4 / (8 * u ^ 9);\n        have c0 := -(u - 1) ^ 4 * U ^ 5 / (32 * u ^ 11);\n        (0 < c4 \u2227 0 < c3 \u2227 c1 < 0 \u2227 c0 < 0) \u2227\n          \u2203 k2,\n            QEDCore.SCHeavyBall.P_B2 Q (a + y) =\n              y ^ 5 + c4 * y ^ 4 + c3 * y ^ 3 + k2 * y ^ 2 + c1 * y + c0",
+      "docstring": "**Descartes Root-Uniqueness Coefficient Factorizations for `P_B2(Q, a + y)`:**\nUnder the Weierstrass substitution `u \u2208 (\u221a2 - 1, 1) \u2282 (2/5, 1)`, `U = u\u00b2 + 2u - 1`,\n`Q = U / (2u)`, `a = Q / u`, the polynomial `P_B2(Q, a + y)` has exact coefficients in `y`\nwith sign pattern `+, +, +, ?, -, -` (degrees `5, 4, 3, 2, 1, 0`). By Descartes' rule of\nsigns, regardless of the degree-2 sign, `P_B2(Q, t)` has a unique root in `(a, \u221e)` and hence\na unique root `t*(q) \u2208 (a, 1)`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 2180,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
@@ -25919,7 +25955,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 86,
-      "in_deg": 19,
+      "in_deg": 23,
       "module_reach": 3,
       "is_foundation": true
     },
@@ -25937,7 +25973,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 104,
-      "in_deg": 17,
+      "in_deg": 20,
       "module_reach": 3,
       "is_foundation": true
     },
@@ -25955,7 +25991,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 304,
-      "in_deg": 7,
+      "in_deg": 12,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -25994,6 +26030,24 @@
       "in_deg": 5,
       "module_reach": 2,
       "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "short_name": "hb_b2_compact_worked_certified",
+      "module_key": "RecursiveGluing",
+      "module_label": "Recursive Gluing & PEP",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {f : E \u2192 \u211d}\n  {g : E \u2192 E},\n  QEDCore.Principles.RecursiveGluing.IsOneSmoothConvex f g \u2192\n    \u2200 (x\u2080 z : E),\n      have x\u2081 := x\u2080 - (54 / 35) \u2022 g x\u2080;\n      have x\u2082 := x\u2081 + (1 / 27) \u2022 (x\u2081 - x\u2080) - (54 / 35) \u2022 g x\u2081;\n      0 \u2264 QEDCore.Principles.RecursiveGluing.univSFunctional f g (7 / 29) x\u2080 x\u2082 z",
+      "docstring": "**Compact Hand-Checkable 2-Step Convex Base Block (`\u03b3\u2080 = \u03b3\u2081 = 54/35, \u03b2\u2081 = 1/27, \u03b7 = 7/29`):**\nDirect exact Hilbert-space proof of universal `s`-composability for the worked illustrative\ncertificate in Section 4.1 (`0` matrix encoding, verified purely by polynomial expansion).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 999,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
     },
     {
       "id": "QEDCore.Principles.RecursiveGluing.id_univ_s_composable",
@@ -26082,6 +26136,96 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Principles.RecursiveGluing.objWitnessFunctional",
+      "short_name": "objWitnessFunctional",
+      "module_key": "RecursiveGluing",
+      "module_label": "Recursive Gluing & PEP",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{E : Type u_1} \u2192 [SeminormedAddCommGroup E] \u2192 (E \u2192 \u211d) \u2192 (E \u2192 E) \u2192 \u211d \u2192 E \u2192 E \u2192 E \u2192 E \u2192 \u211d",
+      "docstring": "**Recursive Objective Witness Functional** `F_D(y, e, w; z)`:\n`F_D(y, e, w; z) = (\u2016y - z\u207a\u2016\u00b2 - \u2016w - z\u207a\u2016\u00b2) / 2 - D (f(e) - f(z) + \u00bd\u2016g(z)\u2016\u00b2)` where `z\u207a = z - g(z)`.\nEnables asymmetric recursive `f-Join` composition against the full `OBS-F` dynamic program.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 463,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Principles.RecursiveGluing.objWitness_base",
+      "short_name": "objWitness_base",
+      "module_key": "RecursiveGluing",
+      "module_label": "Recursive Gluing & PEP",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (f : E \u2192 \u211d)\n  (g : E \u2192 E) (y z : E),\n  QEDCore.Principles.RecursiveGluing.objWitnessFunctional f g 1 y y (y - g y) z =\n    QEDCore.Principles.RecursiveGluing.coerciveDefect f g y z",
+      "docstring": "Base case (`D = 1, e = y, w = y - g y`): `F\u2081(y, y, y - g y; z) = I(y, z)` identically.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 111,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin",
+      "short_name": "objWitness_fjoin",
+      "module_key": "RecursiveGluing",
+      "module_label": "Recursive Gluing & PEP",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {f : E \u2192 \u211d}\n  {g T\u2081 : E \u2192 E} {A D : \u211d},\n  QEDCore.Principles.RecursiveGluing.IsOneSmoothConvex f g \u2192\n    QEDCore.Principles.RecursiveGluing.UnivSComposable f g T\u2081 (1 / A) \u2192\n      0 < A \u2192\n        0 < D \u2192\n          \u2200 (x e w : E),\n            (\u2200 (z : E),\n                0 \u2264\n                  QEDCore.Principles.RecursiveGluing.objWitnessFunctional f g D\n                    (T\u2081 x - (1 + A / ((1 + \u221a(1 + 8 * A / D)) / 2)) \u2022 g (T\u2081 x)) e w z) \u2192\n              have r := (1 + \u221a(1 + 8 * A / D)) / 2;\n              have a := T\u2081 x;\n              have v := r \u2022 w + (1 - r) \u2022 (a - g a);\n              \u2200 (z : E),\n                0 \u2264\n                  QEDCore.Principles.RecursiveGluing.objWitnessFunctional f g (r ^ 2 * D) x\n                    e v z",
+      "docstring": "**Recursive Objective `f-Join` Theorem:**\nComposing a `UnivSComposable` prefix of rate `1 / A` (`A > 0`) with a suffix admitting\na witness `F_D(y, e, w; z) \u2265 0` (`\u2200 z`) yields a witness of rate `r\u00b2 D = (4A + D + \u221a(D\u00b2 + 8AD)) / 2`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1258,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "short_name": "objWitness_fjoin_identity",
+      "module_key": "RecursiveGluing",
+      "module_label": "Recursive Gluing & PEP",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (f : E \u2192 \u211d)\n  (g : E \u2192 E) (A D r : \u211d),\n  A \u2260 0 \u2192\n    r \u2260 0 \u2192\n      D * r * (r - 1) = 2 * A \u2192\n        \u2200 (x a e w z : E),\n          have y := a - (1 + A / r) \u2022 g a;\n          have v := r \u2022 w + (1 - r) \u2022 (a - g a);\n          QEDCore.Principles.RecursiveGluing.objWitnessFunctional f g (r ^ 2 * D) x e v z =\n            A ^ 2 * QEDCore.Principles.RecursiveGluing.univSFunctional f g (1 / A) x a z +\n                  (A + 1) * QEDCore.Principles.RecursiveGluing.coerciveDefect f g a z +\n                r * QEDCore.Principles.RecursiveGluing.objWitnessFunctional f g D y e w z +\n              (r ^ 2 - r) *\n                QEDCore.Principles.RecursiveGluing.objWitnessFunctional f g D y e w a",
+      "docstring": "**Exact 4-Term Zero-Remainder Recursive Objective `f-Join` Identity:**\nFor any `A > 0, D > 0` and `r > 1` solving `D * r * (r - 1) = 2 * A`, setting\n`y = a - (1 + A / r) \u2022 g a` and `v = r \u2022 w + (1 - r) \u2022 (a - g a)`,\n`F_{r\u00b2 D}(x, e, v; z) = A\u00b2 U_{1/A}(x, a; z) + (A + 1) I(a, z) + r F_D(y, e, w; z) + (r\u00b2 - r) F_D(y, e, w; a)`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1209,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Principles.RecursiveGluing.objWitness_obj_bound",
+      "short_name": "objWitness_obj_bound",
+      "module_key": "RecursiveGluing",
+      "module_label": "Recursive Gluing & PEP",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [InnerProductSpace \u211d E] {f : E \u2192 \u211d} {g : E \u2192 E}\n  {D : \u211d} {y e w xstar : E},\n  0 \u2264 QEDCore.Principles.RecursiveGluing.objWitnessFunctional f g D y e w xstar \u2192\n    0 < D \u2192 g xstar = 0 \u2192 f e - f xstar \u2264 1 / (2 * D) * \u2016y - xstar\u2016 ^ 2",
+      "docstring": "Specializing `F_D(y, e, w; z) \u2265 0` at a stationary point `xstar` (`g xstar = 0`) yields\n`f e - f xstar \u2264 (1 / (2 * D)) * \u2016y - xstar\u2016\u00b2`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 339,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Principles.RecursiveGluing.sJoinMap",
       "short_name": "sJoinMap",
       "module_key": "RecursiveGluing",
@@ -26131,7 +26275,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 256,
-      "in_deg": 23,
+      "in_deg": 24,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -26185,7 +26329,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 57,
-      "in_deg": 5,
+      "in_deg": 6,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -26370,6 +26514,42 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Principles.RecursiveGluing.sharpObjCoeff",
+      "short_name": "sharpObjCoeff",
+      "module_key": "RecursiveGluing",
+      "module_label": "Recursive Gluing & PEP",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d",
+      "docstring": "Sharp last-iterate objective coefficient `\u03c4(\u03b7) = \u03b7 / (2 * (2 - \u03b7))` (Grimmer\u2013Shu\u2013Wang Prop. 1).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 86,
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Principles.RecursiveGluing.sharpObjCoeff_strictMono",
+      "short_name": "sharpObjCoeff_strictMono",
+      "module_key": "RecursiveGluing",
+      "module_label": "Recursive Gluing & PEP",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b7\u2081 \u03b7\u2082 : \u211d},\n  0 < \u03b7\u2081 \u2192\n    \u03b7\u2081 < \u03b7\u2082 \u2192\n      \u03b7\u2082 \u2264 1 \u2192\n        QEDCore.Principles.RecursiveGluing.sharpObjCoeff \u03b7\u2081 <\n          QEDCore.Principles.RecursiveGluing.sharpObjCoeff \u03b7\u2082",
+      "docstring": "Strict monotonicity of `sharpObjCoeff` on `(0, 1]`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 67,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Principles.RecursiveGluing.silverRho",
       "short_name": "silverRho",
       "module_key": "RecursiveGluing",
@@ -26419,7 +26599,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 916,
-      "in_deg": 10,
+      "in_deg": 14,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -26509,6 +26689,24 @@
         "Classical.choice"
       ],
       "ast_nodes": 355,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "short_name": "univ_s_composable_obj_bound_sharp",
+      "module_key": "RecursiveGluing",
+      "module_label": "Recursive Gluing & PEP",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {f : E \u2192 \u211d}\n  {g T : E \u2192 E} {\u03b7 : \u211d},\n  QEDCore.Principles.RecursiveGluing.IsOneSmoothConvex f g \u2192\n    QEDCore.Principles.RecursiveGluing.UnivSComposable f g T \u03b7 \u2192\n      0 < \u03b7 \u2192\n        \u03b7 \u2264 1 \u2192\n          \u2200 (x\u2080 xstar : E),\n            g xstar = 0 \u2192\n              f (T x\u2080) - f xstar \u2264\n                QEDCore.Principles.RecursiveGluing.sharpObjCoeff \u03b7 * \u2016x\u2080 - xstar\u2016 ^ 2",
+      "docstring": "**Sharp Last-Iterate Objective Bound from `UnivSComposable`:**\nAdding `\u03b7 * I(T x\u2080, x_\\star) \u2265 0` to `U_\u03b7(x\u2080, T x\u2080; x_\\star) \u2265 0` and completing the square\ngives `\u03b7(2 - \u03b7)(f(T x\u2080) - f(x_\\star)) + \u00bd\u2016\u03b7(T x\u2080 - x_\\star) - g(T x\u2080)\u2016\u00b2 \u2264 (\u03b7\u00b2/2)\u2016x\u2080 - x_\\star\u2016\u00b2`,\nyielding the sharp objective bound `f(T x\u2080) - f(x_\\star) \u2264 (\u03b7 / (2 * (2 - \u03b7))) * \u2016x\u2080 - x_\\star\u2016\u00b2`\nfor all `0 < \u03b7 \u2264 1`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 271,
       "in_deg": 1,
       "module_reach": 1,
       "is_foundation": false
@@ -27045,9 +27243,27 @@
         "Classical.choice"
       ],
       "ast_nodes": 92,
-      "in_deg": 9,
+      "in_deg": 10,
       "module_reach": 2,
       "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Principles.StronglyConvexGluing.SCScaledComposable",
+      "short_name": "SCScaledComposable",
+      "module_key": "StronglyConvexGluing",
+      "module_label": "Strongly Convex Gluing",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{E : Type u_1} \u2192 [SeminormedAddCommGroup E] \u2192 (E \u2192 \u211d) \u2192 (E \u2192 E) \u2192 \u211d \u2192 (E \u2192 E) \u2192 \u211d \u2192 Prop",
+      "docstring": "**Pole-Free Scaled Strongly-Convex Operator Composable Predicate (`q \u2264 t < 1`):**",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 88,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
     },
     {
       "id": "QEDCore.Principles.StronglyConvexGluing.SCUnivComposable",
@@ -27063,7 +27279,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 110,
-      "in_deg": 8,
+      "in_deg": 9,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -27212,6 +27428,24 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Principles.StronglyConvexGluing.id_sc_scaled_composable",
+      "short_name": "id_sc_scaled_composable",
+      "module_key": "StronglyConvexGluing",
+      "module_label": "Strongly Convex Gluing",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] (f : E \u2192 \u211d) (g : E \u2192 E) {q : \u211d},\n  q \u2260 1 \u2192 QEDCore.Principles.StronglyConvexGluing.SCScaledComposable f g q id q",
+      "docstring": "The identity operator `id` is `SCScaledComposable` at `t = q` with zero residual.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 51,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Principles.StronglyConvexGluing.scBridgeMap",
       "short_name": "scBridgeMap",
       "module_key": "StronglyConvexGluing",
@@ -27225,7 +27459,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 253,
-      "in_deg": 3,
+      "in_deg": 4,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -27261,7 +27495,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 608,
-      "in_deg": 11,
+      "in_deg": 13,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -27297,7 +27531,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 239,
-      "in_deg": 13,
+      "in_deg": 15,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -27315,7 +27549,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 139,
-      "in_deg": 8,
+      "in_deg": 10,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -27333,7 +27567,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 35,
-      "in_deg": 8,
+      "in_deg": 9,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -27351,7 +27585,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 266,
-      "in_deg": 4,
+      "in_deg": 5,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -27423,7 +27657,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 176,
-      "in_deg": 13,
+      "in_deg": 14,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -27459,7 +27693,61 @@
         "Classical.choice"
       ],
       "ast_nodes": 250,
-      "in_deg": 4,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional",
+      "short_name": "scScaledFunctional",
+      "module_key": "StronglyConvexGluing",
+      "module_label": "Strongly Convex Gluing",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{E : Type u_1} \u2192 [SeminormedAddCommGroup E] \u2192 (E \u2192 \u211d) \u2192 (E \u2192 E) \u2192 \u211d \u2192 \u211d \u2192 E \u2192 E \u2192 E \u2192 \u211d",
+      "docstring": "**Pole-Free Scaled Strongly-Convex Functional** `V_t(x_s, x_e; z) = (t - q) U_{q, t}(x_s, x_e; z)`:\nremoves the removable factor `(t - q)` from the denominators of `scUnivFunctional`, remaining\nwell-defined and finite at the identity endpoint `t = q`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 837,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional_eq_mul",
+      "short_name": "scScaledFunctional_eq_mul",
+      "module_key": "StronglyConvexGluing",
+      "module_label": "Strongly Convex Gluing",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (f : E \u2192 \u211d)\n  (g : E \u2192 E) (q t : \u211d),\n  q \u2260 1 \u2192\n    t \u2260 q \u2192\n      \u2200 (xs xe z : E),\n        QEDCore.Principles.StronglyConvexGluing.scScaledFunctional f g q t xs xe z =\n          (t - q) *\n            QEDCore.Principles.StronglyConvexGluing.scUnivFunctional f g q t xs xe z",
+      "docstring": "For `t \u2260 q` and `q \u2260 1`, `scScaledFunctional` equals `(t - q) * scUnivFunctional` identically.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 137,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional_id_at_q",
+      "short_name": "scScaledFunctional_id_at_q",
+      "module_key": "StronglyConvexGluing",
+      "module_label": "Strongly Convex Gluing",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] (f : E \u2192 \u211d) (g : E \u2192 E) (q : \u211d),\n  q \u2260 1 \u2192\n    \u2200 (x z : E),\n      QEDCore.Principles.StronglyConvexGluing.scScaledFunctional f g q q x x z = 0",
+      "docstring": "At the identity endpoint `t = q` with `x_e = x_s`, `V_q(x, x; z) = 0` identically (no pole).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 73,
+      "in_deg": 1,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -27477,7 +27765,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 1184,
-      "in_deg": 11,
+      "in_deg": 13,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -27495,8 +27783,62 @@
         "Classical.choice"
       ],
       "ast_nodes": 956,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Principles.StronglyConvexGluing.sc_n2_item_beats_gd2",
+      "short_name": "sc_n2_item_beats_gd2",
+      "module_key": "StronglyConvexGluing",
+      "module_label": "Strongly Convex Gluing",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {q : \u211d},\n  0 < q \u2192\n    q < 1 \u2192\n      have a := QEDCore.Principles.StronglyConvexGluing.scPsiSym q;\n      4 * a / (q * (1 - a) ^ 2) < 2 * (3 + q ^ 2 + (1 + q) * \u221a(5 - 2 * q + q ^ 2)) / (1 - q) ^ 4",
+      "docstring": "**Exact $N = 2$ Strongly-Convex Strict Dominance of ITEM-Matching Heavy-Ball over 2-Step GD:**\nFor every `q \u2208 (0, 1)`, letting `a = scPsiSym q` (1-step Silver GD rate), the 2-step GD\nsquared-distance coefficient `A_G = 4 a / (q (1 - a)\u00b2)` is strictly smaller than the\n2-step ITEM-matching Heavy-Ball coefficient `A\u2082(q) = 2(3 + q\u00b2 + (1 + q)\u221a(5 - 2q + q\u00b2)) / (1 - q)\u2074`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 636,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "short_name": "sc_scaled_sjoin",
+      "module_key": "StronglyConvexGluing",
+      "module_label": "Strongly Convex Gluing",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {f : E \u2192 \u211d}\n  {g : E \u2192 E} {q t\u2081 t\u2082 : \u211d} {T\u2081 T\u2082 : E \u2192 E},\n  QEDCore.Principles.StronglyConvexGluing.IsStronglyConvexSmooth f g q \u2192\n    QEDCore.Principles.StronglyConvexGluing.SCScaledComposable f g q T\u2081 t\u2081 \u2192\n      QEDCore.Principles.StronglyConvexGluing.SCScaledComposable f g q T\u2082 t\u2082 \u2192\n        0 < q \u2192\n          q < 1 \u2192\n            q \u2264 t\u2081 \u2192\n              t\u2081 < 1 \u2192\n                q \u2264 t\u2082 \u2192\n                  t\u2082 < 1 \u2192\n                    have s := QEDCore.Principles.StronglyConvexGluing.scPsiAsym t\u2081 t\u2082;\n                    QEDCore.Principles.StronglyConvexGluing.SCUnivComposable f g q\n                      (QEDCore.Principles.StronglyConvexGluing.scBridgeMap g T\u2081 T\u2082\n                        (QEDCore.Principles.StronglyConvexGluing.scSJoinBridgeStep q t\u2081 s))\n                      s",
+      "docstring": "**Pole-Free Scaled Strongly-Convex Asymmetric `s-Join` (Covers `t\u2081 = q` and `t\u2082 = q` Cleanly):**",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 228,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "short_name": "sc_scaled_sjoin_identity",
+      "module_key": "StronglyConvexGluing",
+      "module_label": "Strongly Convex Gluing",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (f : E \u2192 \u211d)\n  (g : E \u2192 E) (q t\u2081 s : \u211d),\n  q \u2260 0 \u2192\n    q \u2260 1 \u2192\n      t\u2081 \u2260 1 \u2192\n        s \u2260 1 \u2192\n          s \u2260 t\u2081 \u2192\n            s + t\u2081 \u2260 0 \u2192\n              s + t\u2081 - 2 * s * t\u2081 \u2260 0 \u2192\n                \u2200 (x\u2080 x\u2081 x\u2083 z : E),\n                  have t\u2082 := s * (s - t\u2081) / (s + t\u2081 - 2 * s * t\u2081);\n                  have a :=\n                    QEDCore.Principles.StronglyConvexGluing.scSJoinBridgeStep q t\u2081 s;\n                  have x\u2082 := x\u2081 - a \u2022 g x\u2081;\n                  have v\u2080 := (1 - s) / (1 - t\u2081);\n                  have v\u2081 := 1;\n                  have v\u2082 := 2 * s * t\u2081 * (1 - s) / (s - t\u2081) ^ 2;\n                  have v\u2083 := 2 * s * t\u2081 * (1 - t\u2081) / (s - t\u2081) ^ 2;\n                  have d\u2085 := 2 * q * s * t\u2081 * (1 - s) / (s - t\u2081) ^ 2;\n                  have d\u2086 := 2 * s * t\u2081 ^ 2 * (1 - s) / ((s - t\u2081) * (s + t\u2081 - 2 * s * t\u2081));\n                  have d\u2087 :=\n                    (1 - s) * (q * (s + t\u2081 - 2 * s * t\u2081) + t\u2081 * (s - t\u2081)) /\n                      ((1 - t\u2081) * (s + t\u2081 - 2 * s * t\u2081));\n                  QEDCore.Principles.StronglyConvexGluing.scScaledFunctional f g q s x\u2080 x\u2083\n                      z =\n                    v\u2080 *\n                                  QEDCore.Principles.StronglyConvexGluing.scScaledFunctional\n                                    f g q t\u2081 x\u2080 x\u2081 z +\n                                v\u2081 *\n                                  QEDCore.Principles.StronglyConvexGluing.scScaledFunctional\n                                    f g q t\u2082 x\u2082 x\u2083 z +\n                              v\u2082 *\n                                QEDCore.Principles.StronglyConvexGluing.scScaledFunctional\n                                  f g q t\u2082 x\u2082 x\u2083 x\u2081 +\n                            v\u2083 *\n                              QEDCore.Principles.StronglyConvexGluing.scScaledFunctional f\n                                g q t\u2082 x\u2082 x\u2083 x\u2083 +\n                          d\u2085 *\n                            QEDCore.Principles.StronglyConvexGluing.scDefect f g q x\u2083 x\u2081 +\n                        d\u2086 * QEDCore.Principles.StronglyConvexGluing.scDefect f g q x\u2081 x\u2083 +\n                      d\u2087 * QEDCore.Principles.StronglyConvexGluing.scDefect f g q x\u2081 z",
+      "docstring": "**Pole-Free Scaled 7-Weight `s-Join` Identity (Regular at Either Identity Child `t\u2081 = q` or `t\u2082 = q`):**\nMultiplying the 7-term identity by `(s - q)` cancels all `(t\u2081 - q)` and `(t\u2082 - q)` denominators,\nleaving four regular weights on `V` and three regular weights on `I_{q, 1}` valid for all\n`q \u2264 t\u2081 < s < 1` and `t\u2082 = s(s - t\u2081)/(s + t\u2081 - 2 s t\u2081)`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 2293,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -30638,7 +30980,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 65,
-      "in_deg": 46,
+      "in_deg": 48,
       "module_reach": 18,
       "is_foundation": true
     },
@@ -30710,7 +31052,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 47,
-      "in_deg": 11,
+      "in_deg": 13,
       "module_reach": 10,
       "is_foundation": true
     },
@@ -30764,8 +31106,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 25,
-      "module_reach": 12,
+      "in_deg": 26,
+      "module_reach": 13,
       "is_foundation": true
     },
     {
@@ -30800,8 +31142,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 43,
-      "in_deg": 26,
-      "module_reach": 10,
+      "in_deg": 27,
+      "module_reach": 11,
       "is_foundation": true
     },
     {
@@ -30818,7 +31160,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 65,
-      "in_deg": 20,
+      "in_deg": 21,
       "module_reach": 12,
       "is_foundation": true
     },
@@ -34666,8 +35008,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 179,
-      "in_deg": 5,
-      "module_reach": 4,
+      "in_deg": 9,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -34682,8 +35024,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 179,
-      "in_deg": 4,
-      "module_reach": 4,
+      "in_deg": 8,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -34698,7 +35040,7 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 153,
-      "in_deg": 11,
+      "in_deg": 12,
       "module_reach": 4,
       "is_foundation": true
     },
@@ -34714,7 +35056,7 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 153,
-      "in_deg": 10,
+      "in_deg": 15,
       "module_reach": 4,
       "is_foundation": true
     },
@@ -34730,7 +35072,7 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 179,
-      "in_deg": 9,
+      "in_deg": 14,
       "module_reach": 3,
       "is_foundation": true
     },
@@ -34746,7 +35088,7 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 179,
-      "in_deg": 9,
+      "in_deg": 14,
       "module_reach": 3,
       "is_foundation": true
     },
@@ -34778,7 +35120,7 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 127,
-      "in_deg": 5,
+      "in_deg": 6,
       "module_reach": 3,
       "is_foundation": true
     },
@@ -35116,7 +35458,7 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 63,
-      "in_deg": 9,
+      "in_deg": 11,
       "module_reach": 4,
       "is_foundation": true
     },
@@ -35150,7 +35492,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 67,
-      "in_deg": 11,
+      "in_deg": 16,
       "module_reach": 4,
       "is_foundation": true
     },
@@ -35186,7 +35528,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 89,
-      "in_deg": 11,
+      "in_deg": 16,
       "module_reach": 4,
       "is_foundation": true
     },
@@ -35204,7 +35546,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 231,
-      "in_deg": 11,
+      "in_deg": 15,
       "module_reach": 4,
       "is_foundation": true
     },
@@ -35222,7 +35564,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 231,
-      "in_deg": 10,
+      "in_deg": 14,
       "module_reach": 4,
       "is_foundation": true
     },
@@ -51959,6 +52301,76 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.PepOptBounds.gswBalancedRate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.PepOptBounds.gswBalancedRate_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.PepOptBounds.hbTreeOp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.PepOptBounds.hbTreeRate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.PepOptBounds.hbTreeRate_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.PepOptBounds.hb_all_N_strictly_beats_gsw_balanced",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.PepOptBounds.hb_all_N_univ_s_composable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.Principles.RecursiveGluing.IsOneSmoothConvex",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.Principles.RecursiveGluing.UnivSComposable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.Principles.RecursiveGluing.sJoinRate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.Principles.RecursiveGluing.sJoinRate_lt_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.Principles.RecursiveGluing.sharpObjCoeff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.Principles.RecursiveGluing.sharpObjCoeff_strictMono",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.PepOptBounds.hb_all_N_sharp_obj_beats_gsw_balanced",
+      "target": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.PepOptBounds.hb_all_N_strictly_beats_gsw_balanced",
       "target": "QEDCore.PepOptBounds.HBUnivSCert.eta",
       "kind": "depends_on"
@@ -55306,6 +55718,11 @@
     {
       "source": "QEDCore.SCHeavyBall.b2Step",
       "target": "QEDCore.SCHeavyBall.b2A",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.SCHeavyBall.b2_descartes_coeffs",
+      "target": "QEDCore.SCHeavyBall.P_B2",
       "kind": "depends_on"
     },
     {
@@ -59389,6 +59806,66 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "target": "QEDCore.Principles.RecursiveGluing.IsOneSmoothConvex",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "target": "QEDCore.Principles.RecursiveGluing.coerciveDefect",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "target": "QEDCore.Principles.RecursiveGluing.univSFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "target": "inner_add_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "target": "inner_add_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "target": "inner_neg_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "target": "inner_sub_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "target": "inner_sub_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "target": "real_inner_comm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "target": "real_inner_self_eq_norm_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "target": "real_inner_smul_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.hb_b2_compact_worked_certified",
+      "target": "real_inner_smul_right",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Principles.RecursiveGluing.id_univ_s_composable",
       "target": "QEDCore.Principles.RecursiveGluing.UnivSComposable",
       "kind": "depends_on"
@@ -59431,6 +59908,171 @@
     {
       "source": "QEDCore.Principles.RecursiveGluing.lt_sJoinRate_of_quad",
       "target": "QEDCore.Principles.RecursiveGluing.sJoinRate_quad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_base",
+      "target": "QEDCore.Principles.RecursiveGluing.coerciveDefect",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_base",
+      "target": "QEDCore.Principles.RecursiveGluing.objWitnessFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_base",
+      "target": "inner_add_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_base",
+      "target": "inner_add_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_base",
+      "target": "inner_neg_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_base",
+      "target": "inner_sub_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_base",
+      "target": "inner_sub_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_base",
+      "target": "real_inner_comm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_base",
+      "target": "real_inner_self_eq_norm_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin",
+      "target": "QEDCore.Principles.RecursiveGluing.IsOneSmoothConvex",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin",
+      "target": "QEDCore.Principles.RecursiveGluing.UnivSComposable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin",
+      "target": "QEDCore.Principles.RecursiveGluing.coerciveDefect",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin",
+      "target": "QEDCore.Principles.RecursiveGluing.objWitnessFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin",
+      "target": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin",
+      "target": "QEDCore.Principles.RecursiveGluing.univSFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin",
+      "target": "Real.sqrt_lt_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin",
+      "target": "Real.sqrt_one",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "QEDCore.Principles.RecursiveGluing.coerciveDefect",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "QEDCore.Principles.RecursiveGluing.objWitnessFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "QEDCore.Principles.RecursiveGluing.univSFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "inner_add_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "inner_add_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "inner_neg_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "inner_neg_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "inner_sub_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "inner_sub_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "real_inner_comm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "real_inner_self_eq_norm_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "real_inner_smul_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_fjoin_identity",
+      "target": "real_inner_smul_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_obj_bound",
+      "target": "QEDCore.Principles.RecursiveGluing.objWitnessFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.objWitness_obj_bound",
+      "target": "norm_zero",
       "kind": "depends_on"
     },
     {
@@ -59596,6 +60238,11 @@
     {
       "source": "QEDCore.Principles.RecursiveGluing.sJoinStepAsym",
       "target": "QEDCore.Principles.RecursiveGluing.sJoinRate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.sharpObjCoeff_strictMono",
+      "target": "QEDCore.Principles.RecursiveGluing.sharpObjCoeff",
       "kind": "depends_on"
     },
     {
@@ -59791,6 +60438,76 @@
     {
       "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound",
       "target": "norm_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "QEDCore.Principles.RecursiveGluing.IsOneSmoothConvex",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "QEDCore.Principles.RecursiveGluing.UnivSComposable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "QEDCore.Principles.RecursiveGluing.coerciveDefect",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "QEDCore.Principles.RecursiveGluing.sharpObjCoeff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "QEDCore.Principles.RecursiveGluing.univSFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "inner_neg_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "inner_sub_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "inner_sub_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "inner_zero_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "norm_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "real_inner_comm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "real_inner_self_eq_norm_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "real_inner_smul_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.RecursiveGluing.univ_s_composable_obj_bound_sharp",
+      "target": "real_inner_smul_right",
       "kind": "depends_on"
     },
     {
@@ -60319,6 +61036,11 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Principles.StronglyConvexGluing.SCScaledComposable",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Principles.StronglyConvexGluing.SCUnivComposable",
       "target": "QEDCore.Principles.StronglyConvexGluing.scUnivFunctional",
       "kind": "depends_on"
@@ -60504,6 +61226,21 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Principles.StronglyConvexGluing.id_sc_scaled_composable",
+      "target": "QEDCore.Principles.StronglyConvexGluing.SCScaledComposable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.id_sc_scaled_composable",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.id_sc_scaled_composable",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional_id_at_q",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Principles.StronglyConvexGluing.scIteratedSJoin",
       "target": "QEDCore.Principles.StronglyConvexGluing.scBridgeMap",
       "kind": "depends_on"
@@ -60649,6 +61386,26 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional_eq_mul",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional_eq_mul",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scUnivFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional_eq_mul",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scUnivFunctional_eq_completed_square",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional_id_at_q",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Principles.StronglyConvexGluing.scUnivFunctional_eq_completed_square",
       "target": "QEDCore.Principles.StronglyConvexGluing.scUnivFunctional",
       "kind": "depends_on"
@@ -60671,6 +61428,171 @@
     {
       "source": "QEDCore.Principles.StronglyConvexGluing.scUnivFunctional_eq_completed_square",
       "target": "real_inner_self_eq_norm_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_n2_item_beats_gd2",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scPsiAsym",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_n2_item_beats_gd2",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scPsiAsym_bounds",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_n2_item_beats_gd2",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scPsiAsym_self",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_n2_item_beats_gd2",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scPsiSym",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_n2_item_beats_gd2",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_n2_item_beats_gd2",
+      "target": "Real.sqrt_lt_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_n2_item_beats_gd2",
+      "target": "Real.sqrt_pos_of_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_n2_item_beats_gd2",
+      "target": "Real.sqrt_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.IsStronglyConvexSmooth",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.SCScaledComposable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.SCUnivComposable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scBridgeMap",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scDefect",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scPsiAsym",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scPsiAsym_bounds",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scPsiAsym_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scSJoinBridgeStep",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional_eq_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scUnivFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin",
+      "target": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scDefect",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scSJoinBridgeStep",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "target": "QEDCore.Principles.StronglyConvexGluing.scScaledFunctional",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "target": "inner_add_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "target": "inner_add_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "target": "inner_neg_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "target": "inner_sub_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "target": "inner_sub_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "target": "real_inner_comm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "target": "real_inner_self_eq_norm_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "target": "real_inner_smul_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.StronglyConvexGluing.sc_scaled_sjoin_identity",
+      "target": "real_inner_smul_right",
       "kind": "depends_on"
     },
     {

@@ -657,6 +657,49 @@ theorem hb_all_N_strictly_beats_gsw_balanced (N : ℕ) (hN : 2 ≤ N) :
       (sJoinRate_strictMono_left (hbTreeRate_pos _) hha (hbTreeRate_pos _))
       (sJoinRate_strictMono_right (gswBalancedRate_pos _) (hbTreeRate_pos _) hhb)
 
+/-- **Sharp Last-Iterate Objective Bound and Strict Dominance over `OBS-S` for All $N \ge 2$:**
+    Combining `univ_s_composable_obj_bound_sharp` (`τ(η) = η / (2 * (2 - η))`) with
+    `hb_all_N_strictly_beats_gsw_balanced` proves that for every integer `N ≥ 2`, the certified
+    operator `hbTreeOp g N` satisfies the sharp objective guarantee with coefficient strictly
+    smaller than the sharp balanced `OBS-S` guarantee `τ(gswBalancedRate N)`. -/
+theorem hb_all_N_sharp_obj_beats_gsw_balanced {f : E → ℝ} {g : E → E}
+    (hconv : IsOneSmoothConvex f g) (N : ℕ) (hN : 2 ≤ N)
+    (x₀ xstar : E) (hg : g xstar = 0) :
+    f (hbTreeOp g N x₀) - f xstar ≤ sharpObjCoeff (hbTreeRate N) * ‖x₀ - xstar‖ ^ 2 ∧
+    sharpObjCoeff (hbTreeRate N) < sharpObjCoeff (gswBalancedRate N) := by
+  have hcomp := hb_all_N_univ_s_composable hconv N
+  have hpos := hbTreeRate_pos N
+  have hlt := hb_all_N_strictly_beats_gsw_balanced N hN
+  have hgsw_le1 : gswBalancedRate N ≤ 1 := by
+    have h0 : N ≠ 0 := by omega
+    have hrec : gswBalancedRate N =
+        sJoinRate (gswBalancedRate ((N - 1) / 2)) (gswBalancedRate (N - 1 - (N - 1) / 2)) := by
+      conv_lhs => unfold gswBalancedRate
+      simp [h0]
+    have ha_le : gswBalancedRate ((N - 1) / 2) ≤ 1 := by
+      -- Every gswBalancedRate k ≤ 1 by induction
+      suffices ∀ m : ℕ, gswBalancedRate m ≤ 1 from this _
+      intro m
+      induction m using Nat.strong_induction_on with
+      | ind m ih =>
+        by_cases hm : m = 0
+        · subst hm; unfold gswBalancedRate; simp
+        · have hrm : gswBalancedRate m =
+              sJoinRate (gswBalancedRate ((m - 1) / 2)) (gswBalancedRate (m - 1 - (m - 1) / 2)) := by
+            conv_lhs => unfold gswBalancedRate; simp [hm]
+          rw [hrm]
+          have h1 := sJoinRate_lt_left (gswBalancedRate_pos ((m - 1) / 2))
+            (gswBalancedRate_pos (m - 1 - (m - 1) / 2))
+          have h2 := ih ((m - 1) / 2) (by omega)
+          linarith
+    rw [hrec]
+    have h1 := sJoinRate_lt_left (gswBalancedRate_pos ((N - 1) / 2))
+      (gswBalancedRate_pos (N - 1 - (N - 1) / 2))
+    linarith
+  have hhb_le1 : hbTreeRate N ≤ 1 := le_of_lt (lt_of_lt_of_le hlt hgsw_le1)
+  exact ⟨univ_s_composable_obj_bound_sharp hconv hcomp hpos hhb_le1 x₀ xstar hg,
+    sharpObjCoeff_strictMono hpos hlt hgsw_le1⟩
+
 end HilbertTheorems
 
 end HeavyBallPEP

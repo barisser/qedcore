@@ -14,6 +14,15 @@
  Classical.choice,
  Quot.sound]
 'HeavyBallPEP.RecursiveGluing.univ_s_composable_sjoin_asym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.RecursiveGluing.sharpObjCoeff_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.RecursiveGluing.univ_s_composable_obj_bound_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeavyBallPEP.RecursiveGluing.objWitness_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.RecursiveGluing.objWitness_obj_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.RecursiveGluing.objWitness_fjoin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.RecursiveGluing.objWitness_fjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.RecursiveGluing.hb_b2_compact_worked_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.checkHBUnivSCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.checkHBFullPepCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.hb_n2_fullpep_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -29,15 +38,25 @@
 'HeavyBallPEP.hb_all_N_last_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.hb_all_N_odd_fjoin_last_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.hb_all_N_strictly_beats_gsw_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.hb_all_N_sharp_obj_beats_gsw_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.StronglyConvexGluing.sc_univ_sjoin_asym' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.StronglyConvexGluing.sc_univ_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.StronglyConvexGluing.gd1_sc_univ_composable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.StronglyConvexGluing.sc_univ_closing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.StronglyConvexGluing.sc_univ_c2_closing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.StronglyConvexGluing.hb_n2_item_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.StronglyConvexGluing.scScaledFunctional_eq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.StronglyConvexGluing.scScaledFunctional_id_at_q' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeavyBallPEP.StronglyConvexGluing.id_sc_scaled_composable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.StronglyConvexGluing.sc_scaled_sjoin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.StronglyConvexGluing.sc_scaled_sjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeavyBallPEP.StronglyConvexGluing.sc_n2_item_beats_gd2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.StronglyConvexHB.exists_b2_root_gt_sil2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.StronglyConvexHB.b2_params_and_duals_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.StronglyConvexHB.hb_b2_sc_univ_composable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.StronglyConvexHB.hb_b2_all_kappa_all_k_dominates_silver' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'HeavyBallPEP.StronglyConvexHB.b2_descartes_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
