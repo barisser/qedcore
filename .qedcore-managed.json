@@ -5,8 +5,8 @@
     ".gitignore": "64d051f8ba0a4c408eb91caf3ca06925db9991d336fc5d2b2e2084788a871518",
     "CONTRIBUTING.md": "3fa22e382ae1f3d12dbe30638cf21dc8f3b1d09fa03ae4dee0e21c40165f247f",
     "LICENSE": "c32f545aadcb1507e0269b3094ff9f4211dff64fd96b7a0ad99878ce99f31e10",
-    "README.md": "90bba2157e96d8c30b7d7c562e0ca8ef05fa430951b4e3f5fefa0ead8e6b7b6b",
-    "atlas/lean_graph.json": "daf580e3ee79a77437b7d13492ed15f04de04ef8b63bdc696c3bd00bf2676322",
+    "README.md": "5a1067c74be06b4e60299d414a3e46a4f1a2c011e1220f6976791ce1e1e427c5",
+    "atlas/lean_graph.json": "02afd7fab754fbed01c96e76367679b15218b066d535d3713c68afc569fe1199",
     "community/README.md": "0b1bfc2b1f5d08556865922b119500b9edf8696ea3c3d26f97f6c766a788ab8f",
     "papers/README.md": "46f614c2a6d1f8d1ee2450cbc5aead9fa346851acfde6fca8ee33b9daf0814ce",
     "papers/heavy-ball-acceleration/manuscript.pdf": "0be49f540155dc1e94b9b7ae4a1a0cd5fee3cb4ea72e7494756036df629b76d5",
@@ -63,6 +63,7 @@
     "theorems/QEDCore/DynamicalSystems/LorenzCert03.lean": "8871352d1971667af4acea79b65d3274cf460c518f4dff4925787d3d638bdc24",
     "theorems/QEDCore/DynamicalSystems/LorenzCert04.lean": "aa45b822459dd88fc4b3419cf373484b6c69b004fa6ec988816750885bebce43",
     "theorems/QEDCore/DynamicalSystems/LorenzGradientLike.lean": "d0572145bcdef02851cc4c2401e7ad850c23eee08130a99fe3a136b5c223c538",
+    "theorems/QEDCore/DynamicalSystems/LorenzHybridReduction.lean": "fb70ec354e623ac414fc82fe8c0c1917354f4e1f9d07133b4964af7b664fb7c6",
     "theorems/QEDCore/DynamicalSystems/LorenzIntervalCert.lean": "485bb4a2facfa67ebfdffcd57aa594752d3a4dced6d547bd759ccf0165ca4ea8",
     "theorems/QEDCore/DynamicalSystems/LorenzMainTheorems.lean": "406e3560ecc020acb92b8b663d5690122e71319f3b2ea14d161c65649842bae8",
     "theorems/QEDCore/Principles/AsymptoticRegression.lean": "e8f2e3568696518aea6478e25ec3c9c6b4d2e8fd0ede44f37a04f40e01892724",
@@ -76,7 +77,7 @@
     "theorems/QEDCore/Principles/SmoothPLOptimization.lean": "dde328b79c3a29aceb78bd13a2a72f7decb7b2adbe8cef66aee8206555ff07b3",
     "theorems/QEDCore/Principles/StronglyConvexGluing.lean": "192f29542ece0fc906e79eb98a5454a79e3b4f75cf54a55f06ffc617f6050b87",
     "theorems/QEDCore/Principles/ThermodynamicsAndNetworks.lean": "18f34013f7bc52c0d278ede7c2f03e97d9a34a21f1be156a5e8ced3a9f2a3a1a",
-    "theorems/QEDCore.lean": "a843b14ce64896ee4fb6557a5ad22626fb4cb08869eed2140fdb0509f39f7ed5",
+    "theorems/QEDCore.lean": "38da43c5af31dc18b4ce7673e3c9ed679211f7b5188decc032db57858b6116f9",
     "theorems/lakefile.toml": "788a69a9648439be44178632e34a12d603473d418d1bcdccd55976bad6fdd64f",
     "theorems/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
   }
