@@ -1,0 +1,39 @@
+name: Verify QEDCore Theorems & Papers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  hygiene-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check zero sorry / native_decide across theorems/, community/, and papers/
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          bad = []
+          count = 0
+          for root_name in ("theorems", "community", "papers"):
+              root = pathlib.Path(root_name)
+              if not root.exists():
+                  continue
+              for p in root.rglob("*.lean"):
+                  count += 1
+                  txt = p.read_text(encoding="utf-8", errors="ignore")
+                  txt = re.sub(r"/-.*?-/", "", txt, flags=re.DOTALL)
+                  txt = re.sub(r"--[^\n]*", "", txt)
+                  if re.search(r"\bsorry\b", txt):
+                      bad.append(f"{p}: contains sorry")
+                  if re.search(r"\bnative_decide\b", txt):
+                      bad.append(f"{p}: contains native_decide")
+          if bad:
+              print("\n".join(bad), file=sys.stderr)
+              sys.exit(1)
+          print(f"PASS: {count} Lean 4 files checked — 0 sorry, 0 native_decide.")
+          PY

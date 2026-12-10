@@ -1,0 +1,53 @@
+# QEDCore — Machine-Verified Mathematical Theorems & Scientific Papers
+
+[![Site](https://img.shields.io/badge/QEDCore-qedcore.com-14171c)](https://qedcore.com)
+[![Atlas](https://img.shields.io/badge/Knowledge%20Atlas-1609%20Statements-0f6b5b)](https://qedcore.com/atlas/)
+[![Lean 4](https://img.shields.io/badge/Lean%204-126%20Standalone%20Theorems-2d5a8c)](theorems/)
+[![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
+
+Open-source flagship repository of **QEDCore** ([`qedcore.com`](https://qedcore.com)), unifying:
+1. **`theorems/`** — Standalone Mathlib-only **Lean 4** library (`11` modules, **`126` machine-checked theorems**, `0 sorry`, `0 native_decide`) spanning analysis, algebra/ECDSA, optimization, dynamical systems, spectral graph theory, thermodynamics, and power-grid stability.
+2. **`papers/`** — All **Stage 7+ (`AI_VETTED` / `EXPERT_VETTED`)** manuscripts (`manuscript.pdf`) and minimal standalone verification packages.
+3. **`atlas/`** — Sanitized Lean 4 dependency graph (**`1609` statements**, **`747` theorems**, **`3551` verified kernel edges** across **`62` modules**), visualized interactively at [`qedcore.com/atlas/`](https://qedcore.com/atlas/).
+4. **`community/`** — Community-contributed Lean 4 theorems, verification audits, and extensions (never overwritten by automated upstream syncs).
+
+## Standalone Lean 4 Mathematical Library (`theorems/`)
+
+```bash
+cd theorems
+lake build QEDCore
+```
+
+| Lean 4 Module | Theorems |
+| :--- | :---: |
+| [`QEDCore.Principles.AsymptoticRegression`](theorems/QEDCore/Principles/AsymptoticRegression.lean) | `5` |
+| [`QEDCore.Principles.ConservationAndSymmetry`](theorems/QEDCore/Principles/ConservationAndSymmetry.lean) | `10` |
+| [`QEDCore.Principles.EnvelopesAndScaling`](theorems/QEDCore/Principles/EnvelopesAndScaling.lean) | `7` |
+| [`QEDCore.Principles.GraphLaplacianSpectra`](theorems/QEDCore/Principles/GraphLaplacianSpectra.lean) | `18` |
+| [`QEDCore.Principles.LyapunovAndSOS`](theorems/QEDCore/Principles/LyapunovAndSOS.lean) | `14` |
+| [`QEDCore.Principles.PowerGridStability`](theorems/QEDCore/Principles/PowerGridStability.lean) | `11` |
+| [`QEDCore.Principles.RecursiveGluing`](theorems/QEDCore/Principles/RecursiveGluing.lean) | `24` |
+| [`QEDCore.Principles.ShellsAndSpectra`](theorems/QEDCore/Principles/ShellsAndSpectra.lean) | `8` |
+| [`QEDCore.Principles.SmoothPLOptimization`](theorems/QEDCore/Principles/SmoothPLOptimization.lean) | `11` |
+| [`QEDCore.Principles.ThermodynamicsAndNetworks`](theorems/QEDCore/Principles/ThermodynamicsAndNetworks.lean) | `8` |
+| [`QEDCore.Algebra.EllipticCurveECDSA`](theorems/QEDCore/Algebra/EllipticCurveECDSA.lean) | `10` |
+
+## Published Papers (`papers/`, Stage 7+)
+
+_No manuscripts have cleared Stage 7 (`AI_VETTED`: primary-source citations verified, line-by-line prose-to-Lean alignment audited, and `>= 2` independent cross-model adversarial referee rounds resolved) yet. Verified papers and their standalone Lean 4 / Python verification packages are exported here automatically the moment they clear Stage 7._
+
+## Open-Source Collaboration
+
+We welcome external mathematicians, scientists, formalizers, and reviewers to:
+- **Build & reuse** any module in `theorems/` directly against standard Mathlib.
+- **Contribute new Lean 4 modules or verifications** under `community/` (or open PRs anywhere) — see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- **Reproduce & audit** any paper's proofs or benchmarks in `papers/<slug>/supplemental/`.
+
+## Maintainer, Authorship & AI Disclosure
+
+- **Andrew Barisser** — QEDCore ([`qedcore.com`](https://qedcore.com))
+- **ORCID:** [`0009-0000-5614-7894`](https://orcid.org/0009-0000-5614-7894)
+- **Email:** `barisser@alum.mit.edu`
+- **Repository:** [`https://github.com/barisser/qedcore`](https://github.com/barisser/qedcore)
+
+AI (Google DeepMind's Gemini models) plays a primary role in mathematical exploration, proof construction, and formalization under human research direction, while every theorem is independently machine-checked by the Lean 4 kernel with zero `sorry` and zero `native_decide`.

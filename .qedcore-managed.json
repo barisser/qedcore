@@ -1,0 +1,27 @@
+{
+  "managed_by": "qedcore-exporter",
+  "files": {
+    ".github/workflows/verify.yml": "79a1c3918a62ae31cb4cda63d09c1e6cbfe9ac062af118f3a85c4dcc9e158c53",
+    ".gitignore": "64d051f8ba0a4c408eb91caf3ca06925db9991d336fc5d2b2e2084788a871518",
+    "CONTRIBUTING.md": "3fa22e382ae1f3d12dbe30638cf21dc8f3b1d09fa03ae4dee0e21c40165f247f",
+    "LICENSE": "c32f545aadcb1507e0269b3094ff9f4211dff64fd96b7a0ad99878ce99f31e10",
+    "README.md": "371c8c588c43a83c6a18989c658e7edd9594cee5b4205fb8a2cb1c1bf37d37f7",
+    "atlas/lean_graph.json": "4d4587e14e8d900b38b4e108ced4ed4801644ceb70018ac902d28faacd70adc5",
+    "community/README.md": "0b1bfc2b1f5d08556865922b119500b9edf8696ea3c3d26f97f6c766a788ab8f",
+    "papers/README.md": "9e1a28a73afc04de4d8df120e62126d23f3dcc71502c60709acf54a7b5978c11",
+    "theorems/QEDCore/Algebra/EllipticCurveECDSA.lean": "f7442fa98ea61887b87cbed6c18aed3ef7579697c54691f5e9de629ef1238cb8",
+    "theorems/QEDCore/Principles/AsymptoticRegression.lean": "e8f2e3568696518aea6478e25ec3c9c6b4d2e8fd0ede44f37a04f40e01892724",
+    "theorems/QEDCore/Principles/ConservationAndSymmetry.lean": "ee5317cf301982cfddb61bc5ce51032a71f12de96145a2fea4eb0b4acc92dbff",
+    "theorems/QEDCore/Principles/EnvelopesAndScaling.lean": "9e34c92865d22e76a4dc51a884b4cb9681c57afbec9387487ba76554b80737ba",
+    "theorems/QEDCore/Principles/GraphLaplacianSpectra.lean": "65c4aa80d80220a7ee0a2302e51a76add08a6546746f5ccd2f35d93a02310cd5",
+    "theorems/QEDCore/Principles/LyapunovAndSOS.lean": "db04874cd7282356ad7e67d90fbb22a3f07b4f63c9b10121f1a1907b3d2a36f1",
+    "theorems/QEDCore/Principles/PowerGridStability.lean": "b162bb672be4dcb527e33a511febf6b98fedea32b6eecbca521d8c1ed34ca0eb",
+    "theorems/QEDCore/Principles/RecursiveGluing.lean": "2544aff06477e8a787d9fde438b0ea08e11c185eedd12a6f0fae09e3ef9531a7",
+    "theorems/QEDCore/Principles/ShellsAndSpectra.lean": "dacc064d21bc620bd19939af6eedfd5f574df412e51141e1bd5de8e491d60d23",
+    "theorems/QEDCore/Principles/SmoothPLOptimization.lean": "dde328b79c3a29aceb78bd13a2a72f7decb7b2adbe8cef66aee8206555ff07b3",
+    "theorems/QEDCore/Principles/ThermodynamicsAndNetworks.lean": "18f34013f7bc52c0d278ede7c2f03e97d9a34a21f1be156a5e8ced3a9f2a3a1a",
+    "theorems/QEDCore.lean": "40f4066fa982fa8f96b970b9c9cfe7b1c2b988b529f044dabfe80ed4c79ec375",
+    "theorems/lakefile.toml": "788a69a9648439be44178632e34a12d603473d418d1bcdccd55976bad6fdd64f",
+    "theorems/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  }
+}
