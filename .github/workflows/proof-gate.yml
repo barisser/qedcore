@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: proof-gate-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
@@ -17,7 +21,7 @@ jobs:
     outputs:
       lean_changed: ${{ steps.changes.outputs.lean_changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
@@ -26,10 +30,12 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             CHANGED=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}")
+          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            CHANGED=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}")
           else
             CHANGED="theorems/QEDCore.lean"
           fi
-          if echo "$CHANGED" | grep -qE '^(theorems|community)/.*\.lean$|theorems/lakefile\.toml$|theorems/lean-toolchain$'; then
+          if echo "$CHANGED" | grep -qE '^(theorems|community)/.*\.lean$|theorems/lakefile\.toml$|theorems/lean-toolchain$|^\.github/workflows/proof-gate\.yml$'; then
             echo "lean_changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "lean_changed=false" >> "$GITHUB_OUTPUT"
@@ -125,17 +131,39 @@ jobs:
     needs: tier1_hygiene_and_schema
     if: needs.tier1_hygiene_and_schema.outputs.lean_changed == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Install elan & Lean toolchain
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+      - name: Cache QEDCore .lake/build artifacts
+        uses: actions/cache@v4
+        with:
+          path: theorems/.lake/build
+          key: qedcore-lean-${{ runner.os }}-${{ hashFiles('theorems/lean-toolchain', 'theorems/lakefile.toml', 'theorems/QEDCore.lean', 'theorems/QEDCore/**/*.lean') }}
+          restore-keys: |
+            qedcore-lean-${{ runner.os }}-${{ hashFiles('theorems/lean-toolchain', 'theorems/lakefile.toml') }}-
+            qedcore-lean-${{ runner.os }}-
+
       - name: Fetch Mathlib cache & build QEDCore in Lean 4 kernel
         working-directory: theorems
         run: |
           lake exe cache get || true
+          # Build heavy SOS certificate modules strictly sequentially so peak RAM stays within 16 GB runner limits
+          for mod in \
+            QEDCore.DynamicalSystems.LorenzIntervalCert \
+            QEDCore.DynamicalSystems.LorenzCert01 \
+            QEDCore.DynamicalSystems.LorenzCert02 \
+            QEDCore.DynamicalSystems.LorenzCert03 \
+            QEDCore.DynamicalSystems.LorenzCert04; do
+            if [ -f "${mod//./\/}.lean" ]; then
+              echo "=== Sequential build: $mod ==="
+              lake build "$mod"
+            fi
+          done
+          echo "=== Building full QEDCore library ==="
           lake build QEDCore
