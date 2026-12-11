@@ -13,13 +13,13 @@ permissions:
 
 jobs:
   ai_review:
-    name: "Tier 3: AI Mathematical & Lean 4 Review"
+    name: "Tier 3: Adversarial Multi-Axis AI Referee"
     if: >
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: Download verification report artifact
+      - name: Download verification artifacts
         uses: actions/github-script@v7
         with:
           script: |
@@ -42,9 +42,10 @@ jobs:
             const fs = require('fs');
             fs.writeFileSync('verification-report.zip', Buffer.from(download.data));
 
-      - name: Run AI review (if GEMINI_API_KEY is configured)
+      - name: Run adversarial multi-axis review (if GEMINI_API_KEY is configured)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL || 'gemini-2.5-pro' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
@@ -63,50 +64,99 @@ jobs:
           fi
 
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, pathlib, urllib.request
 
-          pr_number = open("report/pr_number.txt").read().strip()
-          report = open("report/verification_report.json").read()
+          pr_number = pathlib.Path("report/pr_number.txt").read_text(encoding="utf-8").strip()
+          proof_report = pathlib.Path("report/verification_report.json").read_text(encoding="utf-8")
+          hallucination_path = pathlib.Path("report/anti_hallucination_report.json")
+          hallucination_report = (
+              hallucination_path.read_text(encoding="utf-8")
+              if hallucination_path.exists()
+              else "{}"
+          )
+
           repo = os.environ["REPO"]
           gh_token = os.environ["GITHUB_TOKEN"]
           api_key = os.environ["GEMINI_API_KEY"]
+          model = os.environ["AI_REVIEW_MODEL"]
 
-          # Fetch PR diff via GitHub API (never executing untrusted PR code)
-          diff_req = urllib.request.Request(
+          def gh_get(url, accept="application/vnd.github+json"):
+              req = urllib.request.Request(
+                  url,
+                  headers={"Authorization": f"Bearer {gh_token}", "Accept": accept},
+              )
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return resp.read().decode("utf-8", errors="replace")
+
+          pr_meta = json.loads(gh_get(f"https://api.github.com/repos/{repo}/pulls/{pr_number}"))
+          pr_title = pr_meta.get("title", "")
+          pr_body = (pr_meta.get("body") or "")[:6000]
+          diff_text = gh_get(
               f"https://api.github.com/repos/{repo}/pulls/{pr_number}",
-              headers={
-                  "Authorization": f"Bearer {gh_token}",
-                  "Accept": "application/vnd.github.v3.diff",
-              },
-          )
-          with urllib.request.urlopen(diff_req) as resp:
-              diff_text = resp.read().decode("utf-8", errors="replace")[:28000]
+              accept="application/vnd.github.v3.diff",
+          )[:32000]
 
-          prompt = (
-              "You are a rigorous mathematical & Lean 4 reviewer for QEDCore (barisser/qedcore).\n"
-              "Review this PR diff together with its Tier-1/Tier-2 Proof Gate report.\n"
-              "Check specifically:\n"
-              "1. Statement faithfulness: do Lean 4 theorem statements match the mathematical claims (no vacuous hypotheses, hidden simplifications, or mismatched definitions)?\n"
-              "2. Proof & axiom hygiene: standard axioms only, no sorry/native_decide, clean Mathlib style.\n"
-              "3. Audit / paper completeness: reproducible commands, clear assumptions, accurate citations.\n"
-              "Respond concisely in Markdown with: Summary, Findings (if any), and Recommendation.\n\n"
-              f"### Proof Gate Report\n```json\n{report}\n```\n\n"
-              f"### PR Diff (truncated to 28KB)\n```diff\n{diff_text}\n```"
+          system_instruction = (
+              "You are a tough, skeptical, adversarial referee for QEDCore (barisser/qedcore), "
+              "a repository of machine-verified Lean 4 theorems and scientific papers.\n"
+              "STRICT ANTI-SYCOPHANCY RULES:\n"
+              "- NEVER praise the author or use filler compliments ('Great work', 'Impressive', "
+              "'Solid contribution', 'Well-written', 'Nice job').\n"
+              "- Start directly with the Verdict and Scorecard.\n"
+              "- Assume every submission contains subtle flaws, vacuous hypotheses, overclaims, "
+              "trivialities, or unstated assumptions until proven otherwise from the diff.\n"
+              "- Cite exact file paths, theorem/function names, or diff excerpts for every critique.\n"
+              "- If a claim cannot be verified from the diff, mark it explicitly as UNVERIFIED "
+              "rather than giving the benefit of the doubt.\n"
+              "- Be concise, clinical, and direct. A score of 5/5 should be rare."
           )
 
-          body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+          user_prompt = (
+              f"Review PR #{pr_number} on `{repo}`.\n\n"
+              f"### PR Title\n{pr_title}\n\n"
+              f"### PR Description (Author Claims)\n{pr_body}\n\n"
+              f"### Tier 1 Proof & Hygiene Report\n```json\n{proof_report}\n```\n\n"
+              f"### Stage 1.5 Anti-Hallucination & Citation Report\n```json\n{hallucination_report}\n```\n\n"
+              f"### PR Diff (truncated to 32KB)\n```diff\n{diff_text}\n```\n\n"
+              "Produce your adversarial referee report in Markdown with EXACTLY these 5 sections:\n"
+              "1. **Verdict**: One of `REJECT`, `MAJOR REVISION`, `MINOR REVISION`, or `ACCEPT`, "
+              "followed by a 1-2 sentence clinical justification.\n"
+              "2. **Multi-Axis Scorecard**: A Markdown table scoring 1-5 (1=severely flawed, "
+              "3=borderline, 5=rigorous/publication-grade) with a blunt 1-line rationale for EACH axis:\n"
+              "   - Mathematical & Formal Correctness (logic, edge cases, vacuous hypotheses, axioms)\n"
+              "   - Claim-to-Proof Faithfulness (do PR/prose claims match exact Lean statements & quantifiers?)\n"
+              "   - Hallucination & Citation Integrity (ghost/misattributed citations, unsupported numbers, LLM leakage)\n"
+              "   - Novelty & Non-Triviality (genuine contribution vs. tautology, Mathlib restatement, or folklore)\n"
+              "   - Reproducibility & Numerical Rigor (bounds, precision, hardcoded numbers vs. scripts)\n"
+              "   - Scope, Limitations & Honesty (candid assumptions, failure modes, no hype)\n"
+              "   - Formalization & Code Quality (Lean 4/Mathlib idiomaticity, modularity, clarity)\n"
+              "   - arXiv / Publication Readiness (would this survive strict arXiv moderation and a hostile referee?)\n"
+              "3. **Blocking Issues (Must Fix Before Merge)**: Numbered list with exact file/symbol references. "
+              "Write `None` only if genuinely zero blocking issues exist.\n"
+              "4. **Non-Blocking Critiques & Technical Weaknesses**: Specific improvements, missing edge cases, "
+              "or tightening opportunities.\n"
+              "5. **Devil's Advocate (Strongest Case for Rejection)**: In 2-4 sentences, articulate the "
+              "sharpest argument a hostile referee would make to reject this PR."
+          )
+
+          body = json.dumps({
+              "systemInstruction": {"parts": [{"text": system_instruction}]},
+              "contents": [{"parts": [{"text": user_prompt}]}],
+              "generationConfig": {"temperature": 0.2},
+          }).encode("utf-8")
+
           gemini_req = urllib.request.Request(
-              f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}",
+              f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
               data=body,
               headers={"Content-Type": "application/json"},
               method="POST",
           )
-          with urllib.request.urlopen(gemini_req) as resp:
+          with urllib.request.urlopen(gemini_req, timeout=90) as resp:
               result = json.loads(resp.read().decode("utf-8"))
           review_md = result["candidates"][0]["content"]["parts"][0]["text"]
 
           comment_body = json.dumps({
-              "body": f"## Automated Mathematical & Lean 4 Review (Tier 3)\n\n{review_md}"
+              "body": f"## Adversarial Multi-Axis Referee Report (Tier 3 · `{model}`)\n\n{review_md}"
           }).encode("utf-8")
           comment_req = urllib.request.Request(
               f"https://api.github.com/repos/{repo}/issues/{pr_number}/comments",
@@ -118,6 +168,6 @@ jobs:
               },
               method="POST",
           )
-          urllib.request.urlopen(comment_req)
-          print(f"Posted AI review on PR #{pr_number}.")
+          urllib.request.urlopen(comment_req, timeout=30)
+          print(f"Posted adversarial AI review on PR #{pr_number}.")
           PY

@@ -113,6 +113,28 @@ jobs:
           print(f"PASS: {lean_count} Lean files & {audit_count} audit posts verified.")
           PY
 
+      - name: Install poppler-utils (for PDF text extraction)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Stage 1.5 — Anti-Hallucination & Citation Integrity Audit
+        run: |
+          python3 scripts/anti_hallucination_audit.py --output anti_hallucination_report.json
+          python3 - <<'PY'
+          import json, os
+
+          data = json.load(open("anti_hallucination_report.json", encoding="utf-8"))
+          lines = [
+              "",
+              "### Stage 1.5 — Anti-Hallucination & Citation Integrity",
+              "",
+              f"- **Status:** {'PASS' if data['passed'] else 'FAIL'}",
+              f"- **Files scanned:** `{data['files_scanned']}` | **DOIs checked:** `{data['dois_found']}` | **arXiv IDs checked:** `{data['arxiv_ids_found']}`",
+              f"- **Leakage/placeholder findings:** `{len(data['leakage_findings'])}` | **Citation failures:** `{len(data['citation_failures'])}` | **Warnings:** `{len(data['warnings'])}`",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          PY
+
       - name: Record PR number for trusted AI Reviewer
         if: github.event_name == 'pull_request'
         run: echo "${{ github.event.pull_request.number }}" > pr_number.txt
@@ -123,6 +145,7 @@ jobs:
           name: verification-report
           path: |
             verification_report.json
+            anti_hallucination_report.json
             pr_number.txt
           retention-days: 14
 

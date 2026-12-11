@@ -4,6 +4,7 @@
 
 /.github/                 @barisser
 /.qedcore-managed.json    @barisser
+/scripts/                 @barisser
 /theorems/                @barisser
 /papers/                  @barisser
 /atlas/                   @barisser
