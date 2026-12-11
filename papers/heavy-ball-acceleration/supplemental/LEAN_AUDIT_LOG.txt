@@ -22,8 +22,6 @@
 'HeavyBallPEP.RecursiveGluing.objWitness_obj_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.RecursiveGluing.objWitness_fjoin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.RecursiveGluing.objWitness_fjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HeavyBallPEP.RecursiveGluing.objWitness_from_univ_s' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HeavyBallPEP.RecursiveGluing.objWitness_of_univSComposable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.RecursiveGluing.hb_b2_compact_worked_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.checkHBUnivSCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeavyBallPEP.checkHBFullPepCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -62,4 +60,3 @@
  Classical.choice,
  Quot.sound]
 'HeavyBallPEP.StronglyConvexHB.b2_descartes_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HeavyBallPEP.StronglyConvexHB.existsUnique_b2_root_gt_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
