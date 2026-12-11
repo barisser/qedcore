@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2159,
-    "theorems": 1149,
-    "defs": 1010,
-    "foundations": 415,
-    "edges": 6906,
+    "nodes": 2191,
+    "theorems": 1176,
+    "defs": 1015,
+    "foundations": 422,
+    "edges": 7053,
     "bridge_edges": 0,
-    "modules": 84
+    "modules": 85
   },
   "modules": [
     {
@@ -105,6 +105,11 @@
       "count": 13
     },
     {
+      "key": "HeavyBallLowerBound",
+      "label": "Heavy Ball Lower Bound",
+      "count": 25
+    },
+    {
       "key": "HeavyBallPEP_CertChecks",
       "label": "Heavy Ball PEP (Cert Checks)",
       "count": 6
@@ -192,7 +197,7 @@
     {
       "key": "Mathlib_Analysis",
       "label": "Mathlib: Analysis",
-      "count": 36
+      "count": 41
     },
     {
       "key": "Mathlib_Calculus",
@@ -202,7 +207,7 @@
     {
       "key": "Mathlib_Convex",
       "label": "Mathlib: Convex",
-      "count": 9
+      "count": 10
     },
     {
       "key": "Mathlib_InnerProductSpace",
@@ -237,7 +242,7 @@
     {
       "key": "Mathlib_Topology",
       "label": "Mathlib: Topology",
-      "count": 63
+      "count": 64
     },
     {
       "key": "MultipoleEpicycle",
@@ -605,8 +610,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 71,
-      "in_deg": 13,
-      "module_reach": 7,
+      "in_deg": 14,
+      "module_reach": 8,
       "is_foundation": true
     },
     {
@@ -655,8 +660,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 101,
-      "in_deg": 13,
-      "module_reach": 6,
+      "in_deg": 14,
+      "module_reach": 7,
       "is_foundation": true
     },
     {
@@ -799,8 +804,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 57,
-      "in_deg": 37,
-      "module_reach": 16,
+      "in_deg": 38,
+      "module_reach": 17,
       "is_foundation": true
     },
     {
@@ -815,8 +820,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 111,
-      "in_deg": 5,
-      "module_reach": 5,
+      "in_deg": 6,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -847,8 +852,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 231,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 4,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -911,8 +916,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 111,
-      "in_deg": 3,
-      "module_reach": 3,
+      "in_deg": 5,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -1031,8 +1036,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 157,
-      "in_deg": 27,
-      "module_reach": 12,
+      "in_deg": 29,
+      "module_reach": 13,
       "is_foundation": true
     },
     {
@@ -1047,8 +1052,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 127,
-      "in_deg": 34,
-      "module_reach": 19,
+      "in_deg": 35,
+      "module_reach": 20,
       "is_foundation": true
     },
     {
@@ -1079,8 +1084,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 103,
-      "in_deg": 62,
-      "module_reach": 28,
+      "in_deg": 63,
+      "module_reach": 29,
       "is_foundation": true
     },
     {
@@ -1127,8 +1132,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 127,
-      "in_deg": 3,
-      "module_reach": 3,
+      "in_deg": 4,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -1207,8 +1212,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 135,
-      "in_deg": 7,
-      "module_reach": 7,
+      "in_deg": 8,
+      "module_reach": 8,
       "is_foundation": true
     },
     {
@@ -1223,8 +1228,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 127,
-      "in_deg": 28,
-      "module_reach": 20,
+      "in_deg": 29,
+      "module_reach": 21,
       "is_foundation": true
     },
     {
@@ -1239,8 +1244,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 703,
-      "in_deg": 33,
-      "module_reach": 16,
+      "in_deg": 34,
+      "module_reach": 17,
       "is_foundation": true
     },
     {
@@ -1255,8 +1260,8 @@
       "docstring": "**Alias** of the reverse direction of `hasDerivAt_add_const_iff`.",
       "kernel_axioms": [],
       "ast_nodes": 459,
-      "in_deg": 9,
-      "module_reach": 8,
+      "in_deg": 10,
+      "module_reach": 9,
       "is_foundation": true
     },
     {
@@ -1271,8 +1276,8 @@
       "docstring": "The chain rule.\n\nNote that the function `h\u2082` is a function on an algebra. If you are looking for the chain rule\nwith `h\u2082` taking values in a vector space, use `HasDerivAt.scomp`.",
       "kernel_axioms": [],
       "ast_nodes": 1379,
-      "in_deg": 10,
-      "module_reach": 7,
+      "in_deg": 11,
+      "module_reach": 8,
       "is_foundation": true
     },
     {
@@ -1303,8 +1308,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 315,
-      "in_deg": 45,
-      "module_reach": 20,
+      "in_deg": 47,
+      "module_reach": 21,
       "is_foundation": true
     },
     {
@@ -1319,8 +1324,8 @@
       "docstring": "**Alias** of the reverse direction of `hasDerivAt_const_add_iff`.",
       "kernel_axioms": [],
       "ast_nodes": 459,
-      "in_deg": 6,
-      "module_reach": 3,
+      "in_deg": 7,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -1335,8 +1340,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 719,
-      "in_deg": 70,
-      "module_reach": 28,
+      "in_deg": 72,
+      "module_reach": 29,
       "is_foundation": true
     },
     {
@@ -1371,8 +1376,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 289,
-      "in_deg": 36,
-      "module_reach": 11,
+      "in_deg": 39,
+      "module_reach": 12,
       "is_foundation": true
     },
     {
@@ -1387,8 +1392,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 363,
-      "in_deg": 30,
-      "module_reach": 12,
+      "in_deg": 32,
+      "module_reach": 13,
       "is_foundation": true
     },
     {
@@ -1403,8 +1408,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 1815,
-      "in_deg": 12,
-      "module_reach": 5,
+      "in_deg": 14,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -1539,8 +1544,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 407,
-      "in_deg": 4,
-      "module_reach": 2,
+      "in_deg": 5,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -1555,8 +1560,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 1111,
-      "in_deg": 38,
-      "module_reach": 12,
+      "in_deg": 39,
+      "module_reach": 13,
       "is_foundation": true
     },
     {
@@ -1603,8 +1608,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 993,
-      "in_deg": 25,
-      "module_reach": 12,
+      "in_deg": 26,
+      "module_reach": 13,
       "is_foundation": true
     },
     {
@@ -1621,8 +1626,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 503,
-      "in_deg": 7,
-      "module_reach": 2,
+      "in_deg": 9,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -1655,8 +1660,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 695,
-      "in_deg": 30,
-      "module_reach": 17,
+      "in_deg": 32,
+      "module_reach": 18,
       "is_foundation": true
     },
     {
@@ -1671,8 +1676,8 @@
       "docstring": "**Alias** of the reverse direction of `hasDerivAt_sub_const_iff`.",
       "kernel_axioms": [],
       "ast_nodes": 455,
-      "in_deg": 24,
-      "module_reach": 13,
+      "in_deg": 25,
+      "module_reach": 14,
       "is_foundation": true
     },
     {
@@ -1687,8 +1692,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 81,
-      "in_deg": 28,
-      "module_reach": 18,
+      "in_deg": 30,
+      "module_reach": 19,
       "is_foundation": true
     },
     {
@@ -8862,6 +8867,442 @@
       ],
       "ast_nodes": 319,
       "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.bare_max_growth_rate_optimal",
+      "short_name": "bare_max_growth_rate_optimal",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "(\u2200 (s : \u211d), 0 < s \u2192 s < 1 \u2192 s * (1 - s) / (1 + s) \u2264 (\u221a2 - 1) ^ 2) \u2227\n  (\u221a2 - 1) ^ 2 = 3 - 2 * \u221a2 \u2227 (\u221a2 - 1) * (1 - (\u221a2 - 1)) / (1 + (\u221a2 - 1)) = (\u221a2 - 1) ^ 2",
+      "docstring": "Sharp bare symplectic growth-rate bound: for every $s \\in (0, 1)$,\n$\\frac{s(1 - s)}{1 + s} \\le (\\sqrt{2} - 1)^2 = 3 - 2\\sqrt{2}$, with exact equality\nat $s = \\sqrt{2} - 1$.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 875,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.capacityNu",
+      "short_name": "capacityNu",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d",
+      "docstring": "The capacity exponent $\\nu(c) = \\frac{\\log 2}{\\log(1 + \\sqrt{1 + c})}$.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 98,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.capacity_c2_and_c54_corollaries",
+      "short_name": "capacity_c2_and_c54_corollaries",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "(2 / 3 < QEDCore.HeavyBallLowerBound.capacityNu 2 \u2227\n    \u2200 (x y : \u211d),\n      0 < x \u2192\n        0 < y \u2192\n          ((x + y + \u221a((x + y) ^ 2 + 8 * x * y)) / 2) ^\n              QEDCore.HeavyBallLowerBound.capacityNu 2 \u2264\n            x ^ QEDCore.HeavyBallLowerBound.capacityNu 2 +\n              y ^ QEDCore.HeavyBallLowerBound.capacityNu 2) \u2227\n  QEDCore.HeavyBallLowerBound.capacityNu (5 / 4) =\n      Real.log 2 / Real.log (5 / 2) \u2227\n    3 / 4 < QEDCore.HeavyBallLowerBound.capacityNu (5 / 4) \u2227\n      1 < 4 / 3 * QEDCore.HeavyBallLowerBound.capacityNu (5 / 4) \u2227\n        \u2200 (x y : \u211d),\n          0 < x \u2192\n            0 < y \u2192\n              ((x + y + \u221a((x + y) ^ 2 + 5 * x * y)) / 2) ^\n                  QEDCore.HeavyBallLowerBound.capacityNu (5 / 4) \u2264\n                x ^ QEDCore.HeavyBallLowerBound.capacityNu (5 / 4) +\n                  y ^ QEDCore.HeavyBallLowerBound.capacityNu (5 / 4)",
+      "docstring": "Exact specializations of `capacity_nu_general_c` to $c = 2$ (Tier 1 Huber chains, proving\n$\\frac{2}{3} < \\nu^\\star$, i.e. $1/\\nu^\\star < 3/2$) and $c = 5/4$ (Tier 2 2D bending chains,\nproving $\\nu(5/4) = \\frac{\\log 2}{\\log(5/2)}$ and $\\frac{3}{4} < \\nu(5/4)$, i.e.\n$\\frac{4}{3}\\nu(5/4) > 1$).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1913,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "short_name": "capacity_nu_general_c",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {c : \u211d},\n  0 < c \u2192\n    \u2200 {x y : \u211d},\n      0 < x \u2192\n        0 < y \u2192\n          ((x + y + \u221a((x + y) ^ 2 + 4 * c * x * y)) / 2) ^\n              QEDCore.HeavyBallLowerBound.capacityNu c \u2264\n            x ^ QEDCore.HeavyBallLowerBound.capacityNu c +\n              y ^ QEDCore.HeavyBallLowerBound.capacityNu c",
+      "docstring": "**Sharp General-$c$ Capacity Inequality (`lem:capacity`):**\nFor every $c > 0$, setting $\\nu = \\frac{\\log 2}{\\log(1 + \\sqrt{1 + c})}$, every $x, y > 0$\nsatisfies\n$$\\left(\\frac{x + y + \\sqrt{(x + y)^2 + 4 c x y}}{2}\\right)^\\nu \\;\\le\\; x^\\nu + y^\\nu.$$",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 391,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.cradle_chain_one_smooth",
+      "short_name": "cradle_chain_one_smooth",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (k : \u2115) (lam a b z : \u2115 \u2192 \u211d),\n  (\u2200 i < k, 0 < lam i) \u2192\n    (\u2200 i < k, 0 < a i) \u2192\n      (\u2200 i < k, a i \u2264 b i) \u2192\n        (\u2200 i < k, lam i * (a i ^ 2 + b i ^ 2) \u2264 1 / 4) \u2192\n          1 / 4 * (z 0 - z 1) ^ 2 +\n                \u2211 i \u2208 Finset.range k, lam i * (a i * z (i + 1) - b i * z (i + 2)) ^ 2 +\n              1 / 2 * z (k + 1) ^ 2 \u2264\n            \u2211 i \u2208 Finset.range (k + 2), z i ^ 2",
+      "docstring": "Global $1$-smoothness quadratic-form bound for a $k$-link Asymmetric Newton's Cradle chain\nwith starter $\\frac{1}{4}(z_0 - z_1)^2$ and terminal $\\frac{1}{2} z_{k+1}^2$:\n$Q(z) \\le \\sum_{i=0}^{k+1} z_i^2$ for all $z : \\mathbb{N} \\to \\mathbb{R}$.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 885,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.cradle_link_one_smooth_bound",
+      "short_name": "cradle_link_one_smooth_bound",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {lam a b : \u211d},\n  0 < lam \u2192\n    0 < a \u2192\n      a \u2264 b \u2192\n        lam * (a ^ 2 + b ^ 2) \u2264 1 / 4 \u2192\n          \u2200 (z\u2081 z\u2082 : \u211d), lam * (a * z\u2081 - b * z\u2082) ^ 2 \u2264 1 / 4 * z\u2081 ^ 2 + 1 / 2 * z\u2082 ^ 2",
+      "docstring": "Pointwise quadratic-form bound for a single asymmetric Newton's cradle link:\nif $\\lambda > 0$, $0 < a \\le b$, and $\\mu := \\lambda(a^2 + b^2) \\le 1/4$, then\n$\\lambda(a z_1 - b z_2)^2 \\le \\frac{1}{4} z_1^2 + \\frac{1}{2} z_2^2$ for all $z_1, z_2 \\in \\mathbb{R}$.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 591,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.cradle_telescoping_rho",
+      "short_name": "cradle_telescoping_rho",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (m \u03b2 : \u2115 \u2192 \u211d),\n  (\u2200 (\u03c4 s t : \u2115),\n      \u03c4 \u2264 s \u2192\n        s \u2264 t \u2192\n          m s \u2260 0 \u2192\n            QEDCore.HeavyBallLowerBound.rhoFactor m \u03b2 \u03c4 s *\n                QEDCore.HeavyBallLowerBound.rhoFactor m \u03b2 s t =\n              QEDCore.HeavyBallLowerBound.rhoFactor m \u03b2 \u03c4 t) \u2227\n    \u2200 (k : \u2115) (idx : \u2115 \u2192 \u2115),\n      Monotone idx \u2192\n        (\u2200 i \u2264 k, m (idx i) \u2260 0) \u2192\n          \u220f i \u2208 Finset.range k,\n              QEDCore.HeavyBallLowerBound.rhoFactor m \u03b2 (idx i)\n                (idx (i + 1)) =\n            QEDCore.HeavyBallLowerBound.rhoFactor m \u03b2 (idx 0) (idx k)",
+      "docstring": "Exact two-step and $k$-step multiplicative telescoping of $\\rho_{\\tau, t}$.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 233,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.cradle_zero_recoil_and_gain",
+      "short_name": "cradle_zero_recoil_and_gain",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {R G q : \u211d},\n  0 < R \u2192\n    1 \u2264 G \u2192\n      have b := 1 / \u221a2;\n      have a := b / \u221aG;\n      b ^ 2 * R - a ^ 2 * R * G = 0 \u2227\n        R * (1 + G) * a * b / (a ^ 2 + b ^ 2) = R * \u221aG \u2227\n          \u2200 (v\u2081 v\u2082 : \u211d),\n            b * v\u2081 + a * v\u2082 = R * b * q \u2192\n              a * v\u2081 - b * v\u2082 = -G * R * a * q \u2192 v\u2081 = 0 \u2227 v\u2082 = R * \u221aG * q",
+      "docstring": "Exact zero-recoil and retention-normalized gain identities for an asymmetric Newton's cradle\nbounce link with $b = 1/\\sqrt{2}$ and $a = b / \\sqrt{\\widetilde{G}}$ ($\\widetilde{G} \\ge 1$).\nAlso verifies that $(v_1, v_2) = (0, R\\sqrt{\\widetilde{G}}\\,q)$ is the unique solution to the\ncoupled coasting/bouncing linear system.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 763,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.discrete_picone_identity",
+      "short_name": "discrete_picone_identity",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b : \u2115},\n  a + 2 \u2264 b \u2192\n    \u2200 (\u03bc : \u211d) (c \u03b7t u w : \u2115 \u2192 \u211d),\n      (\u2200 s \u2208 Finset.Icc (a + 1) (b - 1),\n          c s * (u (s + 1) - u s) - c (s - 1) * (u s - u (s - 1)) = -(\u03bc * \u03b7t s * u s)) \u2192\n        (\u2200 s \u2208 Finset.Icc (a + 1) (b - 1), u s \u2260 0) \u2192\n          w a = 0 \u2192\n            w b = 0 \u2192\n              \u2211 s \u2208 Finset.Icc a (b - 1), c s * (w (s + 1) - w s) ^ 2 -\n                  \u03bc * \u2211 s \u2208 Finset.Icc (a + 1) (b - 1), \u03b7t s * w s ^ 2 =\n                \u2211 s \u2208 Finset.Icc (a + 1) (b - 2),\n                      c s * u s * u (s + 1) * (w (s + 1) / u (s + 1) - w s / u s) ^ 2 +\n                    c a * (u a / u (a + 1)) * w (a + 1) ^ 2 +\n                  c (b - 1) * (u b / u (b - 1)) * w (b - 1) ^ 2",
+      "docstring": "Exact **Discrete Picone Identity** for any self-adjoint Sturm\u2013Liouville difference equation\n$c_s(u_{s+1} - u_s) - c_{s-1}(u_s - u_{s-1}) = -\\mu \\tilde\\eta_s u_s$ on $\\{a+1, \\dots, b-1\\}$\nwith $u_s \\neq 0$ on $\\{a+1, \\dots, b-1\\}$ and any test vector $w$ with $w_a = w_b = 0$.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1437,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.discrete_picone_interior_sum",
+      "short_name": "discrete_picone_interior_sum",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b : \u2115},\n  a + 2 \u2264 b \u2192\n    \u2200 (\u03bc : \u211d) (c \u03b7t u : \u2115 \u2192 \u211d),\n      (\u2200 s \u2208 Finset.Icc (a + 1) (b - 1),\n          c s * (u (s + 1) - u s) - c (s - 1) * (u s - u (s - 1)) = -(\u03bc * \u03b7t s * u s)) \u2192\n        (\u2200 s \u2208 Finset.Icc a (b - 1), 0 \u2264 c s) \u2192\n          (\u2200 s \u2208 Finset.Icc (a + 1) (b - 1), 0 < u s) \u2192\n            0 \u2264 u a \u2192 0 \u2264 u b \u2192 \u03bc * \u2211 s \u2208 Finset.Icc (a + 1) (b - 1), \u03b7t s \u2264 c a + c (b - 1)",
+      "docstring": "One-step interior sum bound (eq. (2a)): if a positive solution $u$ exists on $\\{a+1,\\dots,b-1\\}$\nwith $u_a, u_b \\ge 0$, then testing with $w = \\mathbf{1}_{(a, b)}$ gives\n$\\mu \\sum_{s=a+1}^{b-1} \\tilde\\eta_s \\le c_a + c_{b-1}$.",
+      "kernel_axioms": [],
+      "ast_nodes": 723,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.discrete_picone_nonneg",
+      "short_name": "discrete_picone_nonneg",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b : \u2115},\n  a + 2 \u2264 b \u2192\n    \u2200 (\u03bc : \u211d) (c \u03b7t u w : \u2115 \u2192 \u211d),\n      (\u2200 s \u2208 Finset.Icc (a + 1) (b - 1),\n          c s * (u (s + 1) - u s) - c (s - 1) * (u s - u (s - 1)) = -(\u03bc * \u03b7t s * u s)) \u2192\n        (\u2200 s \u2208 Finset.Icc a (b - 1), 0 \u2264 c s) \u2192\n          (\u2200 s \u2208 Finset.Icc (a + 1) (b - 1), 0 < u s) \u2192\n            0 \u2264 u a \u2192\n              0 \u2264 u b \u2192\n                w a = 0 \u2192\n                  w b = 0 \u2192\n                    0 \u2264\n                      \u2211 s \u2208 Finset.Icc a (b - 1), c s * (w (s + 1) - w s) ^ 2 -\n                        \u03bc * \u2211 s \u2208 Finset.Icc (a + 1) (b - 1), \u03b7t s * w s ^ 2",
+      "docstring": "Nonnegativity corollary of the Discrete Picone Identity: if $c_s \\ge 0$, $u_s > 0$ on\n$\\{a+1, \\dots, b-1\\}$, and $u_a \\ge 0, u_b \\ge 0$, then the Dirichlet\u2013Rayleigh quadratic form\nis nonnegative for every $w$ vanishing at $a$ and $b$.",
+      "kernel_axioms": [],
+      "ast_nodes": 943,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "short_name": "hb_discrete_bernoulli_telescoping",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {M u\u2080 u\u2081 \u03c3\u2080 \u03c3\u2081 : \u211d},\n  1 < M \u2192\n    0 < u\u2081 \u2192\n      0 < \u03c3\u2080 \u2192 \u03c3\u2080 \u2264 \u03c3\u2081 \u2192 1 / M * \u221a(1 + \u03c3\u2080 ^ 2) * (u\u2080 / u\u2081 - 1) \u2264 \u03c3\u2081 - \u03c3\u2080 \u2192 u\u2080 / u\u2081 \u2264 (\u03c3\u2081 / \u03c3\u2080) ^ M",
+      "docstring": "Exact discrete Bernoulli telescoping step (Lemma 2 Subcase (a)):\nfor $M > 1$, $u_0 \\ge u_1 > 0$, $\\sigma_1 \\ge \\sigma_0 > 0$, if\n$\\sigma_1 - \\sigma_0 \\ge \\frac{1}{M}\\sqrt{1 + \\sigma_0^2}\\left(\\frac{u_0}{u_1} - 1\\right)$,\nthen $\\frac{u_0}{u_1} \\le \\left(\\frac{\\sigma_1}{\\sigma_0}\\right)^M$ with zero calculus\napproximation error.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 343,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.hb_turning_sigma_monotone",
+      "short_name": "hb_turning_sigma_monotone",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {u\u2080 u\u2081 w\u2080 w\u2081 \u0394u \u0394w \u03b3 \u03c6 : \u211d},\n  0 < u\u2080 \u2192\n    0 < u\u2081 \u2192\n      u\u2081 = u\u2080 - \u0394u \u2192\n        w\u2081 = w\u2080 - \u0394w \u2192\n          0 \u2264 \u0394u \u2192\n            \u0394w \u2264 \u03c6 * \u0394u \u2192\n              \u03c6 \u2264 (w\u2080 + \u03b3) / u\u2080 \u2192\n                (w\u2081 + \u03b3) / u\u2081 - (w\u2080 + \u03b3) / u\u2080 = ((w\u2080 + \u03b3) / u\u2080 * \u0394u - \u0394w) / u\u2081 \u2227\n                  ((w\u2080 + \u03b3) / u\u2080 - \u03c6) * \u0394u / u\u2081 \u2264 (w\u2081 + \u03b3) / u\u2081 - (w\u2080 + \u03b3) / u\u2080 \u2227\n                    0 \u2264 (w\u2081 + \u03b3) / u\u2081 - (w\u2080 + \u03b3) / u\u2080",
+      "docstring": "Exact discrete slope-ratio step identity (eq. (2.4) of Lemma 2) and monotonicity:\nfor $\\sigma_k = (w_k + \\gamma)/u_k$, $u_{k+1} = u_k - \\Delta u > 0$, $w_{k+1} = w_k - \\Delta w$,\n$\\sigma_{k+1} - \\sigma_k = \\frac{\\sigma_k \\Delta u - \\Delta w}{u_{k+1}}$, so\n$\\Delta w \\le \\phi \\Delta u$ ($\\phi \\le \\sigma_k$, $\\Delta u \\ge 0$) implies\n$\\sigma_{k+1} - \\sigma_k \\ge \\frac{(\\sigma_k - \\phi)\\Delta u}{u_{k+1}} \\ge 0$.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 677,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.hb_turning_slope_step",
+      "short_name": "hb_turning_slope_step",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b2 \u03b7 \u03c1 p\u2080 p\u2081 q\u2080 q\u2081 negVu vy : \u211d},\n  0 \u2264 \u03b2 \u2192\n    0 \u2264 \u03b7 \u2192\n      0 < \u03c1 \u2192\n        0 < p\u2080 \u2192\n          0 < p\u2081 \u2192\n            0 \u2264 q\u2080 \u2192\n              0 \u2264 q\u2081 \u2192\n                q\u2080 / p\u2080 \u2264 q\u2081 / p\u2081 \u2192\n                  0 \u2264 negVu \u2192\n                    0 \u2264 vy \u2192\n                      vy \u2264 q\u2080 / p\u2080 * negVu \u2192\n                        \u03b2 * vy + \u03b7 * \u03c1 * q\u2081 \u2264 q\u2081 / p\u2081 * (\u03b2 * negVu + \u03b7 * \u03c1 * p\u2081) \u2227\n                          0 \u2264 \u03b2 * negVu + \u03b7 * \u03c1 * p\u2081",
+      "docstring": "Heavy-Ball 2D bending turning-slope induction step:\nif $0 \\le v^{(y)}_k \\le \\frac{q_0}{p_0}(-v^{(u)}_k)$ with $\\frac{q_0}{p_0} \\le \\frac{q_1}{p_1}$\nand $-v^{(u)}_k > 0$, then the next-step velocity ratio obeys\n$v^{(y)}_{k+1} \\le \\frac{q_1}{p_1}(-v^{(u)}_{k+1})$.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 553,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.retentionFactor",
+      "short_name": "retentionFactor",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(\u2115 \u2192 \u211d) \u2192 \u2115 \u2192 \u2115 \u2192 \u211d",
+      "docstring": "Retention product $R_{\\tau, t} = \\prod_{s = \\tau + 1}^{t} \\beta_s$.",
+      "kernel_axioms": [],
+      "ast_nodes": 42,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.rhoFactor",
+      "short_name": "rhoFactor",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(\u2115 \u2192 \u211d) \u2192 (\u2115 \u2192 \u211d) \u2192 \u2115 \u2192 \u2115 \u2192 \u211d",
+      "docstring": "Remaining-displacement retention ratio $\\rho_{\\tau, t} = \\frac{m_t}{m_\\tau}\\prod_{s=\\tau+1}^t \\beta_s$.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 72,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.strictMonoOn_mul_coth",
+      "short_name": "strictMonoOn_mul_coth",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "StrictMonoOn (fun u => u * Real.cosh u / Real.sinh u) (Set.Ioi 0)",
+      "docstring": "Strict monotonicity of $u \\mapsto u \\coth u = \\frac{u \\cosh u}{\\sinh u}$ on $(0, \\infty)$,\nproved directly via its derivative $\\frac{\\sinh(2u)/2 - u}{\\sinh^2 u} > 0$.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 71,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.sturmWronskian",
+      "short_name": "sturmWronskian",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(\u2115 \u2192 \u211d) \u2192 (\u2115 \u2192 \u211d) \u2192 (\u2115 \u2192 \u211d) \u2192 \u2115 \u2192 \u211d",
+      "docstring": "Discrete Sturm\u2013Liouville Wronskian $W_s(u, v) = c_s (u_s v_{s+1} - u_{s+1} v_s)$.",
+      "kernel_axioms": [],
+      "ast_nodes": 152,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.sturm_greens_symmetry",
+      "short_name": "sturm_greens_symmetry",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03c4 j : \u2115},\n  \u03c4 < j \u2192\n    \u2200 (\u03bc : \u211d) (c \u03b7t u y : \u2115 \u2192 \u211d),\n      (\u2200 s \u2208 Finset.Icc (\u03c4 + 1) (j - 1),\n          c s * (u (s + 1) - u s) - c (s - 1) * (u s - u (s - 1)) = -(\u03bc * \u03b7t s * u s)) \u2192\n        (\u2200 s \u2208 Finset.Icc (\u03c4 + 1) (j - 1),\n            c s * (y (s + 1) - y s) - c (s - 1) * (y s - y (s - 1)) = -(\u03bc * \u03b7t s * y s)) \u2192\n          u \u03c4 = 0 \u2192 c \u03c4 * u (\u03c4 + 1) = 1 \u2192 y j = 0 \u2192 c (j - 1) * y (j - 1) = 1 \u2192 u j = y \u03c4",
+      "docstring": "**Exact Green's Symmetry** ($\\hat{u}^{(\\tau)}_j = \\hat{y}_\\tau$):\nfor any $\\tau < j$, if $u$ is the forward normalized bounce from $\\tau$\n($u_\\tau = 0, c_\\tau u_{\\tau+1} = 1$) and $y$ is the backward normalized bounce from $j$\n($y_j = 0, c_{j-1} y_{j-1} = 1$) solving the self-adjoint equation on $\\{\\tau+1,\\dots,j-1\\}$,\nthen $u_j = y_\\tau$.",
+      "kernel_axioms": [],
+      "ast_nodes": 827,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.sturm_wronskian_const",
+      "short_name": "sturm_wronskian_const",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b : \u2115},\n  a \u2264 b \u2192\n    \u2200 (\u03bc : \u211d) (c \u03b7t u v : \u2115 \u2192 \u211d),\n      (\u2200 s \u2208 Finset.Icc (a + 1) b,\n          c s * (u (s + 1) - u s) - c (s - 1) * (u s - u (s - 1)) = -(\u03bc * \u03b7t s * u s)) \u2192\n        (\u2200 s \u2208 Finset.Icc (a + 1) b,\n            c s * (v (s + 1) - v s) - c (s - 1) * (v s - v (s - 1)) = -(\u03bc * \u03b7t s * v s)) \u2192\n          QEDCore.HeavyBallLowerBound.sturmWronskian c u v b =\n            QEDCore.HeavyBallLowerBound.sturmWronskian c u v a",
+      "docstring": "Interval constancy of the discrete Wronskian: if $u, v$ solve the self-adjoint equation on\n$\\{a + 1, \\dots, b\\}$, then $W_b(u, v) = W_a(u, v)$.",
+      "kernel_axioms": [],
+      "ast_nodes": 603,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.sturm_wronskian_invariant",
+      "short_name": "sturm_wronskian_invariant",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {s : \u2115},\n  1 \u2264 s \u2192\n    \u2200 (\u03bc : \u211d) (c \u03b7t u v : \u2115 \u2192 \u211d),\n      c s * (u (s + 1) - u s) - c (s - 1) * (u s - u (s - 1)) = -(\u03bc * \u03b7t s * u s) \u2192\n        c s * (v (s + 1) - v s) - c (s - 1) * (v s - v (s - 1)) = -(\u03bc * \u03b7t s * v s) \u2192\n          QEDCore.HeavyBallLowerBound.sturmWronskian c u v s =\n            QEDCore.HeavyBallLowerBound.sturmWronskian c u v (s - 1)",
+      "docstring": "Exact one-step Wronskian invariance for any two solutions $u, v$ of the self-adjoint\nSturm\u2013Liouville difference equation at node $s \\ge 1$.",
+      "kernel_axioms": [],
+      "ast_nodes": 513,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.symplecticModifiedEnergy",
+      "short_name": "symplecticModifiedEnergy",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{E : Type u_1} \u2192 [inst : SeminormedAddCommGroup E] \u2192 [InnerProductSpace \u211d E] \u2192 \u211d \u2192 E \u2192 E \u2192 \u211d \u2192 \u211d",
+      "docstring": "The symplectic modified energy $\\tilde{E}(v, f, g) = \\frac{1}{2}\\|v\\|^2 + \\eta f -\n\\frac{\\eta}{2}\\langle v, g\\rangle$ on an arbitrary real inner product space `E`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 272,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.symplectic_energy_step_bound",
+      "short_name": "symplectic_energy_step_bound",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (\u03b2 \u03b7 f\u2080 f\u2081 : \u211d)\n  (v\u2080 v\u2081 g\u2080 g\u2081 : E),\n  0 \u2264 \u03b7 \u2192\n    v\u2081 = \u03b2 \u2022 v\u2080 - \u03b7 \u2022 g\u2080 \u2192\n      f\u2080 - f\u2081 \u2265 inner \u211d g\u2081 (-v\u2081) + 1 / 2 * \u2016g\u2081 - g\u2080\u2016 ^ 2 \u2192\n        QEDCore.HeavyBallLowerBound.symplecticModifiedEnergy \u03b7 v\u2081 g\u2081 f\u2081 -\n            QEDCore.HeavyBallLowerBound.symplecticModifiedEnergy \u03b7 v\u2080 g\u2080\n              f\u2080 \u2264\n          -((1 - \u03b2 ^ 2) / 2) * \u2016v\u2080\u2016 ^ 2 + \u03b7 / 8 * \u2016v\u2081\u2016 ^ 2 + \u03b7 * (1 - \u03b2) / 2 * inner \u211d v\u2080 g\u2080",
+      "docstring": "Combined one-step symplectic modified energy bound for Heavy-Ball ($\\eta \\ge 0$):\nwhen $\\beta = 1$, this collapses to $\\tilde{E}_1 - \\tilde{E}_0 \\le \\frac{\\eta}{8}\\|v_1\\|^2$.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1151,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.symplectic_modified_energy_identity",
+      "short_name": "symplectic_modified_energy_identity",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (\u03b2 \u03b7 f\u2080 f\u2081 : \u211d)\n  (v\u2080 v\u2081 g\u2080 g\u2081 : E),\n  v\u2081 = \u03b2 \u2022 v\u2080 - \u03b7 \u2022 g\u2080 \u2192\n    QEDCore.HeavyBallLowerBound.symplecticModifiedEnergy \u03b7 v\u2081 g\u2081 f\u2081 -\n        QEDCore.HeavyBallLowerBound.symplecticModifiedEnergy \u03b7 v\u2080 g\u2080 f\u2080 =\n      -((1 - \u03b2 ^ 2) / 2) * \u2016v\u2080\u2016 ^ 2 + \u03b7 * (f\u2081 - f\u2080 - 1 / 2 * inner \u211d (g\u2080 + g\u2081) v\u2081) +\n        \u03b7 * (1 - \u03b2) / 2 * inner \u211d v\u2080 g\u2080",
+      "docstring": "Exact one-step identity for the symplectic modified energy under Heavy-Ball velocity update\n$v_{k+1} = \\beta v_k - \\eta g_k$ on any real inner product space `E`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 949,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.HeavyBallLowerBound.trapezoidal_residual_le_eighth",
+      "short_name": "trapezoidal_residual_le_eighth",
+      "module_key": "HeavyBallLowerBound",
+      "module_label": "Heavy Ball Lower Bound",
+      "tier": "legacy",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (f\u2080 f\u2081 : \u211d)\n  (v\u2081 g\u2080 g\u2081 : E),\n  f\u2080 - f\u2081 \u2265 inner \u211d g\u2081 (-v\u2081) + 1 / 2 * \u2016g\u2081 - g\u2080\u2016 ^ 2 \u2192\n    f\u2081 - f\u2080 - 1 / 2 * inner \u211d (g\u2080 + g\u2081) v\u2081 \u2264\n        1 / 8 * \u2016v\u2081\u2016 ^ 2 - 1 / 2 * \u2016g\u2081 - g\u2080 - (1 / 2) \u2022 v\u2081\u2016 ^ 2 \u2227\n      1 / 8 * \u2016v\u2081\u2016 ^ 2 - 1 / 2 * \u2016g\u2081 - g\u2080 - (1 / 2) \u2022 v\u2081\u2016 ^ 2 \u2264 1 / 8 * \u2016v\u2081\u2016 ^ 2",
+      "docstring": "Trapezoidal residual upper bound from $1$-smooth cocoercivity:\nif $f_0 - f_1 \\ge \\langle g_1, -v_1\\rangle + \\frac{1}{2}\\|g_1 - g_0\\|^2$, then\n$f_1 - f_0 - \\frac{1}{2}\\langle g_0 + g_1, v_1\\rangle \\le \\frac{1}{8}\\|v_1\\|^2 -\n\\frac{1}{2}\\|g_1 - g_0 - \\frac{1}{2}v_1\\|^2 \\le \\frac{1}{8}\\|v_1\\|^2$.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1681,
+      "in_deg": 1,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -30279,7 +30720,43 @@
         "Classical.choice"
       ],
       "ast_nodes": 93,
-      "in_deg": 4,
+      "in_deg": 5,
+      "module_reach": 3,
+      "is_foundation": true
+    },
+    {
+      "id": "Real.cosh_sq_sub_sinh_sq",
+      "short_name": "cosh_sq_sub_sinh_sq",
+      "module_key": "Mathlib_Analysis",
+      "module_label": "Mathlib: Analysis",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x : \u211d), Real.cosh x ^ 2 - Real.sinh x ^ 2 = 1",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 107,
+      "in_deg": 10,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "Real.cosh_zero",
+      "short_name": "cosh_zero",
+      "module_key": "Mathlib_Analysis",
+      "module_label": "Mathlib: Analysis",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "Real.cosh 0 = 1",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 29,
+      "in_deg": 5,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -30315,8 +30792,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 49,
-      "in_deg": 36,
-      "module_reach": 15,
+      "in_deg": 37,
+      "module_reach": 16,
       "is_foundation": true
     },
     {
@@ -30333,8 +30810,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 9,
-      "module_reach": 5,
+      "in_deg": 10,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -30351,8 +30828,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 33,
-      "in_deg": 11,
-      "module_reach": 6,
+      "in_deg": 12,
+      "module_reach": 7,
       "is_foundation": true
     },
     {
@@ -30387,8 +30864,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 49,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -30423,8 +30900,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 25,
-      "in_deg": 16,
-      "module_reach": 11,
+      "in_deg": 17,
+      "module_reach": 12,
       "is_foundation": true
     },
     {
@@ -30459,8 +30936,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 64,
-      "module_reach": 23,
+      "in_deg": 65,
+      "module_reach": 24,
       "is_foundation": true
     },
     {
@@ -30586,8 +31063,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 47,
-      "in_deg": 6,
-      "module_reach": 3,
+      "in_deg": 7,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -30604,8 +31081,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 85,
-      "in_deg": 7,
-      "module_reach": 4,
+      "in_deg": 8,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -30640,8 +31117,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 7,
-      "module_reach": 5,
+      "in_deg": 8,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -30658,8 +31135,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 43,
-      "in_deg": 8,
-      "module_reach": 4,
+      "in_deg": 10,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -30694,8 +31171,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 81,
-      "in_deg": 5,
-      "module_reach": 2,
+      "in_deg": 6,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -30712,8 +31189,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 139,
-      "in_deg": 4,
-      "module_reach": 3,
+      "in_deg": 5,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -30766,8 +31243,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 81,
-      "in_deg": 6,
-      "module_reach": 3,
+      "in_deg": 7,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -30802,8 +31279,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 47,
-      "in_deg": 11,
-      "module_reach": 4,
+      "in_deg": 12,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -30856,8 +31333,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 69,
-      "in_deg": 19,
-      "module_reach": 4,
+      "in_deg": 20,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -30874,8 +31351,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 101,
-      "in_deg": 6,
-      "module_reach": 5,
+      "in_deg": 7,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -30946,8 +31423,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 79,
-      "in_deg": 3,
-      "module_reach": 3,
+      "in_deg": 4,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -31000,8 +31477,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 61,
-      "in_deg": 45,
-      "module_reach": 14,
+      "in_deg": 46,
+      "module_reach": 15,
       "is_foundation": true
     },
     {
@@ -31059,6 +31536,60 @@
       "is_foundation": true
     },
     {
+      "id": "Real.sinh_eq",
+      "short_name": "sinh_eq",
+      "module_key": "Mathlib_Analysis",
+      "module_label": "Mathlib: Analysis",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x : \u211d), Real.sinh x = (Real.exp x - Real.exp (-x)) / 2",
+      "docstring": "The definition of `sinh` in terms of `exp`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 93,
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "Real.sinh_two_mul",
+      "short_name": "sinh_two_mul",
+      "module_key": "Mathlib_Analysis",
+      "module_label": "Mathlib: Analysis",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x : \u211d), Real.sinh (2 * x) = 2 * Real.sinh x * Real.cosh x",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 135,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "Real.sinh_zero",
+      "short_name": "sinh_zero",
+      "module_key": "Mathlib_Analysis",
+      "module_label": "Mathlib: Analysis",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "Real.sinh 0 = 0",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 29,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "Real.sq_sqrt",
       "short_name": "sq_sqrt",
       "module_key": "Mathlib_Analysis",
@@ -31072,8 +31603,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 65,
-      "in_deg": 50,
-      "module_reach": 19,
+      "in_deg": 54,
+      "module_reach": 20,
       "is_foundation": true
     },
     {
@@ -31108,8 +31639,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 95,
-      "in_deg": 4,
-      "module_reach": 3,
+      "in_deg": 5,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -31144,8 +31675,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 47,
-      "in_deg": 14,
-      "module_reach": 11,
+      "in_deg": 15,
+      "module_reach": 12,
       "is_foundation": true
     },
     {
@@ -31162,8 +31693,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 69,
-      "in_deg": 17,
-      "module_reach": 9,
+      "in_deg": 18,
+      "module_reach": 10,
       "is_foundation": true
     },
     {
@@ -31180,8 +31711,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 47,
-      "in_deg": 4,
-      "module_reach": 3,
+      "in_deg": 5,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -31216,8 +31747,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 45,
-      "in_deg": 55,
-      "module_reach": 21,
+      "in_deg": 59,
+      "module_reach": 22,
       "is_foundation": true
     },
     {
@@ -31234,8 +31765,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 43,
-      "in_deg": 27,
-      "module_reach": 11,
+      "in_deg": 31,
+      "module_reach": 12,
       "is_foundation": true
     },
     {
@@ -31252,8 +31783,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 65,
-      "in_deg": 21,
-      "module_reach": 12,
+      "in_deg": 24,
+      "module_reach": 13,
       "is_foundation": true
     },
     {
@@ -31324,8 +31855,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 49,
-      "in_deg": 8,
-      "module_reach": 5,
+      "in_deg": 9,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -36062,8 +36593,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 295,
-      "in_deg": 5,
-      "module_reach": 4,
+      "in_deg": 6,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -36121,6 +36652,22 @@
       "is_foundation": true
     },
     {
+      "id": "convex_Icc",
+      "short_name": "convex_Icc",
+      "module_key": "Mathlib_Convex",
+      "module_label": "Mathlib: Convex",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\ud835\udd5c : Type u_1} {\u03b2 : Type u_4} [inst : Semiring \ud835\udd5c] [inst_1 : PartialOrder \ud835\udd5c]\n  [inst_2 : AddCommMonoid \u03b2] [inst_3 : PartialOrder \u03b2] [IsOrderedAddMonoid \u03b2] [inst_5 : Module \ud835\udd5c \u03b2]\n  [PosSMulMono \ud835\udd5c \u03b2] (r s : \u03b2), Convex \ud835\udd5c (Set.Icc r s)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 239,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "convex_Ici",
       "short_name": "convex_Ici",
       "module_key": "Mathlib_Convex",
@@ -36132,8 +36679,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 235,
-      "in_deg": 16,
-      "module_reach": 4,
+      "in_deg": 19,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -36302,8 +36849,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 179,
-      "in_deg": 9,
-      "module_reach": 5,
+      "in_deg": 11,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -36350,8 +36897,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 153,
-      "in_deg": 15,
-      "module_reach": 4,
+      "in_deg": 16,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -36366,8 +36913,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 179,
-      "in_deg": 14,
-      "module_reach": 3,
+      "in_deg": 15,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -36382,8 +36929,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 179,
-      "in_deg": 14,
-      "module_reach": 3,
+      "in_deg": 15,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -36416,6 +36963,22 @@
       "ast_nodes": 127,
       "in_deg": 6,
       "module_reach": 3,
+      "is_foundation": true
+    },
+    {
+      "id": "interior_Ici'",
+      "short_name": "interior_Ici'",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} [inst : TopologicalSpace \u03b1] [inst_1 : LinearOrder \u03b1] [OrderTopology \u03b1]\n  [DenselyOrdered \u03b1] {a : \u03b1}, (Set.Iio a).Nonempty \u2192 interior (Set.Ici a) = Set.Ioi a",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 169,
+      "in_deg": 4,
+      "module_reach": 2,
       "is_foundation": true
     },
     {
@@ -36618,8 +37181,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 295,
-      "in_deg": 13,
-      "module_reach": 4,
+      "in_deg": 15,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -36718,8 +37281,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 93,
-      "in_deg": 5,
-      "module_reach": 4,
+      "in_deg": 7,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -36736,8 +37299,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 295,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 2,
+      "module_reach": 1,
       "is_foundation": true
     },
     {
@@ -36786,8 +37349,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 67,
-      "in_deg": 16,
-      "module_reach": 4,
+      "in_deg": 17,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -36822,8 +37385,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 89,
-      "in_deg": 16,
-      "module_reach": 4,
+      "in_deg": 17,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -36946,8 +37509,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 179,
-      "in_deg": 4,
-      "module_reach": 2,
+      "in_deg": 6,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -37016,8 +37579,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 33,
-      "in_deg": 58,
-      "module_reach": 31,
+      "in_deg": 59,
+      "module_reach": 32,
       "is_foundation": true
     },
     {
@@ -44206,6 +44769,11 @@
     },
     {
       "source": "QEDCore.AdsorptionGrandPotential.egp3_exact_properties",
+      "target": "interior_Ici'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.AdsorptionGrandPotential.egp3_exact_properties",
       "target": "nhdsWithin_mono",
       "kind": "depends_on"
     },
@@ -44312,6 +44880,11 @@
     {
       "source": "QEDCore.AdsorptionGrandPotential.gp4_branch3_bernoulli_stability",
       "target": "convex_Ici",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.AdsorptionGrandPotential.gp4_branch3_bernoulli_stability",
+      "target": "interior_Ici'",
       "kind": "depends_on"
     },
     {
@@ -44891,6 +45464,11 @@
     },
     {
       "source": "QEDCore.AdsorptionGrandPotential.gp4_unconditional_stability",
+      "target": "interior_Ici'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.AdsorptionGrandPotential.gp4_unconditional_stability",
       "target": "strictMonoOn_of_deriv_pos",
       "kind": "depends_on"
     },
@@ -44997,6 +45575,11 @@
     {
       "source": "QEDCore.AdsorptionGrandPotential.real_bernoulli_ge",
       "target": "Real.one_rpow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.AdsorptionGrandPotential.real_bernoulli_ge",
+      "target": "convex_Icc",
       "kind": "depends_on"
     },
     {
@@ -47337,6 +47920,636 @@
     {
       "source": "QEDCore.AnisoEliashberg.sharp_prefactor_lt_01838",
       "target": "Real.sqrt_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.bare_max_growth_rate_optimal",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.bare_max_growth_rate_optimal",
+      "target": "Real.sqrt_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_c2_and_c54_corollaries",
+      "target": "QEDCore.HeavyBallLowerBound.capacityNu",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_c2_and_c54_corollaries",
+      "target": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_c2_and_c54_corollaries",
+      "target": "Real.log_lt_log",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_c2_and_c54_corollaries",
+      "target": "Real.log_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_c2_and_c54_corollaries",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_c2_and_c54_corollaries",
+      "target": "Real.sqrt_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_c2_and_c54_corollaries",
+      "target": "Real.sqrt_pos_of_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_c2_and_c54_corollaries",
+      "target": "Real.sqrt_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Continuous.comp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Continuous.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "ContinuousAt.tendsto",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "ContinuousOn.div",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "DifferentiableAt.differentiableWithinAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Filter.Tendsto.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Filter.Tendsto.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Filter.Tendsto.div_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Filter.Tendsto.pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Filter.Tendsto.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasDerivAt.add_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasDerivAt.comp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasDerivAt.congr_simp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasDerivAt.deriv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasDerivAt.differentiableAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasDerivAt.div",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasDerivAt.log",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasDerivAt.pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasDerivAt.rpow_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasDerivAt.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "QEDCore.HeavyBallLowerBound.capacityNu",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "QEDCore.HeavyBallLowerBound.strictMonoOn_mul_coth",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.cosh_eq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.cosh_sq_sub_sinh_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.cosh_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.exp_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.exp_le_exp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.exp_log",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.exp_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.exp_neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.exp_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.log_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.log_one",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.log_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.lt_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.mul_rpow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.rpow_def_of_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.rpow_neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.rpow_pos_of_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.sinh_eq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.sinh_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.sqrt_eq_rpow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.sqrt_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.sqrt_mul_self",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.sqrt_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.sqrt_pos_of_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.sqrt_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "Real.tendsto_exp_neg_atTop_nhds_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "antitoneOn_of_deriv_nonpos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "convex_Icc",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "convex_Ici",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "monotoneOn_of_deriv_nonneg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "strictMonoOn_of_deriv_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.capacity_nu_general_c",
+      "target": "tendsto_const_nhds",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.cradle_chain_one_smooth",
+      "target": "QEDCore.HeavyBallLowerBound.cradle_link_one_smooth_bound",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.cradle_telescoping_rho",
+      "target": "QEDCore.HeavyBallLowerBound.retentionFactor",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.cradle_telescoping_rho",
+      "target": "QEDCore.HeavyBallLowerBound.rhoFactor",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.cradle_zero_recoil_and_gain",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.cradle_zero_recoil_and_gain",
+      "target": "Real.sqrt_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.cradle_zero_recoil_and_gain",
+      "target": "Real.sqrt_pos_of_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.discrete_picone_interior_sum",
+      "target": "QEDCore.HeavyBallLowerBound.discrete_picone_nonneg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.discrete_picone_nonneg",
+      "target": "QEDCore.HeavyBallLowerBound.discrete_picone_identity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "ContinuousOn.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "ContinuousOn.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "DifferentiableAt.differentiableWithinAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "HasDerivAt.congr_simp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "HasDerivAt.const_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "HasDerivAt.deriv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "HasDerivAt.differentiableAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "HasDerivAt.rpow_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "HasDerivAt.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "HasDerivAt.sub_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "Real.one_le_rpow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "Real.one_rpow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "Real.rpow_le_rpow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "Real.sqrt_lt_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "Real.sqrt_pos_of_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "Real.sqrt_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "convex_Ici",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "interior_Ici'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.hb_discrete_bernoulli_telescoping",
+      "target": "monotoneOn_of_deriv_nonneg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.rhoFactor",
+      "target": "QEDCore.HeavyBallLowerBound.retentionFactor",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.strictMonoOn_mul_coth",
+      "target": "ContinuousOn.div",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.strictMonoOn_mul_coth",
+      "target": "ContinuousOn.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.strictMonoOn_mul_coth",
+      "target": "HasDerivAt.deriv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.strictMonoOn_mul_coth",
+      "target": "HasDerivAt.div",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.strictMonoOn_mul_coth",
+      "target": "HasDerivAt.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.strictMonoOn_mul_coth",
+      "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.strictMonoOn_mul_coth",
+      "target": "Real.cosh_sq_sub_sinh_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.strictMonoOn_mul_coth",
+      "target": "Real.sinh_two_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.strictMonoOn_mul_coth",
+      "target": "strictMonoOn_of_deriv_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.sturm_greens_symmetry",
+      "target": "QEDCore.HeavyBallLowerBound.sturmWronskian",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.sturm_greens_symmetry",
+      "target": "QEDCore.HeavyBallLowerBound.sturm_wronskian_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.sturm_wronskian_const",
+      "target": "QEDCore.HeavyBallLowerBound.sturmWronskian",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.sturm_wronskian_const",
+      "target": "QEDCore.HeavyBallLowerBound.sturm_wronskian_invariant",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.sturm_wronskian_invariant",
+      "target": "QEDCore.HeavyBallLowerBound.sturmWronskian",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.symplectic_energy_step_bound",
+      "target": "QEDCore.HeavyBallLowerBound.symplecticModifiedEnergy",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.symplectic_energy_step_bound",
+      "target": "QEDCore.HeavyBallLowerBound.symplectic_modified_energy_identity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.symplectic_energy_step_bound",
+      "target": "QEDCore.HeavyBallLowerBound.trapezoidal_residual_le_eighth",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.symplectic_modified_energy_identity",
+      "target": "QEDCore.HeavyBallLowerBound.symplecticModifiedEnergy",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.symplectic_modified_energy_identity",
+      "target": "inner_add_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.symplectic_modified_energy_identity",
+      "target": "inner_sub_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.symplectic_modified_energy_identity",
+      "target": "norm_smul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.symplectic_modified_energy_identity",
+      "target": "norm_sub_sq_real",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.symplectic_modified_energy_identity",
+      "target": "real_inner_comm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.symplectic_modified_energy_identity",
+      "target": "real_inner_self_eq_norm_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.trapezoidal_residual_le_eighth",
+      "target": "inner_add_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.trapezoidal_residual_le_eighth",
+      "target": "inner_neg_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.trapezoidal_residual_le_eighth",
+      "target": "inner_sub_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.trapezoidal_residual_le_eighth",
+      "target": "norm_smul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.HeavyBallLowerBound.trapezoidal_residual_le_eighth",
+      "target": "norm_sub_sq_real",
       "kind": "depends_on"
     },
     {
@@ -56071,6 +57284,11 @@
     },
     {
       "source": "QEDCore.RademacherTail.esscher_mills_arg_lower_bound",
+      "target": "Real.cosh_sq_sub_sinh_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.esscher_mills_arg_lower_bound",
       "target": "Real.sqrt_sq",
       "kind": "depends_on"
     },
@@ -56082,6 +57300,11 @@
     {
       "source": "QEDCore.RademacherTail.esscher_variance_lower_bound",
       "target": "QEDCore.RademacherTail.psi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.esscher_variance_lower_bound",
+      "target": "Real.cosh_sq_sub_sinh_sq",
       "kind": "depends_on"
     },
     {
@@ -56225,6 +57448,11 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.RademacherTail.hasDerivAt_tanh'",
+      "target": "Real.cosh_sq_sub_sinh_sq",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.RademacherTail.hasSum_cosh_even",
       "target": "QEDCore.RademacherTail.hasSum_real_exp",
       "kind": "depends_on"
@@ -56242,6 +57470,11 @@
     {
       "source": "QEDCore.RademacherTail.hasSum_sinh_odd",
       "target": "QEDCore.RademacherTail.hasSum_real_exp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.hasSum_sinh_odd",
+      "target": "Real.sinh_eq",
       "kind": "depends_on"
     },
     {
@@ -56366,6 +57599,11 @@
     },
     {
       "source": "QEDCore.RademacherTail.lemma2_variance_deficit",
+      "target": "Real.cosh_sq_sub_sinh_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.lemma2_variance_deficit",
       "target": "convex_Ici",
       "kind": "depends_on"
     },
@@ -56471,6 +57709,16 @@
     },
     {
       "source": "QEDCore.RademacherTail.lemma3_mills_shift",
+      "target": "Real.cosh_sq_sub_sinh_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.lemma3_mills_shift",
+      "target": "Real.cosh_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.lemma3_mills_shift",
       "target": "Real.log_one",
       "kind": "depends_on"
     },
@@ -56556,6 +57804,11 @@
     },
     {
       "source": "QEDCore.RademacherTail.lemma4a_tilted_var",
+      "target": "Real.cosh_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.lemma4a_tilted_var",
       "target": "convex_Ici",
       "kind": "depends_on"
     },
@@ -56590,6 +57843,11 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.RademacherTail.lemma4b_sharp_large_u",
+      "target": "Real.cosh_sq_sub_sinh_sq",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.RademacherTail.lemma4b_sharp_small_u",
       "target": "QEDCore.RademacherTail.psi",
       "kind": "depends_on"
@@ -56597,6 +57855,11 @@
     {
       "source": "QEDCore.RademacherTail.lemma4b_sharp_small_u",
       "target": "QEDCore.RademacherTail.psi_lower_bound_quartic_sextic",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.lemma4b_sharp_small_u",
+      "target": "Real.cosh_sq_sub_sinh_sq",
       "kind": "depends_on"
     },
     {
@@ -56617,6 +57880,11 @@
     {
       "source": "QEDCore.RademacherTail.lemma4b_third_moment",
       "target": "QEDCore.RademacherTail.psi_nonneg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.lemma4b_third_moment",
+      "target": "Real.cosh_sq_sub_sinh_sq",
       "kind": "depends_on"
     },
     {
@@ -56676,7 +57944,17 @@
     },
     {
       "source": "QEDCore.RademacherTail.lemma5_mean_shift",
+      "target": "Real.cosh_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.lemma5_mean_shift",
       "target": "Real.log_one",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.lemma5_mean_shift",
+      "target": "Real.sinh_two_mul",
       "kind": "depends_on"
     },
     {
@@ -56866,6 +58144,11 @@
     },
     {
       "source": "QEDCore.RademacherTail.psi_zero",
+      "target": "Real.cosh_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.psi_zero",
       "target": "Real.log_one",
       "kind": "depends_on"
     },
@@ -56887,6 +58170,11 @@
     {
       "source": "QEDCore.RademacherTail.self_le_sinh",
       "target": "HasDerivAt.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.self_le_sinh",
+      "target": "Real.sinh_zero",
       "kind": "depends_on"
     },
     {
@@ -56922,6 +58210,11 @@
     {
       "source": "QEDCore.RademacherTail.sinh_three_mul",
       "target": "Real.exp_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.sinh_three_mul",
+      "target": "Real.sinh_eq",
       "kind": "depends_on"
     },
     {
@@ -71492,6 +72785,11 @@
     {
       "source": "convexOn_of_deriv2_nonneg",
       "target": "monotoneOn_of_deriv_nonneg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "convex_Icc",
+      "target": "convex_Ici",
       "kind": "depends_on"
     },
     {
