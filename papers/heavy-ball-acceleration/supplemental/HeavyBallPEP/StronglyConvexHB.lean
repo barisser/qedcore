@@ -773,7 +773,7 @@ theorem hb_b2_all_kappa_all_k_dominates_silver {q : ℝ} (hq0 : 0 < q) (hq1 : q 
     with sign pattern `+, +, +, ?, -, -` (degrees `5, 4, 3, 2, 1, 0`). By Descartes' rule of
     signs, regardless of the degree-2 sign, `P_B2(Q, t)` has a unique root in `(a, ∞)` and hence
     a unique root `t*(q) ∈ (a, 1)`. -/
-theorem b2_descartes_coeffs {u y : ℝ} (hu_gt : (2 / 5 : ℝ) < u) (hu_lt : u < 1)
+theorem b2_descartes_coeffs {u : ℝ} (hu_gt : (2 / 5 : ℝ) < u) (hu_lt : u < 1)
     (hU_pos : 0 < u ^ 2 + 2 * u - 1) :
     let U := u ^ 2 + 2 * u - 1
     let Q := U / (2 * u)
@@ -783,7 +783,7 @@ theorem b2_descartes_coeffs {u y : ℝ} (hu_gt : (2 / 5 : ℝ) < u) (hu_lt : u <
     let c1 := -(u - 1) ^ 4 * (u + 2) * U ^ 4 / (8 * u ^ 9)
     let c0 := -(u - 1) ^ 4 * U ^ 5 / (32 * u ^ 11)
     (0 < c4 ∧ 0 < c3 ∧ c1 < 0 ∧ c0 < 0) ∧
-    (∃ k2 : ℝ, P_B2 Q (a + y) = y ^ 5 + c4 * y ^ 4 + c3 * y ^ 3 + k2 * y ^ 2 + c1 * y + c0) := by
+    (∃ k2 : ℝ, ∀ y : ℝ, P_B2 Q (a + y) = y ^ 5 + c4 * y ^ 4 + c3 * y ^ 3 + k2 * y ^ 2 + c1 * y + c0) := by
   intro U Q a c4 c3 c1 c0
   have hu_pos : 0 < u := by linarith
   have hu_ne : u ≠ 0 := ne_of_gt hu_pos
@@ -820,8 +820,80 @@ theorem b2_descartes_coeffs {u y : ℝ} (hu_gt : (2 / 5 : ℝ) < u) (hu_lt : u <
     linarith
   refine ⟨⟨h_c4, h_c3, h_c1, h_c0⟩, ?_⟩
   refine ⟨U ^ 3 * (-u ^ 6 + u ^ 5 + 8 * u ^ 4 - 4 * u ^ 3 - 13 * u ^ 2 + 19 * u - 6) / (8 * u ^ 7), ?_⟩
+  intro y
   dsimp only [P_B2, U, Q, a, c4, c3, c1, c0]
   field_simp [hu_ne]
   ring
+
+private lemma no_two_pos_roots_quintic {c4 c3 k2 c1 c0 x y : ℝ}
+    (hc4 : 0 < c4) (hc3 : 0 < c3) (hc1 : c1 < 0) (hc0 : c0 < 0)
+    (hx : 0 < x) (hxy : x < y)
+    (hPx : x ^ 5 + c4 * x ^ 4 + c3 * x ^ 3 + k2 * x ^ 2 + c1 * x + c0 = 0)
+    (hPy : y ^ 5 + c4 * y ^ 4 + c3 * y ^ 3 + k2 * y ^ 2 + c1 * y + c0 = 0) : False := by
+  have hzero : (y - x) * (x ^ 2 * y ^ 2 * (x ^ 2 + x * y + y ^ 2 + c4 * (x + y) + c3) -
+      c1 * x * y - c0 * (x + y)) = 0 := by
+    calc (y - x) * (x ^ 2 * y ^ 2 * (x ^ 2 + x * y + y ^ 2 + c4 * (x + y) + c3) -
+            c1 * x * y - c0 * (x + y))
+        = x ^ 2 * (y ^ 5 + c4 * y ^ 4 + c3 * y ^ 3 + k2 * y ^ 2 + c1 * y + c0) -
+          y ^ 2 * (x ^ 5 + c4 * x ^ 4 + c3 * x ^ 3 + k2 * x ^ 2 + c1 * x + c0) := by ring
+      _ = 0 := by rw [hPx, hPy]; ring
+  have hy : 0 < y := lt_trans hx hxy
+  have hpos1 : 0 < y - x := sub_pos.mpr hxy
+  have hm1 : 0 < -c1 := neg_pos.mpr hc1
+  have hm0 : 0 < -c0 := neg_pos.mpr hc0
+  have hterm1 : 0 < x ^ 2 * y ^ 2 * (x ^ 2 + x * y + y ^ 2 + c4 * (x + y) + c3) := by positivity
+  have hterm2 : 0 < (-c1) * x * y := by positivity
+  have hterm3 : 0 < (-c0) * (x + y) := by positivity
+  have hpos2 : 0 < x ^ 2 * y ^ 2 * (x ^ 2 + x * y + y ^ 2 + c4 * (x + y) + c3) -
+      c1 * x * y - c0 * (x + y) := by linarith
+  exact absurd hzero (ne_of_gt (mul_pos hpos1 hpos2))
+
+/-- **Formal Existence and Uniqueness of the `B₂(q)` Root Above `ψ(q)` (`existsUnique_b2_root_gt_psi`):**
+    For every `q ∈ (0, 1)`, there is a **unique** `t > scPsiSym q` with `P_B2 q t = 0` (and it
+    satisfies `scPsiAsym q (scPsiSym q) < t < 1`). Uniqueness follows directly from the uniform
+    shifted expansion in `b2_descartes_coeffs` via the degree-2-canceling identity
+    `x² P(y) - y² P(x) = (y - x) [x² y² (x² + xy + y² + c4(x+y) + c3) - c1 xy - c0(x+y)] > 0`
+    for `0 < x < y`, without appealing to an external Descartes' rule theorem. -/
+theorem existsUnique_b2_root_gt_psi {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
+    ∃! t : ℝ, scPsiSym q < t ∧ P_B2 q t = 0 := by
+  obtain ⟨t₀, ht₀_gt, ht₀_lt1, hP₀⟩ := exists_b2_root_gt_sil2 hq0 hq1
+  have ha_bounds : q < scPsiSym q ∧ scPsiSym q < 1 := by
+    obtain ⟨hgt, _, hlt⟩ := scPsiAsym_bounds hq0 hq1 hq0 hq1
+    rw [scPsiAsym_self hq0] at hgt hlt
+    exact ⟨hgt, hlt⟩
+  have ha_lt_sil2 : scPsiSym q < scPsiAsym q (scPsiSym q) := by
+    obtain ⟨_, hgt2, _⟩ := scPsiAsym_bounds hq0 hq1 (lt_trans hq0 ha_bounds.1) ha_bounds.2
+    exact hgt2
+  have ht₀_gt_a : scPsiSym q < t₀ := lt_trans ha_lt_sil2 ht₀_gt
+  refine ⟨t₀, ⟨ht₀_gt_a, hP₀⟩, ?_⟩
+  intro t ⟨ht_gt_a, hPt⟩
+  obtain ⟨hu_gt, hu_lt, hU_pos, hq_eq, ha_eq⟩ := weierstrass_param hq0 hq1
+  set u := Real.sqrt (2 - 2 * q + q ^ 2) - (1 - q)
+  have hu_pos : 0 < u := by linarith
+  have hu_ne : u ≠ 0 := ne_of_gt hu_pos
+  obtain ⟨⟨h_c4, h_c3, h_c1, h_c0⟩, ⟨k2, hP_exp⟩⟩ := b2_descartes_coeffs hu_gt hu_lt hU_pos
+  have ha_div : scPsiSym q = q / u := by
+    rw [ha_eq, hq_eq]; field_simp [hu_ne]
+  have hP_shift : ∀ y : ℝ, P_B2 q (scPsiSym q + y) =
+      y ^ 5 +
+      (u ^ 2 + 2 * u - 1) * (5 * u - 1 + u ^ 2 - u ^ 4) / (2 * u ^ 3) * y ^ 4 +
+      (3 * u - 1) * (u ^ 2 + 2 * u - 1) ^ 2 * (u ^ 4 + u ^ 3 - u ^ 2 - u + 4) / (4 * u ^ 5) * y ^ 3 +
+      k2 * y ^ 2 +
+      (-(u - 1) ^ 4 * (u + 2) * (u ^ 2 + 2 * u - 1) ^ 4 / (8 * u ^ 9)) * y +
+      (-(u - 1) ^ 4 * (u ^ 2 + 2 * u - 1) ^ 5 / (32 * u ^ 11)) := by
+    intro y
+    have h1 := hP_exp y
+    rw [← hq_eq, ← ha_div] at h1
+    exact h1
+  rcases lt_trichotomy t t₀ with hlt | rfl | hgt
+  · exfalso
+    exact no_two_pos_roots_quintic h_c4 h_c3 h_c1 h_c0 (sub_pos.mpr ht_gt_a) (by linarith)
+      ((hP_shift (t - scPsiSym q)).symm.trans (by simpa [add_sub_cancel] using hPt))
+      ((hP_shift (t₀ - scPsiSym q)).symm.trans (by simpa [add_sub_cancel] using hP₀))
+  · rfl
+  · exfalso
+    exact no_two_pos_roots_quintic h_c4 h_c3 h_c1 h_c0 (sub_pos.mpr ht₀_gt_a) (by linarith)
+      ((hP_shift (t₀ - scPsiSym q)).symm.trans (by simpa [add_sub_cancel] using hP₀))
+      ((hP_shift (t - scPsiSym q)).symm.trans (by simpa [add_sub_cancel] using hPt))
 
 end HeavyBallPEP.StronglyConvexHB

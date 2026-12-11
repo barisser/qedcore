@@ -882,6 +882,42 @@ theorem objWitness_fjoin {f : E → ℝ} {g : E → E} {T₁ : E → E} {A D : �
   nlinarith [mul_nonneg hw1 (hT₁ x z), mul_nonneg hw2 (hconv a z),
     mul_nonneg hw3 hFz, mul_nonneg hw4 hFa]
 
+/-- **Exact Witness-Reduction Identity (`objWitness_from_univ_s`):**
+    Any universally `s`-composable operator of rate `1 / A` directly induces an objective witness
+    of rate `2A - 1` via `w = e - A • g e`, for every reference point `z ∈ E`:
+    `F_{2A - 1}(x, e, e - A • g e; z) = A² U_{1/A}(x, e; z) + A I(e, z)`.
+    Substituting `D = 2A - 1` into `objWitness_fjoin` recovers the golden-ratio `f-Join` bound. -/
+theorem objWitness_from_univ_s (f : E → ℝ) (g : E → E) (A : ℝ) (hA : A ≠ 0) (x e z : E) :
+    objWitnessFunctional f g (2 * A - 1) x e (e - A • g e) z =
+      A ^ 2 * univSFunctional f g (1 / A) x e z + A * coerciveDefect f g e z := by
+  unfold objWitnessFunctional univSFunctional coerciveDefect
+  dsimp only
+  set ux : E := x - z
+  set ue : E := e - z
+  set ge : E := g e
+  set gz : E := g z
+  have hx_zp : x - (z - gz) = ux + gz := by dsimp only [ux, gz]; abel
+  have hw_zp : (e - A • ge) - (z - gz) = ue - A • ge + gz := by dsimp only [ue, ge, gz]; abel
+  have hx_e : x - e = ux - ue := by dsimp only [ux, ue]; abel
+  have hz_e : z - e = -ue := by dsimp only [ue]; abel
+  rw [hx_zp, hw_zp, hx_e, hz_e]
+  simp only [← real_inner_self_eq_norm_sq, inner_add_left, inner_add_right,
+    inner_sub_left, inner_sub_right, inner_neg_left, inner_neg_right,
+    real_inner_smul_left, real_inner_smul_right]
+  simp only [real_inner_comm ue ux, real_inner_comm ge ux, real_inner_comm gz ux,
+    real_inner_comm ge ue, real_inner_comm gz ue, real_inner_comm gz ge]
+  field_simp [hA]
+  ring
+
+/-- **Objective Witness Induced by a `UnivSComposable` Operator (`objWitness_of_univSComposable`):**
+    If `T` is `UnivSComposable` at rate `1 / A` (`A > 0`), then `F_{2A-1}(x, T x, T x - A • g (T x); z) ≥ 0`
+    for every `x, z ∈ E`. -/
+theorem objWitness_of_univSComposable {f : E → ℝ} {g : E → E} {T : E → E} {A : ℝ}
+    (hconv : IsOneSmoothConvex f g) (hT : UnivSComposable f g T (1 / A)) (hA : 0 < A) (x z : E) :
+    0 ≤ objWitnessFunctional f g (2 * A - 1) x (T x) (T x - A • g (T x)) z := by
+  rw [objWitness_from_univ_s f g A (ne_of_gt hA) x (T x) z]
+  nlinarith [mul_nonneg (sq_nonneg A) (hT x z), mul_nonneg (le_of_lt hA) (hconv (T x) z)]
+
 /-- **Compact Hand-Checkable 2-Step Convex Base Block (`γ₀ = γ₁ = 54/35, β₁ = 1/27, η = 7/29`):**
     Direct exact Hilbert-space proof of universal `s`-composability for the worked illustrative
     certificate in Section 4.1 (`0` matrix encoding, verified purely by polynomial expansion). -/

@@ -5,12 +5,15 @@ Standalone Exact Rational Verification Script
 Independently verifies all exact rational certificates and numerical tables
 reported in:
 
-  "Machine-Verified Deterministic Heavy-Ball Acceleration Beyond Silver
-   Stepsizes on Smooth Convex and Strongly Convex Functions"
+  "Certified Constant-Factor Improvements over Silver Gradient Schedules
+   Using Time-Varying Heavy-Ball"
   Author: Andrew Barisser (barisser@alum.mit.edu)
 
-What this script checks (using Python's exact `fractions.Fraction` arithmetic
-for all rational certificates, with zero floating-point rounding):
+What this script checks (all certificate decisions, polynomial identities,
+resultant factorizations, and interval-arithmetic dominance proofs use exact
+Python `fractions.Fraction` / integer-interval arithmetic with zero floating-
+point rounding; Stages 3-6 also use floating-point arithmetic for display
+summaries and the Stage 4 quadratic sweep / Stage 5 Table 4 display):
   1. Smooth convex (mu = 0) N = 2 full-PEP Heavy-Ball certificate (tau_2 =
      64931/1048576 < 31/500 = 0.062 < tau_2^GD ~ 0.065946): verifies lambda >= 0,
      exact function-value balance, and S = R^T R + Delta_SDD with strictly
@@ -364,7 +367,7 @@ def verify_quadratic_adversary(blk16: dict) -> None:
     gamma = [float(to_frac(x)) for x in blk16["gamma_rat"]]
     beta = [float(to_frac(x)) for x in blk16["beta_rat"]]
     eta16 = float(to_frac(blk16["eta_rat"]))
-    bound = eta16 / (2.0 * (1.0 - eta16))
+    bound = eta16 / (2.0 * (2.0 - eta16))  # sharp tau(eta_16) ~= 0.005133977
     worst_ratio = 0.0
     for i in range(1, 5001):
         L = i / 5000.0
@@ -376,9 +379,9 @@ def verify_quadratic_adversary(blk16: dict) -> None:
         ratio = 0.5 * L * (x_curr ** 2)  # since ||x_0 - x_*||^2 = 1
         if ratio > worst_ratio:
             worst_ratio = ratio
-    assert worst_ratio <= bound + 1e-12, f"Adversary violated bound: {worst_ratio} > {bound}"
+    assert worst_ratio <= bound + 1e-12, f"Adversary violated sharp bound: {worst_ratio} > {bound}"
     print(f"  [PASS] 1D Quadratic Adversarial Sweep (5000 curvatures L in (0, 1]): "
-          f"worst ratio = {worst_ratio:.7f} <= certified bound {bound:.7f} (0 violations)")
+          f"worst ratio = {worst_ratio:.7f} <= sharp certified bound {bound:.7f} (0 violations)")
 
 
 def _exact_rational_ldlt_pd(M_frac: list[list[Fraction]]) -> tuple[bool, float]:
@@ -687,47 +690,55 @@ def verify_strongly_convex_suite(sc_data: dict) -> None:
     def eps_next(e: float) -> float:
         return (e * e) / ((1.0 - e + e * e) + (1.0 - e) * math.sqrt(1.0 + e * e))
 
-    def best_restarted_c(q_f: float, m_base: int, t_base: float) -> tuple[float, int, float]:
+    def limiting_rate_enclosure(kap_int: int, m_base: int, t_base: float) -> tuple[float, float, int, int]:
+        """Compute kappa * nu(t_base) / (m_base + 1) using Zhang-Jiang (4.4):
+        at dyadic depth k (N = (m_base + 1) * 2^k calls), the error in
+        2^{-k} log w(psi^{(k)}(t)) is strictly less than 2^{-(k+1)}, so the
+        scaled error in c_eff is strictly less than kap / ((m_base + 1) * 2^{k+1}).
+        We iterate until this error bound is < 5e-5 (certifying 3+ decimal places)."""
         e = 1.0 - t_base
-        best_c, best_N = 0.0, m_base + 1
-        c_fin = 0.0
-        for k in range(35):
-            N = (m_base + 1) * (1 << k)
-            if e < 1e-100:
+        k = 0
+        while True:
+            err = kap_int / ((m_base + 1) * float(1 << (k + 1)))
+            if err < 5e-5 and e < 1e-6:
                 break
-            c_eff = (1.0 / q_f) * (math.log(2.0 - e) - math.log(e)) / N
-            if c_eff > best_c:
-                best_c, best_N = c_eff, N
-            if c_fin == 0.0 and e <= 1e-3:
-                c_fin = c_eff
-            e = eps_next(e)
-        return best_c, best_N, c_fin
+            if k >= 45:
+                break
+            e_next = eps_next(e)
+            if e_next == 0.0:
+                break
+            e = e_next
+            k += 1
+        N = (m_base + 1) * (1 << k)
+        c_val = kap_int * (math.log(2.0 - e) - math.log(e)) / N
+        err = kap_int / ((m_base + 1) * float(1 << (k + 1)))
+        return c_val, err, k, N
 
-    print("\n  Restarted Effective Log-Rate Constant c_eff = kappa * log((1+t)/(1-t)) / N")
-    print("  (distance iterations per log(1/eps) = kappa / c_eff; Hernanz log ceiling = -kappa * log(1 - 8/kappa)):")
-    print("    kappa  | ConstGD | HernLog | AP-Silv | HB-B2(q) |  HB-Best   | vs Silv | vs HernLog")
-    print("    " + "-" * 83)
+    print("\n  Limiting Effective Log-Rate Constant c_eff = kappa * nu(t) / (m + 1)")
+    print("  (Zhang-Jiang (4.4) dyadic error < kappa / ((m+1) * 2^{k+1}) < 5e-5; HernBnd = -kappa*log(1-8/kappa) upper bound):")
+    print("    kappa  | ConstGD | HernBnd | QuadCap | AP-Silv (k,N)         | HB-B2(q) (k,N)        | HB-Best (blk,k,N)        | vs Silv")
+    print("    " + "-" * 118)
     for kap in [10, 100, 1000, 10000, 100000, 1000000]:
         q_frac = Fraction(1, kap)
         q_f = 1.0 / kap
         lo_b2, _ = _bisect_b2_root(q_frac, bits=80)
         t_b2 = float(lo_b2)
         c_gd = kap * math.log((kap + 1.0) / (kap - 1.0))
-        c_hern_log = -kap * math.log(1.0 - 8.0 / kap)
-        c_sil, _, c_sil_fin = best_restarted_c(q_f, 0, q_f)
-        c_b2, _, c_b2_fin = best_restarted_c(q_f, 2, t_b2)
-        assert abs(c_sil - c_sil_fin) < 1e-4 and abs(c_b2 - c_b2_fin) < 1e-4
-        assert c_b2 > c_sil
-        c_best, tag = c_b2, "B2"
+        c_hern_bnd = -kap * math.log(1.0 - 8.0 / kap)
+        c_quad_cap = 2.0 * kap * math.atanh(math.sqrt(q_f))
+        c_sil, e_sil, k_sil, N_sil = limiting_rate_enclosure(kap, 0, q_f)
+        c_b2, e_b2, k_b2, N_b2 = limiting_rate_enclosure(kap, 2, t_b2)
+        assert c_b2 - e_b2 > c_sil + e_sil
+        c_best, e_best, k_best, N_best, tag = c_b2, e_b2, k_b2, N_b2, "B2"
         for m_cand in [4, 8]:
             if (kap, m_cand) in certified:
-                cb, _, cb_fin = best_restarted_c(q_f, m_cand, float(certified[(kap, m_cand)]))
-                assert abs(cb - cb_fin) < 1e-4
+                cb, eb, kb, Nb = limiting_rate_enclosure(kap, m_cand, float(certified[(kap, m_cand)]))
                 if cb > c_best:
-                    c_best, tag = cb, f"B{m_cand}"
+                    c_best, e_best, k_best, N_best, tag = cb, eb, kb, Nb, f"B{m_cand}"
         print(
-            f"   {kap:7d} |  {c_gd:6.3f} | {c_hern_log:7.3f} |  {c_sil:6.3f} |   {c_b2:6.3f} | "
-            f"{c_best:6.3f}({tag}) | {c_best / c_sil:6.4f}x |    {c_best / c_hern_log:6.3f}x"
+            f"   {kap:7d} |  {c_gd:6.3f} | {c_hern_bnd:7.3f} | {c_quad_cap:7.3f} | "
+            f"{c_sil:6.3f} (k={k_sil:2d},N={N_sil:<9d}) | {c_b2:6.3f} (k={k_b2:2d},N={N_b2:<9d}) | "
+            f"{c_best:6.3f} ({tag},k={k_best:2d},N={N_best:<9d}) | {c_best / c_sil:6.4f}x"
         )
 
 
@@ -742,8 +753,9 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
           and the compact hand-checkable convex B_2 certificate (gamma=54/35, beta=1/27, eta=7/29).
     Uses Python standard library (fractions.Fraction, math.isqrt) only — zero floats, zero SymPy."""
 
-    # --- (a) Huber displacement S = 1/eta - 1 & sharp OBS-F full-DP intervals (N = 2..200) ---
-    SCALE = 10**28
+    # --- (a) Huber displacement S = 1/eta - 1, Table 2 exact verification, uniform OBS-F / OBS-S
+    #         constant-factor bases, discrete floor(0.83 N) call-budget bases, & compact seed check ---
+    SCALE = 10**24
     ONE = (SCALE, SCALE)
 
     def enclose(val: Fraction) -> tuple[int, int]:
@@ -758,14 +770,31 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
             else:
                 p, rad = a + b, (a + b) ** 2 + 4 * a * b
             root = math.isqrt(rad)
-            out.append((p + root + upper * (1 + int(root * root != rad))) // 2)
+            if upper and root * root < rad:
+                root += 1
+            out.append((p + root + upper) // 2)
         return (out[0], out[1])
 
     def max_iv(ranges: list[tuple[int, int]]) -> tuple[int, int]:
         return (max(r[0] for r in ranges), max(r[1] for r in ranges))
 
-    def tau_iv(iv: tuple[int, int]) -> tuple[Fraction, Fraction]:
+    def tau_iv(iv: tuple[int, int], sharp_s: bool = False) -> tuple[Fraction, Fraction]:
+        if sharp_s:
+            return (Fraction(SCALE, 4 * iv[1] - 2 * SCALE), Fraction(SCALE, 4 * iv[0] - 2 * SCALE))
         return (Fraction(SCALE, 2 * iv[1]), Fraction(SCALE, 2 * iv[0]))
+
+    def fmt_exact(iv: tuple[Fraction, Fraction], places: int = 9) -> str:
+        m = 10**places
+        def rnd(x: Fraction) -> str:
+            z = (x * m + Fraction(1, 2)) // 1
+            return f"{z // m}.{z % m:0{places}d}"
+        s_lo, s_hi = rnd(iv[0]), rnd(iv[1])
+        assert s_lo == s_hi, f"Interval too wide for {places} decimals: {s_lo} vs {s_hi}"
+        return s_lo
+
+    def beats_rho(X: Fraction, Y: Fraction) -> bool:
+        """Exact check X > (1 + sqrt(2)) * Y without floating point."""
+        return X > Y > 0 and (X - Y) ** 2 > 2 * Y ** 2
 
     blocks: dict[int, tuple[int, int]] = {}
     for k_str, blk in data["univ_s_blocks"].items():
@@ -780,28 +809,104 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
         assert 0 < eta < 1
         blocks[int(k_str)] = enclose(Fraction(1) / eta)
 
-    S_dp, D_dp, H_dp, V_dp = [ONE], [ONE], [ONE], [ONE]
+    # Check N=2 SDD diagonal excess on x_0 - x_*
     n2_tau = Fraction(*data["n2_full_pep"]["tau_rat"])
-    for n in range(1, 201):
+    n2_exc0 = Fraction(*data["n2_full_pep"]["sdd_diag_excess_rat"][0])
+    assert n2_tau - n2_exc0 == Fraction(4357067329437, 70368744177664)
+
+    S_dp, D_dp, H_dp, V_dp, T_fixed = [ONE], [ONE], [ONE], [ONE], [ONE]
+    for n in range(1, 599):
         S_dp.append(max_iv([join_iv(S_dp[i], S_dp[n - 1 - i], False) for i in range(n)]))
         D_dp.append(max_iv([join_iv(S_dp[i], D_dp[n - 1 - i], True) for i in range(n)]))
         h_cands = [join_iv(H_dp[i], H_dp[n - 1 - i], False) for i in range(n)]
         if n in blocks:
             h_cands.append(blocks[n])
         H_dp.append(max_iv(h_cands))
-        V_dp.append(max_iv([join_iv(H_dp[i], V_dp[n - 1 - i], True) for i in range(n)]))
-        old = tau_iv(D_dp[n])
-        new = tau_iv(V_dp[n]) if n != 2 else (n2_tau, n2_tau)
+        v_cands = [join_iv(H_dp[i], V_dp[n - 1 - i], True) for i in range(n)]
+        if n == 16:
+            # Verify 12-step prefix + bridge + 3-step suffix is the unique maximizing split at N=16
+            assert v_cands[12][0] > max(c[1] for idx, c in enumerate(v_cands) if idx != 12)
+        V_dp.append(max_iv(v_cands))
+        i_fix = 0 if n == 3 else (n - 1) // 2
+        T_fixed.append(blocks.get(n, join_iv(T_fixed[i_fix], T_fixed[n - 1 - i_fix], False)))
         if n >= 2:
             assert H_dp[n][0] > S_dp[n][1], f"OBS-S strict dominance failed at N={n}"
-            assert new[1] < old[0], f"OBS-F strict objective dominance failed at N={n}"
-        if n in (2, 3, 4):
-            assert old[0] > {2: Fraction(65945, 10**6), 3: Fraction(42893, 10**6), 4: Fraction(31169, 10**6)}[n]
-            assert new[1] < {2: Fraction(61924, 10**6), 3: Fraction(42550, 10**6), 4: Fraction(30433, 10**6)}[n]
+            assert T_fixed[n][0] > S_dp[n][1], f"Fixed-tree OBS-S dominance failed at N={n}"
+        if n >= 3:
+            assert V_dp[n][0] > D_dp[n][1], f"OBS-F strict witness dominance failed at N={n}"
+
+    # Verify N=2 recursive witness equals GD (standalone certificate stays outside recursion)
+    assert V_dp[2] == D_dp[2]
+    assert n2_tau < tau_iv(D_dp[2])[0]
+
+    # Exact verification of every displayed entry in Table 2 (5-block library + separate N=2 bound)
+    expected_table2 = {
+        2:  ("0.068277238", "0.061923027", "0.071114744", "0.065945976"),
+        3:  ("0.046551119", "0.042549325", "0.046918161", "0.042893219"),
+        4:  ("0.031334923", "0.030432451", "0.034769369", "0.031169779"),
+        16: ("0.005133977", "0.004918530", "0.006925149", "0.005984699"),
+    }
+    for n, (e_fix, e_rec, e_obss, e_obsf) in expected_table2.items():
+        got_fix = fmt_exact(tau_iv(T_fixed[n], True))
+        got_rec = fmt_exact((n2_tau, n2_tau)) if n == 2 else fmt_exact(tau_iv(V_dp[n]))
+        got_obss = fmt_exact(tau_iv(S_dp[n], True))
+        got_obsf = fmt_exact(tau_iv(D_dp[n]))
+        assert (got_fix, got_rec, got_obss, got_obsf) == (e_fix, e_rec, e_obss, e_obsf), (
+            f"Table 2 mismatch at N={n}: got {(got_fix, got_rec, got_obss, got_obsf)}"
+        )
+
+    # Verify B_2-only N=16 value (0.005805323) & compact Eq.(19) seed A_2 = 29/7 qualitative bases
+    h_b2, v_b2 = [ONE], [ONE]
+    for n in range(1, 17):
+        hc = [join_iv(h_b2[i], h_b2[n - 1 - i], False) for i in range(n)]
+        if n == 2:
+            hc.append(blocks[2])
+        h_b2.append(max_iv(hc))
+        v_b2.append(max_iv([join_iv(h_b2[i], v_b2[n - 1 - i], True) for i in range(n)]))
+    assert fmt_exact(tau_iv(v_b2[16])) == "0.005805323"
+
+    h_cmp, v_cmp = [ONE], [ONE]
+    cmp_seed = enclose(Fraction(29, 7))
+    for n in range(1, 5):
+        hc = [join_iv(h_cmp[i], h_cmp[n - 1 - i], False) for i in range(n)]
+        if n == 2:
+            hc.append(cmp_seed)
+        h_cmp.append(max_iv(hc))
+        v_cmp.append(max_iv([join_iv(h_cmp[i], v_cmp[n - 1 - i], True) for i in range(n)]))
+    assert all(h_cmp[n][0] > S_dp[n][1] for n in (2, 3, 4))
+    assert all(v_cmp[n][0] > D_dp[n][1] for n in (3, 4))
+
+    # Uniform OBS-S parameter advantage for all N >= 33 (base band 33..66)
+    assert all(7777 * H_dp[n][0] > 10000 * S_dp[n][1] for n in range(33, 67))
+
+    # Uniform >= 21.1% OBS-F objective reduction for all N >= 31 (max uniquely at N=34)
+    c_ind, d_ind = Fraction(1328, 1000), Fraction(3085, 1000)
+    assert all(H_dp[n][0] > c_ind * S_dp[n][1] and V_dp[n][0] > d_ind * S_dp[n][1] for n in range(200, 401))
+    t_test = Fraction(15537, 10000)
+    assert t_test > 1 and (t_test * t_test - 1) ** 2 < 2 and 2 * t_test * (t_test + 1) > (d_ind / c_ind) * (t_test * t_test + 1)
+    r34_lo, r34_hi = Fraction(D_dp[34][0], V_dp[34][1]), Fraction(D_dp[34][1], V_dp[34][0])
+    assert beats_rho(d_ind * r34_lo, Fraction(1))
+    assert all(Fraction(D_dp[n][1], V_dp[n][0]) < r34_lo for n in range(31, 200) if n != 34)
+    assert Fraction(78871418223, 10**11) < r34_lo < r34_hi < Fraction(78871418224, 10**11)
+
+    # Discrete integer gradient-budget guarantee: M = floor(83*N/100) beats OBS-F(N) for all N >= 55
+    for n in range(len(S_dp), 1200):
+        S_dp.append(join_iv(S_dp[(n - 1) // 2], S_dp[n // 2], False))
+    assert all(V_dp[(83 * n) // 100][0] > D_dp[n][1] for n in range(55, 599))
+    assert V_dp[(83 * 54) // 100][1] < D_dp[54][0]  # crossover at N=54 vs N=55
+    for b_grid in range(600, 1200):
+        assert beats_rho(d_ind * S_dp[(83 * b_grid) // 100 - 1][0], S_dp[b_grid][1]), f"Grid fail at b={b_grid}"
+
+    # Verify outward-rounded convex normalized extrema on N in [33, 200]: [0.74586, 0.78316]
+    p_sil = math.log2(1.0 + math.sqrt(2.0))
+    c_dp_vals = [((n + 1) ** p_sil) * (SCALE / float(H_dp[n][0])) for n in range(33, 201)]
+    c_dp_lo_vals = [((n + 1) ** p_sil) * (SCALE / float(H_dp[n][1])) for n in range(33, 201)]
+    assert 0.74586 < min(c_dp_lo_vals) < 0.74587 and 0.78315 < max(c_dp_vals) < 0.78316
+
     print(
-        f"  [PASS] Huber S=1/eta-1 verified on B_2..B_16 & strict full-DP OBS-F dominance verified for all N=2..200 "
-        f"(N=3: {float(tau_iv(V_dp[3])[1]):.7f} < {float(tau_iv(D_dp[3])[0]):.7f}, "
-        f"N=4: {float(tau_iv(V_dp[4])[1]):.7f} < {float(tau_iv(D_dp[4])[0]):.7f})"
+        f"  [PASS] Huber S=1/eta-1, all Table 2 entries (N=2,3,4,16), compact Eq.(19) bases, "
+        f"uniform >=21.1% OBS-F reduction (N>=31, max at N=34 in (0.78871418223, 0.78871418224)), "
+        f"OBS-S ratio <0.7777 (N>=33), and discrete floor(0.83 N) call guarantee (N>=55) verified (exact arithmetic)"
     )
 
     # --- (b) Pure-Q[u] exact Sylvester resultant Res_c(R, M) proving P_{B_2}(q, d) < 0 ---
@@ -985,7 +1090,34 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
         term = p_mul([-coeff], p_mul(p_pow([2, 1], k), p_pow([5, 1], 13 - k)))
         G_y = p_add(G_y, term)
     assert len(G_y) == 14 and all(c > 0 for c in G_y), f"Non-positive G(y) coeffs: {G_y}"
-    # Anchor sign at q = 1/4: P(1/4, (5 - sqrt(5))/4) = (11043 - 4939 sqrt(5)) / 2048 < 0
+    # Exact Q[sqrt(5)] anchor substitution at q = 1/4, d = (5 - sqrt(5))/4:
+    # P_{B_2}(1/4, (5 - sqrt(5))/4) == (11043 - 4939 sqrt(5)) / 2048 < 0
+    def q5_add(x: tuple[Fraction, Fraction], y: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]:
+        return (x[0] + y[0], x[1] + y[1])
+
+    def q5_mul(x: tuple[Fraction, Fraction], y: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]:
+        return (x[0] * y[0] + 5 * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+    def q5_pow(x: tuple[Fraction, Fraction], k: int) -> tuple[Fraction, Fraction]:
+        res = (Fraction(1), Fraction(0))
+        for _ in range(k):
+            res = q5_mul(res, x)
+        return res
+
+    q_anc = Fraction(1, 4)
+    d_anc = (Fraction(5, 4), Fraction(-1, 4))
+    p_anc_coeffs = [
+        -q_anc**5,
+        q_anc**4 + 4 * q_anc**5,
+        6 * q_anc**3 - 8 * q_anc**4 - 4 * q_anc**5,
+        2 * q_anc**2 - 12 * q_anc**3 + 12 * q_anc**4,
+        -5 * q_anc + 8 * q_anc**2 - 4 * q_anc**3,
+        Fraction(1),
+    ]
+    p_anc = (Fraction(0), Fraction(0))
+    for k, ck in enumerate(p_anc_coeffs):
+        p_anc = q5_add(p_anc, q5_mul((ck, Fraction(0)), q5_pow(d_anc, k)))
+    assert p_anc == (Fraction(11043, 2048), Fraction(-4939, 2048)), f"q=1/4 substitution mismatch: {p_anc}"
     assert 11043 * 11043 < 5 * 4939 * 4939
 
     # Check J(2/5 + y) > 0 (N = 2 SC dominance over 2-step GD)
