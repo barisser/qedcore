@@ -1,14 +1,14 @@
 # QEDCore — Machine-Verified Mathematical Theorems & Scientific Papers
 
 [![Site](https://img.shields.io/badge/QEDCore-qedcore.com-14171c)](https://qedcore.com)
-[![Atlas](https://img.shields.io/badge/Knowledge%20Atlas-2191%20Statements-0f6b5b)](https://qedcore.com/atlas/)
-[![Lean 4](https://img.shields.io/badge/Lean%204-307%20Standalone%20Theorems-2d5a8c)](theorems/)
+[![Atlas](https://img.shields.io/badge/Knowledge%20Atlas-2194%20Statements-0f6b5b)](https://qedcore.com/atlas/)
+[![Lean 4](https://img.shields.io/badge/Lean%204-324%20Standalone%20Theorems-2d5a8c)](theorems/)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
 
 Open-source flagship repository of **QEDCore** ([`qedcore.com`](https://qedcore.com)), unifying:
-1. **`theorems/`** — Standalone Mathlib-only **Lean 4** library (`24` modules, **`307` machine-checked theorems**, `0 sorry`, `0 native_decide`) spanning analysis, algebra/ECDSA, optimization, dynamical systems, spectral graph theory, thermodynamics, and power-grid stability.
+1. **`theorems/`** — Standalone Mathlib-only **Lean 4** library (`27` modules, **`324` machine-checked theorems**, `0 sorry`, `0 native_decide`) spanning analysis, algebra/ECDSA, optimization, dynamical systems, spectral graph theory, thermodynamics, and power-grid stability.
 2. **`papers/`** — Published manuscripts (`manuscript.pdf`) and minimal standalone verification packages.
-3. **`atlas/`** — Lean 4 theorem dependency graph (**`2191` statements**, **`1176` theorems**, **`7053` verified kernel edges** across **`85` modules**), visualized interactively at [`qedcore.com/atlas/`](https://qedcore.com/atlas/).
+3. **`atlas/`** — Lean 4 theorem dependency graph (**`2194` statements**, **`1179` theorems**, **`7079` verified kernel edges** across **`85` modules**), visualized interactively at [`qedcore.com/atlas/`](https://qedcore.com/atlas/).
 4. **`community/`** — Community-contributed Lean 4 theorems, verification audits, and extensions (never overwritten by automated upstream syncs).
 
 ## Standalone Lean 4 Mathematical Library (`theorems/`)
@@ -22,11 +22,14 @@ lake build QEDCore
 | :--- | :---: |
 | [`QEDCore.Principles.AsymptoticRegression`](theorems/QEDCore/Principles/AsymptoticRegression.lean) | `5` |
 | [`QEDCore.Principles.ConservationAndSymmetry`](theorems/QEDCore/Principles/ConservationAndSymmetry.lean) | `10` |
+| [`QEDCore.Principles.DyadicPropagation`](theorems/QEDCore/Principles/DyadicPropagation.lean) | `6` |
 | [`QEDCore.Principles.EnvelopesAndScaling`](theorems/QEDCore/Principles/EnvelopesAndScaling.lean) | `7` |
 | [`QEDCore.Principles.GraphLaplacianSpectra`](theorems/QEDCore/Principles/GraphLaplacianSpectra.lean) | `18` |
 | [`QEDCore.Principles.LyapunovAndSOS`](theorems/QEDCore/Principles/LyapunovAndSOS.lean) | `14` |
+| [`QEDCore.Principles.MatrixCertificates`](theorems/QEDCore/Principles/MatrixCertificates.lean) | `4` |
+| [`QEDCore.Principles.PolynomialCertificates`](theorems/QEDCore/Principles/PolynomialCertificates.lean) | `5` |
 | [`QEDCore.Principles.PowerGridStability`](theorems/QEDCore/Principles/PowerGridStability.lean) | `11` |
-| [`QEDCore.Principles.RecursiveGluing`](theorems/QEDCore/Principles/RecursiveGluing.lean) | `31` |
+| [`QEDCore.Principles.RecursiveGluing`](theorems/QEDCore/Principles/RecursiveGluing.lean) | `33` |
 | [`QEDCore.Principles.ShellsAndSpectra`](theorems/QEDCore/Principles/ShellsAndSpectra.lean) | `8` |
 | [`QEDCore.Principles.SmoothPLOptimization`](theorems/QEDCore/Principles/SmoothPLOptimization.lean) | `11` |
 | [`QEDCore.Principles.StronglyConvexGluing`](theorems/QEDCore/Principles/StronglyConvexGluing.lean) | `23` |
@@ -50,12 +53,13 @@ lake build QEDCore
 | ID | Publication | Domain | Links |
 | :---: | :--- | :--- | :--- |
 | **QED-16** | [A 2-Step Alternating Primal-Dual Hybrid Gradient Method with Exact 1.5x Accelerated Worst-Case Convergence](papers/alternating-pdhg/) | Optimization | [PDF](papers/alternating-pdhg/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/alternating-pdhg/) |
+| **QED-15** | [Certifying the Universal Non-i.i.d. Berry-Esseen Constant Strictly Below 0.544 via Trigonometric Supporting-Hyperplane Duality](papers/noniid-berry-esseen/) | Probability & Statistics | [PDF](papers/noniid-berry-esseen/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/noniid-berry-esseen/) |
 | **QED-14** | [Sharp Lorenz-Seebeck, Power-Factor, and zT Bounds for Monotone, Convex, and Bounded Transport Distributions](papers/thermoelectric-universal-bounds/) | Materials Science & Thermoelectrics | [PDF](papers/thermoelectric-universal-bounds/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/thermoelectric-universal-bounds/) |
 | **QED-13** | [Global Convergence in the Lorenz System for 0 <= rho <= 13.922](papers/lorenz-global-convergence/) | Dynamical Systems | [PDF](papers/lorenz-global-convergence/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/lorenz-global-convergence/) |
 | **QED-06** | [Exact Second-Order Asymptotics and Non-Asymptotic O(1/x^2) Gaussian Tail Bounds for Weighted Rademacher Sums](papers/rademacher-sharp-asymptotics/) | Probability & Statistics | [PDF](papers/rademacher-sharp-asymptotics/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/rademacher-sharp-asymptotics/) |
 | **QED-04A** | [Global Stability of Nine-Mode Shear Flow for All Reynolds Numbers up to 75 via Exponential-Energy Lifting](papers/mfe9-global-stability/) | Fluid Dynamics | [PDF](papers/mfe9-global-stability/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/mfe9-global-stability/) |
 | **QED-09** | [Certified Constant-Factor Improvements over Silver Gradient Schedules Using Time-Varying Heavy-Ball](papers/heavy-ball-acceleration/) | Optimization | [PDF](papers/heavy-ball-acceleration/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/heavy-ball-acceleration/) |
-| **QED-16** | [An Omega-tilde(T^(-4/3)) Lower Bound and Exact Symplectic Stability Boundary for Deterministic Heavy-Ball on Smooth Convex Functions](papers/heavy-ball-lower-bound/) | Optimization | [PDF](papers/heavy-ball-lower-bound/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/heavy-ball-lower-bound/) |
+| **QED-17** | [An Omega-tilde(T^(-4/3)) Lower Bound and Exact Symplectic Stability Boundary for Deterministic Heavy-Ball on Smooth Convex Functions](papers/heavy-ball-lower-bound/) | Optimization | [PDF](papers/heavy-ball-lower-bound/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/heavy-ball-lower-bound/) |
 
 ## Open-Source Collaboration
 

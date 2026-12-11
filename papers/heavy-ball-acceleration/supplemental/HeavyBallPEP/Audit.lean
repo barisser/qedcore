@@ -27,6 +27,8 @@ zero `Lean.ofReduceBool`, zero `Lean.trustCompiler`).
 #print axioms HeavyBallPEP.RecursiveGluing.objWitness_obj_bound
 #print axioms HeavyBallPEP.RecursiveGluing.objWitness_fjoin_identity
 #print axioms HeavyBallPEP.RecursiveGluing.objWitness_fjoin
+#print axioms HeavyBallPEP.RecursiveGluing.objWitness_from_univ_s
+#print axioms HeavyBallPEP.RecursiveGluing.objWitness_of_univSComposable
 #print axioms HeavyBallPEP.RecursiveGluing.hb_b2_compact_worked_certified
 #print axioms HeavyBallPEP.checkHBUnivSCert_sound
 #print axioms HeavyBallPEP.checkHBFullPepCert_sound
@@ -61,3 +63,4 @@ zero `Lean.ofReduceBool`, zero `Lean.trustCompiler`).
 #print axioms HeavyBallPEP.StronglyConvexHB.hb_b2_sc_univ_composable
 #print axioms HeavyBallPEP.StronglyConvexHB.hb_b2_all_kappa_all_k_dominates_silver
 #print axioms HeavyBallPEP.StronglyConvexHB.b2_descartes_coeffs
+#print axioms HeavyBallPEP.StronglyConvexHB.existsUnique_b2_root_gt_psi

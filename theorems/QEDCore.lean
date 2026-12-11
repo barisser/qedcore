@@ -1,8 +1,11 @@
 import QEDCore.Principles.AsymptoticRegression
 import QEDCore.Principles.ConservationAndSymmetry
+import QEDCore.Principles.DyadicPropagation
 import QEDCore.Principles.EnvelopesAndScaling
 import QEDCore.Principles.GraphLaplacianSpectra
 import QEDCore.Principles.LyapunovAndSOS
+import QEDCore.Principles.MatrixCertificates
+import QEDCore.Principles.PolynomialCertificates
 import QEDCore.Principles.PowerGridStability
 import QEDCore.Principles.RecursiveGluing
 import QEDCore.Principles.ShellsAndSpectra
