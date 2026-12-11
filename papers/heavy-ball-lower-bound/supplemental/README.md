@@ -1,7 +1,7 @@
-# Standalone Verification Supplement — Deterministic Heavy-Ball Lower Bound and Symplectic Stability Boundary
+# Standalone Verification Supplement — Heavy-Ball Lower Bound with Predetermined Bounded Momentum
 
 Accompanies:  
-**Andrew Barisser** (`barisser@alum.mit.edu`), *"An $\widetilde{\Omega}(T^{-4/3})$ Lower Bound and Exact Symplectic Stability Boundary for Deterministic Heavy-Ball on Smooth Convex Functions"* (December 2026)
+**Andrew Barisser** (`barisser@alum.mit.edu`), *"An $\widetilde{\Omega}(T^{-4/3})$ Last-Iterate Lower Bound for Heavy-Ball with Predetermined Bounded Momentum"* (December 2026)
 
 ---
 
@@ -9,19 +9,19 @@ Accompanies:
 
 This archive is a minimal, self-contained verification package with **zero external Python dependencies** and **zero external project dependencies**. It independently verifies:
 
-- All **20 audited Lean 4 core theorems** (`HeavyBallLowerBound`, Lean 4 `v4.36.0` + Mathlib, zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
-  1. **Symplectic Modified Energy & Trapezoidal Bound** over arbitrary real inner product spaces `(E, ⟪·, ·⟫)`: `symplectic_modified_energy_identity`, `trapezoidal_residual_le_eighth`, `symplectic_energy_step_bound`, and `bare_max_growth_rate_optimal` ($c_\star = (\sqrt{2}-1)^2 = 3 - 2\sqrt{2}$).
-  2. **Asymmetric Super-Elastic Newton's Cradle Algebra:** `cradle_zero_recoil_and_gain`, `cradle_link_one_smooth_bound`, `cradle_chain_one_smooth`, and `cradle_telescoping_rho`.
-  3. **Self-Adjoint Retention-Time Sturm–Liouville Core Identities:** `discrete_picone_identity`, `discrete_picone_nonneg`, `discrete_picone_interior_sum`, `sturm_wronskian_invariant`, `sturm_wronskian_const`, and `sturm_greens_symmetry`.
-  4. **Sharp General-$c$ Capacity Inequality (`lem:capacity`):** `strictMonoOn_mul_coth`, `capacity_nu_general_c`, and `capacity_c2_and_c54_corollaries` ($\nu(2) = 1/\log_2(1+\sqrt{3})$ and $\nu(5/4) = 1/\log_2(5/2)$ with $\frac{4}{3}\nu(5/4) > 1$).
-  5. **Heavy-Ball 2D Bending Turning-Slope Induction & Discrete Telescoping:** `hb_turning_slope_step`, `hb_turning_sigma_monotone`, and `hb_discrete_bernoulli_telescoping`.
+- All **20 audited Lean 4 supporting lemmas** (`HeavyBallLowerBound`, Lean 4 `v4.36.0` + Mathlib, zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only; 16 support Sections 2–4 and 4 support Appendix A — these formalize supporting algebraic identities, inequalities, and induction steps rather than end-to-end Theorems 1.1–1.2):
+  1. **Appendix A Symplectic Modified Energy & Heuristic Bare-Rate Calculus (4 lemmas):** `symplectic_modified_energy_identity`, `trapezoidal_residual_le_eighth`, `symplectic_energy_step_bound` over arbitrary real inner product spaces `(E, ⟪·, ·⟫)`, and the 1D maximization `bare_max_growth_rate_optimal` ($c_\star = (\sqrt{2}-1)^2 = 3 - 2\sqrt{2}$).
+  2. **Asymmetric Zero-Recoil Cradle Algebra (4 lemmas):** `cradle_zero_recoil_and_gain` ($2\times 2$ solve), `cradle_link_one_smooth_bound`, `cradle_chain_one_smooth` (all-active quadratic-form bound $\le \|z\|_2^2$), and `cradle_telescoping_rho`.
+  3. **Self-Adjoint Retention-Time Sturm–Liouville Identities (6 lemmas):** `discrete_picone_identity`, `discrete_picone_nonneg`, `discrete_picone_interior_sum`, `sturm_wronskian_invariant`, `sturm_wronskian_const`, and `sturm_greens_symmetry`.
+  4. **General-$c$ Weighted-Capacity Transcendental $\sinh$ Inequality (3 lemmas):** `strictMonoOn_mul_coth`, `capacity_nu_general_c`, and `capacity_c2_and_c54_corollaries` ($\nu(2) = 1/\log_2(1+\sqrt{3})$ and $\nu(5/4) = 1/\log_2(5/2)$ with $\frac{4}{3}\nu(5/4) > 1$).
+  5. **Heavy-Ball 2D Bending 1-Step Turning-Slope & Bernoulli Inequalities (3 lemmas):** `hb_turning_slope_step`, `hb_turning_sigma_monotone`, and `hb_discrete_bernoulli_telescoping`.
 - **Zero-dependency Python 3 verification (`verify_lower_bound.py`, Stages 1–4):**
   - **Stage 1:** Exact `fractions.Fraction` bending constants ($c = 6/5, \delta = 1/25, c_{\mathrm{eff}} = 5/4, p^\star = 1 + \log_2(5/2) < 7/3$), general-$c$ `sinh` capacity check, $C_{\sup} = 3.746067$, Double-Retained Block partition ($\sum d_I/T \le 320/9$), Discrete Picone, Wronskian–Concavity, and Green's symmetry.
-  - **Stage 2:** Exact 2D Moreau envelope $\Phi_{\rho, \ell, z_0}$ smoothness/cocoercivity/decoupling checks, 200/200 adversarial nonuniform single-link Poincaré–Miranda roots and turning-slope induction checks, and multi-link decoupled bending chains beating Huber chains by $13.36\times$–$132.09\times$ with zero prefix/decoupling error.
-  - **Stage 3:** Full constructive static witness execution across 15 diverse schedules ($T = 250$) plus horizon scaling ($T = 100\dots 1000$) verifying exact $1$-smoothness ($\lambda_{\max}(\nabla^2 f) \le 1$), machine-zero recoil, zero re-activation, and exact $f(x_T)$ matching theoretical lower bounds.
-  - **Stage 4:** Explicit $C^{1,1}(\mathbb{R}^2)$ 2D Sawtooth Bowl Hessian bounds ($\subseteq [0, 1]$), exact closed-form eigen-spiral trajectory verification ($\le 6.85 \times 10^{-13}$), bare rate $\to 1/8$, exact stability boundary $\eta_{\mathrm{crit}}(\delta)/\delta \to 8.0000$, and deterministic ($3.59 \times 10^{10}\times$ quadratic at $N = 8000$) vs. 20-seed randomized ($0.965\times$ median) He–Zhang `fixed-4/3` contrast.
+  - **Stage 2:** Exact 2D Moreau envelope $\Phi_{\rho, \ell, z_0}$ smoothness/cocoercivity/decoupling checks, 200/200 adversarial nonuniform single-link Poincaré–Miranda roots and turning-slope induction checks, multi-link decoupled bending chains beating Huber chains by $13.36\times$–$132.09\times$ with zero prefix/decoupling error, and the final-step checkpoint boundary regression ($t_{\mathrm{last}} = T - 1$).
+  - **Stage 3:** Constructive static witness execution across 15 diverse schedules ($T = 250$) plus horizon scaling ($T = 100\dots 1000$) using practical subset selection ($C_{0,\mathrm{prac}} = 10$) alongside separate theoretical capacity verification ($C_0 \approx 5.78 \times 10^{10}$), exact tridiagonal Hessian eigenvalue checks (`tridiag_eig <= 1`) for Cradle/Huber witnesses, empirical sampled Lipschitz ratios (`samp_lip <= 1`) for $k \ge 1$ bending chains (whose global $1$-smoothness is proved analytically by Lemma 4.1(3)), and numerical recoil $\le 3.4 \times 10^{-17}$.
+  - **Stage 4 (Appendix A):** Explicit $C^{1,1}(\mathbb{R}^2)$ 2D Sawtooth Bowl Hessian bounds ($\subseteq [0, 1]$), exact closed-form eigen-spiral trajectory verification ($\le 6.85 \times 10^{-13}$), undamped per-iterate log ratio $\to 1/8$, eigen-spiral boundary $\eta_{\mathrm{crit}}(\delta)/\delta \to 8.0000$, and the He–Zhang `fixed-4/3` ($c_{\mathrm{div}} = 0.5$) suffix resonance stress test with prescribed initial velocity alongside rest-start controls (`suf_rest` and `full_rest`).
 
-It does not ship external SDP solver scripts underlying the secondary Clarabel PEP curves in Figures 1 and 2 (whose tab-delimited plot data are included in `data/`).
+It does not ship external SDP solver scripts underlying the secondary best-found Clarabel PEP curves in Figures 1 and 2 (whose tab-delimited plot data are included in `data/`).
 
 ---
 

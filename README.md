@@ -59,7 +59,7 @@ lake build QEDCore
 | **QED-06** | [Exact Second-Order Asymptotics and Non-Asymptotic O(1/x^2) Gaussian Tail Bounds for Weighted Rademacher Sums](papers/rademacher-sharp-asymptotics/) | Probability & Statistics | [PDF](papers/rademacher-sharp-asymptotics/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/rademacher-sharp-asymptotics/) |
 | **QED-04A** | [Global Stability of Nine-Mode Shear Flow for All Reynolds Numbers up to 75 via Exponential-Energy Lifting](papers/mfe9-global-stability/) | Fluid Dynamics | [PDF](papers/mfe9-global-stability/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/mfe9-global-stability/) |
 | **QED-09** | [Certified Constant-Factor Improvements over Silver Gradient Schedules Using Time-Varying Heavy-Ball](papers/heavy-ball-acceleration/) | Optimization | [PDF](papers/heavy-ball-acceleration/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/heavy-ball-acceleration/) |
-| **QED-17** | [An Omega-tilde(T^(-4/3)) Lower Bound and Exact Symplectic Stability Boundary for Deterministic Heavy-Ball on Smooth Convex Functions](papers/heavy-ball-lower-bound/) | Optimization | [PDF](papers/heavy-ball-lower-bound/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/heavy-ball-lower-bound/) |
+| **QED-17** | [An Omega-tilde(T^(-4/3)) Last-Iterate Lower Bound for Heavy-Ball with Predetermined Bounded Momentum](papers/heavy-ball-lower-bound/) | Optimization | [PDF](papers/heavy-ball-lower-bound/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/heavy-ball-lower-bound/) |
 
 ## Open-Source Collaboration
 

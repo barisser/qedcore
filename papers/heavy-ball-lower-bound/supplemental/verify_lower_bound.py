@@ -1017,7 +1017,7 @@ def build_and_verify_bending_chain(etas, betas, checkpoints, verify_smoothness=T
         M_in_prev = M_out_actual
 
     t_last = checkpoints[-1]
-    _, vs_last, _ = sim_chain(links, t_last + 2)
+    _, vs_last, _ = sim_chain(links, t_last + 1)
     term_c = links[-1][2]
     rho_last = links[-1][3]
     M_last = m[t_last] * vs_last[t_last + 1][d - 1]
@@ -1237,6 +1237,10 @@ def stage2_bending_link_and_chains():
         assert bres["max_prefix_err"] == 0.0 or bres["max_prefix_err"] < 1e-12
         assert bres["max_decouple_err"] == 0.0 or bres["max_decouple_err"] < 1e-12
         assert gain > 10.0
+    # Final-step checkpoint boundary regression (t_last == T - 1)
+    edge_res = build_and_verify_bending_chain([0.0, 60.0], [0.0, 0.0], [1], verify_smoothness=True)
+    assert edge_res["f_T"] >= edge_res["theory_bound"] * (1.0 - 1e-7)
+    print(f"       last_ckpt_boundary    | k=1 | f_bend={edge_res['f_T']:.3e} >= theory={edge_res['theory_bound']:.3e} (t_last = T-1 PASS)")
     print(f"  [STAGE 2 PASS] Bending/Huber gain range: {min(gains):.2f}x - {max(gains):.2f}x ({time.perf_counter() - t0:.2f}s)\n")
 
 
@@ -1613,8 +1617,10 @@ def run_e2e_audit(name, etas, betas, check_tier1=True):
                     best_cradle = cres
 
     # Theorem 1: filtered 2D Moreau-Envelope Bending Chain (c_eff = 5/4)
+    # Practical subset selection uses C0_PRAC = 10.0; theoretical capacity is certified separately with C0_THEORY.
+    C0_PRAC = 10.0
     cands_filt = sorted(t for t in raw_cands if etas[t] > ETA_FILTER)
-    sel_b = solve_checkpoint_dp(cands_filt, m, h, C_EFF, 10.0, ((1.0 - DELTA) ** 2) / 4.0, NU_54)
+    sel_b = solve_checkpoint_dp(cands_filt, m, h, C_EFF, C0_PRAC, ((1.0 - DELTA) ** 2) / 4.0, NU_54)
     sel_th = solve_checkpoint_dp(cands_filt, m, h, C_EFF, C0_THEORY, ((1.0 - DELTA) ** 2) / 4.0, NU_54)
     th_floor = ((1.0 - DELTA) ** 2) / (((1.0 + math.sqrt(1.0 + C_EFF)) ** 2) * sel_th["D_nu"])
     assert sel_th["best_cert"] >= th_floor * (1.0 - 1e-9)
@@ -1639,13 +1645,13 @@ def run_e2e_audit(name, etas, betas, check_tier1=True):
     elif bres["k"] == 0:
         act_tag = "eig=0.500"
     else:
-        act_tag = f"lip={bres['max_lip']:.3f}"
+        act_tag = f"samp_lip={bres['max_lip']:.3f}"
     target_43 = 1.0 / ((T ** (4.0 / 3.0)) * (math.log(T) ** POLYLOG_P))
     ratio_43 = best_fT / target_43
     print(
         f"  {name:<19s} | T={T:4d} flt={len(cands_filt):3d} k={bres['k']:2d} | "
         f"f_bend={bres['f_T']:.2e} f_crd={cradle_fT:.2e} [{winner}] | "
-        f"f/(T^-4/3 log^-p)={ratio_43:9.2e} | act({act_tag}) all_eig<={max_eig_all:.3f} rec={max_recoil_all:.1e}"
+        f"f/(T^-4/3 log^-p)={ratio_43:9.2e} | act({act_tag}) tridiag_eig<={max_eig_all:.3f} rec={max_recoil_all:.1e}"
     )
     return {"ratio_43": ratio_43, "best_fT": best_fT, "huber_fT": huber_fT}
 
@@ -1936,8 +1942,9 @@ def stage4_sawtooth_8delta_and_hz():
         if delta == 0.001:
             assert abs(eta_crit / delta - 8.0) < 0.005
 
-    # 4D. Deterministic vs. 20-seed Randomized He-Zhang fixed-4/3 (c_div = 0.5)
-    print("  [4D] Deterministic vs. 20-Seed Randomized He-Zhang fixed-4/3 on Static 2D Sawtooth Bowl:")
+    # 4D. Resonance Stress Test: suffix k >= floor(N/4) with prescribed velocity vs rest controls (c_div = 0.5)
+    print("  [4D] Resonance Stress Test (He-Zhang fixed-4/3 with c_div = 0.5; Note: Thm. 6 uses c_div = 6):")
+    print("       Compares k >= N//4 suffix with prescribed velocity (1-cos theta, sin theta) vs rest controls:")
     for N in (250, 1000, 4000, 8000):
         eta_det, beta_det = schedule_hz_fixed_43(N, c_div=0.5, U=None)
         eta_late = percentile_sorted(eta_det[N // 2:], 50.0)
@@ -1949,7 +1956,9 @@ def stage4_sawtooth_8delta_and_hz():
         vx0, vy0 = 1.0 - math.cos(theta), math.sin(theta)
 
         f_det, _, f0_det, _ = run_hb_2d_sawtooth(sb, eta_det[k0:], beta_det[k0:], 1.0, 0.0, vx0, vy0)
-        # Plain isotropic quadratic f_q(x) = 0.5 * c * ||x||^2
+        f_suf_rest, _, f0_suf_rest, _ = run_hb_2d_sawtooth(sb, eta_det[k0:], beta_det[k0:], 1.0, 0.0, 0.0, 0.0)
+        f_full_rest, _, f0_full_rest, _ = run_hb_2d_sawtooth(sb, eta_det, beta_det, 1.0, 0.0, 0.0, 0.0)
+        # Plain isotropic quadratic f_q(x) = 0.5 * c * ||x||^2 from same prescribed initial state
         qx, qy, qvx, qvy = 1.0, 0.0, vx0, vy0
         for j in range(k0, N):
             qvx = beta_det[j] * qvx - eta_det[j] * (c * qx)
@@ -1959,8 +1968,10 @@ def stage4_sawtooth_8delta_and_hz():
         fq_det = 0.5 * c * (qx * qx + qy * qy)
         det_f_ratio = f_det / f0_det
         det_vs_quad = f_det / fq_det
+        suf_rest_ratio = f_suf_rest / f0_suf_rest
+        full_rest_ratio = f_full_rest / f0_full_rest
 
-        # 20 random seeds on the EXACT SAME static 2D Sawtooth Bowl
+        # 20 random seeds on the EXACT SAME static 2D Sawtooth Bowl and initial state
         rand_ratios = []
         for seed in range(20):
             rrng = random.Random(1000 + seed)
@@ -1979,11 +1990,12 @@ def stage4_sawtooth_8delta_and_hz():
         med_r = percentile_sorted(rand_ratios, 50.0)
         p90_r = percentile_sorted(rand_ratios, 90.0)
         print(
-            f"       N={N:4d} | M={M:2d} | DET f_N/f_0 = {det_f_ratio:9.3e} ({det_vs_quad:9.3e}x quad) "
-            f"| RAND(20 seeds) med={med_r:.3f}x, p90={p90_r:.3f}x"
+            f"       N={N:4d} | M={M:2d} | suf_vel={det_f_ratio:9.3e} ({det_vs_quad:9.3e}x quad) "
+            f"| suf_rest={suf_rest_ratio:8.2e} | full_rest={full_rest_ratio:8.2e} "
+            f"| RAND(20,same init) med={med_r:.3f}x, p90={p90_r:.3f}x"
         )
         if N == 8000:
-            assert det_f_ratio > 5.0e8 and det_vs_quad > 3.0e10 and med_r < 5.0
+            assert det_f_ratio > 5.0e8 and det_vs_quad > 3.0e10 and full_rest_ratio < 1e-8 and med_r < 5.0
 
     print(f"  [STAGE 4 PASS] ({time.perf_counter() - t0:.2f}s)\n")
 
