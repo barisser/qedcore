@@ -13,6 +13,7 @@ import QEDCore.Principles.SmoothPLOptimization
 import QEDCore.Principles.StronglyConvexGluing
 import QEDCore.Principles.ThermodynamicsAndNetworks
 import QEDCore.Algebra.EllipticCurveECDSA
+import QEDCore.Analysis.ObservableCertificate
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram
 import QEDCore.DynamicalSystems.LorenzCert01
