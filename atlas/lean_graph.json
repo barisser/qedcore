@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2086,
-    "theorems": 1097,
-    "defs": 989,
-    "foundations": 407,
-    "edges": 6602,
+    "nodes": 2159,
+    "theorems": 1149,
+    "defs": 1010,
+    "foundations": 415,
+    "edges": 6906,
     "bridge_edges": 0,
-    "modules": 82
+    "modules": 84
   },
   "modules": [
     {
@@ -145,6 +145,11 @@
       "count": 15
     },
     {
+      "key": "LorenzHybridReduction",
+      "label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "count": 36
+    },
+    {
       "key": "LorenzIntervalCert",
       "label": "DynamicalSystems: Lorenz Interval Cert",
       "count": 51
@@ -187,12 +192,12 @@
     {
       "key": "Mathlib_Analysis",
       "label": "Mathlib: Analysis",
-      "count": 35
+      "count": 36
     },
     {
       "key": "Mathlib_Calculus",
       "label": "Mathlib: Calculus",
-      "count": 33
+      "count": 34
     },
     {
       "key": "Mathlib_Convex",
@@ -232,7 +237,7 @@
     {
       "key": "Mathlib_Topology",
       "label": "Mathlib: Topology",
-      "count": 59
+      "count": 63
     },
     {
       "key": "MultipoleEpicycle",
@@ -395,6 +400,11 @@
       "count": 11
     },
     {
+      "key": "ThermoelectricBounds",
+      "label": "Thermodynamics: Thermoelectric Bounds",
+      "count": 31
+    },
+    {
       "key": "UnifiedGlassStatistics",
       "label": "Unified Glass Statistics",
       "count": 20
@@ -552,6 +562,22 @@
       "is_foundation": true
     },
     {
+      "id": "Continuous.abs",
+      "short_name": "abs",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : AddCommGroup G] [inst_2 : LinearOrder G]\n  [IsOrderedAddMonoid G] [OrderTopology G] {X : Type u_2} [inst_5 : TopologicalSpace X] {f : X \u2192 G},\n  Continuous f \u2192 Continuous fun x => |f x|",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 131,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "Continuous.add",
       "short_name": "add",
       "module_key": "Mathlib_Topology",
@@ -579,7 +605,7 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 71,
-      "in_deg": 12,
+      "in_deg": 13,
       "module_reach": 7,
       "is_foundation": true
     },
@@ -645,8 +671,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 69,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -989,8 +1015,8 @@
       "docstring": "Convex **Jensen's inequality**, `Finset.sum` version.",
       "kernel_axioms": [],
       "ast_nodes": 1195,
-      "in_deg": 3,
-      "module_reach": 2,
+      "in_deg": 4,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -1005,8 +1031,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 157,
-      "in_deg": 25,
-      "module_reach": 11,
+      "in_deg": 27,
+      "module_reach": 12,
       "is_foundation": true
     },
     {
@@ -1021,8 +1047,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 127,
-      "in_deg": 33,
-      "module_reach": 18,
+      "in_deg": 34,
+      "module_reach": 19,
       "is_foundation": true
     },
     {
@@ -1053,8 +1079,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 103,
-      "in_deg": 59,
-      "module_reach": 27,
+      "in_deg": 62,
+      "module_reach": 28,
       "is_foundation": true
     },
     {
@@ -1165,8 +1191,8 @@
       "docstring": "If a function converges to a value in an additive topological group, then its\nnegation converges to the negation of this value.",
       "kernel_axioms": [],
       "ast_nodes": 81,
-      "in_deg": 6,
-      "module_reach": 5,
+      "in_deg": 7,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -1197,8 +1223,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 127,
-      "in_deg": 27,
-      "module_reach": 19,
+      "in_deg": 28,
+      "module_reach": 20,
       "is_foundation": true
     },
     {
@@ -1213,8 +1239,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 703,
-      "in_deg": 23,
-      "module_reach": 14,
+      "in_deg": 33,
+      "module_reach": 16,
       "is_foundation": true
     },
     {
@@ -1229,8 +1255,8 @@
       "docstring": "**Alias** of the reverse direction of `hasDerivAt_add_const_iff`.",
       "kernel_axioms": [],
       "ast_nodes": 459,
-      "in_deg": 7,
-      "module_reach": 7,
+      "in_deg": 9,
+      "module_reach": 8,
       "is_foundation": true
     },
     {
@@ -1245,8 +1271,8 @@
       "docstring": "The chain rule.\n\nNote that the function `h\u2082` is a function on an algebra. If you are looking for the chain rule\nwith `h\u2082` taking values in a vector space, use `HasDerivAt.scomp`.",
       "kernel_axioms": [],
       "ast_nodes": 1379,
-      "in_deg": 8,
-      "module_reach": 6,
+      "in_deg": 10,
+      "module_reach": 7,
       "is_foundation": true
     },
     {
@@ -1277,8 +1303,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 315,
-      "in_deg": 42,
-      "module_reach": 19,
+      "in_deg": 45,
+      "module_reach": 20,
       "is_foundation": true
     },
     {
@@ -1309,8 +1335,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 719,
-      "in_deg": 61,
-      "module_reach": 26,
+      "in_deg": 70,
+      "module_reach": 28,
       "is_foundation": true
     },
     {
@@ -1345,8 +1371,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 289,
-      "in_deg": 33,
-      "module_reach": 10,
+      "in_deg": 36,
+      "module_reach": 11,
       "is_foundation": true
     },
     {
@@ -1361,8 +1387,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 363,
-      "in_deg": 27,
-      "module_reach": 11,
+      "in_deg": 30,
+      "module_reach": 12,
       "is_foundation": true
     },
     {
@@ -1377,8 +1403,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 1815,
-      "in_deg": 7,
-      "module_reach": 4,
+      "in_deg": 12,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -1393,8 +1419,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 827,
-      "in_deg": 18,
-      "module_reach": 13,
+      "in_deg": 19,
+      "module_reach": 14,
       "is_foundation": true
     },
     {
@@ -1411,8 +1437,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 385,
-      "in_deg": 23,
-      "module_reach": 9,
+      "in_deg": 26,
+      "module_reach": 10,
       "is_foundation": true
     },
     {
@@ -1459,8 +1485,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 1241,
-      "in_deg": 9,
-      "module_reach": 9,
+      "in_deg": 10,
+      "module_reach": 10,
       "is_foundation": true
     },
     {
@@ -1529,8 +1555,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 1111,
-      "in_deg": 31,
-      "module_reach": 10,
+      "in_deg": 38,
+      "module_reach": 12,
       "is_foundation": true
     },
     {
@@ -1561,8 +1587,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 489,
-      "in_deg": 3,
-      "module_reach": 3,
+      "in_deg": 7,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -1577,8 +1603,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 993,
-      "in_deg": 21,
-      "module_reach": 11,
+      "in_deg": 25,
+      "module_reach": 12,
       "is_foundation": true
     },
     {
@@ -1629,8 +1655,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 695,
-      "in_deg": 25,
-      "module_reach": 15,
+      "in_deg": 30,
+      "module_reach": 17,
       "is_foundation": true
     },
     {
@@ -1645,8 +1671,8 @@
       "docstring": "**Alias** of the reverse direction of `hasDerivAt_sub_const_iff`.",
       "kernel_axioms": [],
       "ast_nodes": 455,
-      "in_deg": 19,
-      "module_reach": 12,
+      "in_deg": 24,
+      "module_reach": 13,
       "is_foundation": true
     },
     {
@@ -1661,8 +1687,40 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 81,
-      "in_deg": 24,
-      "module_reach": 16,
+      "in_deg": 28,
+      "module_reach": 18,
+      "is_foundation": true
+    },
+    {
+      "id": "Iio_mem_nhds",
+      "short_name": "Iio_mem_nhds",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u} [inst : TopologicalSpace \u03b1] [inst_1 : LinearOrder \u03b1] [ClosedIciTopology \u03b1] {a b : \u03b1},\n  b < a \u2192 Set.Iio a \u2208 nhds b",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 125,
+      "in_deg": 4,
+      "module_reach": 3,
+      "is_foundation": true
+    },
+    {
+      "id": "Ioi_mem_nhds",
+      "short_name": "Ioi_mem_nhds",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u} [inst : TopologicalSpace \u03b1] [inst_1 : LinearOrder \u03b1] [ClosedIicTopology \u03b1] {a b : \u03b1},\n  a < b \u2192 Set.Ioi a \u2208 nhds b",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 125,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -1789,6 +1847,22 @@
       "ast_nodes": 157,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": true
+    },
+    {
+      "id": "Metric.tendsto_atTop",
+      "short_name": "tendsto_atTop",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u} {\u03b2 : Type v} [inst : PseudoMetricSpace \u03b1] [Nonempty \u03b2] [inst_2 : SemilatticeSup \u03b2]\n  {u : \u03b2 \u2192 \u03b1} {a : \u03b1},\n  Filter.Tendsto u Filter.atTop (nhds a) \u2194 \u2200 \u03b5 > 0, \u2203 N, \u2200 n \u2265 N, dist (u n) a < \u03b5",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 137,
+      "in_deg": 9,
+      "module_reach": 2,
       "is_foundation": true
     },
     {
@@ -30192,6 +30266,24 @@
       "is_foundation": true
     },
     {
+      "id": "Real.cosh_eq",
+      "short_name": "cosh_eq",
+      "module_key": "Mathlib_Analysis",
+      "module_label": "Mathlib: Analysis",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x : \u211d), Real.cosh x = (Real.exp x + Real.exp (-x)) / 2",
+      "docstring": "The definition of `cosh` in terms of `exp`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 93,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "Real.dist_eq",
       "short_name": "dist_eq",
       "module_key": "Mathlib_Topology",
@@ -30205,8 +30297,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 47,
-      "in_deg": 7,
-      "module_reach": 2,
+      "in_deg": 11,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -30223,8 +30315,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 49,
-      "in_deg": 33,
-      "module_reach": 13,
+      "in_deg": 36,
+      "module_reach": 15,
       "is_foundation": true
     },
     {
@@ -30331,8 +30423,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 25,
-      "in_deg": 15,
-      "module_reach": 10,
+      "in_deg": 16,
+      "module_reach": 11,
       "is_foundation": true
     },
     {
@@ -30367,8 +30459,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 61,
-      "module_reach": 22,
+      "in_deg": 64,
+      "module_reach": 23,
       "is_foundation": true
     },
     {
@@ -30980,8 +31072,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 65,
-      "in_deg": 48,
-      "module_reach": 18,
+      "in_deg": 50,
+      "module_reach": 19,
       "is_foundation": true
     },
     {
@@ -31034,8 +31126,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 27,
-      "in_deg": 16,
-      "module_reach": 10,
+      "in_deg": 17,
+      "module_reach": 11,
       "is_foundation": true
     },
     {
@@ -31052,8 +31144,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 47,
-      "in_deg": 13,
-      "module_reach": 10,
+      "in_deg": 14,
+      "module_reach": 11,
       "is_foundation": true
     },
     {
@@ -31124,8 +31216,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 45,
-      "in_deg": 54,
-      "module_reach": 20,
+      "in_deg": 55,
+      "module_reach": 21,
       "is_foundation": true
     },
     {
@@ -31178,8 +31270,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 53,
-      "in_deg": 5,
-      "module_reach": 3,
+      "in_deg": 6,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -31214,8 +31306,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 39,
-      "in_deg": 6,
-      "module_reach": 4,
+      "in_deg": 8,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -33660,8 +33752,8 @@
       "docstring": "A global differentiable trajectory `(x, y, z)` solving the classical Lorenz-63 ODE\n(`\u03c3 = 10`, `\u03b2 = 8/3`) at Rayleigh parameter `\u03c1`.",
       "kernel_axioms": [],
       "ast_nodes": 15,
-      "in_deg": 10,
-      "module_reach": 3,
+      "in_deg": 19,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -33678,8 +33770,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 273,
-      "in_deg": 4,
-      "module_reach": 2,
+      "in_deg": 11,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -33696,8 +33788,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 255,
-      "in_deg": 4,
-      "module_reach": 2,
+      "in_deg": 11,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -33714,8 +33806,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 347,
-      "in_deg": 4,
-      "module_reach": 2,
+      "in_deg": 9,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -33750,9 +33842,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 511,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.ivt_tendsto_cubic_root",
@@ -33804,9 +33896,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 393,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lorenz_coord_bounded",
@@ -33820,8 +33912,8 @@
       "docstring": "Uniform coordinate bound `|x t|, |y t|, |z t| \u2264 B` on `[0, \u221e)` from the absorbing ellipsoid.",
       "kernel_axioms": [],
       "ast_nodes": 137,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 4,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -33893,6 +33985,630 @@
       ],
       "ast_nodes": 307,
       "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "short_name": "ChimneySpec",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "**Tall-Chimney Algebraic Isolating-Block Certificate:**\nPackages the four algebraic inequalities on `U_O = {|\u03be| \u2264 d\u03be, |\u03b7| \u2264 d\u03b7, z \u2208 [zlo, zhi]}`\nfor `\u03c1 \u2208 [\u03c1\u2081, \u03c1\u2082]`:\n(1) strictly inward flow on `\u03b7 = \u00b1d\u03b7`,\n(2) strictly inward flow on `z = zhi`,\n(3) strictly inward flow on `z = zlo`,\n(4) strictly positive-definite quadratic derivative `d/dt (\u03be^2 - \u03b7^2 - (1/1000) z^2) \u2265 c\u2080 (\u03be^2 + \u03b7^2 + z^2)`.",
+      "kernel_axioms": [],
+      "ast_nodes": 1,
+      "in_deg": 20,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.Q_pos_def",
+      "short_name": "Q_pos_def",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (self : Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec) (\u03c1 \u03be \u03b7 z : \u211d),\n  self.\u03c1\u2081 \u2264 \u03c1 \u2192\n    \u03c1 \u2264 self.\u03c1\u2082 \u2192\n      self.zlo \u2264 z \u2192\n        z \u2264 self.zhi \u2192\n          let l11 := (81 / 100 * 10 * (71 / 100) + (\u03c1 - 171 / 100)) / (63 / 25);\n          let l12 := (-(81 / 100) * 10 * (181 / 100) + (\u03c1 + 81 / 100)) / (63 / 25);\n          let l21 := (171 / 100 * 10 * (71 / 100) - (\u03c1 - 171 / 100)) / (63 / 25);\n          let l22 := (-(171 / 100) * 10 * (181 / 100) - (\u03c1 + 81 / 100)) / (63 / 25);\n          2 * \u03be * (l11 * \u03be + l12 * \u03b7 - (\u03be + \u03b7) * z / (63 / 25)) -\n                2 * \u03b7 * (l21 * \u03be + l22 * \u03b7 + (\u03be + \u03b7) * z / (63 / 25)) -\n              2 / 1000 * z * ((\u03be + \u03b7) * (171 / 100 * \u03be - 81 / 100 * \u03b7) - 8 / 3 * z) \u2265\n            self.c\u2080 * (\u03be ^ 2 + \u03b7 ^ 2 + z ^ 2)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 3291,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.c\u2080",
+      "short_name": "c\u2080",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03b7",
+      "short_name": "d\u03b7",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03be",
+      "short_name": "d\u03be",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.eta_inward",
+      "short_name": "eta_inward",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (self : Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec) (\u03c1 \u03be z : \u211d),\n  self.\u03c1\u2081 \u2264 \u03c1 \u2192\n    \u03c1 \u2264 self.\u03c1\u2082 \u2192\n      |\u03be| \u2264 self.d\u03be \u2192\n        self.zlo \u2264 z \u2192\n          z \u2264 self.zhi \u2192\n            (171 / 100 * 10 * (71 / 100) - (\u03c1 - 171 / 100)) / (63 / 25) * \u03be +\n                  (-(171 / 100) * 10 * (181 / 100) - (\u03c1 + 81 / 100)) / (63 / 25) * self.d\u03b7 +\n                (\u03be + self.d\u03b7) * z / (63 / 25) <\n              0",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1289,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hc\u2080",
+      "short_name": "hc\u2080",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (self : Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec), 0 < self.c\u2080",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 23,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hd\u03b7",
+      "short_name": "hd\u03b7",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (self : Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec), 0 < self.d\u03b7",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 23,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hd\u03be",
+      "short_name": "hd\u03be",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (self : Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec), 0 < self.d\u03be",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 23,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hz",
+      "short_name": "hz",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (self : Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec), self.zlo < self.zhi",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 15,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.z_bot_inward",
+      "short_name": "z_bot_inward",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (self : Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec),\n  0 < -(15876 / 17100) * self.d\u03b7 ^ 2 - 8 / 3 * self.zlo",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 297,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.z_top_inward",
+      "short_name": "z_top_inward",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (self : Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec) (\u03be \u03b7 : \u211d),\n  |\u03be| \u2264 self.d\u03be \u2192 |\u03b7| \u2264 self.d\u03b7 \u2192 (\u03be + \u03b7) * (171 / 100 * \u03be - 81 / 100 * \u03b7) - 8 / 3 * self.zhi < 0",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 455,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zhi",
+      "short_name": "zhi",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zlo",
+      "short_name": "zlo",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.\u03c1\u2081",
+      "short_name": "\u03c1\u2081",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.\u03c1\u2082",
+      "short_name": "\u03c1\u2082",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimEta",
+      "short_name": "chimEta",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 158,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimXi",
+      "short_name": "chimXi",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "Fixed rational chimney coordinates `\u03be = (81 x + 100 y) / 252`, `\u03b7 = (171 x - 100 y) / 252`,\ninverse `x = \u03be + \u03b7`, `y = (171/100) \u03be - (81/100) \u03b7`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 158,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "short_name": "chim_derivs",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03c1 : \u211d} {x y z : \u211d \u2192 \u211d},\n  Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol \u03c1 x y z \u2192\n    \u2200 (t : \u211d),\n      have \u03be := Trunk.DynamicalSystems.LorenzHybridReduction.chimXi (x t) (y t);\n      have \u03b7 := Trunk.DynamicalSystems.LorenzHybridReduction.chimEta (x t) (y t);\n      have l11 := (81 / 100 * 10 * (71 / 100) + (\u03c1 - 171 / 100)) / (63 / 25);\n      have l12 := (-(81 / 100) * 10 * (181 / 100) + (\u03c1 + 81 / 100)) / (63 / 25);\n      have l21 := (171 / 100 * 10 * (71 / 100) - (\u03c1 - 171 / 100)) / (63 / 25);\n      have l22 := (-(171 / 100) * 10 * (181 / 100) - (\u03c1 + 81 / 100)) / (63 / 25);\n      HasDerivAt (fun s => Trunk.DynamicalSystems.LorenzHybridReduction.chimXi (x s) (y s))\n          (l11 * \u03be + l12 * \u03b7 - (\u03be + \u03b7) * z t / (63 / 25)) t \u2227\n        HasDerivAt (fun s => Trunk.DynamicalSystems.LorenzHybridReduction.chimEta (x s) (y s))\n          (l21 * \u03be + l22 * \u03b7 + (\u03be + \u03b7) * z t / (63 / 25)) t",
+      "docstring": "Exact Lie derivative of `\u03be`, `\u03b7`, and the quadratic saddle functional\n`Q(x, y, z) = \u03be^2 - \u03b7^2 - (1/1000) z^2` along any Lorenz-63 trajectory.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 2817,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_inv",
+      "short_name": "chim_inv",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x y : \u211d),\n  Trunk.DynamicalSystems.LorenzHybridReduction.chimXi x y +\n        Trunk.DynamicalSystems.LorenzHybridReduction.chimEta x y =\n      x \u2227\n    171 / 100 * Trunk.DynamicalSystems.LorenzHybridReduction.chimXi x y -\n        81 / 100 * Trunk.DynamicalSystems.LorenzHybridReduction.chimEta x y =\n      y",
+      "docstring": "Exact coordinate inversion `x = \u03be + \u03b7`, `y = (171/100) \u03be - (81/100) \u03b7`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 285,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_xy_lower_bound",
+      "short_name": "chim_xy_lower_bound",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x y : \u211d), -(15876 / 17100) * Trunk.DynamicalSystems.LorenzHybridReduction.chimEta x y ^ 2 \u2264 x * y",
+      "docstring": "Exact quadratic lower bound `x y \u2265 -(a + b)^2 / (4 a) * \u03b7^2 = -(15876 / 17100) \u03b7^2`\nvalid for all `\u03be, \u03b7 : \u211d` (independent of `\u03b4_\u03be`!).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 181,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimneyBand1",
+      "short_name": "chimneyBand1",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "docstring": "**Band 1 Chimney Certificate (`\u03c1 \u2208 [13.52, 13.90]`):**\n`d_\u03be = 18/100`, `d_\u03b7 = 6/100`, `z_lo = -2/1000`, `z_hi = 10`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 336,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimneyBand2",
+      "short_name": "chimneyBand2",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "docstring": "**Band 2 Chimney Certificate (`\u03c1 \u2208 [13.90, 13.92]`):**\n`d_\u03be = 12/100`, `d_\u03b7 = 45/1000`, `z_lo = -1/1000`, `z_hi = 10`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 332,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimneyBand3",
+      "short_name": "chimneyBand3",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "docstring": "**Band 3 Chimney Certificate (`\u03c1 \u2208 [13.92, 13.922]`):**\n`d_\u03be = 8/100`, `d_\u03b7 = 3/100`, `z_lo = -5/10000`, `z_hi = 10`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 336,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimney_Q_pos_def_all",
+      "short_name": "chimney_Q_pos_def_all",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03c1 \u03be \u03b7 z : \u211d},\n  1352 / 100 \u2264 \u03c1 \u2192\n    \u03c1 \u2264 13922 / 1000 \u2192\n      -2 / 1000 \u2264 z \u2192\n        z \u2264 10 \u2192\n          have l11 := (81 / 100 * 10 * (71 / 100) + (\u03c1 - 171 / 100)) / (63 / 25);\n          have l12 := (-(81 / 100) * 10 * (181 / 100) + (\u03c1 + 81 / 100)) / (63 / 25);\n          have l21 := (171 / 100 * 10 * (71 / 100) - (\u03c1 - 171 / 100)) / (63 / 25);\n          have l22 := (-(171 / 100) * 10 * (181 / 100) - (\u03c1 + 81 / 100)) / (63 / 25);\n          2 * \u03be * (l11 * \u03be + l12 * \u03b7 - (\u03be + \u03b7) * z / (63 / 25)) -\n                2 * \u03b7 * (l21 * \u03be + l22 * \u03b7 + (\u03be + \u03b7) * z / (63 / 25)) -\n              2 / 1000 * z * ((\u03be + \u03b7) * (171 / 100 * \u03be - 81 / 100 * \u03b7) - 8 / 3 * z) \u2265\n            1 / 1000 * (\u03be ^ 2 + \u03b7 ^ 2 + z ^ 2)",
+      "docstring": "Helper proving `Q_pos_def` with uniform lower bound `c\u2080 = 1/1000` for ALL `\u03c1 \u2208 [13.52, 13.922]`\nand ALL `z \u2208 [-2/1000, 10]`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 3663,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "short_name": "lorenz_absorbing_cylinder",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03c1 : \u211d} {x y z : \u211d \u2192 \u211d},\n  Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol \u03c1 x y z \u2192\n    \u2203 T\u2080 \u2265 0,\n      \u2200 t \u2265 T\u2080, y t ^ 2 + (z t - \u03c1) ^ 2 \u2264 16 / 15 * \u03c1 ^ 2 + 1 \u2227 |x t| \u2264 \u221a(16 / 15 * \u03c1 ^ 2 + 1)",
+      "docstring": "Finite-time entry and forward invariance of the tight absorbing cylinder\n`K_\u03c1 = {y^2 + (z - \u03c1)^2 \u2264 (16/15) \u03c1^2 + 1 \u2227 |x| \u2264 \u221a((16/15) \u03c1^2 + 1)}`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 537,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "short_name": "lorenz_absorbing_cylinder_gronwall",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03c1 : \u211d} {x y z : \u211d \u2192 \u211d},\n  Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol \u03c1 x y z \u2192\n    \u2200 t \u2265 0,\n      (y t ^ 2 + (z t - \u03c1) ^ 2 - 16 / 15 * \u03c1 ^ 2) * Real.exp (2 * t) \u2264\n        y 0 ^ 2 + (z 0 - \u03c1) ^ 2 - 16 / 15 * \u03c1 ^ 2",
+      "docstring": "Exact Gr\u00f6nwall decay of the tight cylinder energy `E\u2080(t) = y(t)^2 + (z(t) - \u03c1)^2`\nfor every `\u03c1 : \u211d` and every global Lorenz-63 trajectory.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 669,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "short_name": "lorenz_chimney_exit_through_xi",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (S : Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec) {\u03c1 t\u2080 t\u2081 : \u211d},\n  S.\u03c1\u2081 \u2264 \u03c1 \u2192\n    \u03c1 \u2264 S.\u03c1\u2082 \u2192\n      t\u2080 < t\u2081 \u2192\n        \u2200 {x y z : \u211d \u2192 \u211d},\n          Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol \u03c1 x y z \u2192\n            (\u2200 (t : \u211d),\n                t\u2080 \u2264 t \u2192\n                  t < t\u2081 \u2192\n                    |Trunk.DynamicalSystems.LorenzHybridReduction.chimXi (x t) (y t)| < S.d\u03be \u2227\n                      |Trunk.DynamicalSystems.LorenzHybridReduction.chimEta (x t) (y t)| < S.d\u03b7 \u2227\n                        S.zlo < z t \u2227 z t < S.zhi) \u2192\n              |Trunk.DynamicalSystems.LorenzHybridReduction.chimXi (x t\u2081) (y t\u2081)| = S.d\u03be \u2228\n                  |Trunk.DynamicalSystems.LorenzHybridReduction.chimEta (x t\u2081) (y t\u2081)| = S.d\u03b7 \u2228\n                    z t\u2081 = S.zlo \u2228 z t\u2081 = S.zhi \u2192\n                |Trunk.DynamicalSystems.LorenzHybridReduction.chimXi (x t\u2081) (y t\u2081)| = S.d\u03be \u2227\n                  |Trunk.DynamicalSystems.LorenzHybridReduction.chimEta (x t\u2081) (y t\u2081)| \u2264 S.d\u03b7 \u2227\n                    S.zlo \u2264 z t\u2081 \u2227 z t\u2081 \u2264 S.zhi",
+      "docstring": "**Exact First-Exit Theorem for the Tall Chimney:**\nAt the first exit time `t\u2081 > t\u2080` from the open interior `int(U_O)` (meaning the trajectory\nstays in `int(U_O)` on `[t\u2080, t\u2081)` and hits `\u2202U_O` at `t\u2081`), the exit point MUST lie on one of\nthe two unstable faces `|\u03be(t\u2081)| = d\u03be` (it cannot exit through `|\u03b7| = d\u03b7`, `z = zhi`, or `z = zlo`).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 345,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "short_name": "lorenz_chimney_stay_converges",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (S : Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec) {\u03c1 t\u2080 : \u211d},\n  S.\u03c1\u2081 \u2264 \u03c1 \u2192\n    \u03c1 \u2264 S.\u03c1\u2082 \u2192\n      \u2200 {x y z : \u211d \u2192 \u211d},\n        Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol \u03c1 x y z \u2192\n          (\u2200 t \u2265 t\u2080,\n              |Trunk.DynamicalSystems.LorenzHybridReduction.chimXi (x t) (y t)| \u2264 S.d\u03be \u2227\n                |Trunk.DynamicalSystems.LorenzHybridReduction.chimEta (x t) (y t)| \u2264 S.d\u03b7 \u2227\n                  S.zlo \u2264 z t \u2227 z t \u2264 S.zhi) \u2192\n            Filter.Tendsto x Filter.atTop (nhds 0) \u2227\n              Filter.Tendsto y Filter.atTop (nhds 0) \u2227 Filter.Tendsto z Filter.atTop (nhds 0)",
+      "docstring": "**Trajectories staying in the tall chimney `U_O` forever converge to `O = (0, 0, 0)`!**",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 277,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "short_name": "lorenz_lower_Qpm_decay",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03c1 t\u2080 : \u211d} {x y z : \u211d \u2192 \u211d},\n  Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol \u03c1 x y z \u2192\n    (\u2200 t \u2265 t\u2080, 0 \u2264 x t) \u2192\n      (\u2200 t \u2265 t\u2080, y t \u2264 0) \u2192\n        (\u2200 t \u2265 t\u2080, z t \u2264 \u03c1 - 1) \u2192\n          Filter.Tendsto x Filter.atTop (nhds 0) \u2227 Filter.Tendsto y Filter.atTop (nhds 0)",
+      "docstring": "Exponential decay to `O = (0, 0, 0)` for any trajectory staying in `Q_{+-} \u2229 {z \u2264 \u03c1 - 1}`\n(`x \u2265 0`, `y \u2264 0`, `z \u2264 \u03c1 - 1`, `\u03c1 > 1`).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 225,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpp_monotone",
+      "short_name": "lorenz_lower_Qpp_monotone",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03c1 : \u211d} {x y z : \u211d \u2192 \u211d},\n  Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol \u03c1 x y z \u2192\n    \u2200 (t : \u211d), HasDerivAt (fun s => x s + 10 * y s) (10 * x t * (\u03c1 - 1 - z t)) t",
+      "docstring": "Exact monotone identity on `Q_{++} \u2229 {z \u2264 \u03c1 - 1}`: `(x + 10 y)' = 10 x (\u03c1 - 1 - z) \u2265 0`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 389,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_shifted_affine_in_c",
+      "short_name": "lorenz_shifted_affine_in_c",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {c\u2081 c\u2082 c R v\u2081 v\u2082 v\u2083 g\u2081 g\u2082 g\u2083 bound : \u211d},\n  c\u2081 \u2264 c \u2192\n    c \u2264 c\u2082 \u2192\n      -(g\u2081 * (Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField c\u2081 R v\u2081 v\u2082 v\u2083).1 +\n                g\u2082 * (Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField c\u2081 R v\u2081 v\u2082 v\u2083).2.1 +\n              g\u2083 * (Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField c\u2081 R v\u2081 v\u2082 v\u2083).2.2) \u2265\n          bound \u2192\n        -(g\u2081 * (Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField c\u2082 R v\u2081 v\u2082 v\u2083).1 +\n                  g\u2082 *\n                    (Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField c\u2082 R v\u2081 v\u2082 v\u2083).2.1 +\n                g\u2083 *\n                  (Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField c\u2082 R v\u2081 v\u2082 v\u2083).2.2) \u2265\n            bound \u2192\n          -(g\u2081 * (Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField c R v\u2081 v\u2082 v\u2083).1 +\n                  g\u2082 *\n                    (Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField c R v\u2081 v\u2082 v\u2083).2.1 +\n                g\u2083 * (Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField c R v\u2081 v\u2082 v\u2083).2.2) \u2265\n            bound",
+      "docstring": "Exact affine-convexity theorem: because `shiftedField c R` is *exactly affine* in `c`,\nany smooth function `V` whose negative Lie derivative satisfies `-L_{f_{c\u2081}} V \u2265 bound`\nand `-L_{f_{c\u2082}} V \u2265 bound` at the two endpoints `c\u2081 \u2264 c\u2082` satisfies `-L_{f_c} V \u2265 bound`\nfor **every** `c \u2208 [c\u2081, c\u2082]`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 545,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_shifted_field_eq",
+      "short_name": "lorenz_shifted_field_eq",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (c R v\u2081 v\u2082 v\u2083 : \u211d),\n  have \u03c1 := 1 + 3 / 8 * c ^ 2;\n  have x := c + R * v\u2081;\n  have y := c + R * v\u2082;\n  have z := 3 / 8 * c ^ 2 + R * v\u2083;\n  have f := Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField c R v\u2081 v\u2082 v\u2083;\n  10 * (y - x) = R * f.1 \u2227 x * (\u03c1 - z) - y = R * f.2.1 \u2227 x * y - 8 / 3 * z = R * f.2.2",
+      "docstring": "Exact algebraic equivalence between the classical Lorenz-63 vector field at `\u03c1 = 1 + (3/8) c^2`\nand `shiftedField c R` under `(x, y, z) = (c + R v\u2081, c + R v\u2082, (3/8) c^2 + R v\u2083)`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 822,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "short_name": "lorenz_upper_halfspace_converges",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03c1 t\u2080 : \u211d},\n  1 < \u03c1 \u2192\n    \u2200 {x y z : \u211d \u2192 \u211d},\n      Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol \u03c1 x y z \u2192\n        (\u2200 t \u2265 t\u2080, \u03c1 - 1 \u2264 z t) \u2192\n          Filter.Tendsto (fun t => x t - y t) Filter.atTop (nhds 0) \u2227\n            Filter.Tendsto z Filter.atTop (nhds (\u03c1 - 1))",
+      "docstring": "Any Lorenz-63 trajectory with `\u03c1 > 1` that remains in `{z \u2265 \u03c1 - 1}` for all `t \u2265 t\u2080`\nmust satisfy `x(t) - y(t) \u2192 0` and `z(t) \u2192 \u03c1 - 1` as `t \u2192 \u221e`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 215,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_descent",
+      "short_name": "lorenz_upper_halfspace_descent",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03c1 : \u211d} {x y z : \u211d \u2192 \u211d},\n  Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol \u03c1 x y z \u2192\n    \u2200 (t : \u211d),\n      HasDerivAt (fun s => 1 / 10 * x s ^ 2 + y s ^ 2 + (z s - (\u03c1 - 1)) ^ 2)\n        (-2 * (x t - y t) ^ 2 - 16 / 3 * z t * (z t - (\u03c1 - 1))) t",
+      "docstring": "Exact derivative identity for `W\u2081 = (1/10) x^2 + y^2 + (z - (\u03c1 - 1))^2` along any Lorenz-63\ntrajectory: all cubic `x y z` terms cancel identically!",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 765,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField",
+      "short_name": "shiftedField",
+      "module_key": "LorenzHybridReduction",
+      "module_label": "DynamicalSystems: Lorenz Hybrid Reduction",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u00d7 \u211d \u00d7 \u211d",
+      "docstring": "Shifted Lorenz-63 vector field around `C_+(c) = (c, c, (3/8) c^2)` at `\u03c1 = 1 + (3/8) c^2`,\nrescaled to the ball of radius `R` (`v = u / R`).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 404,
+      "in_deg": 2,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -34755,6 +35471,566 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.bathtub_boxcar_endpoints_pos_and_vieta",
+      "short_name": "bathtub_boxcar_endpoints_pos_and_vieta",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 \u03b2 : \u211d},\n  0 < \u03b1 \u2192\n    0 < \u03b2 \u2192\n      \u03b1 * \u03b2 < 1 \u2192\n        have d := \u221a(1 - \u03b1 * \u03b2);\n        have a := (1 - d) / \u03b2;\n        have b := (1 + d) / \u03b2;\n        0 < a \u2227 a < b \u2227 a + b = 2 / \u03b2 \u2227 a * b = \u03b1 / \u03b2",
+      "docstring": "**Bathtub Boxcar Endpoint Bounds & Vieta Fixed-Point Relations:**\nFor any `\u03b1 > 0`, `\u03b2 > 0` with `\u03b1 * \u03b2 < 1`, the Bathtub boxcar endpoints\n`a = (1 - \u221a(1 - \u03b1 \u03b2)) / \u03b2` and `b = (1 + \u221a(1 - \u03b1 \u03b2)) / \u03b2` satisfy\n`0 < a`, `a < b`, `a + b = 2 / \u03b2`, and `a * b = \u03b1 / \u03b2`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 384,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_convex_sommerfeld_floor",
+      "short_name": "boltzmann_convex_sommerfeld_floor",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] (\u03bc : MeasureTheory.Measure \u03a9)\n  [MeasureTheory.IsProbabilityMeasure \u03bc] (s_ray m2_ray : \u03a9 \u2192 \u211d) (s0 : \u211d),\n  MeasureTheory.Integrable s_ray \u03bc \u2192\n    MeasureTheory.Integrable m2_ray \u03bc \u2192\n      \u222b (\u03c9 : \u03a9), s_ray \u03c9 \u2202\u03bc = s0 \u2192\n        (\u2200 (\u03c9 : \u03a9), Real.pi ^ 2 / 3 \u2264 m2_ray \u03c9) \u2192\n          (\u2200 (\u03c9 : \u03a9), s_ray \u03c9 ^ 2 + 2 \u2264 m2_ray \u03c9) \u2192\n            max (Real.pi ^ 2 / 3 - s0 ^ 2) 2 \u2264 \u222b (\u03c9 : \u03a9), m2_ray \u03c9 \u2202\u03bc - s0 ^ 2",
+      "docstring": "**Exact Sommerfeld Degenerate Floor (`L \u2265 max(L\u2080 - S\u00b2, 2 (k_B/e)\u00b2)`):**\nFor any mixture whose extreme rays satisfy `m\u2082(\u03c9) \u2265 \u03c0\u00b2/3` and `m\u2082(\u03c9) \u2265 s(\u03c9)\u00b2 + 2`\n(satisfied by every nonnegative convex transport distribution, unipolar or bipolar),\nthe dimensionless Lorenz number obeys `\u2113 \u2265 max(\u03c0\u00b2/3 - s\u00b2, 2)`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 683,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
+      "short_name": "boltzmann_integral_mixture_tangent",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] (\u03bc : MeasureTheory.Measure \u03a9)\n  [MeasureTheory.IsProbabilityMeasure \u03bc] (s_ray m2_ray : \u03a9 \u2192 \u211d) (s0 g0 \u03b1 : \u211d),\n  MeasureTheory.Integrable s_ray \u03bc \u2192\n    MeasureTheory.Integrable m2_ray \u03bc \u2192\n      \u222b (\u03c9 : \u03a9), s_ray \u03c9 \u2202\u03bc = s0 \u2192\n        (\u2200 (\u03c9 : \u03a9), g0 + \u03b1 * (s_ray \u03c9 - s0) \u2264 m2_ray \u03c9) \u2192\n          g0 \u2264 \u222b (\u03c9 : \u03a9), m2_ray \u03c9 \u2202\u03bc \u2227 g0 - s0 ^ 2 \u2264 \u222b (\u03c9 : \u03a9), m2_ray \u03c9 \u2202\u03bc - s0 ^ 2",
+      "docstring": "**Continuous Stieltjes-Mixture Duality (Arbitrary Probability Measure `\u03bc` on Extreme Rays):**\nFor *any* probability measure `\u03bc` on an index space `\u03a9` (such as the normalized Stieltjes\nrepresentation `d\u03bb(t) = I\u2080(t) d\u03c1(t) / I\u2080(\u03a3)` of an arbitrary monotone or convex transport\ndistribution `\u03a3`), if the extreme-ray curve `(s(\u03c9), m\u2082(\u03c9))` admits a supporting tangent line\n`m\u2082(\u03c9) \u2265 g\u2080 + \u03b1 * (s(\u03c9) - s\u2080)` at the mixture mean `s\u2080 = \u222b s d\u03bc`, then\n`\u222b m\u2082 d\u03bc \u2265 g\u2080` and `\u2113_mix = \u222b m\u2082 d\u03bc - s\u2080\u00b2 \u2265 g\u2080 - s\u2080\u00b2`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 459,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_law_of_total_variance",
+      "short_name": "boltzmann_law_of_total_variance",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} (S : Finset \u03b9) (c I0 I1 I2 : \u03b9 \u2192 \u211d),\n  (\u2200 i \u2208 S, 0 < I0 i) \u2192\n    0 < \u2211 i \u2208 S, c i * I0 i \u2192\n      have M0 := \u2211 i \u2208 S, c i * I0 i;\n      have M1 := \u2211 i \u2208 S, c i * I1 i;\n      have M2 := \u2211 i \u2208 S, c i * I2 i;\n      have lam := fun i => c i * I0 i / M0;\n      Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim M0 M1 M2 =\n        \u2211 i \u2208 S, lam i * Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim (I0 i) (I1 i) (I2 i) +\n          \u2211 i \u2208 S,\n            lam i *\n              (Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim (I0 i) (I1 i) -\n                  Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim M0 M1) ^\n                2",
+      "docstring": "Exact Law of Total Variance for any finite nonnegative mixture of Boltzmann transport components.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 437,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_mixture_lorenz_ge_min",
+      "short_name": "boltzmann_mixture_lorenz_ge_min",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} (S : Finset \u03b9) (c I0 I1 I2 : \u03b9 \u2192 \u211d) (\u2113_min : \u211d),\n  (\u2200 i \u2208 S, 0 \u2264 c i) \u2192\n    (\u2200 i \u2208 S, 0 < I0 i) \u2192\n      0 < \u2211 i \u2208 S, c i * I0 i \u2192\n        (\u2200 i \u2208 S,\n            \u2113_min \u2264 Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim (I0 i) (I1 i) (I2 i)) \u2192\n          \u2113_min \u2264\n            Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim (\u2211 i \u2208 S, c i * I0 i)\n              (\u2211 i \u2208 S, c i * I1 i) (\u2211 i \u2208 S, c i * I2 i)",
+      "docstring": "Constant universal Lorenz floor for any nonnegative mixture of components with `\u2113_i \u2265 \u2113_min`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 331,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_mixture_second_moment_convex",
+      "short_name": "boltzmann_mixture_second_moment_convex",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} (S : Finset \u03b9) (c I0 I1 I2 : \u03b9 \u2192 \u211d) (D : Set \u211d) (g : \u211d \u2192 \u211d),\n  ConvexOn \u211d D g \u2192\n    (\u2200 i \u2208 S, 0 \u2264 c i) \u2192\n      (\u2200 i \u2208 S, 0 < I0 i) \u2192\n        0 < \u2211 i \u2208 S, c i * I0 i \u2192\n          (\u2200 i \u2208 S, Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim (I0 i) (I1 i) \u2208 D) \u2192\n            (\u2200 i \u2208 S,\n                g (Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim (I0 i) (I1 i)) \u2264\n                  I2 i / I0 i) \u2192\n              have M0 := \u2211 i \u2208 S, c i * I0 i;\n              have M1 := \u2211 i \u2208 S, c i * I1 i;\n              have M2 := \u2211 i \u2208 S, c i * I2 i;\n              g (Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim M0 M1) \u2264 M2 / M0 \u2227\n                g (Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim M0 M1) -\n                    Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim M0 M1 ^ 2 \u2264\n                  Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim M0 M1 M2",
+      "docstring": "**Finite-Mixture Convex-Envelope Lower Bound (Theorems 1 & 2):**\nIf `g : \u211d \u2192 \u211d` is convex on `D` and every extreme ray satisfies `I\u2082(i)/I\u2080(i) \u2265 g(s(i))` with\n`s(i) \u2208 D`, then every nonnegative mixture satisfies `M\u2082/M\u2080 \u2265 g(s_mix)` and\n`\u2113_mix \u2265 g(s_mix) - s_mix\u00b2`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 550,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz",
+      "short_name": "effectiveLorenz",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "Dimensionless effective Lorenz number `\u2113_eff = \u03ba_tot / (\u03c3 T (k_B/e)\u00b2) = \u2113 + \u03b3 / I\u2080`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 60,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz_eq_sq_div_zT",
+      "short_name": "effectiveLorenz_eq_sq_div_zT",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {I0 I1 I2 \u03b3 : \u211d},\n  0 < I0 \u2192\n    I1 \u2260 0 \u2192\n      0 < Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim I0 I1 I2 \u2192\n        0 \u2264 \u03b3 \u2192\n          Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz I0 I1 I2 \u03b3 =\n            Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim I0 I1 ^ 2 /\n              Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit I0 I1 I2 \u03b3",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 173,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz_ge_lorenz",
+      "short_name": "effectiveLorenz_ge_lorenz",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {I0 I1 I2 \u03b3 : \u211d},\n  0 < I0 \u2192\n    0 \u2264 \u03b3 \u2192\n      Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim I0 I1 I2 \u2264\n        Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz I0 I1 I2 \u03b3",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 71,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.eta_eq_zT_div_one_add_zT",
+      "short_name": "eta_eq_zT_div_one_add_zT",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {I0 I1 I2 \u03b3 : \u211d},\n  0 < I0 \u2192\n    0 < Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim I0 I1 I2 \u2192\n      0 \u2264 \u03b3 \u2192\n        I1 ^ 2 / (I0 * (I2 + \u03b3)) =\n          Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit I0 I1 I2 \u03b3 /\n            (1 + Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit I0 I1 I2 \u03b3)",
+      "docstring": "Exact algebraic equivalence between `zT` and the bounded ratio `\u03b7 = I\u2081\u00b2 / (I\u2080 (I\u2082 + \u03b3)) = zT / (1 + zT)`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 229,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiDirac",
+      "short_name": "fermiDirac",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d",
+      "docstring": "Dimensionless Fermi\u2013Dirac occupation `f(x) = (1 + e^x)\u207b\u00b9`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 40,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow",
+      "short_name": "fermiWindow",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d",
+      "docstring": "Dimensionless Fermi\u2013Dirac transport window `w(x) = -f'(x) = 1 / (4 cosh\u00b2(x/2))`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 112,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow_eq_exp",
+      "short_name": "fermiWindow_eq_exp",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x : \u211d),\n  Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x = Real.exp x / (1 + Real.exp x) ^ 2",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 95,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow_even",
+      "short_name": "fermiWindow_even",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x : \u211d),\n  Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow (-x) =\n    Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 19,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow_pos",
+      "short_name": "fermiWindow_pos",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x : \u211d), 0 < Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 23,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit",
+      "short_name": "figureOfMerit",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "Thermoelectric figure of merit `zT = s\u00b2 / (\u2113 + \u03b3 / I\u2080)` with `\u03b3 = \u03ba_L / (k_B\u00b2 T)`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 84,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit_le_of_eta_le",
+      "short_name": "figureOfMerit_le_of_eta_le",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {I0 I1 I2 J0 J1 J2 \u03b3 : \u211d},\n  0 < I0 \u2192\n    0 < Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim I0 I1 I2 \u2192\n      0 < J0 \u2192\n        0 < Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim J0 J1 J2 \u2192\n          0 \u2264 \u03b3 \u2192\n            I1 ^ 2 / (I0 * (I2 + \u03b3)) \u2264 J1 ^ 2 / (J0 * (J2 + \u03b3)) \u2192\n              Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit I0 I1 I2 \u03b3 \u2264\n                Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit J0 J1 J2 \u03b3",
+      "docstring": "Strict monotonicity of `zT` as a function of `\u03b7 = I\u2081\u00b2 / (I\u2080 (I\u2082 + \u03b3))`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 333,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
+      "short_name": "global_bounded_tdf_power_factor_step",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (TDF : \u211d \u2192 \u211d),\n  (\u2200 (x : \u211d), 0 \u2264 TDF x) \u2192\n    (\u2200 (x : \u211d), TDF x \u2264 1) \u2192\n      MeasureTheory.Integrable\n          (fun x => Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x)\n          MeasureTheory.volume \u2192\n        MeasureTheory.Integrable\n            (fun x => x * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x)\n            MeasureTheory.volume \u2192\n          0 < \u222b (x : \u211d), Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x \u2192\n            0 \u2264 \u222b (x : \u211d), x * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x \u2192\n              MeasureTheory.Integrable\n                  (fun x =>\n                    Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                      if\n                          (\u222b (y : \u211d),\n                                y * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow y *\n                                  TDF y) /\n                              (2 *\n                                \u222b (y : \u211d),\n                                  Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow y * TDF y) \u2264\n                            x then\n                        1\n                      else 0)\n                  MeasureTheory.volume \u2192\n                MeasureTheory.Integrable\n                    (fun x =>\n                      x * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                        if\n                            (\u222b (y : \u211d),\n                                  y * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow y *\n                                    TDF y) /\n                                (2 *\n                                  \u222b (y : \u211d),\n                                    Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow y *\n                                      TDF y) \u2264\n                              x then\n                          1\n                        else 0)\n                    MeasureTheory.volume \u2192\n                  (0 <\n                      \u222b (x : \u211d),\n                        Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                          if\n                              (\u222b (y : \u211d),\n                                    y * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow y *\n                                      TDF y) /\n                                  (2 *\n                                    \u222b (y : \u211d),\n                                      Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow y *\n                                        TDF y) \u2264\n                                x then\n                            1\n                          else 0) \u2192\n                    have I0 :=\n                      \u222b (x : \u211d), Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x;\n                    have I1 :=\n                      \u222b (x : \u211d),\n                        x * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x;\n                    have t := I1 / (2 * I0);\n                    have S0 :=\n                      \u222b (x : \u211d),\n                        Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                          if t \u2264 x then 1 else 0;\n                    have S1 :=\n                      \u222b (x : \u211d),\n                        x * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                          if t \u2264 x then 1 else 0;\n                    Trunk.Thermodynamics.ThermoelectricBounds.powerFactorDim I0 I1 \u2264\n                      Trunk.Thermodynamics.ThermoelectricBounds.powerFactorDim S0 S1",
+      "docstring": "**Global Bounded-TDF Power Factor Optimality (Step Function Dominates All Measurable `0 \u2264 TDF \u2264 1`):**\nFor *every* transport distribution `TDF : \u211d \u2192 \u211d` with `0 \u2264 TDF(x) \u2264 1`, positive `I\u2080(TDF) > 0`,\nand `I\u2081(TDF) \u2265 0`, letting `t = I\u2081(TDF) / (2 I\u2080(TDF))` and `TDF_step = 1_{[t, \u221e)}`,\nthe power factor satisfies `PF(TDF) \u2264 PF(TDF_step)`. Zero calculus-of-variations assumptions!",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 2570,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "short_name": "global_bounded_tdf_zT_boxcar",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (TDF : \u211d \u2192 \u211d) (\u03b3 : \u211d),\n  0 < \u03b3 \u2192\n    (\u2200 (x : \u211d), 0 \u2264 TDF x) \u2192\n      (\u2200 (x : \u211d), TDF x \u2264 1) \u2192\n        MeasureTheory.Integrable\n            (fun x => Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x)\n            MeasureTheory.volume \u2192\n          MeasureTheory.Integrable\n              (fun x => x * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x)\n              MeasureTheory.volume \u2192\n            MeasureTheory.Integrable\n                (fun x => x ^ 2 * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x)\n                MeasureTheory.volume \u2192\n              0 < \u222b (x : \u211d), Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x \u2192\n                0 < \u222b (x : \u211d), x * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x \u2192\n                  0 <\n                      Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim\n                        (\u222b (x : \u211d), Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x)\n                        (\u222b (x : \u211d),\n                          x * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x)\n                        (\u222b (x : \u211d),\n                          x ^ 2 * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x * TDF x) \u2192\n                    \u2200 (a b : \u211d),\n                      a =\n                          (1 -\n                              \u221a(1 -\n                                  ((\u222b (x : \u211d),\n                                        x *\n                                            Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow\n                                              x *\n                                          TDF x) /\n                                      \u222b (x : \u211d),\n                                        Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                          TDF x) *\n                                    ((\u222b (x : \u211d),\n                                        x *\n                                            Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow\n                                              x *\n                                          TDF x) /\n                                      ((\u222b (x : \u211d),\n                                          x ^ 2 *\n                                              Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow\n                                                x *\n                                            TDF x) +\n                                        \u03b3)))) /\n                            ((\u222b (x : \u211d),\n                                x * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                  TDF x) /\n                              ((\u222b (x : \u211d),\n                                  x ^ 2 * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                    TDF x) +\n                                \u03b3)) \u2192\n                        b =\n                            (1 +\n                                \u221a(1 -\n                                    ((\u222b (x : \u211d),\n                                          x *\n                                              Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow\n                                                x *\n                                            TDF x) /\n                                        \u222b (x : \u211d),\n                                          Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                            TDF x) *\n                                      ((\u222b (x : \u211d),\n                                          x *\n                                              Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow\n                                                x *\n                                            TDF x) /\n                                        ((\u222b (x : \u211d),\n                                            x ^ 2 *\n                                                Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow\n                                                  x *\n                                              TDF x) +\n                                          \u03b3)))) /\n                              ((\u222b (x : \u211d),\n                                  x * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                    TDF x) /\n                                ((\u222b (x : \u211d),\n                                    x ^ 2 *\n                                        Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                      TDF x) +\n                                  \u03b3)) \u2192\n                          MeasureTheory.Integrable\n                              (fun x =>\n                                Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                  if a \u2264 x \u2227 x \u2264 b then 1 else 0)\n                              MeasureTheory.volume \u2192\n                            MeasureTheory.Integrable\n                                (fun x =>\n                                  x * Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                    if a \u2264 x \u2227 x \u2264 b then 1 else 0)\n                                MeasureTheory.volume \u2192\n                              MeasureTheory.Integrable\n                                  (fun x =>\n                                    x ^ 2 *\n                                        Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                      if a \u2264 x \u2227 x \u2264 b then 1 else 0)\n                                  MeasureTheory.volume \u2192\n                                (0 <\n                                    \u222b (x : \u211d),\n                                      Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                        if a \u2264 x \u2227 x \u2264 b then 1 else 0) \u2192\n                                  0 <\n                                      Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim\n                                        (\u222b (x : \u211d),\n                                          Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                            if a \u2264 x \u2227 x \u2264 b then 1 else 0)\n                                        (\u222b (x : \u211d),\n                                          x *\n                                              Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow\n                                                x *\n                                            if a \u2264 x \u2227 x \u2264 b then 1 else 0)\n                                        (\u222b (x : \u211d),\n                                          x ^ 2 *\n                                              Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow\n                                                x *\n                                            if a \u2264 x \u2227 x \u2264 b then 1 else 0) \u2192\n                                    have I0 :=\n                                      \u222b (x : \u211d),\n                                        Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                          TDF x;\n                                    have I1 :=\n                                      \u222b (x : \u211d),\n                                        x *\n                                            Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow\n                                              x *\n                                          TDF x;\n                                    have I2 :=\n                                      \u222b (x : \u211d),\n                                        x ^ 2 *\n                                            Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow\n                                              x *\n                                          TDF x;\n                                    have B0 :=\n                                      \u222b (x : \u211d),\n                                        Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x *\n                                          if a \u2264 x \u2227 x \u2264 b then 1 else 0;\n                                    have B1 :=\n                                      \u222b (x : \u211d),\n                                        x *\n                                            Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow\n                                              x *\n                                          if a \u2264 x \u2227 x \u2264 b then 1 else 0;\n                                    have B2 :=\n                                      \u222b (x : \u211d),\n                                        x ^ 2 *\n                                            Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow\n                                              x *\n                                          if a \u2264 x \u2227 x \u2264 b then 1 else 0;\n                                    Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit I0 I1 I2\n                                        \u03b3 \u2264\n                                      Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit B0 B1\n                                        B2 \u03b3",
+      "docstring": "**Global Bounded-TDF `zT` Optimality (Boxcar Dominates All Measurable `0 \u2264 TDF \u2264 1`):**\nFor *every* measurable `0 \u2264 TDF(x) \u2264 1` and lattice thermal conductivity parameter `\u03b3 > 0`,\nwith positive `I\u2080, I\u2081, \u2113 > 0`, letting `\u03b1 = I\u2081/I\u2080`, `\u03b2 = I\u2081/(I\u2082 + \u03b3)`,\n`a = (1 - \u221a(1 - \u03b1\u03b2))/\u03b2`, `b = (1 + \u221a(1 - \u03b1\u03b2))/\u03b2`, and `TDF_box = 1_{[a, b]}`,\nthe figure of merit satisfies `zT(TDF; \u03b3) \u2264 zT(TDF_box; \u03b3)`.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 4347,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.hasDerivAt_fermiDirac",
+      "short_name": "hasDerivAt_fermiDirac",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x : \u211d),\n  HasDerivAt Trunk.Thermodynamics.ThermoelectricBounds.fermiDirac\n    (-Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow x) x",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 389,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.inductive_slope_deriv_pos",
+      "short_name": "inductive_slope_deriv_pos",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (R0 R1 R2 s_p m2_p : \u211d \u2192 \u211d) (t c I0_t I1_t I2_t ds_p slope_p : \u211d),\n  0 < R0 t \u2192\n    0 < I0_t \u2192\n      s_p t = I1_t / I0_t \u2192\n        m2_p t = I2_t / I0_t \u2192\n          HasDerivAt R0 (-c * I0_t) t \u2192\n            HasDerivAt R1 (-c * I1_t) t \u2192\n              HasDerivAt R2 (-c * I2_t) t \u2192\n                HasDerivAt s_p ds_p t \u2192\n                  HasDerivAt m2_p (slope_p * ds_p) t \u2192\n                    0 < ds_p \u2192\n                      s_p t < R1 t / R0 t \u2192\n                        slope_p < (R2 t / R0 t - m2_p t) / (R1 t / R0 t - s_p t) \u2192\n                          have s1 := fun u => R1 u / R0 u;\n                          have m21 := fun u => R2 u / R0 u;\n                          have slope1 := fun u => (m21 u - m2_p u) / (s1 u - s_p u);\n                          HasDerivAt slope1 (ds_p / (s1 t - s_p t) * (slope1 t - slope_p)) t \u2227\n                            0 < ds_p / (s1 t - s_p t) * (slope1 t - slope_p)",
+      "docstring": "**Inductive Derivative Cancellation (`p \u2192 p + 1`, Ramp & All Higher Power-Law Families):**\nWhenever `R_n'(t) = -c * I_n(t)` (with `c = p + 1`), `s_p'(t) = ds_p > 0`,\n`m_{2,p}'(t) = slope_p * ds_p`, `s_{p+1}(t) > s_p(t)`, and `slope_{p+1}(t) > slope_p`,\nthe `R_n'` terms cancel identically and `slope_{p+1}'(t) = (ds_p / (s_{p+1} - s_p)) * (slope_{p+1} - slope_p) > 0`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 2966,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.kane_acoustic_bounded_monotone_concave",
+      "short_name": "kane_acoustic_bounded_monotone_concave",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {u : \u211d},\n  0 \u2264 u \u2192\n    have f := fun x => x * (1 + x) / (1 + 2 * x) ^ 2;\n    have f' := fun x => 1 / (1 + 2 * x) ^ 3;\n    f u = (1 - (1 + 2 * u) ^ (-2)) / 4 \u2227\n      0 \u2264 f u \u2227\n        f u < 1 / 4 \u2227\n          HasDerivAt f (f' u) u \u2227\n            0 < f' u \u2227 HasDerivAt f' (-6 / (1 + 2 * u) ^ 4) u \u2227 -6 / (1 + 2 * u) ^ 4 < 0",
+      "docstring": "**3D Kane Band under Acoustic-Phonon Scattering (`\u03c4 \u221d 1/g(E)`):**\nThe reduced TDF `f(u) = u(1 + u) / (1 + 2u)\u00b2` (with `u = \u03b1 E \u2265 0`) satisfies the exact identity\n`f(u) = (1/4)(1 - (1 + 2u)\u207b\u00b2)`, hence is strictly bounded above by `1/4` (finite physical `\u03a3_max`),\nstrictly increasing (`f'(u) = (1 + 2u)\u207b\u00b3 > 0`, obeying Theorem 1), and strictly concave\n(`f''(u) = -6(1 + 2u)\u207b\u2074 < 0`, violating convexity of Theorem 2).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1825,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
+      "short_name": "lorenzDim",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "Dimensionless Lorenz number `\u2113 = I\u2082 / I\u2080 - (I\u2081 / I\u2080)\u00b2` (in units of `(k_B / e)\u00b2`).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 104,
+      "in_deg": 11,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.matthiessen_acoustic_impurity_inflection",
+      "short_name": "matthiessen_acoustic_impurity_inflection",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {u : \u211d},\n  0 < u \u2192\n    have f := fun x => x ^ 3 / (x ^ 2 + 1);\n    have f' := fun x => x ^ 2 * (x ^ 2 + 3) / (x ^ 2 + 1) ^ 2;\n    HasDerivAt f (f' u) u \u2227 0 < f' u \u2227 HasDerivAt f' (2 * u * (3 - u ^ 2) / (u ^ 2 + 1) ^ 3) u",
+      "docstring": "**3D Parabolic Band with Matthiessen Acoustic + Ionized-Impurity Scattering:**\n`f(u) = u\u00b3 / (u\u00b2 + 1)` is strictly increasing for all `u > 0` (`f'(u) = u\u00b2(u\u00b2+3)/(u\u00b2+1)\u00b2 > 0`,\nobeying Theorem 1 globally), with exact second derivative `f''(u) = 2 u (3 - u\u00b2) / (u\u00b2 + 1)\u00b3`,\nso it is strictly convex for `0 < u < \u221a3` and strictly concave for `u > \u221a3`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1455,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.matthiessen_acoustic_optical_convex",
+      "short_name": "matthiessen_acoustic_optical_convex",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {u : \u211d},\n  0 < u \u2192\n    have f := fun x => x ^ 2 / (x + 1);\n    have f' := fun x => x * (x + 2) / (x + 1) ^ 2;\n    HasDerivAt f (f' u) u \u2227 0 < f' u \u2227 HasDerivAt f' (2 / (u + 1) ^ 3) u \u2227 0 < 2 / (u + 1) ^ 3",
+      "docstring": "**3D Parabolic Band with Matthiessen Acoustic + Polar Optical Scattering:**\n`f(u) = u\u00b2 / (u + 1)` is strictly increasing and strictly convex (`f''(u) = 2 / (u + 1)\u00b3 > 0`)\nfor all `u > 0`.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1305,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.pointwise_power_factor_step",
+      "short_name": "pointwise_power_factor_step",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {x s0 \u03c3 : \u211d},\n  0 \u2264 s0 \u2192\n    0 \u2264 \u03c3 \u2192 \u03c3 \u2264 1 \u2192 (2 * s0 * x - s0 ^ 2) * \u03c3 \u2264 (2 * s0 * x - s0 ^ 2) * if s0 / 2 \u2264 x then 1 else 0",
+      "docstring": "Pointwise Neyman\u2013Pearson / Bathtub dominance for the power-factor linear functional.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 497,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.pointwise_zT_boxcar",
+      "short_name": "pointwise_zT_boxcar",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {x \u03b1 \u03b2 \u03c3 : \u211d},\n  0 < \u03b2 \u2192\n    \u03b1 * \u03b2 < 1 \u2192\n      0 \u2264 \u03c3 \u2192\n        \u03c3 \u2264 1 \u2192\n          have d := \u221a(1 - \u03b1 * \u03b2);\n          have a := (1 - d) / \u03b2;\n          have b := (1 + d) / \u03b2;\n          (2 * x - \u03b1 - \u03b2 * x ^ 2) * \u03c3 \u2264 (2 * x - \u03b1 - \u03b2 * x ^ 2) * if a \u2264 x \u2227 x \u2264 b then 1 else 0",
+      "docstring": "Pointwise quadratic Bathtub dominance for the `zT` dual linear functional.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 640,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.powerFactorDim",
+      "short_name": "powerFactorDim",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "Dimensionless power factor `PF = I\u2081\u00b2 / I\u2080` (in units of `k_B\u00b2`).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 64,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim",
+      "short_name": "seebeckDim",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "Dimensionless Seebeck coefficient `s = I\u2081 / I\u2080` (in units of `k_B / e`).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 30,
+      "in_deg": 8,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.step_slope_deriv_gt_one",
+      "short_name": "step_slope_deriv_gt_one",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (I0 I1 I2 : \u211d \u2192 \u211d) (t w : \u211d),\n  0 < I0 t \u2192\n    HasDerivAt I0 (-w) t \u2192\n      HasDerivAt I1 (-t * w) t \u2192\n        HasDerivAt I2 (-t ^ 2 * w) t \u2192\n          t < I1 t / I0 t \u2192\n            0 < Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim (I0 t) (I1 t) (I2 t) \u2192\n              have s := fun u => I1 u / I0 u;\n              have m2 := fun u => I2 u / I0 u;\n              have slope := fun u => (m2 u - u ^ 2) / (s u - u);\n              HasDerivAt slope\n                  (1 +\n                    Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim (I0 t) (I1 t) (I2 t) /\n                      (s t - t) ^ 2)\n                  t \u2227\n                1 <\n                  1 +\n                    Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim (I0 t) (I1 t) (I2 t) /\n                      (s t - t) ^ 2",
+      "docstring": "**Base-Case Derivative Cancellation (`p = 0`, Step Family):**\nWhenever `I_n'(t) = -t^n w(t)` with `I\u2080(t) > 0`, `s(t) > t`, and `\u2113(t) = m\u2082(t) - s(t)\u00b2 > 0`,\nthe slope `slope\u2080(t) = (m\u2082(t) - t\u00b2) / (s(t) - t)` satisfies the exact universal identity\n`slope\u2080'(t) = 1 + \u2113(t) / (s(t) - t)\u00b2 > 1 > 0` (independent of the shape of `w > 0`).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 2108,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.thermoelectric_zT_le_sq_div_L",
+      "short_name": "thermoelectric_zT_le_sq_div_L",
+      "module_key": "ThermoelectricBounds",
+      "module_label": "Thermodynamics: Thermoelectric Bounds",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {I0 I1 I2 \u03b3 : \u211d},\n  0 < I0 \u2192\n    0 < Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim I0 I1 I2 \u2192\n      0 \u2264 \u03b3 \u2192\n        Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit I0 I1 I2 \u03b3 \u2264\n          Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim I0 I1 ^ 2 /\n            Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim I0 I1 I2",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 155,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "abs_real_inner_le_norm",
       "short_name": "abs_real_inner_le_norm",
       "module_key": "Mathlib_InnerProductSpace",
@@ -34786,7 +36062,25 @@
         "Classical.choice"
       ],
       "ast_nodes": 295,
-      "in_deg": 2,
+      "in_deg": 5,
+      "module_reach": 4,
+      "is_foundation": true
+    },
+    {
+      "id": "antitone_of_deriv_nonpos",
+      "short_name": "antitone_of_deriv_nonpos",
+      "module_key": "Mathlib_Calculus",
+      "module_label": "Mathlib: Calculus",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {f : \u211d \u2192 \u211d}, Differentiable \u211d f \u2192 (\u2200 (x : \u211d), deriv f x \u2264 0) \u2192 Antitone f",
+      "docstring": "Let `f : \u211d \u2192 \u211d` be a differentiable function. If `f'` is nonpositive, then\n`f` is an antitone function.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 193,
+      "in_deg": 3,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -34838,8 +36132,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 235,
-      "in_deg": 14,
-      "module_reach": 3,
+      "in_deg": 16,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -35136,8 +36430,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 29,
-      "in_deg": 10,
-      "module_reach": 3,
+      "in_deg": 12,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -35598,8 +36892,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 137,
-      "in_deg": 3,
-      "module_reach": 3,
+      "in_deg": 4,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -35873,6 +37167,11 @@
     {
       "source": "ConcaveOn.le_map_sum",
       "target": "ConvexOn.map_sum_le",
+      "kind": "depends_on"
+    },
+    {
+      "source": "Continuous.abs",
+      "target": "Continuous.comp",
       "kind": "depends_on"
     },
     {
@@ -37347,6 +38646,11 @@
     },
     {
       "source": "QEDCore.EliashbergSuperconductivity.track1_weak_coupling_bcs_superpolynomial",
+      "target": "Iio_mem_nhds",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.EliashbergSuperconductivity.track1_weak_coupling_bcs_superpolynomial",
       "target": "QEDCore.EliashbergSuperconductivity.eliashberg_laws_strictly_positive",
       "kind": "depends_on"
     },
@@ -37708,6 +39012,11 @@
     {
       "source": "QEDCore.EliashbergSuperconductivity.unified_coulomb_critical_threshold_vanishing",
       "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.EliashbergSuperconductivity.unified_coulomb_critical_threshold_vanishing",
+      "target": "Iio_mem_nhds",
       "kind": "depends_on"
     },
     {
@@ -54707,6 +56016,11 @@
     },
     {
       "source": "QEDCore.RademacherTail.cosh_three_mul",
+      "target": "Real.cosh_eq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.cosh_three_mul",
       "target": "Real.exp_add",
       "kind": "depends_on"
     },
@@ -54913,6 +56227,11 @@
     {
       "source": "QEDCore.RademacherTail.hasSum_cosh_even",
       "target": "QEDCore.RademacherTail.hasSum_real_exp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.hasSum_cosh_even",
+      "target": "Real.cosh_eq",
       "kind": "depends_on"
     },
     {
@@ -55583,6 +56902,11 @@
     {
       "source": "QEDCore.RademacherTail.sharp_constant_three",
       "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.sinh_three_mul",
+      "target": "Real.cosh_eq",
       "kind": "depends_on"
     },
     {
@@ -56748,6 +58072,11 @@
     {
       "source": "QEDCore.ThermalConductivity.lawV_wigner_coherence_fraction_crossover_exact",
       "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.ThermalConductivity.lawV_wigner_coherence_fraction_crossover_exact",
+      "target": "Ioi_mem_nhds",
       "kind": "depends_on"
     },
     {
@@ -66222,6 +67551,11 @@
     },
     {
       "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.barbalat_deriv_mvt",
+      "target": "Metric.tendsto_atTop",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.barbalat_deriv_mvt",
       "target": "Real.dist_eq",
       "kind": "depends_on"
     },
@@ -66243,6 +67577,11 @@
     {
       "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.barbalat_mvt",
       "target": "HasDerivAt.differentiableAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.barbalat_mvt",
+      "target": "Metric.tendsto_atTop",
       "kind": "depends_on"
     },
     {
@@ -66272,12 +67611,22 @@
     },
     {
       "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.ivt_tendsto_cubic_root",
+      "target": "Continuous.abs",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.ivt_tendsto_cubic_root",
       "target": "Continuous.sub",
       "kind": "depends_on"
     },
     {
       "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.ivt_tendsto_cubic_root",
       "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.ivt_tendsto_cubic_root",
+      "target": "Metric.tendsto_atTop",
       "kind": "depends_on"
     },
     {
@@ -66333,6 +67682,11 @@
     {
       "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.linear_filter_tendsto_zero",
       "target": "HasDerivAt.sub_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.linear_filter_tendsto_zero",
+      "target": "Metric.tendsto_atTop",
       "kind": "depends_on"
     },
     {
@@ -66486,6 +67840,11 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lorenz_global_absorbing_ellipsoid",
+      "target": "antitone_of_deriv_nonpos",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lorenz_global_stability_lt_one",
       "target": "Filter.Tendsto.const_mul",
       "kind": "depends_on"
@@ -66532,6 +67891,11 @@
     },
     {
       "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lorenz_global_stability_lt_one",
+      "target": "Metric.tendsto_atTop",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lorenz_global_stability_lt_one",
       "target": "Real.dist_eq",
       "kind": "depends_on"
     },
@@ -66568,6 +67932,11 @@
     {
       "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lorenz_global_stability_lt_one",
       "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lorenz_global_stability_lt_one",
+      "target": "antitone_of_deriv_nonpos",
       "kind": "depends_on"
     },
     {
@@ -66623,6 +67992,11 @@
     {
       "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lorenz_gradient_like_from_aux",
       "target": "HasDerivAt.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lorenz_gradient_like_from_aux",
+      "target": "Metric.tendsto_atTop",
       "kind": "depends_on"
     },
     {
@@ -66728,6 +68102,1046 @@
     {
       "source": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lorenz_no_periodic_orbits",
       "target": "tendsto_nhds_unique",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.Q_pos_def",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.Q_pos_def",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.c\u2080",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.Q_pos_def",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zhi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.Q_pos_def",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zlo",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.Q_pos_def",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.\u03c1\u2081",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.Q_pos_def",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.\u03c1\u2082",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.c\u2080",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03b7",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03be",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.eta_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.eta_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03b7",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.eta_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03be",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.eta_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zhi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.eta_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zlo",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.eta_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.\u03c1\u2081",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.eta_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.\u03c1\u2082",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hc\u2080",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hc\u2080",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.c\u2080",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hd\u03b7",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hd\u03b7",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03b7",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hd\u03be",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hd\u03be",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03be",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hz",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hz",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zhi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hz",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zlo",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.z_bot_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.z_bot_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03b7",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.z_bot_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zlo",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.z_top_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.z_top_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03b7",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.z_top_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03be",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.z_top_inward",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zhi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zhi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zlo",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.\u03c1\u2081",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.\u03c1\u2082",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "target": "HasDerivAt.div_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "target": "HasDerivAt.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hy",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimEta",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimXi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_inv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_inv",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimEta",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_inv",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimXi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_xy_lower_bound",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimEta",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_xy_lower_bound",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimXi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_xy_lower_bound",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_inv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimneyBand1",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimneyBand1",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimney_Q_pos_def_all",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimneyBand2",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimneyBand2",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimney_Q_pos_def_all",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimneyBand3",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimneyBand3",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimney_Q_pos_def_all",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "DifferentiableAt.differentiableWithinAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "Filter.Tendsto.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "HasDerivAt.congr_simp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "HasDerivAt.deriv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "HasDerivAt.differentiableAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "HasDerivAt.exp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "HasDerivAt.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "HasDerivAt.neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "HasDerivAt.sub_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "Metric.tendsto_atTop",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "Real.dist_eq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "Real.exp_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "Real.exp_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "Real.sqrt_le_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "Real.sqrt_lt_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "Real.sqrt_sq_eq_abs",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "Real.tendsto_exp_atBot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "antitoneOn_of_deriv_nonpos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "convex_Ici",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder",
+      "target": "interior_subset",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "HasDerivAt.congr_simp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "HasDerivAt.deriv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "HasDerivAt.differentiableAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "HasDerivAt.exp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "HasDerivAt.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "HasDerivAt.pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "HasDerivAt.sub_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "Real.exp_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hy",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_absorbing_cylinder_gronwall",
+      "target": "antitone_of_deriv_nonpos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "Continuous.abs",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "Continuous.neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "HasDerivAt.neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "Iio_mem_nhds",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "Ioi_mem_nhds",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "Real.dist_eq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03b7",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03be",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.eta_inward",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hd\u03b7",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.z_bot_inward",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.z_top_inward",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zhi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zlo",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.\u03c1\u2081",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.\u03c1\u2082",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimEta",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimXi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_inv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_exit_through_xi",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_xy_lower_bound",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "Filter.Tendsto.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "Filter.Tendsto.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "Filter.Tendsto.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "HasDerivAt.add_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "HasDerivAt.comp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "HasDerivAt.pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "HasDerivAt.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "Metric.tendsto_atTop",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "Real.dist_eq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hy",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.barbalat_mvt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lipschitz_on_Ici_of_deriv_bound",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lorenz_coord_bounded",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.Q_pos_def",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.c\u2080",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03b7",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.d\u03be",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hc\u2080",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hd\u03b7",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.hd\u03be",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zhi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.zlo",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.\u03c1\u2081",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.ChimneySpec.\u03c1\u2082",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimEta",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chimXi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_derivs",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_chimney_stay_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.chim_inv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "DifferentiableAt.differentiableWithinAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "Filter.Tendsto.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "Filter.Tendsto.neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "HasDerivAt.congr_simp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "HasDerivAt.deriv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "HasDerivAt.differentiableAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "HasDerivAt.exp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "HasDerivAt.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "HasDerivAt.neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "HasDerivAt.sub_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "Real.exp_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "Real.exp_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "Real.tendsto_exp_atBot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hy",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "antitoneOn_of_deriv_nonpos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "convex_Ici",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "interior_subset",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpm_decay",
+      "target": "squeeze_zero'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpp_monotone",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpp_monotone",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpp_monotone",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpp_monotone",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_lower_Qpp_monotone",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hy",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_shifted_affine_in_c",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_shifted_field_eq",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.shiftedField",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "HasDerivAt.add_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "HasDerivAt.comp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "HasDerivAt.neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "HasDerivAt.pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "HasDerivAt.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "HasDerivAt.sub_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "Metric.tendsto_atTop",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "Real.dist_eq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hy",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.barbalat_mvt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lipschitz_on_Ici_of_deriv_bound",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.lorenz_coord_bounded",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_converges",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_descent",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_descent",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_descent",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_descent",
+      "target": "HasDerivAt.pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_descent",
+      "target": "HasDerivAt.sub_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_descent",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_descent",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_descent",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hy",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DynamicalSystems.LorenzHybridReduction.lorenz_upper_halfspace_descent",
+      "target": "QEDCore.Trunk.DynamicalSystems.LorenzGradientLike.LorenzSol.hz",
       "kind": "depends_on"
     },
     {
@@ -68676,6 +71090,396 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.bathtub_boxcar_endpoints_pos_and_vieta",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.bathtub_boxcar_endpoints_pos_and_vieta",
+      "target": "Real.sqrt_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_convex_sommerfeld_floor",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
+      "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_law_of_total_variance",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_law_of_total_variance",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_mixture_lorenz_ge_min",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_law_of_total_variance",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_mixture_lorenz_ge_min",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_mixture_lorenz_ge_min",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_mixture_second_moment_convex",
+      "target": "ConvexOn.map_sum_le",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_mixture_second_moment_convex",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_mixture_second_moment_convex",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz_eq_sq_div_zT",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz_eq_sq_div_zT",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz_ge_lorenz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz_eq_sq_div_zT",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz_eq_sq_div_zT",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz_eq_sq_div_zT",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz_ge_lorenz",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz_ge_lorenz",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.eta_eq_zT_div_one_add_zT",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.eta_eq_zT_div_one_add_zT",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.eta_eq_zT_div_one_add_zT",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.eta_eq_zT_div_one_add_zT",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow_eq_exp",
+      "target": "Real.cosh_eq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow_eq_exp",
+      "target": "Real.exp_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow_eq_exp",
+      "target": "Real.exp_neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow_eq_exp",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow_even",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow_pos",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit_le_of_eta_le",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit_le_of_eta_le",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz_ge_lorenz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit_le_of_eta_le",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.eta_eq_zT_div_one_add_zT",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit_le_of_eta_le",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit_le_of_eta_le",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit_le_of_eta_le",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
+      "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.pointwise_power_factor_step",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.powerFactorDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit_le_of_eta_le",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.pointwise_zT_boxcar",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.hasDerivAt_fermiDirac",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.hasDerivAt_fermiDirac",
+      "target": "HasDerivAt.inv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.hasDerivAt_fermiDirac",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiDirac",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.hasDerivAt_fermiDirac",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.hasDerivAt_fermiDirac",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow_eq_exp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.inductive_slope_deriv_pos",
+      "target": "HasDerivAt.div",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.inductive_slope_deriv_pos",
+      "target": "HasDerivAt.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.kane_acoustic_bounded_monotone_concave",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.kane_acoustic_bounded_monotone_concave",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.kane_acoustic_bounded_monotone_concave",
+      "target": "HasDerivAt.div",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.kane_acoustic_bounded_monotone_concave",
+      "target": "HasDerivAt.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.matthiessen_acoustic_impurity_inflection",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.matthiessen_acoustic_impurity_inflection",
+      "target": "HasDerivAt.div",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.matthiessen_acoustic_impurity_inflection",
+      "target": "HasDerivAt.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.matthiessen_acoustic_optical_convex",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.matthiessen_acoustic_optical_convex",
+      "target": "HasDerivAt.div",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.matthiessen_acoustic_optical_convex",
+      "target": "HasDerivAt.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.pointwise_zT_boxcar",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.step_slope_deriv_gt_one",
+      "target": "HasDerivAt.div",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.step_slope_deriv_gt_one",
+      "target": "HasDerivAt.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.step_slope_deriv_gt_one",
+      "target": "HasDerivAt.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.step_slope_deriv_gt_one",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.thermoelectric_zT_le_sq_div_L",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.thermoelectric_zT_le_sq_div_L",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.effectiveLorenz_ge_lorenz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.thermoelectric_zT_le_sq_div_L",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.figureOfMerit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.thermoelectric_zT_le_sq_div_L",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.thermoelectric_zT_le_sq_div_L",
+      "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "antitone_of_deriv_nonpos",
+      "target": "antitoneOn_of_deriv_nonpos",
+      "kind": "depends_on"
+    },
+    {
       "source": "concaveOn_of_deriv2_nonpos",
       "target": "antitoneOn_of_deriv_nonpos",
       "kind": "depends_on"
@@ -68688,6 +71492,16 @@
     {
       "source": "convexOn_of_deriv2_nonneg",
       "target": "monotoneOn_of_deriv_nonneg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "eventually_gt_nhds",
+      "target": "Ioi_mem_nhds",
+      "kind": "depends_on"
+    },
+    {
+      "source": "eventually_lt_nhds",
+      "target": "Iio_mem_nhds",
       "kind": "depends_on"
     },
     {

@@ -20,5 +20,7 @@ import QEDCore.DynamicalSystems.LorenzCert02
 import QEDCore.DynamicalSystems.LorenzCert03
 import QEDCore.DynamicalSystems.LorenzCert04
 import QEDCore.DynamicalSystems.LorenzGradientLike
+import QEDCore.DynamicalSystems.LorenzHybridReduction
 import QEDCore.DynamicalSystems.LorenzIntervalCert
 import QEDCore.DynamicalSystems.LorenzMainTheorems
+import QEDCore.Thermodynamics.ThermoelectricBounds

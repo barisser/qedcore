@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Certificate Generator for Study 13:
+Certificate Generator for Study 15:
   Sharpening the Universal Non-i.i.d. Berry-Esseen Constant Below 0.5583
 
 Generates `certificates_data.json` containing explicit rational/decimal 1D trigonometric

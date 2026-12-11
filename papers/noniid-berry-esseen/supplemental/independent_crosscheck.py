@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent Zero-Dependency 50-Digit Decimal Cross-Check for Study 13:
+Independent Zero-Dependency 50-Digit Decimal Cross-Check for Study 15:
   Sharpening the Universal Non-i.i.d. Berry-Esseen Constant Strictly Below 0.5583
 
 Depends EXCLUSIVELY on the Python 3 standard library (`decimal`, `json`, `math`, `random`) —
@@ -400,7 +400,7 @@ def check_prawitz_profile(data):
 def main():
     t0 = time.time()
     print("=" * 78)
-    print("INDEPENDENT ZERO-DEPENDENCY 50-DIGIT DECIMAL CROSS-CHECK (Study 13)")
+    print("INDEPENDENT ZERO-DEPENDENCY 50-DIGIT DECIMAL CROSS-CHECK (Study 15)")
     print("=" * 78)
     with open(CERT_JSON, "r") as f:
         data = json.load(f)

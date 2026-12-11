@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone 35-Digit FLINT/Arb Verifier for Study 13:
+Standalone 35-Digit FLINT/Arb Verifier for Study 15:
   Sharpening the Universal Non-i.i.d. Berry-Esseen Constant Strictly Below 0.5583
 
 ZERO scipy, ZERO numpy, ZERO LP/numerical optimizer dependency!
