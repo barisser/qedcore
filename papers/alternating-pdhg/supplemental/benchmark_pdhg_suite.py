@@ -75,12 +75,18 @@ def bench_elastic_net():
 
         print(f"\n--- mu_f = mu_g = {mu:.2f} (kappa = {1.0/mu:.0f}) ---")
         cp_it = None
-        for name, hs, ths in [
+        configs = [
             (f"CP-2011 Alg 3 (h={tau_cp:.3f}, th={th_cp:.3f})", [tau_cp], [th_cp]),
             ("Std PDHG (h=1.000, th=1.000)", [1.0], [1.0]),
             (f"Opt-Const N=1 (h={h_c1:.3f}, th={th_c1:.3f})", [h_c1], [th_c1]),
-            (f"Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)", hs_alt, ths_alt),
-        ]:
+        ]
+        if abs(mu - 0.05) < 1e-12:
+            configs.extend([
+                ("He-Ma-Xu-Yuan / Li-Yan (h=sqrt(4/3), th=1)", [math.sqrt(4.0 / 3.0)], [1.0]),
+                ("Banert-Upadhyaya-Giselsson (h=1.35, th=0.55)", [1.35], [0.55]),
+            ])
+        configs.append(("Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)", hs_alt, ths_alt))
+        for name, hs, ths in configs:
             x, y = np.zeros(n), np.zeros(m)
             hit = None
             for k in range(8000):
@@ -98,7 +104,23 @@ def bench_elastic_net():
             if cp_it is None:
                 cp_it = hit
             sp = f" ({cp_it / hit:.2f}x vs CP-2011)" if (cp_it and hit) else ""
-            print(f"  {name:42s}: {str(hit):>5s} iters{sp}")
+            print(f"  {name:46s}: {str(hit):>5s} iters{sp}")
+        if abs(mu - 0.05) < 1e-12:
+            psi = 0.5 * (1.0 + math.sqrt(5.0))
+            hg = math.sqrt(psi)
+            x, z, y = np.zeros(n), np.zeros(n), np.zeros(m)
+            hit = None
+            for k in range(8000):
+                z = ((psi - 1.0) / psi) * x + (1.0 / psi) * z
+                v = z - hg * (K.T @ y)
+                x = np.sign(v) * np.maximum(0.0, np.abs(v) - hg * lam) / (1.0 + hg * mu)
+                y = (y + hg * (K @ x - b)) / (1.0 + hg * mu)
+                err = math.sqrt(float(np.sum((x - xr)**2) + np.sum((y - yr)**2)))
+                if err <= 1e-8:
+                    hit = k + 1
+                    break
+            sp = f" ({cp_it / hit:.2f}x vs CP-2011)" if (cp_it and hit) else ""
+            print(f"  {'GRPDA Chang-Yang (psi=phi, h=sqrt(phi))':46s}: {str(hit):>5s} iters{sp}")
 
 
 def bench_asymmetric_sc():
@@ -279,6 +301,9 @@ def bench_box_game_and_counterexample():
     for name, hs, ths in [
         ("CP-2011 Alg 3", [tau_cp], [th_cp]),
         ("Std PDHG (h=1, th=1)", [1.0], [1.0]),
+        ("He-Ma-Xu-Yuan / Li-Yan (h=sqrt(4/3), th=1)", [math.sqrt(4.0 / 3.0)], [1.0]),
+        ("Banert-Upadhyaya-Giselsson (h=1.35, th=0.55)", [1.35], [0.55]),
+        ("Banert limit (h=1.41, th=0.505)", [1.41], [0.505]),
         ("Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)", hs_alt, ths_alt),
         ("Arrow-Hurwicz (h=2.0, th=0.0)", [2.0], [0.0]),
     ]:
@@ -292,7 +317,17 @@ def bench_box_game_and_counterexample():
             x, y = xn, yn
             if k in (60, 150, 300):
                 vals[k] = math.sqrt(float(np.dot(x, x) + np.dot(y, y)))
-        print(f"  {name:42s}: ||z_60||={vals[60]:.2e}  ||z_150||={vals[150]:.2e}  ||z_300||={vals[300]:.2e}")
+        print(f"  {name:46s}: ||z_60||={vals[60]:.2e}  ||z_150||={vals[150]:.2e}  ||z_300||={vals[300]:.2e}")
+    psi = 0.5 * (1.0 + math.sqrt(5.0)); hg = math.sqrt(psi)
+    x = np.array([0.0, 1.0]); z = np.array([0.0, 1.0]); y = np.array([0.0, 1.0])
+    vals = {}
+    for k in range(1, 301):
+        z = ((psi - 1.0) / psi) * x + (1.0 / psi) * z
+        x = (z - hg * (K2.T @ y)) / (1.0 + hg * mu); x[0] = max(0.0, x[0])
+        y = (y + hg * (K2 @ x)) / (1.0 + hg * mu); y[0] = max(0.0, y[0])
+        if k in (60, 150, 300):
+            vals[k] = math.sqrt(float(np.dot(x, x) + np.dot(y, y)))
+    print(f"  {'GRPDA Chang-Yang (psi=phi, h=sqrt(phi))':46s}: ||z_60||={vals[60]:.2e}  ||z_150||={vals[150]:.2e}  ||z_300||={vals[300]:.2e}")
 
 
 def bench_lps_mu0():

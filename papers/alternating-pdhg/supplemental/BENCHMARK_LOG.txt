@@ -4,28 +4,31 @@ B1. ELASTIC-NET REGRESSION (non-smooth L1 + L2 primal, L2 dual; n=160, m=100, ||
 ========================================================================================
 
 --- mu_f = mu_g = 0.20 (kappa = 5) ---
-  CP-2011 Alg 3 (h=0.862, th=0.744)         :   123 iters (1.00x vs CP-2011)
-  Std PDHG (h=1.000, th=1.000)              :   107 iters (1.15x vs CP-2011)
-  Opt-Const N=1 (h=1.400, th=0.510)         :    79 iters (1.56x vs CP-2011)
-  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       :    64 iters (1.92x vs CP-2011)
+  CP-2011 Alg 3 (h=0.862, th=0.744)             :   123 iters (1.00x vs CP-2011)
+  Std PDHG (h=1.000, th=1.000)                  :   107 iters (1.15x vs CP-2011)
+  Opt-Const N=1 (h=1.400, th=0.510)             :    79 iters (1.56x vs CP-2011)
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)           :    64 iters (1.92x vs CP-2011)
 
 --- mu_f = mu_g = 0.10 (kappa = 10) ---
-  CP-2011 Alg 3 (h=0.919, th=0.845)         :   226 iters (1.00x vs CP-2011)
-  Std PDHG (h=1.000, th=1.000)              :   208 iters (1.09x vs CP-2011)
-  Opt-Const N=1 (h=1.200, th=0.694)         :   176 iters (1.28x vs CP-2011)
-  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       :   132 iters (1.71x vs CP-2011)
+  CP-2011 Alg 3 (h=0.919, th=0.845)             :   226 iters (1.00x vs CP-2011)
+  Std PDHG (h=1.000, th=1.000)                  :   208 iters (1.09x vs CP-2011)
+  Opt-Const N=1 (h=1.200, th=0.694)             :   176 iters (1.28x vs CP-2011)
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)           :   132 iters (1.71x vs CP-2011)
 
 --- mu_f = mu_g = 0.05 (kappa = 20) ---
-  CP-2011 Alg 3 (h=0.955, th=0.913)         :   429 iters (1.00x vs CP-2011)
-  Std PDHG (h=1.000, th=1.000)              :   410 iters (1.05x vs CP-2011)
-  Opt-Const N=1 (h=1.100, th=0.826)         :   374 iters (1.15x vs CP-2011)
-  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       :   267 iters (1.61x vs CP-2011)
+  CP-2011 Alg 3 (h=0.955, th=0.913)             :   429 iters (1.00x vs CP-2011)
+  Std PDHG (h=1.000, th=1.000)                  :   410 iters (1.05x vs CP-2011)
+  Opt-Const N=1 (h=1.100, th=0.826)             :   374 iters (1.15x vs CP-2011)
+  He-Ma-Xu-Yuan / Li-Yan (h=sqrt(4/3), th=1)    :   357 iters (1.20x vs CP-2011)
+  Banert-Upadhyaya-Giselsson (h=1.35, th=0.55)  :   307 iters (1.40x vs CP-2011)
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)           :   267 iters (1.61x vs CP-2011)
+  GRPDA Chang-Yang (psi=phi, h=sqrt(phi))       :   792 iters (0.54x vs CP-2011)
 
 --- mu_f = mu_g = 0.02 (kappa = 50) ---
-  CP-2011 Alg 3 (h=0.981, th=0.962)         :  1003 iters (1.00x vs CP-2011)
-  Std PDHG (h=1.000, th=1.000)              :   984 iters (1.02x vs CP-2011)
-  Opt-Const N=1 (h=1.040, th=0.925)         :   947 iters (1.06x vs CP-2011)
-  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       :   655 iters (1.53x vs CP-2011)
+  CP-2011 Alg 3 (h=0.981, th=0.962)             :  1003 iters (1.00x vs CP-2011)
+  Std PDHG (h=1.000, th=1.000)                  :   984 iters (1.02x vs CP-2011)
+  Opt-Const N=1 (h=1.040, th=0.925)             :   947 iters (1.06x vs CP-2011)
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)           :   655 iters (1.53x vs CP-2011)
 
 ========================================================================================
 B2. ASYMMETRIC STRONGLY CONVEX ELASTIC-NET (mu_f=0.02, mu_g=0.20, L=2.5; Theorem 2e)
@@ -62,10 +65,14 @@ B4. STRONGLY CONVEX BOX-CONSTRAINED BILINEAR GAME (mu=0.05, n=80, m=80, ||K||=1)
 B5. EXPLICIT 2D 8-15-17 HALF-SPACE COUNTEREXAMPLE (mu = 0.05, ||K|| = 1; Theorem 4)
     f(x) = (mu/2)||x||^2 + I_{x1>=0},  g*(y) = (mu/2)||y||^2 + I_{y1>=0},  z0 = (0,1,0,1)
 ========================================================================================
-  CP-2011 Alg 3                             : ||z_60||=5.59e-02  ||z_150||=8.38e-04  ||z_300||=7.65e-07
-  Std PDHG (h=1, th=1)                      : ||z_60||=4.74e-02  ||z_150||=5.87e-04  ||z_300||=3.90e-07
-  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       : ||z_60||=9.50e-03  ||z_150||=1.05e-05  ||z_300||=1.26e-10
-  Arrow-Hurwicz (h=2.0, th=0.0)             : ||z_60||=1.70e+01  ||z_150||=7.19e+02  ||z_300||=3.69e+05
+  CP-2011 Alg 3                                 : ||z_60||=5.59e-02  ||z_150||=8.38e-04  ||z_300||=7.65e-07
+  Std PDHG (h=1, th=1)                          : ||z_60||=4.74e-02  ||z_150||=5.87e-04  ||z_300||=3.90e-07
+  He-Ma-Xu-Yuan / Li-Yan (h=sqrt(4/3), th=1)    : ||z_60||=3.04e-02  ||z_150||=1.95e-04  ||z_300||=4.29e-08
+  Banert-Upadhyaya-Giselsson (h=1.35, th=0.55)  : ||z_60||=1.75e-02  ||z_150||=4.90e-05  ||z_300||=2.72e-09
+  Banert limit (h=1.41, th=0.505)               : ||z_60||=1.48e-02  ||z_150||=3.22e-05  ||z_300||=1.17e-09
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)           : ||z_60||=9.50e-03  ||z_150||=1.05e-05  ||z_300||=1.26e-10
+  Arrow-Hurwicz (h=2.0, th=0.0)                 : ||z_60||=1.70e+01  ||z_150||=7.19e+02  ||z_300||=3.69e+05
+  GRPDA Chang-Yang (psi=phi, h=sqrt(phi))       : ||z_60||=2.77e-02  ||z_150||=1.08e-04  ||z_300||=1.04e-08
 
 ========================================================================================
 B6. REAL CONSTRAINED LINEAR PROGRAMS (mu = 0, Theorem 1: h=[1,2], th=[1,0], w=[2,1])
@@ -74,4 +81,4 @@ B6. REAL CONSTRAINED LINEAR PROGRAMS (mu = 0, Theorem 1: h=[1,2], th=[1,0], w=[2
   sparse_random   | Std PDLP: 20000 iters (KKT=3.08e-05) | Alt-PDHG [1,2]/[1,0] w=[2,1]: 20000 iters (KKT=1.25e-05)
   transport_lp    | Std PDLP:   560 iters (KKT=5.98e-07) | Alt-PDHG [1,2]/[1,0] w=[2,1]:   480 iters (KKT=2.98e-07)
 
-All 6 benchmarks completed in 9.94s.
+All 6 benchmarks completed in 11.05s.
