@@ -1,0 +1,77 @@
+========================================================================================
+B1. ELASTIC-NET REGRESSION (non-smooth L1 + L2 primal, L2 dual; n=160, m=100, ||K||=1)
+    Target: ||z_k - z*||_2 <= 1e-8  (exact Euclidean distance to high-precision optimum)
+========================================================================================
+
+--- mu_f = mu_g = 0.20 (kappa = 5) ---
+  CP-2011 Alg 3 (h=0.862, th=0.744)         :   123 iters (1.00x vs CP-2011)
+  Std PDHG (h=1.000, th=1.000)              :   107 iters (1.15x vs CP-2011)
+  Opt-Const N=1 (h=1.400, th=0.510)         :    79 iters (1.56x vs CP-2011)
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       :    64 iters (1.92x vs CP-2011)
+
+--- mu_f = mu_g = 0.10 (kappa = 10) ---
+  CP-2011 Alg 3 (h=0.919, th=0.845)         :   226 iters (1.00x vs CP-2011)
+  Std PDHG (h=1.000, th=1.000)              :   208 iters (1.09x vs CP-2011)
+  Opt-Const N=1 (h=1.200, th=0.694)         :   176 iters (1.28x vs CP-2011)
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       :   132 iters (1.71x vs CP-2011)
+
+--- mu_f = mu_g = 0.05 (kappa = 20) ---
+  CP-2011 Alg 3 (h=0.955, th=0.913)         :   429 iters (1.00x vs CP-2011)
+  Std PDHG (h=1.000, th=1.000)              :   410 iters (1.05x vs CP-2011)
+  Opt-Const N=1 (h=1.100, th=0.826)         :   374 iters (1.15x vs CP-2011)
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       :   267 iters (1.61x vs CP-2011)
+
+--- mu_f = mu_g = 0.02 (kappa = 50) ---
+  CP-2011 Alg 3 (h=0.981, th=0.962)         :  1003 iters (1.00x vs CP-2011)
+  Std PDHG (h=1.000, th=1.000)              :   984 iters (1.02x vs CP-2011)
+  Opt-Const N=1 (h=1.040, th=0.925)         :   947 iters (1.06x vs CP-2011)
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       :   655 iters (1.53x vs CP-2011)
+
+========================================================================================
+B2. ASYMMETRIC STRONGLY CONVEX ELASTIC-NET (mu_f=0.02, mu_g=0.20, L=2.5; Theorem 2e)
+========================================================================================
+  CP-2011 Alg 3 (rescaled)                  :   679 iters (1.00x vs CP-2011)
+  Std PDHG (rescaled, h=1, th=1)            :   662 iters (1.03x vs CP-2011)
+  Alt-PDHG (Theorem 2e rescaled, OURS)      :   451 iters (1.51x vs CP-2011)
+
+========================================================================================
+B3. 2D HUBER-TV IMAGE DENOISING (64x64 phantom, ||D||_2 = sqrt(8), normalized to L=1)
+========================================================================================
+
+--- 2D Huber-TV (64x64, mu_f = mu_g = 0.10; target ||z - z*|| <= 1e-8) ---
+  CP-2011 Alg 3                             :   221 iters (1.00x vs CP-2011)
+  Std PDHG (h=1, th=1)                      :   204 iters (1.08x vs CP-2011)
+  Opt-Const N=1 (h=1+2mu, th=1/h^2)         :   172 iters (1.28x vs CP-2011)
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       :   128 iters (1.73x vs CP-2011)
+
+--- 2D Huber-TV (64x64, mu_f = mu_g = 0.05; target ||z - z*|| <= 1e-8) ---
+  CP-2011 Alg 3                             :   423 iters (1.00x vs CP-2011)
+  Std PDHG (h=1, th=1)                      :   405 iters (1.04x vs CP-2011)
+  Opt-Const N=1 (h=1+2mu, th=1/h^2)         :   369 iters (1.15x vs CP-2011)
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       :   262 iters (1.61x vs CP-2011)
+
+========================================================================================
+B4. STRONGLY CONVEX BOX-CONSTRAINED BILINEAR GAME (mu=0.05, n=80, m=80, ||K||=1)
+========================================================================================
+  CP-2011 Alg 3                             :   415 iters (1.00x vs CP-2011)
+  Std PDHG (h=1, th=1)                      :   397 iters (1.05x vs CP-2011)
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       :   259 iters (1.60x vs CP-2011)
+  Arrow-Hurwicz (h=2.2, th=0.0)             : FAILED (err=5.98e+00)
+
+========================================================================================
+B5. EXPLICIT 2D 8-15-17 HALF-SPACE COUNTEREXAMPLE (mu = 0.05, ||K|| = 1; Theorem 4)
+    f(x) = (mu/2)||x||^2 + I_{x1>=0},  g*(y) = (mu/2)||y||^2 + I_{y1>=0},  z0 = (0,1,0,1)
+========================================================================================
+  CP-2011 Alg 3                             : ||z_60||=5.59e-02  ||z_150||=8.38e-04  ||z_300||=7.65e-07
+  Std PDHG (h=1, th=1)                      : ||z_60||=4.74e-02  ||z_150||=5.87e-04  ||z_300||=3.90e-07
+  Alt-PDHG [h0,2h0]/[1/h0^2,0] (OURS)       : ||z_60||=9.50e-03  ||z_150||=1.05e-05  ||z_300||=1.26e-10
+  Arrow-Hurwicz (h=2.0, th=0.0)             : ||z_60||=1.70e+01  ||z_150||=7.19e+02  ||z_300||=3.69e+05
+
+========================================================================================
+B6. REAL CONSTRAINED LINEAR PROGRAMS (mu = 0, Theorem 1: h=[1,2], th=[1,0], w=[2,1])
+========================================================================================
+  dense_k50       | Std PDLP: 20000 iters (KKT=1.07e-04) | Alt-PDHG [1,2]/[1,0] w=[2,1]: 20000 iters (KKT=5.18e-05)
+  sparse_random   | Std PDLP: 20000 iters (KKT=3.08e-05) | Alt-PDHG [1,2]/[1,0] w=[2,1]: 20000 iters (KKT=1.25e-05)
+  transport_lp    | Std PDLP:   560 iters (KKT=5.98e-07) | Alt-PDHG [1,2]/[1,0] w=[2,1]:   480 iters (KKT=2.98e-07)
+
+All 6 benchmarks completed in 9.94s.

@@ -1,0 +1,176 @@
+⚠ [6524/6530] Built AlternatingPDHG.Core (90s)
+warning: AlternatingPDHG/Core.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AlternatingPDHG/Core.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AlternatingPDHG/Core.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AlternatingPDHG/Core.lean:116:20: This simp argument is unused:
+  inner_add_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, inner_add_left, inner_smul_left, inner_smul_right,
+    conj_trivial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:168:81: This simp argument is unused:
+  inner_add_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, map_smul, inner_sub_left, inner_sub_right, inner_add_left, inner_smul_left,
+    inner_smul_right, conj_trivial, real_inner_self_eq_norm_sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:182:13: This simp argument is unused:
+  hsx10
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx20, hsx21, hsy10, hsy20, hsy21, ha00, ha01, ha02, ha10, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:182:20: This simp argument is unused:
+  hsx20
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx21, hsy10, hsy20, hsy21, ha00, ha01, ha02, ha10, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:182:27: This simp argument is unused:
+  hsx21
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx20, hsy10, hsy20, hsy21, ha00, ha01, ha02, ha10, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:182:34: This simp argument is unused:
+  hsy10
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx20, hsx21, hsy20, hsy21, ha00, ha01, ha02, ha10, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:182:41: This simp argument is unused:
+  hsy20
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx20, hsx21, hsy10, hsy21, ha00, ha01, ha02, ha10, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:182:48: This simp argument is unused:
+  hsy21
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx20, hsx21, hsy10, hsy20, ha00, ha01, ha02, ha10, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:182:55: This simp argument is unused:
+  ha00
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx20, hsx21, hsy10, hsy20, hsy21, ha01, ha02, ha10, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:182:73: This simp argument is unused:
+  ha10
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx20, hsx21, hsy10, hsy20, hsy21, ha00, ha01, ha02, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:182:79: This simp argument is unused:
+  ha11
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx20, hsx21, hsy10, hsy20, hsy21, ha00, ha01, ha02, ha10, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:349:54: This simp argument is unused:
+  inner_add_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_sub, sub_zero, norm_neg, norm_sub_sq_real, map_add, map_sub, map_smul, inner_zero_left,
+    inner_neg_right, inner_add_left, inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right, conj_trivial,
+    real_inner_self_eq_norm_sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:350:54: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_sub, sub_zero, norm_neg, norm_sub_sq_real, map_add, map_sub, map_smul, inner_zero_left,
+    inner_neg_right, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, inner_smul_left, conj_trivial,
+    real_inner_self_eq_norm_sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:364:13: This simp argument is unused:
+  hsx10
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx20, hsx21, hsy10, hsy20, hsy21, ha00, ha01, ha02, ha10, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:364:20: This simp argument is unused:
+  hsx20
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx21, hsy10, hsy20, hsy21, ha00, ha01, ha02, ha10, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:364:34: This simp argument is unused:
+  hsy10
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx20, hsx21, hsy20, hsy21, ha00, ha01, ha02, ha10, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:364:41: This simp argument is unused:
+  hsy20
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx20, hsx21, hsy10, hsy21, ha00, ha01, ha02, ha10, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:364:55: This simp argument is unused:
+  ha00
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx20, hsx21, hsy10, hsy20, hsy21, ha01, ha02, ha10, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:364:73: This simp argument is unused:
+  ha10
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx20, hsx21, hsy10, hsy20, hsy21, ha00, ha01, ha02, ha11, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlternatingPDHG/Core.lean:364:79: This simp argument is unused:
+  ha11
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hsx10, hsx20, hsx21, hsy10, hsy20, hsy21, ha00, ha01, ha02, ha10, ha12]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6525/6530] Ran AlternatingPDHG.Core:irArts
+warning: AlternatingPDHG/Core.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AlternatingPDHG/Core.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AlternatingPDHG/Core.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [6526/6530] Built AlternatingPDHG.Audit (6.7s)
+info: AlternatingPDHG/Audit.lean:11:0: 'AlternatingPDHG.lyapPhi_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:12:0: 'AlternatingPDHG.lyapPhi_eq_shifted_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:13:0: 'AlternatingPDHG.lyapPhi_controls_prox_primal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:14:0: 'AlternatingPDHG.alt_pdhg_mu0_master_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:15:0: 'AlternatingPDHG.alt_pdhg_mu0_two_step_gap_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:16:0: 'AlternatingPDHG.alt_pdhg_mu0_telescoped_ergodic_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:17:0: 'AlternatingPDHG.h0_quadratic_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:18:0: 'AlternatingPDHG.h0_sq_le_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:19:0: 'AlternatingPDHG.alt_pdhg_sc_master_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:20:0: 'AlternatingPDHG.alt_pdhg_sc_two_step_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:21:0: 'AlternatingPDHG.alt_pdhg_sc_iterated_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:22:0: 'AlternatingPDHG.alt_pdhg_sc_large_mu_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:23:0: 'AlternatingPDHG.alt_pdhg_asymmetric_scaling_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:24:0: 'AlternatingPDHG.alt_pdhg_strictly_beats_cp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:25:0: 'AlternatingPDHG.alt_pdhg_asymptotic_three_halves_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:26:0: 'AlternatingPDHG.bilinear_constant_pdhg_stability_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:27:0: 'AlternatingPDHG.pythagorean_8_15_17_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:28:0: 'AlternatingPDHG.arrow_hurwicz_2d_cone_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingPDHG/Audit.lean:29:0: 'AlternatingPDHG.arrow_hurwicz_2d_exponential_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6528/6530] Built AlternatingPDHG (3.3s)
+Build completed successfully (6530 jobs).

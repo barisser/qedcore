@@ -20,4 +20,5 @@ import QEDCore.DynamicalSystems.LorenzGradientLike
 import QEDCore.DynamicalSystems.LorenzHybridReduction
 import QEDCore.DynamicalSystems.LorenzIntervalCert
 import QEDCore.DynamicalSystems.LorenzMainTheorems
+import QEDCore.Optimization.AlternatingPDHG
 import QEDCore.Thermodynamics.ThermoelectricBounds
