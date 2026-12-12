@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2400,
-    "theorems": 1260,
-    "defs": 1140,
-    "foundations": 451,
-    "edges": 7768,
+    "nodes": 2412,
+    "theorems": 1262,
+    "defs": 1150,
+    "foundations": 453,
+    "edges": 7797,
     "bridge_edges": 0,
-    "modules": 107
+    "modules": 108
   },
   "modules": [
     {
@@ -378,6 +378,11 @@
       "key": "PhysicsNetwork_FiniteScale",
       "label": "Physics Network (Finite Scale)",
       "count": 4
+    },
+    {
+      "key": "PhysicsNetwork_FiniteShift",
+      "label": "Physics Network (Finite Shift)",
+      "count": 12
     },
     {
       "key": "PhysicsNetwork_HeavyFlavor",
@@ -1152,9 +1157,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 1018,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Certs.PhysicsNetwork.CalibrationCost.ray_distance",
@@ -1188,8 +1193,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 361,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -1204,9 +1209,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 1160,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Certs.PhysicsNetwork.CalibrationOrder.endpoint_rank",
@@ -1992,6 +1997,201 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 156,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteShift.A",
+      "short_name": "A",
+      "module_key": "PhysicsNetwork_FiniteShift",
+      "module_label": "Physics Network (Finite Shift)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 138,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteShift.B",
+      "short_name": "B",
+      "module_key": "PhysicsNetwork_FiniteShift",
+      "module_label": "Physics Network (Finite Shift)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 264,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteShift.C",
+      "short_name": "C",
+      "module_key": "PhysicsNetwork_FiniteShift",
+      "module_label": "Physics Network (Finite Shift)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 114,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteShift.D",
+      "short_name": "D",
+      "module_key": "PhysicsNetwork_FiniteShift",
+      "module_label": "Physics Network (Finite Shift)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 170,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteShift.E",
+      "short_name": "E",
+      "module_key": "PhysicsNetwork_FiniteShift",
+      "module_label": "Physics Network (Finite Shift)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 230,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteShift.F",
+      "short_name": "F",
+      "module_key": "PhysicsNetwork_FiniteShift",
+      "module_label": "Physics Network (Finite Shift)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 42,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteShift.G",
+      "short_name": "G",
+      "module_key": "PhysicsNetwork_FiniteShift",
+      "module_label": "Physics Network (Finite Shift)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 138,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteShift.J",
+      "short_name": "J",
+      "module_key": "PhysicsNetwork_FiniteShift",
+      "module_label": "Physics Network (Finite Shift)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 78,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteShift.expansion",
+      "short_name": "expansion",
+      "module_key": "PhysicsNetwork_FiniteShift",
+      "module_label": "Physics Network (Finite Shift)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (h d l u : \u211d),\n  Certs.PhysicsNetwork.FiniteShift.mixed (1 + d) (h - u) (l - h + u) =\n    Certs.PhysicsNetwork.FiniteShift.A h d + Certs.PhysicsNetwork.FiniteShift.B h d * l +\n              Certs.PhysicsNetwork.FiniteShift.C h d * l ^ 2 -\n            l ^ 3 +\n          u *\n            (Certs.PhysicsNetwork.FiniteShift.D h d + Certs.PhysicsNetwork.FiniteShift.E h d * l +\n              Certs.PhysicsNetwork.FiniteShift.F d * l ^ 2) +\n        u ^ 2 *\n          (Certs.PhysicsNetwork.FiniteShift.G h d + Certs.PhysicsNetwork.FiniteShift.J d * l) +\n      u ^ 3 * (2 * d ^ 2)",
+      "docstring": "The shifted segment has fixed lower end in the integration coordinate l.\nThe first three rows of the transport test are the u coefficients.",
+      "kernel_axioms": [],
+      "ast_nodes": 651,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteShift.mixed",
+      "short_name": "mixed",
+      "module_key": "PhysicsNetwork_FiniteShift",
+      "module_label": "Physics Network (Finite Shift)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 546,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "short_name": "rank",
+      "module_key": "PhysicsNetwork_FiniteShift",
+      "module_label": "Physics Network (Finite Shift)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (h d : \u211d),\n  0 < h \u2192\n    h \u2264 5 / 4 \u2192\n      0 < d \u2192\n        d \u2264 1 / 50 \u2192\n          (Certs.PhysicsNetwork.FiniteShift.transport h d).det =\n              8 * d * (d * h - 1) * Certs.PhysicsNetwork.CalibrationCost.lower h d \u2227\n            (Certs.PhysicsNetwork.FiniteShift.transport h d).det < -36 * d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 521,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteShift.transport",
+      "short_name": "transport",
+      "module_key": "PhysicsNetwork_FiniteShift",
+      "module_label": "Physics Network (Finite Shift)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 Matrix (Fin 3) (Fin 3) \u211d",
+      "docstring": "The last row comes from differentiating A times the second row minus\nD times the first. This combination eliminates the undifferentiated\nboundary value from the transport equation. Eliminate X\u2083 with row one.",
+      "kernel_axioms": [],
+      "ast_nodes": 840,
       "in_deg": 1,
       "module_reach": 1,
       "is_foundation": false
@@ -42668,6 +42868,151 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.FiniteScale.recover",
       "target": "QEDCore.Certs.PhysicsNetwork.FiniteScale.top",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.expansion",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.A",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.expansion",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.B",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.expansion",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.C",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.expansion",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.expansion",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.E",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.expansion",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.F",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.expansion",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.G",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.expansion",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.J",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.expansion",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.mixed",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "QEDCore.Certs.PhysicsNetwork.CalibrationCost.lower",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "QEDCore.Certs.PhysicsNetwork.CalibrationCost.residuals",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "QEDCore.Certs.PhysicsNetwork.CalibrationCost.upper",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.A",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.B",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.C",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.E",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.F",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.G",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.J",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.transport",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.transport",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.A",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.transport",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.B",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.transport",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.C",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.transport",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.transport",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.E",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.transport",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.F",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.transport",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.G",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.transport",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.J",
       "kind": "depends_on"
     },
     {
