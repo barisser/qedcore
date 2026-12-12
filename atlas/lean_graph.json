@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2412,
-    "theorems": 1262,
-    "defs": 1150,
+    "nodes": 2417,
+    "theorems": 1265,
+    "defs": 1152,
     "foundations": 453,
-    "edges": 7797,
+    "edges": 7799,
     "bridge_edges": 0,
-    "modules": 108
+    "modules": 109
   },
   "modules": [
     {
@@ -398,6 +398,11 @@
       "key": "PhysicsNetwork_Phase",
       "label": "Physics Network (Phase)",
       "count": 15
+    },
+    {
+      "key": "PhysicsNetwork_Residuals",
+      "label": "Physics Network (Residuals)",
+      "count": 5
     },
     {
       "key": "PhysicsNetwork_RightCurrent",
@@ -2555,6 +2560,92 @@
       ],
       "ast_nodes": 580,
       "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Residuals.cubic",
+      "short_name": "cubic",
+      "module_key": "PhysicsNetwork_Residuals",
+      "module_label": "Physics Network (Residuals)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (p q r s a b c d : \u211d),\n  have f := fun x => p + q * x + r * x ^ 2 + s * x ^ 3;\n  Certs.PhysicsNetwork.Residuals.lift f b c d + Certs.PhysicsNetwork.Residuals.lift f a c d +\n        Certs.PhysicsNetwork.Residuals.lift f a b d +\n      Certs.PhysicsNetwork.Residuals.lift f a b c =\n    4 * f (a + b + c + d)",
+      "docstring": "All bivariate cubics are linear combinations of these ridge polynomials\nby polarization. No independence or Gaussian expectation in the identity.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 376,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Residuals.lift",
+      "short_name": "lift",
+      "module_key": "PhysicsNetwork_Residuals",
+      "module_label": "Physics Network (Residuals)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(\u211d \u2192 \u211d) \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 364,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Residuals.obstruction",
+      "short_name": "obstruction",
+      "module_key": "PhysicsNetwork_Residuals",
+      "module_label": "Physics Network (Residuals)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (f g l : \u211d \u2192 \u211d \u2192 \u211d) (p q r s z : \u211d),\n  z \u2260 0 \u2192\n    (\u2200 (a b c : \u211d),\n        a = 0 \u2228 a = z \u2192\n          b = 0 \u2228 b = z \u2192\n            c = 0 \u2228 c = z \u2192\n              f b c + g a c + l a b =\n                p + q * (a + b + c) + r * (a + b + c) ^ 2 + s * (a + b + c) ^ 3) \u2192\n      s = 0",
+      "docstring": "The alternating sum over three binary errors annihilates all pair\ncontributions, even nonsymmetric ones, but extracts the leading cubic.\nAt zero recoil error the ideal shifted third moment has s = 1.",
+      "kernel_axioms": [],
+      "ast_nodes": 465,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Residuals.swap",
+      "short_name": "swap",
+      "module_key": "PhysicsNetwork_Residuals",
+      "module_label": "Physics Network (Residuals)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (r h u v j w : \u211d),\n  have a := Certs.PhysicsNetwork.Residuals.third r (h + u) j w - 3 * v;\n  have b := Certs.PhysicsNetwork.Residuals.third r (h + j) u v - 3 * w;\n  r * (1 + h) - a + (r * (1 + h) - b) = 0 \u2227\n    3 + 6 * h + (2 - 3 * r) * h ^ 2 - 3 * (1 + h) * (a + b) / 2 =\n      3 * (1 - r) * (1 + 2 * h) + (2 - 6 * r) * h ^ 2",
+      "docstring": "The two possible assignments to signal event and control have\nopposite mixed projections and the same average signal as at zero error.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1159,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Residuals.third",
+      "short_name": "third",
+      "module_key": "PhysicsNetwork_Residuals",
+      "module_label": "Physics Network (Residuals)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 122,
+      "in_deg": 1,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -43338,6 +43429,16 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.Phase.rv",
       "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.v",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Residuals.cubic",
+      "target": "QEDCore.Certs.PhysicsNetwork.Residuals.lift",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Residuals.swap",
+      "target": "QEDCore.Certs.PhysicsNetwork.Residuals.third",
       "kind": "depends_on"
     },
     {
