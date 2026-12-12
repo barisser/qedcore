@@ -1,10 +1,10 @@
 {
   "stats": {
-    "nodes": 2379,
-    "theorems": 1246,
-    "defs": 1133,
+    "nodes": 2384,
+    "theorems": 1248,
+    "defs": 1136,
     "foundations": 451,
-    "edges": 7726,
+    "edges": 7735,
     "bridge_edges": 0,
     "modules": 101
   },
@@ -372,7 +372,7 @@
     {
       "key": "PhysicsNetwork_Visible",
       "label": "Physics Network (Visible)",
-      "count": 9
+      "count": 14
     },
     {
       "key": "PolynomialEpicycle",
@@ -2304,7 +2304,7 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 186,
-      "in_deg": 2,
+      "in_deg": 4,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -2343,6 +2343,25 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.isolate",
+      "short_name": "isolate",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (b k y m : \u211d),\n  (\u222b (x : \u211d) in -1..1,\n        (25 * x ^ 2 - 9) *\n          (y * Certs.PhysicsNetwork.Visible.signal b k x +\n            m * Certs.PhysicsNetwork.Visible.tensorShape b k x)) /\n      2 =\n    y * Certs.PhysicsNetwork.Visible.response b k",
+      "docstring": "A single energy quadratic removes arbitrary mixed contamination.\nThe coefficient k is beta times the rest energy to momentum ratio.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 369,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Certs.PhysicsNetwork.Visible.kernel_split",
       "short_name": "kernel_split",
       "module_key": "PhysicsNetwork_Visible",
@@ -2356,6 +2375,25 @@
         "Classical.choice"
       ],
       "ast_nodes": 1841,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.minimal_filter",
+      "short_name": "minimal_filter",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (p q s r : \u211d),\n  0 < r \u2192\n    ((\u2200 (b : \u211d),\n        0 < b \u2192\n          b \u2264 1 / 2 \u2192\n            (\u222b (x : \u211d) in -1..1,\n                  Certs.PhysicsNetwork.Visible.cubic p q s 0 x *\n                    Certs.PhysicsNetwork.Visible.tensorShape b (b * r) x) /\n                2 =\n              0) \u2194\n      q = 0 \u2227 25 * p + 9 * s = 0)",
+      "docstring": "Among quadratics with fixed coefficients (after removing the momentum\ndenominator), cancellation at every speed forces the shape 25x\u00b2\u22129.\nThree different positive test speeds suffice.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 481,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
@@ -2390,6 +2428,42 @@
         "Classical.choice"
       ],
       "ast_nodes": 250,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.response",
+      "short_name": "response",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 280,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.signal",
+      "short_name": "signal",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 208,
       "in_deg": 1,
       "module_reach": 1,
       "is_foundation": false
@@ -2411,6 +2485,24 @@
       "ast_nodes": 519,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.tensorShape",
+      "short_name": "tensorShape",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 204,
+      "in_deg": 2,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -42671,6 +42763,31 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.isolate",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.cubic",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.isolate",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.quad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.isolate",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.response",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.isolate",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.signal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.isolate",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.tensorShape",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Certs.PhysicsNetwork.Visible.kernel_split",
       "target": "QEDCore.Certs.PhysicsNetwork.Visible.mixed",
       "kind": "depends_on"
@@ -42678,6 +42795,21 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.Visible.kernel_split",
       "target": "QEDCore.Certs.PhysicsNetwork.Visible.vector",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.minimal_filter",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.cubic",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.minimal_filter",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.tensorShape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.signal",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.quad",
       "kind": "depends_on"
     },
     {
@@ -42703,6 +42835,11 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.Visible.spin_removal",
       "target": "QEDCore.Certs.PhysicsNetwork.Visible.weight",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.tensorShape",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.quad",
       "kind": "depends_on"
     },
     {
