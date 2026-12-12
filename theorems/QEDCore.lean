@@ -15,6 +15,7 @@ import QEDCore.Principles.ThermodynamicsAndNetworks
 import QEDCore.Algebra.BandCurvature
 import QEDCore.Algebra.EllipticCurveECDSA
 import QEDCore.Algebra.SharedScale
+import QEDCore.Algebra.SparseCubic
 import QEDCore.Analysis.ObservableCertificate
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram

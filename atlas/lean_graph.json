@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2236,
-    "theorems": 1202,
-    "defs": 1034,
-    "foundations": 424,
-    "edges": 7173,
+    "nodes": 2252,
+    "theorems": 1207,
+    "defs": 1045,
+    "foundations": 431,
+    "edges": 7228,
     "bridge_edges": 0,
-    "modules": 91
+    "modules": 93
   },
   "modules": [
     {
@@ -330,6 +330,11 @@
       "count": 1
     },
     {
+      "key": "PhysicsNetwork_LogSlope",
+      "label": "Physics Network (Log Slope)",
+      "count": 4
+    },
+    {
       "key": "PolynomialEpicycle",
       "label": "Polynomial Epicycle",
       "count": 8
@@ -408,6 +413,11 @@
       "key": "SmoothPLOptimization",
       "label": "Smooth PL Optimization",
       "count": 16
+    },
+    {
+      "key": "SparseCubic",
+      "label": "Algebra: Sparse Cubic",
+      "count": 12
     },
     {
       "key": "StronglyConvexGluing",
@@ -1037,6 +1047,24 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Certs.PhysicsNetwork.exclude_log_pressure",
+      "short_name": "exclude_log_pressure",
+      "module_key": "PhysicsNetwork_LogSlope",
+      "module_label": "Physics Network (Log Slope)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (p q r s : Trunk.Algebra.SparseCubic.Box),\n  p.u \u2264 q.l \u2192\n    q.u \u2264 r.l \u2192\n      r.u \u2264 s.l \u2192\n        Trunk.Algebra.SparseCubic.above q r s p + Trunk.Algebra.SparseCubic.above p q s r <\n            Trunk.Algebra.SparseCubic.below p r s q + Trunk.Algebra.SparseCubic.below p q r s \u2192\n          \u00ac\u2203 A B C D a b c d,\n              Certs.PhysicsNetwork.slopeFits p A B C D a \u2227\n                Certs.PhysicsNetwork.slopeFits q A B C D b \u2227\n                  Certs.PhysicsNetwork.slopeFits r A B C D c \u2227\n                    Certs.PhysicsNetwork.slopeFits s A B C D d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 235,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Certs.PhysicsNetwork.incompatible",
       "short_name": "incompatible",
       "module_key": "PhysicsNetwork_Constant",
@@ -1065,6 +1093,24 @@
       "kernel_axioms": [],
       "ast_nodes": 102,
       "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.logPressure",
+      "short_name": "logPressure",
+      "module_key": "PhysicsNetwork_LogSlope",
+      "module_label": "Physics Network (Log Slope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "The full pressure family after absorbing any fixed reference temperature.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 160,
+      "in_deg": 3,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -1117,6 +1163,24 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Certs.PhysicsNetwork.scaled_deriv",
+      "short_name": "scaled_deriv",
+      "module_key": "PhysicsNetwork_LogSlope",
+      "module_label": "Physics Network (Log Slope)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (A B C D t : \u211d),\n  t \u2260 0 \u2192\n    t ^ 3 * deriv (Certs.PhysicsNetwork.logPressure A B C D) t =\n      Trunk.Algebra.SparseCubic.value (-2 * C) (-B) D t",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 221,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Certs.PhysicsNetwork.shared_requires_local",
       "short_name": "shared_requires_local",
       "module_key": "PhysicsNetwork_Bounds",
@@ -1130,6 +1194,24 @@
       "ast_nodes": 159,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.slopeFits",
+      "short_name": "slopeFits",
+      "module_key": "PhysicsNetwork_LogSlope",
+      "module_label": "Physics Network (Log Slope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.Algebra.SparseCubic.Box \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 168,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -1892,8 +1974,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 703,
-      "in_deg": 34,
-      "module_reach": 17,
+      "in_deg": 35,
+      "module_reach": 18,
       "is_foundation": true
     },
     {
@@ -1988,8 +2070,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 719,
-      "in_deg": 72,
-      "module_reach": 29,
+      "in_deg": 73,
+      "module_reach": 30,
       "is_foundation": true
     },
     {
@@ -2024,8 +2106,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 289,
-      "in_deg": 39,
-      "module_reach": 12,
+      "in_deg": 40,
+      "module_reach": 13,
       "is_foundation": true
     },
     {
@@ -2056,8 +2138,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 1815,
-      "in_deg": 14,
-      "module_reach": 6,
+      "in_deg": 15,
+      "module_reach": 7,
       "is_foundation": true
     },
     {
@@ -2256,8 +2338,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 993,
-      "in_deg": 26,
-      "module_reach": 13,
+      "in_deg": 27,
+      "module_reach": 14,
       "is_foundation": true
     },
     {
@@ -32840,6 +32922,198 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.Algebra.SparseCubic.Box",
+      "short_name": "Box",
+      "module_key": "SparseCubic",
+      "module_label": "Algebra: Sparse Cubic",
+      "tier": "trunk",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 1,
+      "in_deg": 10,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.SparseCubic.Box.high",
+      "short_name": "high",
+      "module_key": "SparseCubic",
+      "module_label": "Algebra: Sparse Cubic",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.Algebra.SparseCubic.Box \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.SparseCubic.Box.l",
+      "short_name": "l",
+      "module_key": "SparseCubic",
+      "module_label": "Algebra: Sparse Cubic",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.Algebra.SparseCubic.Box \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 5,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.SparseCubic.Box.low",
+      "short_name": "low",
+      "module_key": "SparseCubic",
+      "module_label": "Algebra: Sparse Cubic",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.Algebra.SparseCubic.Box \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.SparseCubic.Box.u",
+      "short_name": "u",
+      "module_key": "SparseCubic",
+      "module_label": "Algebra: Sparse Cubic",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.Algebra.SparseCubic.Box \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 5,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.SparseCubic.Covers",
+      "short_name": "Covers",
+      "module_key": "SparseCubic",
+      "module_label": "Algebra: Sparse Cubic",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.Algebra.SparseCubic.Box \u2192 \u211d \u2192 \u211d \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 114,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.SparseCubic.above",
+      "short_name": "above",
+      "module_key": "SparseCubic",
+      "module_label": "Algebra: Sparse Cubic",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.Algebra.SparseCubic.Box \u2192\n  Trunk.Algebra.SparseCubic.Box \u2192 Trunk.Algebra.SparseCubic.Box \u2192 Trunk.Algebra.SparseCubic.Box \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 182,
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.SparseCubic.balance",
+      "short_name": "balance",
+      "module_key": "SparseCubic",
+      "module_label": "Algebra: Sparse Cubic",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b c d A B C : \u211d),\n  Trunk.Algebra.SparseCubic.minor3 b c d * Trunk.Algebra.SparseCubic.value A B C a +\n      Trunk.Algebra.SparseCubic.minor3 a b d * Trunk.Algebra.SparseCubic.value A B C c =\n    Trunk.Algebra.SparseCubic.minor3 a c d * Trunk.Algebra.SparseCubic.value A B C b +\n      Trunk.Algebra.SparseCubic.minor3 a b c * Trunk.Algebra.SparseCubic.value A B C d",
+      "docstring": "Eliminate the three coefficients of a cubic with no quadratic term.",
+      "kernel_axioms": [],
+      "ast_nodes": 173,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "short_name": "exclude",
+      "module_key": "SparseCubic",
+      "module_label": "Algebra: Sparse Cubic",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (p q r s : Trunk.Algebra.SparseCubic.Box),\n  p.u \u2264 q.l \u2192\n    q.u \u2264 r.l \u2192\n      r.u \u2264 s.l \u2192\n        Trunk.Algebra.SparseCubic.above q r s p + Trunk.Algebra.SparseCubic.above p q s r <\n            Trunk.Algebra.SparseCubic.below p r s q + Trunk.Algebra.SparseCubic.below p q r s \u2192\n          \u00ac\u2203 A B C a b c d,\n              Trunk.Algebra.SparseCubic.Covers p a (Trunk.Algebra.SparseCubic.value A B C a) \u2227\n                Trunk.Algebra.SparseCubic.Covers q b (Trunk.Algebra.SparseCubic.value A B C b) \u2227\n                  Trunk.Algebra.SparseCubic.Covers r c (Trunk.Algebra.SparseCubic.value A B C c) \u2227\n                    Trunk.Algebra.SparseCubic.Covers s d (Trunk.Algebra.SparseCubic.value A B C d)",
+      "docstring": "No real coefficients can meet the four boxes if the alternating\ncofactor sums are separated even after worst-case endpoint variation.",
+      "kernel_axioms": [],
+      "ast_nodes": 237,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.SparseCubic.minor3",
+      "short_name": "minor3",
+      "module_key": "SparseCubic",
+      "module_label": "Algebra: Sparse Cubic",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 142,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.SparseCubic.term_bounds",
+      "short_name": "term_bounds",
+      "module_key": "SparseCubic",
+      "module_label": "Algebra: Sparse Cubic",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {p q r s : Trunk.Algebra.SparseCubic.Box} {a b c x y : \u211d},\n  Trunk.Algebra.SparseCubic.Covers p a x \u2192\n    (\u2203 v, Trunk.Algebra.SparseCubic.Covers q b v) \u2192\n      (\u2203 v, Trunk.Algebra.SparseCubic.Covers r c v) \u2192\n        (\u2203 t, Trunk.Algebra.SparseCubic.Covers s t y) \u2192\n          p.u \u2264 q.l \u2192\n            q.u \u2264 r.l \u2192\n              Trunk.Algebra.SparseCubic.below p q r s \u2264 Trunk.Algebra.SparseCubic.minor3 a b c * y \u2227\n                Trunk.Algebra.SparseCubic.minor3 a b c * y \u2264 Trunk.Algebra.SparseCubic.above p q r s",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 177,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.SparseCubic.value",
+      "short_name": "value",
+      "module_key": "SparseCubic",
+      "module_label": "Algebra: Sparse Cubic",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 116,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "QEDCore.Trunk.DynamicalSystems.ChebIntGram.ChebPolyZ",
       "short_name": "ChebPolyZ",
       "module_key": "ChebIntGram",
@@ -38854,6 +39128,61 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Certs.PhysicsNetwork.exclude_log_pressure",
+      "target": "QEDCore.Certs.PhysicsNetwork.logPressure",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.exclude_log_pressure",
+      "target": "QEDCore.Certs.PhysicsNetwork.scaled_deriv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.exclude_log_pressure",
+      "target": "QEDCore.Certs.PhysicsNetwork.slopeFits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.exclude_log_pressure",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.exclude_log_pressure",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.l",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.exclude_log_pressure",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.low",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.exclude_log_pressure",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.exclude_log_pressure",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Covers",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.exclude_log_pressure",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.above",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.exclude_log_pressure",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.exclude_log_pressure",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.value",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Certs.PhysicsNetwork.inside",
       "target": "QEDCore.Certs.PhysicsNetwork.Band",
       "kind": "depends_on"
@@ -38894,6 +39223,41 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Certs.PhysicsNetwork.scaled_deriv",
+      "target": "QEDCore.Certs.PhysicsNetwork.logPressure",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.scaled_deriv",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.scaled_deriv",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.scaled_deriv",
+      "target": "HasDerivAt.deriv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.scaled_deriv",
+      "target": "HasDerivAt.div",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.scaled_deriv",
+      "target": "HasDerivAt.pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.scaled_deriv",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.value",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Certs.PhysicsNetwork.shared_requires_local",
       "target": "QEDCore.Certs.PhysicsNetwork.Band",
       "kind": "depends_on"
@@ -38916,6 +39280,21 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.shared_requires_local",
       "target": "QEDCore.Certs.PhysicsNetwork.valid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.slopeFits",
+      "target": "QEDCore.Certs.PhysicsNetwork.logPressure",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.slopeFits",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.slopeFits",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Covers",
       "kind": "depends_on"
     },
     {
@@ -67936,6 +68315,176 @@
     {
       "source": "QEDCore.Trunk.Algebra.EllipticCurveECDSA.semaev_f3_eq_symmetric_j0",
       "target": "QEDCore.Trunk.Algebra.EllipticCurveECDSA.semaevF3_j0",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.Box.high",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.Box.l",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.Box.low",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.Box.u",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.Covers",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.Covers",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.high",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.Covers",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.l",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.Covers",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.low",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.Covers",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.above",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.above",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.high",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.above",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.l",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.above",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.balance",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.minor3",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.balance",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.value",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.high",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.l",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.low",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Covers",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.above",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.balance",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.minor3",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.term_bounds",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.exclude",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.value",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.term_bounds",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.term_bounds",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.high",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.term_bounds",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.l",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.term_bounds",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.low",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.term_bounds",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Box.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.term_bounds",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.Covers",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.term_bounds",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.above",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.SparseCubic.term_bounds",
+      "target": "QEDCore.Trunk.Algebra.SparseCubic.minor3",
       "kind": "depends_on"
     },
     {
