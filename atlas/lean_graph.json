@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2279,
-    "theorems": 1221,
-    "defs": 1058,
+    "nodes": 2291,
+    "theorems": 1224,
+    "defs": 1067,
     "foundations": 434,
-    "edges": 7297,
+    "edges": 7337,
     "bridge_edges": 0,
-    "modules": 97
+    "modules": 98
   },
   "modules": [
     {
@@ -353,6 +353,11 @@
       "key": "PhysicsNetwork_Phase",
       "label": "Physics Network (Phase)",
       "count": 15
+    },
+    {
+      "key": "PhysicsNetwork_RightCurrent",
+      "label": "Physics Network (Right Current)",
+      "count": 12
     },
     {
       "key": "PolynomialEpicycle",
@@ -1394,6 +1399,210 @@
       "ast_nodes": 580,
       "in_deg": 4,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp",
+      "short_name": "Amp",
+      "module_key": "PhysicsNetwork_RightCurrent",
+      "module_label": "Physics Network (Right Current)",
+      "tier": "cert",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 1,
+      "in_deg": 10,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.f",
+      "short_name": "f",
+      "module_key": "PhysicsNetwork_RightCurrent",
+      "module_label": "Physics Network (Right Current)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.RightCurrent.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.g",
+      "short_name": "g",
+      "module_key": "PhysicsNetwork_RightCurrent",
+      "module_label": "Physics Network (Right Current)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.RightCurrent.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.t",
+      "short_name": "t",
+      "module_key": "PhysicsNetwork_RightCurrent",
+      "module_label": "Physics Network (Right Current)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.RightCurrent.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.u",
+      "short_name": "u",
+      "module_key": "PhysicsNetwork_RightCurrent",
+      "module_label": "Physics Network (Right Current)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.RightCurrent.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.RightCurrent.cost",
+      "short_name": "cost",
+      "module_key": "PhysicsNetwork_RightCurrent",
+      "module_label": "Physics Network (Right Current)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "Exact deficit after optimizing out the tensor coefficient.",
+      "kernel_axioms": [],
+      "ast_nodes": 378,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.RightCurrent.current_bounds",
+      "short_name": "current_bounds",
+      "module_key": "PhysicsNetwork_RightCurrent",
+      "module_label": "Physics Network (Right Current)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b : Certs.PhysicsNetwork.RightCurrent.Amp),\n  3 * (Certs.PhysicsNetwork.RightCurrent.rate a + Certs.PhysicsNetwork.RightCurrent.rate b) \u2264\n      5 * (Certs.PhysicsNetwork.RightCurrent.long a + Certs.PhysicsNetwork.RightCurrent.long b) \u2192\n    have x := a.f ^ 2 + b.f ^ 2;\n    have y := Certs.PhysicsNetwork.RightCurrent.h a ^ 2 + Certs.PhysicsNetwork.RightCurrent.h b ^ 2;\n    have z := a.g ^ 2 + b.g ^ 2;\n    have R := Certs.PhysicsNetwork.RightCurrent.rate a + Certs.PhysicsNetwork.RightCurrent.rate b;\n    1848800 * R - 13000 * y \u2264 1000000 * z \u2227 5648000 * x - 4459400 * R - 118930 * y \u2264 1000000 * z",
+      "docstring": "Supporting inequalities when the total rate is known. Write R = R(D*), x = |1+CVL|\u00b2,\ny = Br/Br_SM, z = |CVR|\u00b2.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 887,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.RightCurrent.exact_criterion",
+      "short_name": "exact_criterion",
+      "module_key": "PhysicsNetwork_RightCurrent",
+      "module_label": "Physics Network (Right Current)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (r H : \u211d),\n  0 \u2264 r \u2192\n    8743747696 * (1 + r) \u2264 4079193280 * H \u2192\n      ((\u2203 a b,\n          1 \u2264 a.f ^ 2 + b.f ^ 2 \u2227\n            a.g ^ 2 + b.g ^ 2 \u2264 r ^ 2 \u2227\n              Certs.PhysicsNetwork.RightCurrent.h a ^ 2 +\n                    Certs.PhysicsNetwork.RightCurrent.h b ^ 2 \u2264\n                  H ^ 2 \u2227\n                0 <\n                    Certs.PhysicsNetwork.RightCurrent.rate a +\n                      Certs.PhysicsNetwork.RightCurrent.rate b \u2227\n                  3 *\n                      (Certs.PhysicsNetwork.RightCurrent.rate a +\n                        Certs.PhysicsNetwork.RightCurrent.rate b) \u2264\n                    5 *\n                      (Certs.PhysicsNetwork.RightCurrent.long a +\n                        Certs.PhysicsNetwork.RightCurrent.long b)) \u2194\n        Certs.PhysicsNetwork.RightCurrent.cost r H \u2264 0)",
+      "docstring": "No rate data. In the stated range, existence for complex coefficients\nis equivalent to the sign of one quadratic. A real vector attains it.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 775,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.RightCurrent.h",
+      "short_name": "h",
+      "module_key": "PhysicsNetwork_RightCurrent",
+      "module_label": "Physics Network (Right Current)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.RightCurrent.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 108,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.RightCurrent.long",
+      "short_name": "long",
+      "module_key": "PhysicsNetwork_RightCurrent",
+      "module_label": "Physics Network (Right Current)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.RightCurrent.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 516,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate",
+      "short_name": "rate",
+      "module_key": "PhysicsNetwork_RightCurrent",
+      "module_label": "Physics Network (Right Current)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.RightCurrent.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 634,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate_free_bracket",
+      "short_name": "rate_free_bracket",
+      "module_key": "PhysicsNetwork_RightCurrent",
+      "module_label": "Physics Network (Right Current)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "(\u2200 (a b : Certs.PhysicsNetwork.RightCurrent.Amp),\n    3 * (Certs.PhysicsNetwork.RightCurrent.rate a + Certs.PhysicsNetwork.RightCurrent.rate b) \u2264\n        5 * (Certs.PhysicsNetwork.RightCurrent.long a + Certs.PhysicsNetwork.RightCurrent.long b) \u2192\n      1 \u2264 a.f ^ 2 + b.f ^ 2 \u2192\n        Certs.PhysicsNetwork.RightCurrent.h a ^ 2 + Certs.PhysicsNetwork.RightCurrent.h b ^ 2 \u2264\n            271 / 10 \u2192\n          (8049 / 10000) ^ 2 < a.g ^ 2 + b.g ^ 2) \u2227\n  \u2203 a,\n    0 < Certs.PhysicsNetwork.RightCurrent.rate a \u2227\n      3 * Certs.PhysicsNetwork.RightCurrent.rate a \u2264 5 * Certs.PhysicsNetwork.RightCurrent.long a \u2227\n        a.f = 1 \u2227 Certs.PhysicsNetwork.RightCurrent.h a ^ 2 < 271 / 10 \u2227 a.g = -805 / 1000",
+      "docstring": "Rate-free lower bound and matching feasible point to within 0.0001.\nThe point need not reproduce either of the measured meson rates.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1101,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
@@ -39905,6 +40114,206 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.Phase.rv",
       "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.v",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.f",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.g",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.t",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.u",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.current_bounds",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.current_bounds",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.current_bounds",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.g",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.current_bounds",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.current_bounds",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.long",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.current_bounds",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.exact_criterion",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.exact_criterion",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.exact_criterion",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.g",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.exact_criterion",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.t",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.exact_criterion",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.exact_criterion",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.cost",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.exact_criterion",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.exact_criterion",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.long",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.exact_criterion",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.h",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.h",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.h",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.g",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.h",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.long",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.long",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.long",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.g",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.long",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.t",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.long",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.g",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.t",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate_free_bracket",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate_free_bracket",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate_free_bracket",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.Amp.g",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate_free_bracket",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.cost",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate_free_bracket",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate_free_bracket",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.long",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate_free_bracket",
+      "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate",
       "kind": "depends_on"
     },
     {
