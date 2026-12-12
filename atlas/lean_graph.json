@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2195,
-    "theorems": 1180,
-    "defs": 1015,
-    "foundations": 422,
-    "edges": 7079,
+    "nodes": 2234,
+    "theorems": 1200,
+    "defs": 1034,
+    "foundations": 424,
+    "edges": 7173,
     "bridge_edges": 0,
-    "modules": 86
+    "modules": 90
   },
   "modules": [
     {
@@ -242,12 +242,17 @@
     {
       "key": "Mathlib_Topology",
       "label": "Mathlib: Topology",
-      "count": 64
+      "count": 66
     },
     {
       "key": "MultipoleEpicycle",
       "label": "Multipole Epicycle",
       "count": 11
+    },
+    {
+      "key": "NeutrinoGram_Bounds",
+      "label": "Neutrino Gram (Bounds)",
+      "count": 26
     },
     {
       "key": "Newtonian",
@@ -308,6 +313,16 @@
       "key": "PepOptBoundsVerifier",
       "label": "Pep Opt Bounds Verifier",
       "count": 110
+    },
+    {
+      "key": "PhysicsNetwork_Bounds",
+      "label": "Physics Network (Bounds)",
+      "count": 9
+    },
+    {
+      "key": "PhysicsNetwork_Constant",
+      "label": "Physics Network (Constant)",
+      "count": 1
     },
     {
       "key": "PolynomialEpicycle",
@@ -373,6 +388,11 @@
       "key": "SchwarzschildGR",
       "label": "Schwarzschild GR",
       "count": 19
+    },
+    {
+      "key": "SharedScale",
+      "label": "Algebra: Shared Scale",
+      "count": 1
     },
     {
       "key": "ShellsAndSpectra",
@@ -538,6 +558,592 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Certs.NeutrinoGram.Triple",
+      "short_name": "Triple",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 10,
+      "in_deg": 13,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.area",
+      "short_name": "area",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.NeutrinoGram.Triple \u2192 Certs.NeutrinoGram.Triple \u2192 \u211d",
+      "docstring": "27 times the Heron discriminant, i.e. 108 J\u00b2 for physical rows.",
+      "kernel_axioms": [],
+      "ast_nodes": 390,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.center",
+      "short_name": "center",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 246,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.direction",
+      "short_name": "direction",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (m : Certs.NeutrinoGram.Triple),\n  \u2203 d, Certs.NeutrinoGram.total d = 0 \u2227 Certs.NeutrinoGram.dot d m = 0 \u2227 (d.1 \u2260 0 \u2228 d.2.1 \u2260 0)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 117,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.dot",
+      "short_name": "dot",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.NeutrinoGram.Triple \u2192 Certs.NeutrinoGram.Triple \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 174,
+      "in_deg": 7,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.escape",
+      "short_name": "escape",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a d : Certs.NeutrinoGram.Triple) (k : \u211d),\n  k \u2260 0 \u2192\n    Certs.NeutrinoGram.total d = 0 \u2192\n      d.1 \u2260 0 \u2228 d.2.1 \u2260 0 \u2192\n        \u2203 T,\n          0 \u2264 T \u2227\n            Certs.NeutrinoGram.low (Certs.NeutrinoGram.move a (Certs.NeutrinoGram.scale k d) T) \u2264 0",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 167,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.harmonic",
+      "short_name": "harmonic",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x y u v : \u211d),\n  Certs.NeutrinoGram.area (Certs.NeutrinoGram.row x y) (Certs.NeutrinoGram.row u v) =\n    Certs.NeutrinoGram.center (Certs.NeutrinoGram.radius x y) (Certs.NeutrinoGram.radius u v)\n        (Certs.NeutrinoGram.radius (x + u) (y + v)) +\n      8 * Certs.NeutrinoGram.realPart x y u v",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 153,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "short_name": "hit_boundary",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b d e : Certs.NeutrinoGram.Triple) (T : \u211d),\n  0 \u2264 T \u2192\n    0 \u2264 Certs.NeutrinoGram.low a \u2192\n      0 \u2264 Certs.NeutrinoGram.low b \u2192\n        0 \u2264 Certs.NeutrinoGram.area a b \u2192\n          min (Certs.NeutrinoGram.low (Certs.NeutrinoGram.move a d T))\n                (Certs.NeutrinoGram.low (Certs.NeutrinoGram.move b e T)) \u2264\n              0 \u2192\n            \u2203 t \u2208 Set.Icc 0 T,\n              0 \u2264 Certs.NeutrinoGram.low (Certs.NeutrinoGram.move a d t) \u2227\n                0 \u2264 Certs.NeutrinoGram.low (Certs.NeutrinoGram.move b e t) \u2227\n                  Certs.NeutrinoGram.area (Certs.NeutrinoGram.move a d t)\n                      (Certs.NeutrinoGram.move b e t) =\n                    0",
+      "docstring": "A segment exiting the two-row nonnegative region encounters a\ndegenerate triangle with both rows still nonnegative.",
+      "kernel_axioms": [],
+      "ast_nodes": 277,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.imagPart",
+      "short_name": "imagPart",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 230,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.interior",
+      "short_name": "interior",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b : Certs.NeutrinoGram.Triple),\n  0 \u2264 Certs.NeutrinoGram.low a \u2192 0 < Certs.NeutrinoGram.area a b \u2192 0 < Certs.NeutrinoGram.low a",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 71,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.interval_bound",
+      "short_name": "interval_bound",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x y u v : \u211d),\n  (Certs.NeutrinoGram.area (Certs.NeutrinoGram.row x y) (Certs.NeutrinoGram.row u v) -\n        Certs.NeutrinoGram.center (Certs.NeutrinoGram.radius x y) (Certs.NeutrinoGram.radius u v)\n          (Certs.NeutrinoGram.radius (x + u) (y + v))) ^\n      2 \u2264\n    64 * Certs.NeutrinoGram.radius x y * Certs.NeutrinoGram.radius u v *\n      Certs.NeutrinoGram.radius (x + u) (y + v)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 257,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.low",
+      "short_name": "low",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.NeutrinoGram.Triple \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 64,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.mass",
+      "short_name": "mass",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.NeutrinoGram.Triple \u2192 Certs.NeutrinoGram.Triple \u2192 \u211d \u2192 \u211d \u2192 Certs.NeutrinoGram.Triple",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 266,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.midpoint_exclusion",
+      "short_name": "midpoint_exclusion",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (t j : \u211d),\n  0 \u2264 t \u2192\n    0 \u2264 j \u2192\n      0 \u2264 9 / 16 - 159 / 4 * t \u2192\n        have a := 1 / 4 - 27 / 2 * t;\n        have b := 5 / 8 - 24 * t;\n        have c := 5 / 8 - 3 / 2 * t;\n        64 * a * b * c < (j - Certs.NeutrinoGram.center a b c) ^ 2",
+      "docstring": "Excludes the entire symmetric stochastic fiber through the midpoint\nof the two pair-averaging maps at source (0,1,4)/5.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1004,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.move",
+      "short_name": "move",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.NeutrinoGram.Triple \u2192 Certs.NeutrinoGram.Triple \u2192 \u211d \u2192 Certs.NeutrinoGram.Triple",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 214,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.one_source",
+      "short_name": "one_source",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b : Certs.NeutrinoGram.Triple) (s r : \u211d),\n  0 \u2264 Certs.NeutrinoGram.low a \u2192\n    0 \u2264 Certs.NeutrinoGram.low b \u2192\n      0 \u2264 Certs.NeutrinoGram.area a b \u2192\n        Certs.NeutrinoGram.total a = 1 \u2192\n          Certs.NeutrinoGram.total b = 1 \u2192\n            \u2203 A B,\n              0 \u2264 Certs.NeutrinoGram.low A \u2227\n                0 \u2264 Certs.NeutrinoGram.low B \u2227\n                  Certs.NeutrinoGram.total A = 1 \u2227\n                    Certs.NeutrinoGram.total B = 1 \u2227\n                      Certs.NeutrinoGram.area A B = 0 \u2227\n                        Certs.NeutrinoGram.dot A (Certs.NeutrinoGram.mass A B s r) =\n                            Certs.NeutrinoGram.dot a (Certs.NeutrinoGram.mass a b s r) \u2227\n                          Certs.NeutrinoGram.dot B (Certs.NeutrinoGram.mass A B s r) =\n                            Certs.NeutrinoGram.dot b (Certs.NeutrinoGram.mass a b s r)",
+      "docstring": "Exact one-source degeneracy in two-row coordinates. Source contrasts\nare s=f\u2081-f\u2083 and r=f\u2082-f\u2083. The omitted third output follows by normalization.",
+      "kernel_axioms": [],
+      "ast_nodes": 309,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.orbit",
+      "short_name": "orbit",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x y u v : \u211d),\n  Certs.NeutrinoGram.realPart x y u v ^ 2 + 3 * Certs.NeutrinoGram.imagPart x y u v ^ 2 =\n    Certs.NeutrinoGram.radius x y * Certs.NeutrinoGram.radius u v *\n      Certs.NeutrinoGram.radius (x + u) (y + v)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 243,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.preserve",
+      "short_name": "preserve",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b d : Certs.NeutrinoGram.Triple) (s r t : \u211d),\n  Certs.NeutrinoGram.dot d (Certs.NeutrinoGram.mass a b s r) = 0 \u2192\n    have A := Certs.NeutrinoGram.move a (Certs.NeutrinoGram.scale r d) t;\n    have B := Certs.NeutrinoGram.move b (Certs.NeutrinoGram.scale (-s) d) t;\n    Certs.NeutrinoGram.dot A (Certs.NeutrinoGram.mass A B s r) =\n        Certs.NeutrinoGram.dot a (Certs.NeutrinoGram.mass a b s r) \u2227\n      Certs.NeutrinoGram.dot B (Certs.NeutrinoGram.mass A B s r) =\n        Certs.NeutrinoGram.dot b (Certs.NeutrinoGram.mass a b s r)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 139,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.product_nonneg",
+      "short_name": "product_nonneg",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b c : \u211d), 0 \u2264 a + b + c \u2192 2 * (a ^ 2 + b ^ 2 + c ^ 2) \u2264 (a + b + c) ^ 2 \u2192 0 \u2264 a",
+      "docstring": "Nonnegative overlap and nonnegative Heron discriminant force each\ncolumn product to be nonnegative, even for a signed candidate factor.",
+      "kernel_axioms": [],
+      "ast_nodes": 339,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.radius",
+      "short_name": "radius",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 124,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.realPart",
+      "short_name": "realPart",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 260,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.row",
+      "short_name": "row",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u00d7 \u211d \u00d7 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 340,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.scale",
+      "short_name": "scale",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 Certs.NeutrinoGram.Triple \u2192 Certs.NeutrinoGram.Triple",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 120,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.slope",
+      "short_name": "slope",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x y : \u211d), (\u2200 (t : \u211d), 0 \u2264 t \u2192 0 < x + t * y) \u2192 0 \u2264 y",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 97,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.survival",
+      "short_name": "survival",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x y : \u211d),\n  (3 * Certs.NeutrinoGram.dot (Certs.NeutrinoGram.row x y) (Certs.NeutrinoGram.row x y) - 1) / 2 =\n    Certs.NeutrinoGram.radius x y",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 161,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.NeutrinoGram.total",
+      "short_name": "total",
+      "module_key": "NeutrinoGram_Bounds",
+      "module_label": "Neutrino Gram (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.NeutrinoGram.Triple \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 80,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Band",
+      "short_name": "Band",
+      "module_key": "PhysicsNetwork_Bounds",
+      "module_label": "Physics Network (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 6,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.check",
+      "short_name": "check",
+      "module_key": "PhysicsNetwork_Bounds",
+      "module_label": "Physics Network (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Band \u2192\n  Certs.PhysicsNetwork.Band \u2192 Certs.PhysicsNetwork.Band \u2192 Certs.PhysicsNetwork.Band \u2192 Bool \u2192 Bool",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 66,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.compatible",
+      "short_name": "compatible",
+      "module_key": "PhysicsNetwork_Bounds",
+      "module_label": "Physics Network (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Band \u2192\n  Certs.PhysicsNetwork.Band \u2192 Certs.PhysicsNetwork.Band \u2192 Certs.PhysicsNetwork.Band \u2192 Bool",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 86,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.incompatible",
+      "short_name": "incompatible",
+      "module_key": "PhysicsNetwork_Constant",
+      "module_label": "Physics Network (Constant)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {lo hi : \u211a}, hi < lo \u2192 \u00ac\u2203 c, lo \u2264 c \u2227 c \u2264 hi",
+      "docstring": "Two observations can rule out every constant, regardless of the\nnumber of other observations or the origin of their bounds.",
+      "kernel_axioms": [],
+      "ast_nodes": 43,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.inside",
+      "short_name": "inside",
+      "module_key": "PhysicsNetwork_Bounds",
+      "module_label": "Physics Network (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211a \u2192 Certs.PhysicsNetwork.Band \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 102,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.necessary",
+      "short_name": "necessary",
+      "module_key": "PhysicsNetwork_Bounds",
+      "module_label": "Physics Network (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b c d : Certs.PhysicsNetwork.Band),\n  Certs.PhysicsNetwork.valid a = true \u2192\n    Certs.PhysicsNetwork.valid b = true \u2192\n      Certs.PhysicsNetwork.valid c = true \u2192\n        Certs.PhysicsNetwork.valid d = true \u2192\n          \u2200 (w x y z : \u211a),\n            Certs.PhysicsNetwork.inside w a \u2192\n              Certs.PhysicsNetwork.inside x b \u2192\n                Certs.PhysicsNetwork.inside y c \u2192\n                  Certs.PhysicsNetwork.inside z d \u2192\n                    w + z = x + y \u2192 Certs.PhysicsNetwork.compatible a b c d = true",
+      "docstring": "A rejected rectangle excludes every exact reciprocal balance in\nthe four rational bands. The measurement model remains conditional.",
+      "kernel_axioms": [],
+      "ast_nodes": 135,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.pairLE",
+      "short_name": "pairLE",
+      "module_key": "PhysicsNetwork_Bounds",
+      "module_label": "Physics Network (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Bool",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 226,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.pair_spec",
+      "short_name": "pair_spec",
+      "module_key": "PhysicsNetwork_Bounds",
+      "module_label": "Physics Network (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b c d : \u2115),\n  0 < a \u2192\n    0 < b \u2192\n      0 < c \u2192\n        0 < d \u2192 (Certs.PhysicsNetwork.pairLE a b c d = true \u2194 1 / \u2191a + 1 / \u2191b \u2264 1 / \u2191c + 1 / \u2191d)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 259,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.shared_requires_local",
+      "short_name": "shared_requires_local",
+      "module_key": "PhysicsNetwork_Bounds",
+      "module_label": "Physics Network (Bounds)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b c d : Certs.PhysicsNetwork.Band),\n  Certs.PhysicsNetwork.valid a = true \u2192\n    Certs.PhysicsNetwork.valid b = true \u2192\n      Certs.PhysicsNetwork.valid c = true \u2192\n        Certs.PhysicsNetwork.valid d = true \u2192\n          \u2200 (i j k l : \u211a),\n            Certs.PhysicsNetwork.inside (k - i) a \u2192\n              Certs.PhysicsNetwork.inside (l - i) b \u2192\n                Certs.PhysicsNetwork.inside (k - j) c \u2192\n                  Certs.PhysicsNetwork.inside (l - j) d \u2192\n                    Certs.PhysicsNetwork.compatible a b c d = true",
+      "docstring": "One global endpoint assignment would satisfy every local test.\nThe four rational values may be shifted by a common gauge.",
+      "kernel_axioms": [],
+      "ast_nodes": 159,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.valid",
+      "short_name": "valid",
+      "module_key": "PhysicsNetwork_Bounds",
+      "module_label": "Physics Network (Bounds)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Band \u2192 Bool",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 140,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "Complex.exp_bound_sq",
       "short_name": "exp_bound_sq",
       "module_key": "Mathlib_SpecialFunctions",
@@ -615,8 +1221,24 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 71,
-      "in_deg": 14,
+      "in_deg": 15,
       "module_reach": 8,
+      "is_foundation": true
+    },
+    {
+      "id": "Continuous.comp'",
+      "short_name": "comp'",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]\n  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] {f : X \u2192 Y} {g : Y \u2192 Z},\n  Continuous g \u2192 Continuous f \u2192 Continuous fun x => g (f x)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 67,
+      "in_deg": 4,
+      "module_reach": 2,
       "is_foundation": true
     },
     {
@@ -633,6 +1255,22 @@
       "ast_nodes": 93,
       "in_deg": 6,
       "module_reach": 4,
+      "is_foundation": true
+    },
+    {
+      "id": "Continuous.fun_pow",
+      "short_name": "fun_pow",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {M : Type u_3} {X : Type u_5} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace M]\n  [inst_2 : Monoid M] [ContinuousMul M] {f : X \u2192 M},\n  Continuous f \u2192 \u2200 (n : \u2115), Continuous fun i => f i ^ n",
+      "docstring": "Eta-expanded form of `Continuous.pow`",
+      "kernel_axioms": [],
+      "ast_nodes": 95,
+      "in_deg": 5,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -32149,6 +32787,22 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.Algebra.SharedScale.feasible_iff",
+      "short_name": "feasible_iff",
+      "module_key": "SharedScale",
+      "module_label": "Algebra: Shared Scale",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} {\u03b1 : Type u_2} [inst : LinearOrder \u03b1] (s : Finset \u03b9),\n  s.Nonempty \u2192\n    \u2200 (lo hi : \u03b9 \u2192 \u03b1), (\u2203 c, \u2200 i \u2208 s, lo i \u2264 c \u2227 c \u2264 hi i) \u2194 \u2200 i \u2208 s, \u2200 j \u2208 s, lo i \u2264 hi j",
+      "docstring": "Finite observations permit a shared value exactly when no two bounds\nconflict. The value type only needs a linear order. No physical law is assumed.",
+      "kernel_axioms": [],
+      "ast_nodes": 223,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.DynamicalSystems.ChebIntGram.ChebPolyZ",
       "short_name": "ChebPolyZ",
       "module_key": "ChebIntGram",
@@ -37100,8 +37754,8 @@
       "docstring": "**Intermediate Value Theorem** for continuous functions on closed intervals, case\n`f a \u2265 t \u2265 f b`.",
       "kernel_axioms": [],
       "ast_nodes": 271,
-      "in_deg": 3,
-      "module_reach": 3,
+      "in_deg": 4,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -37803,12 +38457,447 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Certs.NeutrinoGram.area",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.area",
+      "target": "QEDCore.Certs.NeutrinoGram.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.direction",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.direction",
+      "target": "QEDCore.Certs.NeutrinoGram.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.direction",
+      "target": "QEDCore.Certs.NeutrinoGram.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.dot",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.escape",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.escape",
+      "target": "QEDCore.Certs.NeutrinoGram.low",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.escape",
+      "target": "QEDCore.Certs.NeutrinoGram.move",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.escape",
+      "target": "QEDCore.Certs.NeutrinoGram.scale",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.escape",
+      "target": "QEDCore.Certs.NeutrinoGram.slope",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.escape",
+      "target": "QEDCore.Certs.NeutrinoGram.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.harmonic",
+      "target": "QEDCore.Certs.NeutrinoGram.area",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.harmonic",
+      "target": "QEDCore.Certs.NeutrinoGram.center",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.harmonic",
+      "target": "QEDCore.Certs.NeutrinoGram.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.harmonic",
+      "target": "QEDCore.Certs.NeutrinoGram.radius",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.harmonic",
+      "target": "QEDCore.Certs.NeutrinoGram.realPart",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.harmonic",
+      "target": "QEDCore.Certs.NeutrinoGram.row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "target": "QEDCore.Certs.NeutrinoGram.area",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "target": "QEDCore.Certs.NeutrinoGram.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "target": "QEDCore.Certs.NeutrinoGram.interior",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "target": "QEDCore.Certs.NeutrinoGram.low",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "target": "QEDCore.Certs.NeutrinoGram.move",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "target": "Continuous.comp'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "target": "Continuous.fun_pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "target": "intermediate_value_Icc'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.interior",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.interior",
+      "target": "QEDCore.Certs.NeutrinoGram.area",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.interior",
+      "target": "QEDCore.Certs.NeutrinoGram.low",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.interval_bound",
+      "target": "QEDCore.Certs.NeutrinoGram.area",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.interval_bound",
+      "target": "QEDCore.Certs.NeutrinoGram.center",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.interval_bound",
+      "target": "QEDCore.Certs.NeutrinoGram.harmonic",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.interval_bound",
+      "target": "QEDCore.Certs.NeutrinoGram.imagPart",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.interval_bound",
+      "target": "QEDCore.Certs.NeutrinoGram.orbit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.interval_bound",
+      "target": "QEDCore.Certs.NeutrinoGram.radius",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.interval_bound",
+      "target": "QEDCore.Certs.NeutrinoGram.realPart",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.interval_bound",
+      "target": "QEDCore.Certs.NeutrinoGram.row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.low",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.mass",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.midpoint_exclusion",
+      "target": "QEDCore.Certs.NeutrinoGram.center",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.move",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.one_source",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.one_source",
+      "target": "QEDCore.Certs.NeutrinoGram.area",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.one_source",
+      "target": "QEDCore.Certs.NeutrinoGram.direction",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.one_source",
+      "target": "QEDCore.Certs.NeutrinoGram.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.one_source",
+      "target": "QEDCore.Certs.NeutrinoGram.escape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.one_source",
+      "target": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.one_source",
+      "target": "QEDCore.Certs.NeutrinoGram.low",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.one_source",
+      "target": "QEDCore.Certs.NeutrinoGram.mass",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.one_source",
+      "target": "QEDCore.Certs.NeutrinoGram.move",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.one_source",
+      "target": "QEDCore.Certs.NeutrinoGram.preserve",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.one_source",
+      "target": "QEDCore.Certs.NeutrinoGram.scale",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.one_source",
+      "target": "QEDCore.Certs.NeutrinoGram.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.orbit",
+      "target": "QEDCore.Certs.NeutrinoGram.imagPart",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.orbit",
+      "target": "QEDCore.Certs.NeutrinoGram.radius",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.orbit",
+      "target": "QEDCore.Certs.NeutrinoGram.realPart",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.preserve",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.preserve",
+      "target": "QEDCore.Certs.NeutrinoGram.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.preserve",
+      "target": "QEDCore.Certs.NeutrinoGram.mass",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.preserve",
+      "target": "QEDCore.Certs.NeutrinoGram.move",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.preserve",
+      "target": "QEDCore.Certs.NeutrinoGram.scale",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.scale",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.survival",
+      "target": "QEDCore.Certs.NeutrinoGram.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.survival",
+      "target": "QEDCore.Certs.NeutrinoGram.radius",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.survival",
+      "target": "QEDCore.Certs.NeutrinoGram.row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.total",
+      "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.check",
+      "target": "QEDCore.Certs.PhysicsNetwork.Band",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.check",
+      "target": "QEDCore.Certs.PhysicsNetwork.compatible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.check",
+      "target": "QEDCore.Certs.PhysicsNetwork.valid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.compatible",
+      "target": "QEDCore.Certs.PhysicsNetwork.Band",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.compatible",
+      "target": "QEDCore.Certs.PhysicsNetwork.pairLE",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.inside",
+      "target": "QEDCore.Certs.PhysicsNetwork.Band",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.necessary",
+      "target": "QEDCore.Certs.PhysicsNetwork.Band",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.necessary",
+      "target": "QEDCore.Certs.PhysicsNetwork.compatible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.necessary",
+      "target": "QEDCore.Certs.PhysicsNetwork.inside",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.necessary",
+      "target": "QEDCore.Certs.PhysicsNetwork.pairLE",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.necessary",
+      "target": "QEDCore.Certs.PhysicsNetwork.pair_spec",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.necessary",
+      "target": "QEDCore.Certs.PhysicsNetwork.valid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.pair_spec",
+      "target": "QEDCore.Certs.PhysicsNetwork.pairLE",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.shared_requires_local",
+      "target": "QEDCore.Certs.PhysicsNetwork.Band",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.shared_requires_local",
+      "target": "QEDCore.Certs.PhysicsNetwork.compatible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.shared_requires_local",
+      "target": "QEDCore.Certs.PhysicsNetwork.inside",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.shared_requires_local",
+      "target": "QEDCore.Certs.PhysicsNetwork.necessary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.shared_requires_local",
+      "target": "QEDCore.Certs.PhysicsNetwork.valid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.valid",
+      "target": "QEDCore.Certs.PhysicsNetwork.Band",
+      "kind": "depends_on"
+    },
+    {
       "source": "ConcaveOn.le_map_sum",
       "target": "ConvexOn.map_sum_le",
       "kind": "depends_on"
     },
     {
       "source": "Continuous.abs",
+      "target": "Continuous.comp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "Continuous.comp'",
       "target": "Continuous.comp",
       "kind": "depends_on"
     },
@@ -44474,7 +45563,17 @@
     },
     {
       "source": "QEDCore.NuclearBinding.nuc_bw4_satisfies_contract",
+      "target": "Continuous.comp'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.NuclearBinding.nuc_bw4_satisfies_contract",
       "target": "Continuous.div_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.NuclearBinding.nuc_bw4_satisfies_contract",
+      "target": "Continuous.fun_pow",
       "kind": "depends_on"
     },
     {
@@ -44519,7 +45618,17 @@
     },
     {
       "source": "QEDCore.NuclearBinding.nuc_curv4_satisfies_contract",
+      "target": "Continuous.comp'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.NuclearBinding.nuc_curv4_satisfies_contract",
       "target": "Continuous.div_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.NuclearBinding.nuc_curv4_satisfies_contract",
+      "target": "Continuous.fun_pow",
       "kind": "depends_on"
     },
     {
@@ -44634,7 +45743,17 @@
     },
     {
       "source": "QEDCore.NuclearBinding.nuc_winner_satisfies_contract",
+      "target": "Continuous.comp'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.NuclearBinding.nuc_winner_satisfies_contract",
       "target": "Continuous.div_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.NuclearBinding.nuc_winner_satisfies_contract",
+      "target": "Continuous.fun_pow",
       "kind": "depends_on"
     },
     {
@@ -73130,6 +74249,11 @@
     {
       "source": "taylor_mean_remainder_bound",
       "target": "norm_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "taylor_mean_remainder_lagrange",
+      "target": "Continuous.fun_pow",
       "kind": "depends_on"
     },
     {
