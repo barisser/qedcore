@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2386,
-    "theorems": 1250,
+    "nodes": 2387,
+    "theorems": 1251,
     "defs": 1136,
     "foundations": 451,
-    "edges": 7743,
+    "edges": 7756,
     "bridge_edges": 0,
-    "modules": 102
+    "modules": 103
   },
   "modules": [
     {
@@ -333,6 +333,11 @@
       "key": "PhysicsNetwork_Bounds",
       "label": "Physics Network (Bounds)",
       "count": 9
+    },
+    {
+      "key": "PhysicsNetwork_Calibration",
+      "label": "Physics Network (Calibration)",
+      "count": 1
     },
     {
       "key": "PhysicsNetwork_Clocks",
@@ -1095,6 +1100,24 @@
       "ast_nodes": 6,
       "in_deg": 6,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "short_name": "shift_zero",
+      "module_key": "PhysicsNetwork_Calibration",
+      "module_label": "Physics Network (Calibration)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (F : \u211d \u2192 \u211d) (a b d C : \u211d),\n  b < a \u2192\n    (\u2200 (s : \u211d), HasDerivAt F ((d + 2 * a * s) * F s) s) \u2192\n      (\u2200 (s : \u211d), |F s| \u2264 C * Real.exp (b * s ^ 2)) \u2192 F 0 = 0",
+      "docstring": "A nonzero transform satisfying the shift identity would grow\nstrictly faster than its Gaussian envelope.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 421,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
@@ -3640,8 +3663,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 703,
-      "in_deg": 36,
-      "module_reach": 19,
+      "in_deg": 37,
+      "module_reach": 20,
       "is_foundation": true
     },
     {
@@ -3736,8 +3759,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 719,
-      "in_deg": 74,
-      "module_reach": 31,
+      "in_deg": 75,
+      "module_reach": 32,
       "is_foundation": true
     },
     {
@@ -3772,8 +3795,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 289,
-      "in_deg": 40,
-      "module_reach": 13,
+      "in_deg": 41,
+      "module_reach": 14,
       "is_foundation": true
     },
     {
@@ -3788,8 +3811,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 363,
-      "in_deg": 32,
-      "module_reach": 13,
+      "in_deg": 33,
+      "module_reach": 14,
       "is_foundation": true
     },
     {
@@ -3838,8 +3861,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 385,
-      "in_deg": 26,
-      "module_reach": 10,
+      "in_deg": 27,
+      "module_reach": 11,
       "is_foundation": true
     },
     {
@@ -3956,8 +3979,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 1111,
-      "in_deg": 41,
-      "module_reach": 14,
+      "in_deg": 42,
+      "module_reach": 15,
       "is_foundation": true
     },
     {
@@ -3988,8 +4011,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 489,
-      "in_deg": 8,
-      "module_reach": 5,
+      "in_deg": 9,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -4004,8 +4027,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 993,
-      "in_deg": 27,
-      "module_reach": 14,
+      "in_deg": 28,
+      "module_reach": 15,
       "is_foundation": true
     },
     {
@@ -33116,8 +33139,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 39,
-      "in_deg": 13,
-      "module_reach": 8,
+      "in_deg": 14,
+      "module_reach": 9,
       "is_foundation": true
     },
     {
@@ -33242,8 +33265,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 49,
-      "in_deg": 37,
-      "module_reach": 16,
+      "in_deg": 38,
+      "module_reach": 17,
       "is_foundation": true
     },
     {
@@ -33350,8 +33373,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 25,
-      "in_deg": 17,
-      "module_reach": 12,
+      "in_deg": 18,
+      "module_reach": 13,
       "is_foundation": true
     },
     {
@@ -33386,8 +33409,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 65,
-      "module_reach": 24,
+      "in_deg": 66,
+      "module_reach": 25,
       "is_foundation": true
     },
     {
@@ -40427,8 +40450,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 325,
-      "in_deg": 2,
-      "module_reach": 1,
+      "in_deg": 3,
+      "module_reach": 2,
       "is_foundation": true
     },
     {
@@ -41398,6 +41421,71 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.Adjoint.second",
       "target": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "HasDerivAt.deriv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "HasDerivAt.differentiableAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "HasDerivAt.exp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "HasDerivAt.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "HasDerivAt.neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "HasDerivAt.pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "Real.add_one_le_exp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "Real.exp_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "Real.exp_neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "Real.exp_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
+      "target": "is_const_of_deriv_eq_zero",
       "kind": "depends_on"
     },
     {
