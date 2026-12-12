@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2419,
-    "theorems": 1267,
+    "nodes": 2422,
+    "theorems": 1270,
     "defs": 1152,
     "foundations": 453,
     "edges": 7799,
     "bridge_edges": 0,
-    "modules": 109
+    "modules": 110
   },
   "modules": [
     {
@@ -398,6 +398,11 @@
       "key": "PhysicsNetwork_Phase",
       "label": "Physics Network (Phase)",
       "count": 15
+    },
+    {
+      "key": "PhysicsNetwork_Replicas",
+      "label": "Physics Network (Replicas)",
+      "count": 3
     },
     {
       "key": "PhysicsNetwork_Residuals",
@@ -2561,6 +2566,60 @@
       "ast_nodes": 580,
       "in_deg": 4,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Replicas.leading",
+      "short_name": "leading",
+      "module_key": "PhysicsNetwork_Replicas",
+      "module_label": "Physics Network (Replicas)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a\u2081 a\u2080 b\u2082 b\u2081 b\u2080 c\u2081 p d : \u211d),\n  a\u2081 - 3 * b\u2082 = 0 \u2192\n    a\u2081 - 2 * b\u2082 = 0 \u2192\n      a\u2080 - 3 * b\u2081 + 3 * p = 0 \u2192\n        a\u2080 - 2 * b\u2081 + p = 0 \u2192\n          -3 * b\u2080 + 3 * c\u2081 - d = 0 \u2192 a\u2081 = 0 \u2227 b\u2082 = 0 \u2227 a\u2080 = 3 * p \u2227 b\u2081 = 2 * p \u2227 c\u2081 = b\u2080 + d / 3",
+      "docstring": "Compare v\u2075 and v\u2074 of the mixed equation, then v\u00b3 of the reduced\nsignal, v\u00b3 of the mixed, v\u00b2 of the reduced signal and v\u00b2 of the mixed.\nThe v\u2075 equation already set the quadratic part of X\u2080 to zero.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 847,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Replicas.polarize",
+      "short_name": "polarize",
+      "module_key": "PhysicsNetwork_Replicas",
+      "module_label": "Physics Network (Replicas)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (p q r s x y z : \u211d),\n  have f := fun t => p + q * t + r * t ^ 2 + s * t ^ 3;\n  (27 * f ((x + y + z) / 3) - 8 * (f ((x + y) / 2) + f ((x + z) / 2) + f ((y + z) / 2)) + f x +\n          f y +\n        f z) /\n      6 =\n    p + q * (x + y + z) / 3 + r * (x * y + x * z + y * z) / 3 + s * x * y * z",
+      "docstring": "Symmetric affine interpolation of any cubic of a linear projection.\nEach individual input appears at most once on the right, so conditional\nmean substitution can proceed from the last measurement to the first.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1118,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Replicas.quartic_obstruction",
+      "short_name": "quartic_obstruction",
+      "module_key": "PhysicsNetwork_Replicas",
+      "module_label": "Physics Network (Replicas)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (r p a b c gain : \u211d),\n  1 \u2264 r \u2192\n    r \u2264 51 / 50 \u2192\n      (-1 - 3 * r) * (a - b) = 0 \u2192\n        6 * p + (3 - 3 * r) * a = 0 \u2192\n          2 * (3 * r ^ 2 - 2 * r + 3) * p + (2 - 6 * r) * b = 0 \u2192\n            9 * r * p - (3 + 2 * r ^ 2) * b + r * c = 0 \u2192\n              3 * (2 * r ^ 2 - 6 * r) * p + 2 * (3 * r ^ 2 - 2 * r + 3) * b + (2 - 6 * r) * c =\n                  gain \u2192\n                gain = 0",
+      "docstring": "After comparing the highest powers of the primary pion error,\nthe v\u00b9 equation is -p L\u2081 + (a+b h)L\u2082 = 0. Its evaluation at -1\nand its constant and cubic coefficients force p = b = 0.\nThe h\u00b3 mixed and h\u2074 gain coefficients then force zero quartic gain.\nThese five equations are necessary, not an assumption of a particular\nchoice of the four target moments.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1863,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
