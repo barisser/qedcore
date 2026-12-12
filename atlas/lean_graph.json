@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2253,
-    "theorems": 1208,
+    "nodes": 2255,
+    "theorems": 1210,
     "defs": 1045,
     "foundations": 431,
     "edges": 7228,
     "bridge_edges": 0,
-    "modules": 94
+    "modules": 95
   },
   "modules": [
     {
@@ -333,6 +333,11 @@
       "key": "PhysicsNetwork_Constant",
       "label": "Physics Network (Constant)",
       "count": 1
+    },
+    {
+      "key": "PhysicsNetwork_DecayRatio",
+      "label": "Physics Network (Decay Ratio)",
+      "count": 2
     },
     {
       "key": "PhysicsNetwork_LogSlope",
@@ -1120,6 +1125,22 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Certs.PhysicsNetwork.isolated_square",
+      "short_name": "isolated_square",
+      "module_key": "PhysicsNetwork_DecayRatio",
+      "module_label": "Physics Network (Decay Ratio)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {x l h : \u211d},\n  1 < x \u2192 x < l \u2192 h < x ^ 3 \u2192 l \u2264 x ^ 2 \u2227 x ^ 2 \u2264 h \u2192 \u2200 (n : \u2115), l \u2264 x ^ n \u2227 x ^ n \u2264 h \u2194 n = 2",
+      "docstring": "A double ratio can identify the integer exponent even when the shared\nnormalization is unknown. Inputs are already ordered so the base exceeds one.",
+      "kernel_axioms": [],
+      "ast_nodes": 263,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Certs.PhysicsNetwork.logPressure",
       "short_name": "logPressure",
       "module_key": "PhysicsNetwork_LogSlope",
@@ -1235,6 +1256,22 @@
       "ast_nodes": 168,
       "in_deg": 1,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.suppression_required",
+      "short_name": "suppression_required",
+      "module_key": "PhysicsNetwork_DecayRatio",
+      "module_label": "Physics Network (Decay Ratio)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {c d : \u211d}, 9976 \u2264 10000 * c \u2192 100000 * (c * d) \u2264 96654 \u2192 1000 * d < 969",
+      "docstring": "Conditional on conservative outer bounds from the tau and pion\nratios, even an arbitrary positive common rate factor cannot eliminate\nthe need for at least 3.1 percent additional suppression.",
+      "kernel_axioms": [],
+      "ast_nodes": 313,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
