@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2255,
-    "theorems": 1210,
-    "defs": 1045,
+    "nodes": 2261,
+    "theorems": 1214,
+    "defs": 1047,
     "foundations": 431,
-    "edges": 7228,
+    "edges": 7233,
     "bridge_edges": 0,
-    "modules": 95
+    "modules": 96
   },
   "modules": [
     {
@@ -338,6 +338,11 @@
       "key": "PhysicsNetwork_DecayRatio",
       "label": "Physics Network (Decay Ratio)",
       "count": 2
+    },
+    {
+      "key": "PhysicsNetwork_HeavyFlavor",
+      "label": "Physics Network (Heavy Flavor)",
+      "count": 6
     },
     {
       "key": "PhysicsNetwork_LogSlope",
@@ -1022,6 +1027,110 @@
       "ast_nodes": 6,
       "in_deg": 6,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.movement_floor",
+      "short_name": "movement_floor",
+      "module_key": "PhysicsNetwork_HeavyFlavor",
+      "module_label": "Physics Network (Heavy Flavor)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b c x y : \u211d},\n  0 < a * c - b ^ 2 \u2192\n    a \u2264 77.64 \u2192\n      b \u2264 12.26 \u2192\n        c \u2264 23.93 \u2192\n          0 < a + 7.2 * b + 12.96 * c \u2192\n            22.125 \u2264 x \u2192\n              17.902 \u2264 y \u2192 15.7 < Certs.PhysicsNetwork.HeavyFlavor.quad a b c x y / (a * c - b ^ 2)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 447,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.projection",
+      "short_name": "projection",
+      "module_key": "PhysicsNetwork_HeavyFlavor",
+      "module_label": "Physics Network (Heavy Flavor)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b c x y t : \u211d),\n  0 < a * c - b ^ 2 \u2192\n    0 < Certs.PhysicsNetwork.HeavyFlavor.variance a b c t \u2192\n      \u2203 k,\n        Certs.PhysicsNetwork.HeavyFlavor.quad a b c (x - k) (y - k * t) / (a * c - b ^ 2) =\n            (x * t - y) ^ 2 / Certs.PhysicsNetwork.HeavyFlavor.variance a b c t \u2227\n          \u2200 (j : \u211d),\n            (x * t - y) ^ 2 / Certs.PhysicsNetwork.HeavyFlavor.variance a b c t \u2264\n              Certs.PhysicsNetwork.HeavyFlavor.quad a b c (x - j) (y - j * t) / (a * c - b ^ 2)",
+      "docstring": "Minimum Mahalanobis distance squared from a point to the line (k,kt).",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 629,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.quad",
+      "short_name": "quad",
+      "module_key": "PhysicsNetwork_HeavyFlavor",
+      "module_label": "Physics Network (Heavy Flavor)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 216,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.shape_ceiling",
+      "short_name": "shape_ceiling",
+      "module_key": "PhysicsNetwork_HeavyFlavor",
+      "module_label": "Physics Network (Heavy Flavor)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b c x y t : \u211d},\n  77.63 \u2264 a \u2192\n    b \u2264 12.26 \u2192\n      23.92 \u2264 c \u2192\n        22.125 \u2264 x \u2192\n          x \u2264 22.126 \u2192\n            17.902 \u2264 y \u2192\n              y \u2264 17.903 \u2192\n                0.828 \u2264 t \u2192\n                  t \u2264 0.937 \u2192\n                    0 < Certs.PhysicsNetwork.HeavyFlavor.variance a b c t \u2227\n                      (x * t - y) ^ 2 / Certs.PhysicsNetwork.HeavyFlavor.variance a b c t < 0.12",
+      "docstring": "Scale inputs in thousandths of the two measured ratios. Bounds include\nrounding of the experimental correlations. No probabilistic claim.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 375,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.variance",
+      "short_name": "variance",
+      "module_key": "PhysicsNetwork_HeavyFlavor",
+      "module_label": "Physics Network (Heavy Flavor)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 146,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.wide_ceiling",
+      "short_name": "wide_ceiling",
+      "module_key": "PhysicsNetwork_HeavyFlavor",
+      "module_label": "Physics Network (Heavy Flavor)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b c x y t : \u211d},\n  77.63 \u2264 a \u2192\n    b \u2264 12.26 \u2192\n      23.92 \u2264 c \u2192\n        22.125 \u2264 x \u2192\n          x \u2264 22.126 \u2192\n            17.902 \u2264 y \u2192\n              y \u2264 17.903 \u2192\n                0.79 \u2264 t \u2192\n                  t \u2264 1.01 \u2192\n                    0 < Certs.PhysicsNetwork.HeavyFlavor.variance a b c t \u2227\n                      (x * t - y) ^ 2 / Certs.PhysicsNetwork.HeavyFlavor.variance a b c t < 0.30",
+      "docstring": "Broader slope range covering the quoted one-error theory rectangles.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 375,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
@@ -39160,6 +39269,31 @@
     {
       "source": "QEDCore.Certs.NeutrinoGram.total",
       "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.movement_floor",
+      "target": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.quad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.projection",
+      "target": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.quad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.projection",
+      "target": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.variance",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.shape_ceiling",
+      "target": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.variance",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.wide_ceiling",
+      "target": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.variance",
       "kind": "depends_on"
     },
     {
