@@ -1,7 +1,7 @@
 {
   "stats": {
-    "nodes": 2417,
-    "theorems": 1265,
+    "nodes": 2418,
+    "theorems": 1266,
     "defs": 1152,
     "foundations": 453,
     "edges": 7799,
@@ -402,7 +402,7 @@
     {
       "key": "PhysicsNetwork_Residuals",
       "label": "Physics Network (Residuals)",
-      "count": 5
+      "count": 6
     },
     {
       "key": "PhysicsNetwork_RightCurrent",
@@ -2611,6 +2611,24 @@
       "docstring": "The alternating sum over three binary errors annihilates all pair\ncontributions, even nonsymmetric ones, but extracts the leading cubic.\nAt zero recoil error the ideal shifted third moment has s = 1.",
       "kernel_axioms": [],
       "ast_nodes": 465,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Residuals.simple_positive",
+      "short_name": "simple_positive",
+      "module_key": "PhysicsNetwork_Residuals",
+      "module_label": "Physics Network (Residuals)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (h r : \u211d),\n  1 / 7 < h \u2192\n    h \u2264 6 / 5 \u2192\n      1 \u2264 r \u2192\n        r \u2264 51 / 50 \u2192\n          have c :=\n            -18 * r * h ^ 2 * (1 + h) + (2 + 4 * h + (3 + 2 * r ^ 2) * h ^ 2) * h +\n              r * (1 + h) * 10 * h ^ 2;\n          0 <\n            -6 * h ^ 2 * (2 * h ^ 2 * r ^ 2 + 3 * h ^ 2 * r - 2 * h - 1) +\n                  h ^ 3 * (1 + h) * (4 * r + 3) +\n                10 * h ^ 2 * ((2 - 3 * r) * h ^ 2 + 6 * h + 3) -\n              3 * (1 + h) * c",
+      "docstring": "Signed response of the target (\u22126,h,10h\u00b2) with its fourth moment\nfixed by mixed rejection. This omits the positive common gate and K\u207b\u00b2.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 2146,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
