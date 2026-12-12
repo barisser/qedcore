@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2388,
-    "theorems": 1252,
-    "defs": 1136,
+    "nodes": 2392,
+    "theorems": 1254,
+    "defs": 1138,
     "foundations": 451,
-    "edges": 7757,
+    "edges": 7759,
     "bridge_edges": 0,
-    "modules": 104
+    "modules": 105
   },
   "modules": [
     {
@@ -363,6 +363,11 @@
       "key": "PhysicsNetwork_Envelope",
       "label": "Physics Network (Envelope)",
       "count": 42
+    },
+    {
+      "key": "PhysicsNetwork_FiniteScale",
+      "label": "Physics Network (Finite Scale)",
+      "count": 4
     },
     {
       "key": "PhysicsNetwork_HeavyFlavor",
@@ -1813,6 +1818,72 @@
       "ast_nodes": 355,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteScale.determinant",
+      "short_name": "determinant",
+      "module_key": "PhysicsNetwork_FiniteScale",
+      "module_label": "Physics Network (Finite Scale)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (b k y u : \u211d),\n  have A := (k - 1) ^ 2;\n  have A' := 2 * (k - 1) - (1 - b ^ 2);\n  have B' := 2 * (k - 1);\n  have M := -2 * A;\n  have M' := 2 * A - 2 * A' + 3 * B';\n  M * (y * (A' + 3 * b * B' / 2) + u * M') - M' * (y * A + u * M) =\n    y * 2 * (1 - k) ^ 3 * (2 + k + 3 * b)",
+      "docstring": "Lower-endpoint determinant for the mixed and signal kernels.\nArguments y and u absorb the unknown amplitudes and the multiple\nof M included in the vector kernel. Primes are z derivatives.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1116,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteScale.recover",
+      "short_name": "recover",
+      "module_key": "PhysicsNetwork_FiniteScale",
+      "module_label": "Physics Network (Finite Scale)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module \u211d E] (ps : List ((E \u2192\u2097[\u211d] E) \u00d7 \u211d)) {n : \u2115}\n  {a b : E} {f : \u2115 \u2192 E},\n  Certs.PhysicsNetwork.FiniteScale.top f n a b \u2192\n    Certs.PhysicsNetwork.FiniteScale.top\n      (List.foldl (fun g p => Certs.PhysicsNetwork.FiniteScale.step p g) f ps) (n + ps.length) a\n      (b + (List.map (fun p => p.1 a) ps).sum)",
+      "docstring": "The second coefficient can be recovered by subtracting a sum,\neven for an arbitrary sequence of noncommuting first-order factors.",
+      "kernel_axioms": [],
+      "ast_nodes": 581,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteScale.step",
+      "short_name": "step",
+      "module_key": "PhysicsNetwork_FiniteScale",
+      "module_label": "Physics Network (Finite Scale)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{E : Type u_1} \u2192 [inst : AddCommGroup E] \u2192 [inst_1 : Module \u211d E] \u2192 (E \u2192\u2097[\u211d] E) \u00d7 \u211d \u2192 (\u2115 \u2192 E) \u2192 \u2115 \u2192 E",
+      "docstring": "On derivatives of \u03b4 at l=0, one normalized factor acts as\n\u2202l + T + c*l. The two lower-order operations need not commute.",
+      "kernel_axioms": [],
+      "ast_nodes": 658,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.FiniteScale.top",
+      "short_name": "top",
+      "module_key": "PhysicsNetwork_FiniteScale",
+      "module_label": "Physics Network (Finite Scale)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{E : Type u_1} \u2192 [AddCommGroup E] \u2192 (\u2115 \u2192 E) \u2192 \u2115 \u2192 E \u2192 E \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 156,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -42429,6 +42500,16 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
       "target": "QEDCore.Trunk.PhaseRank.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteScale.recover",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteScale.step",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteScale.recover",
+      "target": "QEDCore.Certs.PhysicsNetwork.FiniteScale.top",
       "kind": "depends_on"
     },
     {
