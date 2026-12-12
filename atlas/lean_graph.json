@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2291,
-    "theorems": 1224,
-    "defs": 1067,
-    "foundations": 434,
-    "edges": 7337,
+    "nodes": 2370,
+    "theorems": 1244,
+    "defs": 1126,
+    "foundations": 451,
+    "edges": 7717,
     "bridge_edges": 0,
-    "modules": 98
+    "modules": 100
   },
   "modules": [
     {
@@ -320,6 +320,11 @@
       "count": 110
     },
     {
+      "key": "PhaseRank",
+      "label": "Optimization: Phase Rank",
+      "count": 37
+    },
+    {
       "key": "PhysicsNetwork_Bounds",
       "label": "Physics Network (Bounds)",
       "count": 9
@@ -338,6 +343,11 @@
       "key": "PhysicsNetwork_DecayRatio",
       "label": "Physics Network (Decay Ratio)",
       "count": 2
+    },
+    {
+      "key": "PhysicsNetwork_Envelope",
+      "label": "Physics Network (Envelope)",
+      "count": 42
     },
     {
       "key": "PhysicsNetwork_HeavyFlavor",
@@ -1037,6 +1047,678 @@
       "ast_nodes": 6,
       "in_deg": 6,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "short_name": "Certificate",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Rate \u2192\n  Certs.PhysicsNetwork.Envelope.Rate \u2192 Certs.PhysicsNetwork.Envelope.Rate \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 16,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.a",
+      "short_name": "a",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d r l : Certs.PhysicsNetwork.Envelope.Rate} \u2192 Certs.PhysicsNetwork.Envelope.Certificate d r l \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 31,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.b",
+      "short_name": "b",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d r l : Certs.PhysicsNetwork.Envelope.Rate} \u2192 Certs.PhysicsNetwork.Envelope.Certificate d r l \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 31,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.coeff",
+      "short_name": "coeff",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d r l : Certs.PhysicsNetwork.Envelope.Rate}\n  (self : Certs.PhysicsNetwork.Envelope.Certificate d r l),\n  Certs.PhysicsNetwork.Envelope.combine d r l self.a self.b =\n    Certs.PhysicsNetwork.Envelope.pattern self.shape self.k self.n self.i self.j",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 97,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.ha",
+      "short_name": "ha",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d r l : Certs.PhysicsNetwork.Envelope.Rate}\n  (self : Certs.PhysicsNetwork.Envelope.Certificate d r l), 0 < self.a",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 41,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hj",
+      "short_name": "hj",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d r l : Certs.PhysicsNetwork.Envelope.Rate}\n  (self : Certs.PhysicsNetwork.Envelope.Certificate d r l), 0 < self.j",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 41,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hk",
+      "short_name": "hk",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d r l : Certs.PhysicsNetwork.Envelope.Rate}\n  (self : Certs.PhysicsNetwork.Envelope.Certificate d r l), 0 < self.k",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 41,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hn",
+      "short_name": "hn",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d r l : Certs.PhysicsNetwork.Envelope.Rate}\n  (self : Certs.PhysicsNetwork.Envelope.Certificate d r l), 0 < self.n",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 41,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.i",
+      "short_name": "i",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d r l : Certs.PhysicsNetwork.Envelope.Rate} \u2192 Certs.PhysicsNetwork.Envelope.Certificate d r l \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 31,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.j",
+      "short_name": "j",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d r l : Certs.PhysicsNetwork.Envelope.Rate} \u2192 Certs.PhysicsNetwork.Envelope.Certificate d r l \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 31,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.k",
+      "short_name": "k",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d r l : Certs.PhysicsNetwork.Envelope.Rate} \u2192 Certs.PhysicsNetwork.Envelope.Certificate d r l \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 31,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.n",
+      "short_name": "n",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d r l : Certs.PhysicsNetwork.Envelope.Rate} \u2192 Certs.PhysicsNetwork.Envelope.Certificate d r l \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 31,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "short_name": "plane",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d r l : Certs.PhysicsNetwork.Envelope.Rate} \u2192\n  Certs.PhysicsNetwork.Envelope.Certificate d r l \u2192\n    Trunk.PhaseRank.Plane (Certs.PhysicsNetwork.Envelope.rates d r l)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 210,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.shape",
+      "short_name": "shape",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d r l : Certs.PhysicsNetwork.Envelope.Rate} \u2192\n  Certs.PhysicsNetwork.Envelope.Certificate d r l \u2192 Certs.PhysicsNetwork.Envelope.Shape",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 31,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.slope",
+      "short_name": "slope",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d r l : Certs.PhysicsNetwork.Envelope.Rate}\n  (self : Certs.PhysicsNetwork.Envelope.Certificate d r l), (self.shape.reduce r).fh \u2260 0",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 45,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Point",
+      "short_name": "Point",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 1,
+      "in_deg": 11,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.f",
+      "short_name": "f",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Point \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.h",
+      "short_name": "h",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Point \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.s",
+      "short_name": "s",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Point \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.t",
+      "short_name": "t",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Point \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.v",
+      "short_name": "v",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Point \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "short_name": "Rate",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 1,
+      "in_deg": 30,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "short_name": "eval",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Rate \u2192 Certs.PhysicsNetwork.Envelope.Point \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 490,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.ff",
+      "short_name": "ff",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Rate \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.ft",
+      "short_name": "ft",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Rate \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.fv",
+      "short_name": "fv",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Rate \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.hh",
+      "short_name": "hh",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Rate \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.hv",
+      "short_name": "hv",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Rate \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.tt",
+      "short_name": "tt",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Rate \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.vt",
+      "short_name": "vt",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Rate \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.vv",
+      "short_name": "vv",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Rate \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape",
+      "short_name": "Shape",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 1,
+      "in_deg": 7,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.lift",
+      "short_name": "lift",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Shape \u2192 \u211d \u2192 \u211d \u2192 Certs.PhysicsNetwork.Envelope.Point",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 122,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.q",
+      "short_name": "q",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Shape \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "short_name": "reduce",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Shape \u2192 Certs.PhysicsNetwork.Envelope.Rate \u2192 Trunk.PhaseRank.Binary",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 514,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.u",
+      "short_name": "u",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Shape \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.w",
+      "short_name": "w",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Shape \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.combine",
+      "short_name": "combine",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Rate \u2192\n  Certs.PhysicsNetwork.Envelope.Rate \u2192\n    Certs.PhysicsNetwork.Envelope.Rate \u2192 \u211d \u2192 \u211d \u2192 Certs.PhysicsNetwork.Envelope.Rate",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 598,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.pattern",
+      "short_name": "pattern",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Shape \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 Certs.PhysicsNetwork.Envelope.Rate",
+      "docstring": "Match eight coefficients. Expands to a tensor square, a vector\nsquare, and two unmixed terms in the constrained amplitudes.",
+      "kernel_axioms": [],
+      "ast_nodes": 470,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "short_name": "phase_split",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d r l : Certs.PhysicsNetwork.Envelope.Rate} (p : Certs.PhysicsNetwork.Envelope.Certificate d r l)\n  {x y c : \u211d},\n  0 < x \u2192\n    c ^ 2 < x * y \u2192\n      (\u2203 z w,\n          p.plane.fits x y c [z, w] \u2227\n            Trunk.PhaseRank.total (Certs.PhysicsNetwork.Envelope.rates d r l).L [z, w] =\n              p.plane.limit x y c) \u2227\n        \u2200 (z : Certs.PhysicsNetwork.Envelope.Point),\n          p.plane.fits x y c [z] \u2192\n            Trunk.PhaseRank.total (Certs.PhysicsNetwork.Envelope.rates d r l).L [z] <\n              p.plane.limit x y c",
+      "docstring": "Strictly interior interference. A single complex vector attains\nthe bound while every feasible real vector lies strictly below it.",
+      "kernel_axioms": [],
+      "ast_nodes": 323,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.rates",
+      "short_name": "rates",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Envelope.Rate \u2192\n  Certs.PhysicsNetwork.Envelope.Rate \u2192\n    Certs.PhysicsNetwork.Envelope.Rate \u2192 Trunk.PhaseRank.System Certs.PhysicsNetwork.Envelope.Point",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 90,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "short_name": "vector_interference",
+      "module_key": "PhysicsNetwork_Envelope",
+      "module_label": "Physics Network (Envelope)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d r l : Certs.PhysicsNetwork.Envelope.Rate} (p : Certs.PhysicsNetwork.Envelope.Certificate d r l)\n  {x y c : \u211d} {z w : Certs.PhysicsNetwork.Envelope.Point},\n  p.plane.fits x y c [z, w] \u2192\n    Trunk.PhaseRank.total (Certs.PhysicsNetwork.Envelope.rates d r l).L [z, w] =\n        p.plane.limit x y c \u2192\n      (z.f * w.v - w.f * z.v) ^ 2 = p.shape.u ^ 2 * (x * y - c ^ 2)",
+      "docstring": "The normalized imaginary interference of the vector amplitudes is\nforced at the optimum. The sign cannot be fixed by the rate constraints.",
+      "kernel_axioms": [],
+      "ast_nodes": 355,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
@@ -33076,8 +33758,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 65,
-      "in_deg": 55,
-      "module_reach": 21,
+      "in_deg": 56,
+      "module_reach": 22,
       "is_foundation": true
     },
     {
@@ -37731,6 +38413,598 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.PhaseRank.Binary",
+      "short_name": "Binary",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 1,
+      "in_deg": 8,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "short_name": "eval",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.PhaseRank.Binary \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 104,
+      "in_deg": 9,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Binary.ff",
+      "short_name": "ff",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.PhaseRank.Binary \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Binary.fh",
+      "short_name": "fh",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.PhaseRank.Binary \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 5,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Binary.hh",
+      "short_name": "hh",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.PhaseRank.Binary \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.C",
+      "short_name": "C",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 Trunk.PhaseRank.System A \u2192 List A \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 52,
+      "in_deg": 5,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane",
+      "short_name": "Plane",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 Trunk.PhaseRank.System A \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 22,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.a",
+      "short_name": "a",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 {s : Trunk.PhaseRank.System A} \u2192 Trunk.PhaseRank.Plane s \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 27,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.b",
+      "short_name": "b",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 {s : Trunk.PhaseRank.System A} \u2192 Trunk.PhaseRank.Plane s \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 27,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.d",
+      "short_name": "d",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 {s : Trunk.PhaseRank.System A} \u2192 Trunk.PhaseRank.Plane s \u2192 Trunk.PhaseRank.Binary",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 27,
+      "in_deg": 8,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.detects",
+      "short_name": "detects",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} {s : Trunk.PhaseRank.System A} (self : Trunk.PhaseRank.Plane s),\n  self.d.fh \u2260 0 \u2228 self.r.fh \u2260 0",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 65,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "short_name": "fits",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 {s : Trunk.PhaseRank.System A} \u2192 Trunk.PhaseRank.Plane s \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 List A \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 144,
+      "in_deg": 6,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.fst",
+      "short_name": "fst",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} {s : Trunk.PhaseRank.System A} (self : Trunk.PhaseRank.Plane s) (f h : \u211d),\n  s.f (self.lift f h) = f",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 39,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.i",
+      "short_name": "i",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 {s : Trunk.PhaseRank.System A} \u2192 Trunk.PhaseRank.Plane s \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 27,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.j",
+      "short_name": "j",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 {s : Trunk.PhaseRank.System A} \u2192 Trunk.PhaseRank.Plane s \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 27,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.lift",
+      "short_name": "lift",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 {s : Trunk.PhaseRank.System A} \u2192 Trunk.PhaseRank.Plane s \u2192 \u211d \u2192 \u211d \u2192 A",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 31,
+      "in_deg": 9,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "short_name": "limit",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 {s : Trunk.PhaseRank.System A} \u2192 Trunk.PhaseRank.Plane s \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 202,
+      "in_deg": 6,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.r",
+      "short_name": "r",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 {s : Trunk.PhaseRank.System A} \u2192 Trunk.PhaseRank.Plane s \u2192 Trunk.PhaseRank.Binary",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 27,
+      "in_deg": 8,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.rd",
+      "short_name": "rd",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} {s : Trunk.PhaseRank.System A} (self : Trunk.PhaseRank.Plane s) (f h : \u211d),\n  s.D (self.lift f h) = self.d.eval (f ^ 2) (h ^ 2) (f * h)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 137,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.rr",
+      "short_name": "rr",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} {s : Trunk.PhaseRank.System A} (self : Trunk.PhaseRank.Plane s) (f h : \u211d),\n  s.R (self.lift f h) = self.r.eval (f ^ 2) (h ^ 2) (f * h)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 137,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.snd",
+      "short_name": "snd",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} {s : Trunk.PhaseRank.System A} (self : Trunk.PhaseRank.Plane s) (f h : \u211d),\n  s.h (self.lift f h) = h",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 39,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.strict",
+      "short_name": "strict",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} {s : Trunk.PhaseRank.System A} (self : Trunk.PhaseRank.Plane s), 0 < self.j",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 37,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "short_name": "support",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} {s : Trunk.PhaseRank.System A} (self : Trunk.PhaseRank.Plane s) (z : A),\n  s.L z \u2264 self.a * s.D z + self.b * s.R z - self.i * s.f z ^ 2 + self.j * s.h z ^ 2",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 257,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "short_name": "tight",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} {s : Trunk.PhaseRank.System A} (self : Trunk.PhaseRank.Plane s) (z : A),\n  s.L z = self.a * s.D z + self.b * s.R z - self.i * s.f z ^ 2 + self.j * s.h z ^ 2 \u2194\n    z = self.lift (s.f z) (s.h z)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 287,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.System",
+      "short_name": "System",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "Type \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 3,
+      "in_deg": 32,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.System.D",
+      "short_name": "D",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 Trunk.PhaseRank.System A \u2192 A \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 17,
+      "in_deg": 9,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.System.L",
+      "short_name": "L",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 Trunk.PhaseRank.System A \u2192 A \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 17,
+      "in_deg": 9,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.System.R",
+      "short_name": "R",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 Trunk.PhaseRank.System A \u2192 A \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 17,
+      "in_deg": 9,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.System.f",
+      "short_name": "f",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 Trunk.PhaseRank.System A \u2192 A \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 17,
+      "in_deg": 10,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.System.h",
+      "short_name": "h",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 Trunk.PhaseRank.System A \u2192 A \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 17,
+      "in_deg": 10,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.X",
+      "short_name": "X",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 Trunk.PhaseRank.System A \u2192 List A \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 64,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.Y",
+      "short_name": "Y",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 Trunk.PhaseRank.System A \u2192 List A \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 64,
+      "in_deg": 6,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "short_name": "complex_iff",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} {s : Trunk.PhaseRank.System A} (p : Trunk.PhaseRank.Plane s) {x y c : \u211d},\n  0 < x \u2192\n    ((\u2203 l, p.fits x y c l \u2227 Trunk.PhaseRank.total s.L l = p.limit x y c) \u2194 c ^ 2 \u2264 x * y) \u2227\n      (c ^ 2 \u2264 x * y \u2192\n        \u2203 z w, p.fits x y c [z, w] \u2227 Trunk.PhaseRank.total s.L [z, w] = p.limit x y c)",
+      "docstring": "Two real components (a complex vector for real quadratic forms)\nsuffice whenever any finite collection attains the bound.",
+      "kernel_axioms": [],
+      "ast_nodes": 307,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.pair_area",
+      "short_name": "pair_area",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} {s : Trunk.PhaseRank.System A} (p : Trunk.PhaseRank.Plane s) {x y c : \u211d} {z w : A},\n  p.fits x y c [z, w] \u2192\n    Trunk.PhaseRank.total s.L [z, w] = p.limit x y c \u2192\n      z = p.lift (s.f z) (s.h z) \u2227\n        w = p.lift (s.f w) (s.h w) \u2227 (s.f z * s.h w - s.f w * s.h z) ^ 2 = x * y - c ^ 2",
+      "docstring": "For a single complex optimizer the signed area of the two\namplitudes is fixed up to conjugation, and both components are tight.",
+      "kernel_axioms": [],
+      "ast_nodes": 339,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.real_iff",
+      "short_name": "real_iff",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} {s : Trunk.PhaseRank.System A} (p : Trunk.PhaseRank.Plane s) {x y c : \u211d},\n  0 < x \u2192 ((\u2203 z, p.fits x y c [z] \u2227 Trunk.PhaseRank.total s.L [z] = p.limit x y c) \u2194 c ^ 2 = x * y)",
+      "docstring": "A single real component attains the supporting value exactly on\nthe rank-one boundary.",
+      "kernel_axioms": [],
+      "ast_nodes": 167,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.rigidity",
+      "short_name": "rigidity",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} {s : Trunk.PhaseRank.System A} (p : Trunk.PhaseRank.Plane s) {x y c : \u211d} {l : List A},\n  p.fits x y c l \u2192\n    Trunk.PhaseRank.total s.L l \u2264 p.limit x y c \u2227\n      (Trunk.PhaseRank.total s.L l = p.limit x y c \u2192\n        Trunk.PhaseRank.Y s l = y \u2227 Trunk.PhaseRank.C s l = c)",
+      "docstring": "Every maximizer reaching the bound must exhaust the cap and\nhave the prescribed interference, even for arbitrarily many components.",
+      "kernel_axioms": [],
+      "ast_nodes": 131,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PhaseRank.total",
+      "short_name": "total",
+      "module_key": "PhaseRank",
+      "module_label": "Optimization: Phase Rank",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{A : Type} \u2192 (A \u2192 \u211d) \u2192 List A \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 38,
+      "in_deg": 10,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.bathtub_boxcar_endpoints_pos_and_vieta",
       "short_name": "bathtub_boxcar_endpoints_pos_and_vieta",
       "module_key": "ThermoelectricBounds",
@@ -39789,6 +41063,921 @@
     {
       "source": "QEDCore.Certs.NeutrinoGram.total",
       "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.a",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.a",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.b",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.b",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.coeff",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.coeff",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.a",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.coeff",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.b",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.coeff",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.coeff",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.coeff",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.k",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.coeff",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.n",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.coeff",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.shape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.coeff",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.coeff",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.combine",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.coeff",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.pattern",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.ha",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.ha",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.a",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.ha",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hj",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hj",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hj",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hk",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hk",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.k",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hk",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hn",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hn",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.n",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hn",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.i",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.i",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.j",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.j",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.k",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.k",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.n",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.n",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.a",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.b",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.ha",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hj",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hk",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.hn",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.k",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.n",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.shape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.slope",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.s",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.t",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.v",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.lift",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.q",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.w",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.rates",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Trunk.PhaseRank.Binary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.fh",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Trunk.PhaseRank.System.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Trunk.PhaseRank.System.L",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Trunk.PhaseRank.System.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Trunk.PhaseRank.System.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "target": "QEDCore.Trunk.PhaseRank.System.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.shape",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.shape",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.shape",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.slope",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.slope",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.shape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.slope",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.slope",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.slope",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.fh",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.f",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.h",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.s",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.t",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.v",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.t",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.v",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.ff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.ft",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.fv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.hh",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.hv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.tt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.vt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.vv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.ff",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.ft",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.fv",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.hh",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.hv",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.tt",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.vt",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.vv",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.lift",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.lift",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.lift",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.q",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.lift",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.lift",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.w",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.q",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.ff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.ft",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.fv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.hh",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.hv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.tt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.vt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.vv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.q",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.w",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.reduce",
+      "target": "QEDCore.Trunk.PhaseRank.Binary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.u",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.w",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.combine",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.combine",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.ff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.combine",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.ft",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.combine",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.fv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.combine",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.hh",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.combine",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.hv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.combine",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.tt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.combine",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.vt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.combine",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.vv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.pattern",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.pattern",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.pattern",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.q",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.pattern",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.pattern",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.w",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.rates",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Trunk.PhaseRank.C",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Trunk.PhaseRank.System.L",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Trunk.PhaseRank.Y",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Trunk.PhaseRank.real_iff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Trunk.PhaseRank.rigidity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.phase_split",
+      "target": "QEDCore.Trunk.PhaseRank.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.rates",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.rates",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.rates",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.rates",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.s",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.rates",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.rates",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate.eval",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.rates",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Certificate.shape",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Point.v",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.Shape.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Certs.PhysicsNetwork.Envelope.rates",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.lift",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Trunk.PhaseRank.System.L",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Trunk.PhaseRank.System.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Trunk.PhaseRank.System.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Trunk.PhaseRank.pair_area",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Envelope.vector_interference",
+      "target": "QEDCore.Trunk.PhaseRank.total",
       "kind": "depends_on"
     },
     {
@@ -75519,6 +77708,991 @@
     {
       "source": "QEDCore.Trunk.DynamicalSystems.LorenzMainTheorems.lorenz_no_periodic_orbits_0_to_13",
       "target": "QEDCore.Trunk.DynamicalSystems.LorenzMainTheorems.lorenz_globally_stable_0_to_13",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "target": "QEDCore.Trunk.PhaseRank.Binary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.ff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.fh",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.hh",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Binary.ff",
+      "target": "QEDCore.Trunk.PhaseRank.Binary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Binary.fh",
+      "target": "QEDCore.Trunk.PhaseRank.Binary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Binary.hh",
+      "target": "QEDCore.Trunk.PhaseRank.Binary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.C",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.C",
+      "target": "QEDCore.Trunk.PhaseRank.System.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.C",
+      "target": "QEDCore.Trunk.PhaseRank.System.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.C",
+      "target": "QEDCore.Trunk.PhaseRank.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.a",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.a",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.b",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.b",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.d",
+      "target": "QEDCore.Trunk.PhaseRank.Binary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.d",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.d",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.detects",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.fh",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.detects",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.detects",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.d",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.detects",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.r",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.detects",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.d",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.r",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "target": "QEDCore.Trunk.PhaseRank.System.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "target": "QEDCore.Trunk.PhaseRank.System.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "target": "QEDCore.Trunk.PhaseRank.X",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "target": "QEDCore.Trunk.PhaseRank.Y",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "target": "QEDCore.Trunk.PhaseRank.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fst",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fst",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.lift",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fst",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.fst",
+      "target": "QEDCore.Trunk.PhaseRank.System.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.i",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.i",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.j",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.j",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.lift",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.lift",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.a",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.b",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.d",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.r",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.r",
+      "target": "QEDCore.Trunk.PhaseRank.Binary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.r",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.r",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.rd",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.rd",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.rd",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.d",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.rd",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.lift",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.rd",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.rd",
+      "target": "QEDCore.Trunk.PhaseRank.System.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.rr",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.rr",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.rr",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.lift",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.rr",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.r",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.rr",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.rr",
+      "target": "QEDCore.Trunk.PhaseRank.System.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.snd",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.snd",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.lift",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.snd",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.snd",
+      "target": "QEDCore.Trunk.PhaseRank.System.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.strict",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.strict",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.strict",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.a",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.b",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "target": "QEDCore.Trunk.PhaseRank.System.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "target": "QEDCore.Trunk.PhaseRank.System.L",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "target": "QEDCore.Trunk.PhaseRank.System.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "target": "QEDCore.Trunk.PhaseRank.System.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "target": "QEDCore.Trunk.PhaseRank.System.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.a",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.b",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.lift",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "target": "QEDCore.Trunk.PhaseRank.System.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "target": "QEDCore.Trunk.PhaseRank.System.L",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "target": "QEDCore.Trunk.PhaseRank.System.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "target": "QEDCore.Trunk.PhaseRank.System.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "target": "QEDCore.Trunk.PhaseRank.System.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.System.D",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.System.L",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.System.R",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.System.f",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.System.h",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.X",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.X",
+      "target": "QEDCore.Trunk.PhaseRank.System.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.X",
+      "target": "QEDCore.Trunk.PhaseRank.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Y",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Y",
+      "target": "QEDCore.Trunk.PhaseRank.System.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.Y",
+      "target": "QEDCore.Trunk.PhaseRank.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.C",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.d",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.fst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.lift",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.r",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.snd",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.System.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.System.L",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.System.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.System.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.System.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.X",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Y",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.rigidity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.complex_iff",
+      "target": "QEDCore.Trunk.PhaseRank.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.C",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.a",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.b",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.d",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.lift",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.r",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.support",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.tight",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.System.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.System.L",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.System.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.System.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.System.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.X",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.Y",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.rigidity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.pair_area",
+      "target": "QEDCore.Trunk.PhaseRank.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.C",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.d",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.fst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.lift",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.r",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.snd",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.System.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.System.L",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.System.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.System.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.System.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.X",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.Y",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.rigidity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.real_iff",
+      "target": "QEDCore.Trunk.PhaseRank.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.eval",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.ff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.fh",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Binary.hh",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.C",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.a",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.b",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.d",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.detects",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.fits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.limit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.r",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Plane.strict",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.System",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.System.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.System.L",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.System.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.X",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.Y",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PhaseRank.rigidity",
+      "target": "QEDCore.Trunk.PhaseRank.total",
       "kind": "depends_on"
     },
     {
