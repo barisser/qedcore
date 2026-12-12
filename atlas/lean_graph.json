@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2387,
-    "theorems": 1251,
+    "nodes": 2388,
+    "theorems": 1252,
     "defs": 1136,
     "foundations": 451,
-    "edges": 7756,
+    "edges": 7757,
     "bridge_edges": 0,
-    "modules": 103
+    "modules": 104
   },
   "modules": [
     {
@@ -353,6 +353,11 @@
       "key": "PhysicsNetwork_DecayRatio",
       "label": "Physics Network (Decay Ratio)",
       "count": 2
+    },
+    {
+      "key": "PhysicsNetwork_Endpoint",
+      "label": "Physics Network (Endpoint)",
+      "count": 1
     },
     {
       "key": "PhysicsNetwork_Envelope",
@@ -1116,6 +1121,24 @@
         "Classical.choice"
       ],
       "ast_nodes": 421,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Endpoint.separate",
+      "short_name": "separate",
+      "module_key": "PhysicsNetwork_Endpoint",
+      "module_label": "Physics Network (Endpoint)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (p q a b c d : Polynomial \u211d) {r : \u211d},\n  |r| < 1 \u2192\n    r \u2260 0 \u2192\n      a * d - b * c \u2260 0 \u2192\n        (\u2200\u1da0 (k : \u2115) in Filter.atTop,\n            Polynomial.eval (\u2191k) (a * p + b * q) = Polynomial.eval (\u2191k) (c * p + d * q) * r ^ k) \u2192\n          p = 0 \u2227 q = 0",
+      "docstring": "After clearing moment denominators the two endpoints give distinct\ngeometric sequences times polynomials. Only an eventual identity is needed.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 761,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
@@ -40900,8 +40923,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 33,
-      "in_deg": 59,
-      "module_reach": 32,
+      "in_deg": 60,
+      "module_reach": 33,
       "is_foundation": true
     },
     {
@@ -41486,6 +41509,11 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
       "target": "is_const_of_deriv_eq_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Endpoint.separate",
+      "target": "tendsto_const_nhds",
       "kind": "depends_on"
     },
     {
