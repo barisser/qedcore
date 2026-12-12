@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2394,
-    "theorems": 1256,
+    "nodes": 2396,
+    "theorems": 1258,
     "defs": 1138,
     "foundations": 451,
     "edges": 7766,
     "bridge_edges": 0,
-    "modules": 105
+    "modules": 106
   },
   "modules": [
     {
@@ -338,6 +338,11 @@
       "key": "PhysicsNetwork_Calibration",
       "label": "Physics Network (Calibration)",
       "count": 1
+    },
+    {
+      "key": "PhysicsNetwork_CalibrationOrder",
+      "label": "Physics Network (Calibration Order)",
+      "count": 2
     },
     {
       "key": "PhysicsNetwork_Clocks",
@@ -1126,6 +1131,38 @@
         "Classical.choice"
       ],
       "ast_nodes": 421,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.CalibrationOrder.endpoint_rank",
+      "short_name": "endpoint_rank",
+      "module_key": "PhysicsNetwork_CalibrationOrder",
+      "module_label": "Physics Network (Calibration Order)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (r e x y z w u v : \u211d),\n  e ^ 2 = 1 \u2192\n    r + e \u2260 0 \u2192\n      2 * y + r * z - w = 0 \u2192\n        4 * y + r * z = 0 \u2192\n          2 * x + 2 * r * y - 3 * z = 0 \u2192\n            6 * r * x + (4 * r ^ 2 + 6) * y + 2 * e * u + 2 * v = 0 \u2192\n              4 * x + 2 * r * y - 2 * e * v = 0 \u2192\n                2 * r * x - 6 * y - 2 * e * u + 2 * v = 0 \u2192\n                  x = 0 \u2227 y = 0 \u2227 z = 0 \u2227 w = 0 \u2227 u = 0 \u2227 v = 0",
+      "docstring": "The six equations for one endpoint at h=0 after removing one\nfactor h from the last column. x,y,z,w are the first four moments,\nu is the endpoint value, v pairs with the rescaled derivative column.\nThe lower endpoint e=-1 is exceptional precisely at r=1 for positive r.",
+      "kernel_axioms": [],
+      "ast_nodes": 1613,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.CalibrationOrder.massless",
+      "short_name": "massless",
+      "module_key": "PhysicsNetwork_CalibrationOrder",
+      "module_label": "Physics Network (Calibration Order)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (h : \u211d),\n  have x := -7 * h;\n  have y := h * (7 * h + 1);\n  have z := -h * (7 * h ^ 2 + 2 * h + 4);\n  have w := h * (7 * h ^ 3 + 3 * h ^ 2 + 12 * h - 2);\n  have u := -3 * h;\n  have v := 31 * h + 13;\n  have m := -2 * h;\n  have mh := 6 * h + 9 * h ^ 2 - (4 + 10 * h) * h + h ^ 2;\n  have mt := 2 + 4 * h + 5 * h ^ 2 - 2 * h * (1 + h) - 3 * h ^ 2;\n  3 * h ^ 2 * (1 + h) * x + (2 + 4 * h + 5 * h ^ 2) * y + (1 + h) * z - w = 0 \u2227\n    (6 * h + 9 * h ^ 2) * x + (4 + 10 * h) * y + z + m * u = 0 \u2227\n      (2 + 4 * h + 5 * h ^ 2) * x + 2 * (1 + h) * y - 3 * z + m * u = 0 \u2227\n        (6 + 18 * h) * x + 10 * y + (2 * mh - mt) * u - m * v = 0 \u2227\n          (4 + 10 * h) * x + 2 * y + mh * u - m * v = 0 \u2227\n            2 * (1 + h) * x - 6 * y + mt * u - m * v = 0 \u2227\n              h ^ 2 * (5 * h ^ 2 - 2 * h - 1) * x + 7 * h ^ 2 * (h + 1) * y +\n                    (-h ^ 2 + 6 * h + 3) * z -\n                  3 * (h + 1) * w =\n                -6 * h * (10 * h ^ 2 + 10 * h + 1)",
+      "docstring": "A null direction for a massless pion at every recoil. These are\nthe unscaled equations, including endpoint value and t derivative\nat t=-h. The last line is the pairing with 2h\u00b2(1+h)\u00b2 S.",
+      "kernel_axioms": [],
+      "ast_nodes": 4840,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
