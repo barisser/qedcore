@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2261,
-    "theorems": 1214,
-    "defs": 1047,
-    "foundations": 431,
-    "edges": 7233,
+    "nodes": 2279,
+    "theorems": 1221,
+    "defs": 1058,
+    "foundations": 434,
+    "edges": 7297,
     "bridge_edges": 0,
-    "modules": 96
+    "modules": 97
   },
   "modules": [
     {
@@ -247,7 +247,7 @@
     {
       "key": "Mathlib_Topology",
       "label": "Mathlib: Topology",
-      "count": 66
+      "count": 69
     },
     {
       "key": "MultipoleEpicycle",
@@ -348,6 +348,11 @@
       "key": "PhysicsNetwork_LogSlope",
       "label": "Physics Network (Log Slope)",
       "count": 4
+    },
+    {
+      "key": "PhysicsNetwork_Phase",
+      "label": "Physics Network (Phase)",
+      "count": 15
     },
     {
       "key": "PolynomialEpicycle",
@@ -1134,6 +1139,264 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "short_name": "Amp",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 1,
+      "in_deg": 14,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.p",
+      "short_name": "p",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Phase.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.s",
+      "short_name": "s",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Phase.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.t",
+      "short_name": "t",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Phase.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.u",
+      "short_name": "u",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Phase.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.v",
+      "short_name": "v",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Phase.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.complex_attainable",
+      "short_name": "complex_attainable",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x : \u211d),\n  1 / 4 \u2264 x \u2192\n    x \u2264 121 / 400 \u2192\n      \u2200 (cap : Bool),\n        \u2203 a b,\n          Certs.PhysicsNetwork.Phase.rd a + Certs.PhysicsNetwork.Phase.rd b = 34 / 100 \u2227\n            Certs.PhysicsNetwork.Phase.rv a + Certs.PhysicsNetwork.Phase.rv b = 59 / 200 \u2227\n              Certs.PhysicsNetwork.Phase.f a ^ 2 + Certs.PhysicsNetwork.Phase.f b ^ 2 = x \u2227\n                if cap = true then\n                  23 * (Certs.PhysicsNetwork.Phase.h a ^ 2 + Certs.PhysicsNetwork.Phase.h b ^ 2) /\n                        1000 <\n                      1 / 10 \u2227\n                    (Certs.PhysicsNetwork.Phase.pol a + Certs.PhysicsNetwork.Phase.pol b) * 200 /\n                        59 =\n                      3 / 5\n                else\n                  23 * (Certs.PhysicsNetwork.Phase.h a ^ 2 + Certs.PhysicsNetwork.Phase.h b ^ 2) /\n                        1000 =\n                      1 / 10 \u2227\n                    (Certs.PhysicsNetwork.Phase.pol a + Certs.PhysicsNetwork.Phase.pol b) * 200 /\n                        59 >\n                      241 / 400",
+      "docstring": "Along the entire interval |CV_LL| \u2208 [0.50, 0.55], exactly 60% is\nattainable below the cap and over 60.25% at equality.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1557,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.f",
+      "short_name": "f",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Phase.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 60,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.h",
+      "short_name": "h",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Phase.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 90,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.phase_required",
+      "short_name": "phase_required",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b : Certs.PhysicsNetwork.Phase.Amp),\n  Certs.PhysicsNetwork.Phase.rd a + Certs.PhysicsNetwork.Phase.rd b = 34 / 100 \u2192\n    Certs.PhysicsNetwork.Phase.rv a + Certs.PhysicsNetwork.Phase.rv b = 59 / 200 \u2192\n      (Certs.PhysicsNetwork.Phase.pol a + Certs.PhysicsNetwork.Phase.pol b) * 200 / 59 \u2265 3 / 5 \u2192\n        1 / 4 \u2264 Certs.PhysicsNetwork.Phase.f a ^ 2 + Certs.PhysicsNetwork.Phase.f b ^ 2 \u2192\n          23 * (Certs.PhysicsNetwork.Phase.h a ^ 2 + Certs.PhysicsNetwork.Phase.h b ^ 2) / 1000 \u2264\n              1 / 10 \u2192\n            4 *\n                (Certs.PhysicsNetwork.Phase.h a * Certs.PhysicsNetwork.Phase.f a +\n                    Certs.PhysicsNetwork.Phase.h b * Certs.PhysicsNetwork.Phase.f b) ^\n                  2 <\n              3 * (Certs.PhysicsNetwork.Phase.h a ^ 2 + Certs.PhysicsNetwork.Phase.h b ^ 2) *\n                (Certs.PhysicsNetwork.Phase.f a ^ 2 + Certs.PhysicsNetwork.Phase.f b ^ 2)",
+      "docstring": "The rate and magnitude cut force the angle between the two amplitudes\naway from both 0 and \u03c0. In particular no common rephasing makes them real.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1305,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.pol",
+      "short_name": "pol",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Phase.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 432,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.rd",
+      "short_name": "rd",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Phase.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 432,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.real_ceiling",
+      "short_name": "real_ceiling",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a : Certs.PhysicsNetwork.Phase.Amp),\n  Certs.PhysicsNetwork.Phase.rd a = 34 / 100 \u2192\n    Certs.PhysicsNetwork.Phase.rv a = 59 / 200 \u2192\n      1 / 4 \u2264 Certs.PhysicsNetwork.Phase.f a ^ 2 \u2192\n        23 * Certs.PhysicsNetwork.Phase.h a ^ 2 / 1000 \u2264 1 / 10 \u2192\n          Certs.PhysicsNetwork.Phase.pol a * 200 / 59 < 299 / 500",
+      "docstring": "Uniform real bound, including both signs of the Bc amplitude.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 749,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "short_name": "real_feasible",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x : \u211d),\n  1 / 4 \u2264 x \u2192\n    x \u2264 121 / 400 \u2192\n      \u2203 a,\n        Certs.PhysicsNetwork.Phase.rd a = 34 / 100 \u2227\n          Certs.PhysicsNetwork.Phase.rv a = 59 / 200 \u2227\n            Certs.PhysicsNetwork.Phase.f a ^ 2 = x \u2227\n              23 * Certs.PhysicsNetwork.Phase.h a ^ 2 / 1000 = 1 / 10",
+      "docstring": "The real comparison set is nonempty even with equality at the cap.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 657,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Phase.rv",
+      "short_name": "rv",
+      "module_key": "PhysicsNetwork_Phase",
+      "module_label": "Physics Network (Phase)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Certs.PhysicsNetwork.Phase.Amp \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 580,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Certs.PhysicsNetwork.check",
       "short_name": "check",
       "module_key": "PhysicsNetwork_Bounds",
@@ -1498,6 +1761,22 @@
       "is_foundation": true
     },
     {
+      "id": "Continuous.comp_continuousOn'",
+      "short_name": "comp_continuousOn'",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} {\u03b3 : Type u_3} [inst : TopologicalSpace \u03b1]\n  [inst_1 : TopologicalSpace \u03b2] [inst_2 : TopologicalSpace \u03b3] {g : \u03b2 \u2192 \u03b3} {f : \u03b1 \u2192 \u03b2} {s : Set \u03b1},\n  Continuous g \u2192 ContinuousOn f s \u2192 ContinuousOn (fun x => g (f x)) s",
+      "docstring": "Variant of `Continuous.comp_continuousOn` using the form `fun y \u21a6 g (f y)`\ninstead of `g \u2218 f`.",
+      "kernel_axioms": [],
+      "ast_nodes": 75,
+      "in_deg": 3,
+      "module_reach": 3,
+      "is_foundation": true
+    },
+    {
       "id": "Continuous.div_const",
       "short_name": "div_const",
       "module_key": "Mathlib_Topology",
@@ -1509,8 +1788,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 93,
-      "in_deg": 6,
-      "module_reach": 4,
+      "in_deg": 7,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -1724,6 +2003,22 @@
       "is_foundation": true
     },
     {
+      "id": "ContinuousOn.add_const",
+      "short_name": "add_const",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : Add M] [SeparatelyContinuousAdd M]\n  {X : Type u_2} [inst_3 : TopologicalSpace X] {f : X \u2192 M} {s : Set X},\n  ContinuousOn f s \u2192 \u2200 (b : M), ContinuousOn (fun x => f x + b) s",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 81,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "ContinuousOn.const_mul",
       "short_name": "const_mul",
       "module_key": "Mathlib_Topology",
@@ -1735,8 +2030,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 81,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -1767,6 +2062,22 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 99,
+      "in_deg": 3,
+      "module_reach": 3,
+      "is_foundation": true
+    },
+    {
+      "id": "ContinuousOn.fun_pow",
+      "short_name": "fun_pow",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {M : Type u_3} {X : Type u_5} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace M]\n  [inst_2 : Monoid M] [ContinuousMul M] {f : X \u2192 M} {s : Set X},\n  ContinuousOn f s \u2192 \u2200 (n : \u2115), ContinuousOn (fun i => f i ^ n) s",
+      "docstring": "Eta-expanded form of `ContinuousOn.pow`",
+      "kernel_axioms": [],
+      "ast_nodes": 103,
       "in_deg": 2,
       "module_reach": 2,
       "is_foundation": true
@@ -1783,8 +2094,8 @@
       "docstring": "Eta-expanded form of `ContinuousOn.sub`",
       "kernel_axioms": [],
       "ast_nodes": 99,
-      "in_deg": 3,
-      "module_reach": 3,
+      "in_deg": 4,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -32556,8 +32867,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 65,
-      "in_deg": 54,
-      "module_reach": 20,
+      "in_deg": 55,
+      "module_reach": 21,
       "is_foundation": true
     },
     {
@@ -38234,8 +38545,8 @@
       "docstring": "**Intermediate Value Theorem** for continuous functions on closed intervals, case\n`f a \u2265 t \u2265 f b`.",
       "kernel_axioms": [],
       "ast_nodes": 271,
-      "in_deg": 4,
-      "module_reach": 4,
+      "in_deg": 5,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -39294,6 +39605,306 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.wide_ceiling",
       "target": "QEDCore.Certs.PhysicsNetwork.HeavyFlavor.variance",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.p",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.s",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.t",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.u",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.v",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.complex_attainable",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.complex_attainable",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.complex_attainable",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.complex_attainable",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.pol",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.complex_attainable",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.rd",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.complex_attainable",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.rv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.f",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.f",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.p",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.f",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.v",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.h",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.h",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.h",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.v",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.phase_required",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.phase_required",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.phase_required",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.phase_required",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.pol",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.phase_required",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.rd",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.phase_required",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.rv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.pol",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.pol",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.t",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.pol",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.pol",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.v",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.rd",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.rd",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.p",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.rd",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.s",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.rd",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.t",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_ceiling",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_ceiling",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_ceiling",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_ceiling",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.pol",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_ceiling",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.rd",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_ceiling",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.rv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.p",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.t",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.v",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.f",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.h",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.rd",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.rv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "Continuous.comp_continuousOn'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "Continuous.div_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "ContinuousOn.add_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "ContinuousOn.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "ContinuousOn.fun_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "ContinuousOn.fun_pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "ContinuousOn.fun_sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.real_feasible",
+      "target": "intermediate_value_Icc'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.rv",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.rv",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.p",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.rv",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.t",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.rv",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.u",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Phase.rv",
+      "target": "QEDCore.Certs.PhysicsNetwork.Phase.Amp.v",
       "kind": "depends_on"
     },
     {
@@ -44208,7 +44819,17 @@
     },
     {
       "source": "QEDCore.WaleffeGlobalStability.wkh_not_globally_stable_of_cubic_sign_change",
+      "target": "Continuous.comp_continuousOn'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.WaleffeGlobalStability.wkh_not_globally_stable_of_cubic_sign_change",
       "target": "Continuous.div_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.WaleffeGlobalStability.wkh_not_globally_stable_of_cubic_sign_change",
+      "target": "ContinuousOn.add_const",
       "kind": "depends_on"
     },
     {
@@ -60268,6 +60889,11 @@
     },
     {
       "source": "QEDCore.SCHeavyBall.exists_b2_root_gt_sil2",
+      "target": "ContinuousOn.fun_pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.SCHeavyBall.exists_b2_root_gt_sil2",
       "target": "ContinuousOn.fun_sub",
       "kind": "depends_on"
     },
@@ -75029,6 +75655,11 @@
     {
       "source": "taylor_mean_remainder_bound",
       "target": "norm_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "taylor_mean_remainder_lagrange",
+      "target": "Continuous.comp_continuousOn'",
       "kind": "depends_on"
     },
     {
