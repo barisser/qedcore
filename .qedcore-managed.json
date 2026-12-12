@@ -4,7 +4,7 @@
     ".github/workflows/verify.yml": "79a1c3918a62ae31cb4cda63d09c1e6cbfe9ac062af118f3a85c4dcc9e158c53",
     ".gitignore": "64d051f8ba0a4c408eb91caf3ca06925db9991d336fc5d2b2e2084788a871518",
     "LICENSE": "c32f545aadcb1507e0269b3094ff9f4211dff64fd96b7a0ad99878ce99f31e10",
-    "README.md": "cb1517134d87a5d8c2150cf3ce66ff4b523b3291239682bd45efe001be5147c5",
+    "README.md": "6ee91b2133ff776a6f98f857c4790c318c68109eff61d07775f93cfd30690fb2",
     "atlas/lean_graph.json": "297eefedb013b251a435ea8542b88405acfa5b41a7f05b17f58e483cf5375243",
     "papers/README.md": "46f614c2a6d1f8d1ee2450cbc5aead9fa346851acfde6fca8ee33b9daf0814ce",
     "papers/alternating-pdhg/manuscript.pdf": "1d095dd4c382d6fd62f94f0b5dd335560a4fe3da9ab5a95ad8d6535eda0df6d7",
@@ -143,6 +143,7 @@
     "papers/thermoelectric-universal-bounds/supplemental/verify_starrydata_audit.py": "a3db47a24318b8ee4969255c9b3e53f63d0ce17072fa262d648b69433d5bdfc4",
     "papers/thermoelectric-universal-bounds/supplemental/verify_thermoelectric_bounds.py": "2e6de7b05d49bcd7a41caa6b15dcf95bcbd69bc78181e1f8b819e76e488213bc",
     "theorems/QEDCore/Algebra/EllipticCurveECDSA.lean": "f7442fa98ea61887b87cbed6c18aed3ef7579697c54691f5e9de629ef1238cb8",
+    "theorems/QEDCore/Algebra/SharedScale.lean": "b0a504f7b194b99a604a020ded99e795848c1729272e81fa3deb508c9dfeb559",
     "theorems/QEDCore/Analysis/ObservableCertificate.lean": "fd70e3d79d49285ad5b05455dceed86596639460278bc0787c8c1bd2fa73b1c1",
     "theorems/QEDCore/Canon/MathlibCanon.lean": "828f67ddfd811d440509191ce18b2c778b66ee79f79b7abd68e31d1c76d87d9b",
     "theorems/QEDCore/DynamicalSystems/ChebIntGram.lean": "364216e7c309008a1375f91e69a01e8b722fd0945f46d99b603296d53910fcbe",
@@ -170,7 +171,7 @@
     "theorems/QEDCore/Principles/StronglyConvexGluing.lean": "192f29542ece0fc906e79eb98a5454a79e3b4f75cf54a55f06ffc617f6050b87",
     "theorems/QEDCore/Principles/ThermodynamicsAndNetworks.lean": "18f34013f7bc52c0d278ede7c2f03e97d9a34a21f1be156a5e8ced3a9f2a3a1a",
     "theorems/QEDCore/Thermodynamics/ThermoelectricBounds.lean": "c39ccd2476b75a9b150001bdae3a5ac3806ac2045a31012cfb53d5643d6bc843",
-    "theorems/QEDCore.lean": "eaccccb0efa90942108b5a75f885e5f426fcf2f1cdae2976b9ae9de176f555aa",
+    "theorems/QEDCore.lean": "7bc3035150d28a293901ab4302fc4cc5669a6df59fdf6c15d992880b0220d472",
     "theorems/lakefile.toml": "788a69a9648439be44178632e34a12d603473d418d1bcdccd55976bad6fdd64f",
     "theorems/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
   }
