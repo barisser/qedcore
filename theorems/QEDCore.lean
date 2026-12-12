@@ -12,6 +12,7 @@ import QEDCore.Principles.ShellsAndSpectra
 import QEDCore.Principles.SmoothPLOptimization
 import QEDCore.Principles.StronglyConvexGluing
 import QEDCore.Principles.ThermodynamicsAndNetworks
+import QEDCore.Algebra.BandCurvature
 import QEDCore.Algebra.EllipticCurveECDSA
 import QEDCore.Algebra.SharedScale
 import QEDCore.Analysis.ObservableCertificate

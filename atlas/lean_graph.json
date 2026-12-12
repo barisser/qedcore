@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2234,
-    "theorems": 1200,
+    "nodes": 2236,
+    "theorems": 1202,
     "defs": 1034,
     "foundations": 424,
     "edges": 7173,
     "bridge_edges": 0,
-    "modules": 90
+    "modules": 91
   },
   "modules": [
     {
@@ -33,6 +33,11 @@
       "key": "AtomicStructure",
       "label": "Atomic Structure",
       "count": 17
+    },
+    {
+      "key": "BandCurvature",
+      "label": "Algebra: Band Curvature",
+      "count": 2
     },
     {
       "key": "ChebIntGram",
@@ -32609,6 +32614,38 @@
       "in_deg": 8,
       "module_reach": 7,
       "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.BandCurvature.excludes_concave",
+      "short_name": "excludes_concave",
+      "module_key": "BandCurvature",
+      "module_label": "Algebra: Band Curvature",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {s : Set \u211d} {f : \u211d \u2192 \u211d} (x y z a b l u m : \u211d),\n  x \u2208 s \u2192\n    z \u2208 s \u2192\n      0 \u2264 a \u2192\n        0 \u2264 b \u2192\n          a + b = 1 \u2192\n            a * x + b * z = y \u2192 u < a * l + b * m \u2192 l \u2264 f x \u2192 f y \u2264 u \u2192 m \u2264 f z \u2192 \u00acConcaveOn \u211d s f",
+      "docstring": "The sign-reversed certificate excludes every concave interpolant.",
+      "kernel_axioms": [],
+      "ast_nodes": 315,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.BandCurvature.excludes_convex",
+      "short_name": "excludes_convex",
+      "module_key": "BandCurvature",
+      "module_label": "Algebra: Band Curvature",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {s : Set \u211d} {f : \u211d \u2192 \u211d} (x y z a b u l v : \u211d),\n  x \u2208 s \u2192\n    z \u2208 s \u2192\n      0 \u2264 a \u2192\n        0 \u2264 b \u2192\n          a + b = 1 \u2192\n            a * x + b * z = y \u2192 a * u + b * v < l \u2192 f x \u2264 u \u2192 l \u2264 f y \u2192 f z \u2264 v \u2192 \u00acConvexOn \u211d s f",
+      "docstring": "An interior observation above the highest admissible chord rules out\nevery convex interpolant on any convex domain containing the endpoints.",
+      "kernel_axioms": [],
+      "ast_nodes": 315,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
     },
     {
       "id": "QEDCore.Trunk.Algebra.EllipticCurveECDSA.division_poly_x_double_j0",
