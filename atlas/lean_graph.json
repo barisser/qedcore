@@ -1,10 +1,10 @@
 {
   "stats": {
-    "nodes": 2392,
-    "theorems": 1254,
+    "nodes": 2394,
+    "theorems": 1256,
     "defs": 1138,
     "foundations": 451,
-    "edges": 7759,
+    "edges": 7766,
     "bridge_edges": 0,
     "modules": 105
   },
@@ -392,7 +392,7 @@
     {
       "key": "PhysicsNetwork_Visible",
       "label": "Physics Network (Visible)",
-      "count": 14
+      "count": 16
     },
     {
       "key": "PolynomialEpicycle",
@@ -2453,6 +2453,25 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.classify_energy",
+      "short_name": "classify_energy",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a d e u v f r : \u211d),\n  0 < r \u2192\n    ((\u2200 (b : \u211d),\n        0 < b \u2192\n          b \u2264 1 / 2 \u2192\n            (\u222b (x : \u211d) in -1..1,\n                  Certs.PhysicsNetwork.Visible.cubic (a + d * b + e * b ^ 2) (u * b + v * b ^ 2)\n                      (f * b ^ 2) 0 x *\n                    Certs.PhysicsNetwork.Visible.tensorShape b (b * r) x) /\n                2 =\n              0) \u2194\n      u = -5 * r * a \u2227 v = 0 \u2227 d = 0 \u2227 e = (r ^ 2 + 1 / 5) * a - 9 * f / 25)",
+      "docstring": "Classify all degree \u22642 weights in the *measured* recoil and\nenergy variables before smearing. Divide by (1+h)\u00b2 and write b=h/(1+h).\nThe resulting polynomial in b,x has the displayed six coefficients.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 947,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Certs.PhysicsNetwork.Visible.cubic",
       "short_name": "cubic",
       "module_key": "PhysicsNetwork_Visible",
@@ -2464,7 +2483,7 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 186,
-      "in_deg": 4,
+      "in_deg": 6,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -2500,6 +2519,25 @@
       "ast_nodes": 378,
       "in_deg": 2,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.energy_response",
+      "short_name": "energy_response",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (b r a f y m : \u211d),\n  (\u222b (x : \u211d) in -1..1,\n        Certs.PhysicsNetwork.Visible.cubic (a + ((r ^ 2 + 1 / 5) * a - 9 * f / 25) * b ^ 2)\n            (-5 * r * a * b) (f * b ^ 2) 0 x *\n          (y * Certs.PhysicsNetwork.Visible.signal b (b * r) x +\n            m * Certs.PhysicsNetwork.Visible.tensorShape b (b * r) x)) /\n      2 =\n    y * b ^ 2 *\n      (a * ((1 - 7 * r ^ 2) / 3 + (r ^ 2 + 1 / 5) * (r ^ 2 + r + 1 / 3) * b ^ 2) +\n        f * Certs.PhysicsNetwork.Visible.response b (b * r) / 25)",
+      "docstring": "Exact response including an arbitrary mixed amplitude. The free\nquadratic coefficient f can be used to cancel the smearing bias.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 1417,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
@@ -2588,7 +2626,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 250,
-      "in_deg": 4,
+      "in_deg": 5,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -2606,7 +2644,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 280,
-      "in_deg": 1,
+      "in_deg": 2,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -2624,7 +2662,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 208,
-      "in_deg": 1,
+      "in_deg": 2,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -2661,7 +2699,7 @@
         "Classical.choice"
       ],
       "ast_nodes": 204,
-      "in_deg": 2,
+      "in_deg": 4,
       "module_reach": 1,
       "is_foundation": false
     },
@@ -43038,8 +43076,43 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.classify_energy",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.cubic",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.classify_energy",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.tensorShape",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Certs.PhysicsNetwork.Visible.dual",
       "target": "QEDCore.Certs.PhysicsNetwork.Visible.cubic",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.energy_response",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.cubic",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.energy_response",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.quad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.energy_response",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.response",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.energy_response",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.signal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.energy_response",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.tensorShape",
       "kind": "depends_on"
     },
     {
