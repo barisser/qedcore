@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2384,
-    "theorems": 1248,
+    "nodes": 2386,
+    "theorems": 1250,
     "defs": 1136,
     "foundations": 451,
-    "edges": 7735,
+    "edges": 7743,
     "bridge_edges": 0,
-    "modules": 101
+    "modules": 102
   },
   "modules": [
     {
@@ -323,6 +323,11 @@
       "key": "PhaseRank",
       "label": "Optimization: Phase Rank",
       "count": 37
+    },
+    {
+      "key": "PhysicsNetwork_Adjoint",
+      "label": "Physics Network (Adjoint)",
+      "count": 2
     },
     {
       "key": "PhysicsNetwork_Bounds",
@@ -1036,6 +1041,44 @@
       "ast_nodes": 80,
       "in_deg": 3,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Adjoint.first",
+      "short_name": "first",
+      "module_key": "PhysicsNetwork_Adjoint",
+      "module_label": "Physics Network (Adjoint)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b : \u211d} {m m\u2081 g g\u2081 : \u211d \u2192 \u211d},\n  (\u2200 (x : \u211d), HasDerivAt m (m\u2081 x) x) \u2192\n    (\u2200 (x : \u211d), HasDerivAt g (g\u2081 x) x) \u2192\n      m a * g a = 0 \u2192\n        m b * g b = 0 \u2192\n          IntervalIntegrable (fun x => m x * (-2 * m\u2081 x * g x - m x * g\u2081 x)) MeasureTheory.volume a\n              b \u2192\n            \u222b (x : \u211d) in a..b, m x * (-2 * m\u2081 x * g x - m x * g\u2081 x) = 0",
+      "docstring": "The boundary term is -m\u00b2g.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 1221,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Adjoint.second",
+      "short_name": "second",
+      "module_key": "PhysicsNetwork_Adjoint",
+      "module_label": "Physics Network (Adjoint)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b : \u211d} {m m\u2081 m\u2082 m\u2083 g g\u2081 g\u2082 : \u211d \u2192 \u211d},\n  (\u2200 (x : \u211d), HasDerivAt m (m\u2081 x) x) \u2192\n    (\u2200 (x : \u211d), HasDerivAt m\u2081 (m\u2082 x) x) \u2192\n      (\u2200 (x : \u211d), HasDerivAt m\u2082 (m\u2083 x) x) \u2192\n        (\u2200 (x : \u211d), HasDerivAt g (g\u2081 x) x) \u2192\n          (\u2200 (x : \u211d), HasDerivAt g\u2081 (g\u2082 x) x) \u2192\n            g a = 0 \u2227 g\u2081 a = 0 \u2192\n              g b = 0 \u2227 g\u2081 b = 0 \u2192\n                IntervalIntegrable (fun x => m x * (m\u2081 x * g\u2082 x + 3 * m\u2082 x * g\u2081 x + 2 * m\u2083 x * g x))\n                    MeasureTheory.volume a b \u2192\n                  \u222b (x : \u211d) in a..b, m x * (m\u2081 x * g\u2082 x + 3 * m\u2082 x * g\u2081 x + 2 * m\u2083 x * g x) = 0",
+      "docstring": "The boundary term m m' g' + (2 m m'' - (m')\u00b2) g may be nonzero\nat a simple interior zero of m. Only the two endpoints need vanish.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 2557,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
@@ -3597,8 +3640,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 703,
-      "in_deg": 35,
-      "module_reach": 18,
+      "in_deg": 36,
+      "module_reach": 19,
       "is_foundation": true
     },
     {
@@ -3693,8 +3736,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 719,
-      "in_deg": 73,
-      "module_reach": 30,
+      "in_deg": 74,
+      "module_reach": 31,
       "is_foundation": true
     },
     {
@@ -3913,8 +3956,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 1111,
-      "in_deg": 39,
-      "module_reach": 13,
+      "in_deg": 41,
+      "module_reach": 14,
       "is_foundation": true
     },
     {
@@ -3945,8 +3988,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 489,
-      "in_deg": 7,
-      "module_reach": 4,
+      "in_deg": 8,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -4013,8 +4056,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 695,
-      "in_deg": 32,
-      "module_reach": 18,
+      "in_deg": 33,
+      "module_reach": 19,
       "is_foundation": true
     },
     {
@@ -40334,8 +40377,8 @@
         "Quot.sound"
       ],
       "ast_nodes": 357,
-      "in_deg": 5,
-      "module_reach": 3,
+      "in_deg": 7,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -41315,6 +41358,46 @@
     {
       "source": "QEDCore.Certs.NeutrinoGram.total",
       "target": "QEDCore.Certs.NeutrinoGram.Triple",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Adjoint.first",
+      "target": "HasDerivAt.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Adjoint.first",
+      "target": "HasDerivAt.neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Adjoint.first",
+      "target": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Adjoint.second",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Adjoint.second",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Adjoint.second",
+      "target": "HasDerivAt.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Adjoint.second",
+      "target": "HasDerivAt.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Adjoint.second",
+      "target": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
       "kind": "depends_on"
     },
     {
