@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2252,
-    "theorems": 1207,
+    "nodes": 2253,
+    "theorems": 1208,
     "defs": 1045,
     "foundations": 431,
     "edges": 7228,
     "bridge_edges": 0,
-    "modules": 93
+    "modules": 94
   },
   "modules": [
     {
@@ -323,6 +323,11 @@
       "key": "PhysicsNetwork_Bounds",
       "label": "Physics Network (Bounds)",
       "count": 9
+    },
+    {
+      "key": "PhysicsNetwork_Clocks",
+      "label": "Physics Network (Clocks)",
+      "count": 1
     },
     {
       "key": "PhysicsNetwork_Constant",
@@ -1026,6 +1031,24 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 66,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.clock_coordinates",
+      "short_name": "clock_coordinates",
+      "module_key": "PhysicsNetwork_Clocks",
+      "module_label": "Physics Network (Clocks)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x y z b d h : \u211d),\n  x - y = b \u2227 x - 2 * y = d \u2227 x - 3 * y + 2 * z = h \u2194\n    x = 2 * b - d \u2227 y = b - d \u2227 z = (b + h) / 2 - d",
+      "docstring": "The beat, detuning and closure defect determine all three frequencies.\nThe defect enters only the third reconstruction. No resonance assumed.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 461,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
