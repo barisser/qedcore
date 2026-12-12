@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2370,
-    "theorems": 1244,
-    "defs": 1126,
+    "nodes": 2379,
+    "theorems": 1246,
+    "defs": 1133,
     "foundations": 451,
-    "edges": 7717,
+    "edges": 7726,
     "bridge_edges": 0,
-    "modules": 100
+    "modules": 101
   },
   "modules": [
     {
@@ -368,6 +368,11 @@
       "key": "PhysicsNetwork_RightCurrent",
       "label": "Physics Network (Right Current)",
       "count": 12
+    },
+    {
+      "key": "PhysicsNetwork_Visible",
+      "label": "Physics Network (Visible)",
+      "count": 9
     },
     {
       "key": "PolynomialEpicycle",
@@ -2285,6 +2290,161 @@
       "ast_nodes": 1101,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.cubic",
+      "short_name": "cubic",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 186,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.denom",
+      "short_name": "denom",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 230,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.dual",
+      "short_name": "dual",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 378,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.kernel_split",
+      "short_name": "kernel_split",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a r x : \u211d),\n  have e := ((1 + a) * (1 + r) + (1 - a) * (1 - r) * x) / 4;\n  have h := (1 + a) * (1 - r);\n  have l := h * x + (1 - a) * (1 + r);\n  have A := l ^ 2 - 2 * a * (1 - r) ^ 2 * (1 - x ^ 2);\n  have B := l * (1 - r) * (1 - x ^ 2);\n  have scale := (1 - r) * (1 - a);\n  16 * (e ^ 2 - a * r) = l ^ 2 + 4 * a * (1 - r) ^ 2 * (1 - x ^ 2) \u2227\n    16 * Certs.PhysicsNetwork.Visible.vector a (a * r) e =\n        scale * (-(1 - a) * A + (1 + a) * x * A + 6 * a * B) \u2227\n      16 * Certs.PhysicsNetwork.Visible.mixed a (a * r) e =\n        -scale * a * (2 * x * A + 3 * (1 + a) * B)",
+      "docstring": "The mixed numerator lies in the two spin terms alone.\nThe vector numerator also contains the unpolarized response.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1841,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.mixed",
+      "short_name": "mixed",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 694,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.quad",
+      "short_name": "quad",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 250,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.spin_removal",
+      "short_name": "spin_removal",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (b k y l t : \u211d),\n  b ^ 2 \u2264 121 / 400 \u2192\n    0 < Certs.PhysicsNetwork.Visible.denom b k \u2227\n      (\u222b (x : \u211d) in -1..1,\n            Certs.PhysicsNetwork.Visible.weight b k x *\n              ((y + l * x) * Certs.PhysicsNetwork.Visible.quad b k x + t * (x + k) * (1 - x ^ 2))) /\n          2 =\n        Certs.PhysicsNetwork.Visible.denom b k * y",
+      "docstring": "Arbitrary longitudinal and transverse spin terms drop out.\nFor |b| \u2264 .55 the normalization is strictly positive for every k.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 519,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.vector",
+      "short_name": "vector",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 680,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Visible.weight",
+      "short_name": "weight",
+      "module_key": "PhysicsNetwork_Visible",
+      "module_label": "Physics Network (Visible)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 228,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -42503,6 +42663,51 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate_free_bracket",
       "target": "QEDCore.Certs.PhysicsNetwork.RightCurrent.rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.dual",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.cubic",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.kernel_split",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.mixed",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.kernel_split",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.vector",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.spin_removal",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.cubic",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.spin_removal",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.denom",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.spin_removal",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.dual",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.spin_removal",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.quad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.spin_removal",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.weight",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Visible.weight",
+      "target": "QEDCore.Certs.PhysicsNetwork.Visible.dual",
       "kind": "depends_on"
     },
     {
