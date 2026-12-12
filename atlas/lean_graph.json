@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2396,
-    "theorems": 1258,
-    "defs": 1138,
+    "nodes": 2400,
+    "theorems": 1260,
+    "defs": 1140,
     "foundations": 451,
-    "edges": 7766,
+    "edges": 7768,
     "bridge_edges": 0,
-    "modules": 106
+    "modules": 107
   },
   "modules": [
     {
@@ -338,6 +338,11 @@
       "key": "PhysicsNetwork_Calibration",
       "label": "Physics Network (Calibration)",
       "count": 1
+    },
+    {
+      "key": "PhysicsNetwork_CalibrationCost",
+      "label": "Physics Network (Calibration Cost)",
+      "count": 4
     },
     {
       "key": "PhysicsNetwork_CalibrationOrder",
@@ -1133,6 +1138,74 @@
       "ast_nodes": 421,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.CalibrationCost.lower",
+      "short_name": "lower",
+      "module_key": "PhysicsNetwork_CalibrationCost",
+      "module_label": "Physics Network (Calibration Cost)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 1018,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.CalibrationCost.ray_distance",
+      "short_name": "ray_distance",
+      "module_key": "PhysicsNetwork_CalibrationCost",
+      "module_label": "Physics Network (Calibration Cost)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a c p q : \u211d),\n  0 < a \u2192\n    0 \u2264 c \u2192\n      c \u2264 1 \u2192\n        0 < p \u2192\n          0 < q \u2192\n            have H := a * (q + c * p) / (p + q);\n            have D := (1 - c) ^ 2 * a ^ 2 / (p + q);\n            (\u2200 (x y h : \u211d), a \u2264 x \u2192 y \u2264 c * x \u2192 D \u2264 (x - h) ^ 2 / p + (y - h) ^ 2 / q) \u2227\n              0 < H \u2227 H \u2264 a \u2227 (a - H) ^ 2 / p + (c * a - H) ^ 2 / q = D",
+      "docstring": "Squared distance in diagonal Gaussian units to the excluded ray\n(h,h). Reflection gives the other ray. The two equalities describing\nthe corner are evaluated in the closure of the open selection.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 767,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.CalibrationCost.residuals",
+      "short_name": "residuals",
+      "module_key": "PhysicsNetwork_CalibrationCost",
+      "module_label": "Physics Network (Calibration Cost)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (h d : \u211d),\n  0 \u2264 h \u2192\n    h \u2264 5 / 4 \u2192\n      0 \u2264 d \u2192\n        d \u2264 1 / 50 \u2192\n          9 < Certs.PhysicsNetwork.CalibrationCost.lower h d \u2227\n            0 < Certs.PhysicsNetwork.CalibrationCost.upper h d \u2227 0 < 1 - h * d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 361,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.CalibrationCost.upper",
+      "short_name": "upper",
+      "module_key": "PhysicsNetwork_CalibrationCost",
+      "module_label": "Physics Network (Calibration Cost)",
+      "tier": "cert",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 1160,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -41655,6 +41728,16 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.Calibration.shift_zero",
       "target": "is_const_of_deriv_eq_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.CalibrationCost.residuals",
+      "target": "QEDCore.Certs.PhysicsNetwork.CalibrationCost.lower",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.CalibrationCost.residuals",
+      "target": "QEDCore.Certs.PhysicsNetwork.CalibrationCost.upper",
       "kind": "depends_on"
     },
     {
