@@ -13,7 +13,7 @@ What this script checks (all certificate decisions, polynomial identities,
 resultant factorizations, and interval-arithmetic dominance proofs use exact
 Python `fractions.Fraction` / integer-interval arithmetic with zero floating-
 point rounding; Stage 4 runs a floating-point 1D quadratic sanity sweep, and
-Stage 5 computes Table 5 in 100-digit Decimal arithmetic with certified error):
+Stage 5 computes Table 6 in 100-digit directed-rounding Decimal arithmetic with certified error):
   1. Smooth convex (mu = 0) N = 2 full-PEP Heavy-Ball certificate (tau_2 =
      64931/1048576 < 31/500 = 0.062 < tau_2^GD ~ 0.065946): verifies lambda >= 0,
      exact function-value balance, and S = R^T R + Delta_SDD with strictly
@@ -50,7 +50,7 @@ from __future__ import annotations
 
 import json
 import math
-from decimal import Decimal, localcontext
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, localcontext
 from fractions import Fraction
 from pathlib import Path
 
@@ -689,48 +689,108 @@ def verify_strongly_convex_suite(sc_data: dict) -> None:
             assert b1_c2 > 1.0
     print("  [PASS] N = 2 ITEM algebraic identity verified identically in Q[q][s]/(s^2-(5-2q+q^2)) (0 floats) & C_2(q,t) over-momentum confirmed")
 
-    # Cancellation-free 100-digit Decimal recurrence in eps_k = 1 - t_k:
+    # Cancellation-free 100-digit directed-rounding Decimal recurrence in eps_k = 1 - t_k:
     #   eps_{k+1} = eps_k^2 / ((1 - eps_k + eps_k^2) + (1 - eps_k) * sqrt(1 + eps_k^2))
-    # Since w_k = (1 + t_k)/(1 - t_k) = (2 - eps_k)/eps_k satisfies
-    #   w_k^2 < w_{k+1} = w_k^2 + 2(1 - eps_k)/(1 + sqrt(1 + eps_k^2)) < w_k^2 + 1,
-    # we have 0 < log(w_{j+1}/w_j^2) < 1/w_j^2 <= 1/w_k^2 for all j >= k, whence
-    #   0 < nu(t_0) - 2^{-k} log(w_k) < sum_{j >= k} 2^{-(j+1)} / w_k^2 = 1 / (2^k w_k^2).
-    # Thus the truncation error in c_eff = kappa * nu(t_0) / (m + 1) is strictly
-    # less than kappa / ((m + 1) * 2^k * w_k^2).
-    def eps_next_dec(e: Decimal) -> Decimal:
-        one = Decimal(1)
-        e2 = e * e
-        return e2 / ((one - e + e2) + (one - e) * (one + e2).sqrt())
+    # Since eps_{k+1}(e) is strictly increasing in e on (0, 1) (because t_{k+1} = psi(t_k)
+    # is strictly increasing in t_k), we propagate outward-rounded intervals [e_lo, e_hi]
+    # using ROUND_FLOOR / ROUND_CEILING (with a conservative 1e-95 ulp guard around Decimal.ln)
+    # to enclose all three error sources simultaneously:
+    #   (1) infinite-sequence truncation: 0 < nu(t_0) - 2^{-k} log(w_k) < 1 / (2^k w_k^2),
+    #   (2) algebraic root bracketing (120-bit [lo_b2, hi_b2] for B_2(q)), and
+    #   (3) arithmetic rounding in every recurrence step, sqrt, and log.
+    ULP_GUARD = Decimal("1e-95")
 
-    def limiting_rate_enclosure(kap_int: int, m_base: int, t_base_frac: Fraction) -> tuple[Decimal, Decimal, int, int]:
-        """Compute kappa * nu(t_base) / (m_base + 1) in 100-digit Decimal arithmetic
-        directly from exact Fraction t_base_frac (zero cancellation in 1 - t_base),
-        iterating until the proven quadratic truncation bound
-        err_quad = kap / ((m_base + 1) * 2^k * w_k^2) is < 1e-12 (<< 5e-5)."""
+    def eps_next_iv(e_lo: Decimal, e_hi: Decimal) -> tuple[Decimal, Decimal]:
+        one = Decimal(1)
+        # Lower bound on eps_{k+1}(e_lo): floor(e_lo^2) / ceil(denom(e_lo))
         with localcontext() as ctx:
             ctx.prec = 100
-            # Exact cancellation-free initialization: eps_0 = 1 - t_0 = (den - num) / den
-            e = Decimal(t_base_frac.denominator - t_base_frac.numerator) / Decimal(t_base_frac.denominator)
-            k = 0
-            while True:
-                w = (Decimal(2) - e) / e
-                N = (m_base + 1) * (1 << k)
-                err_quad = Decimal(kap_int) / (Decimal(N) * w * w)
-                if err_quad < Decimal("1e-12") and e < Decimal("1e-12"):
-                    break
-                e = eps_next_dec(e)
-                k += 1
-            N = (m_base + 1) * (1 << k)
-            w = (Decimal(2) - e) / e
-            c_val = Decimal(kap_int) * w.ln() / Decimal(N)
-            err_quad = Decimal(kap_int) / (Decimal(N) * w * w)
-            assert err_quad < Decimal("1e-12") and err_quad < Decimal("5e-5"), (
-                f"Truncation error bound too large: {err_quad}"
-            )
-            return c_val, err_quad, k, N
+            ctx.rounding = ROUND_FLOOR
+            num_lo = e_lo * e_lo
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_CEILING
+            e2_hi = e_lo * e_lo
+            rad_hi = (one + e2_hi).sqrt()
+            one_minus_hi = one - e_lo
+            den_hi = (one_minus_hi + e2_hi) + one_minus_hi * rad_hi
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_FLOOR
+            out_lo = num_lo / den_hi
+        # Upper bound on eps_{k+1}(e_hi): ceil(e_hi^2) / floor(denom(e_hi))
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_CEILING
+            num_hi = e_hi * e_hi
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_FLOOR
+            e2_lo = e_hi * e_hi
+            rad_lo = (one + e2_lo).sqrt()
+            one_minus_lo = one - e_hi
+            den_lo = (one_minus_lo + e2_lo) + one_minus_lo * rad_lo
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_CEILING
+            out_hi = num_hi / den_lo
+        assert Decimal(0) < out_lo <= out_hi < Decimal(1)
+        return out_lo, out_hi
 
-    print("\n  Limiting Effective Log-Rate Constant c_eff = kappa * nu(t) / (m + 1) (Table 5)")
-    print("  (100-digit Decimal; proven quadratic error < kappa / ((m+1) * 2^k * w_k^2) < 1e-12 << 5e-5):")
+    def limiting_rate_enclosure(
+        kap_int: int, m_base: int, t_lo_frac: Fraction, t_hi_frac: Fraction | None = None
+    ) -> tuple[Decimal, Decimal, int, int]:
+        """Compute a rigorous outward-rounded interval [c_lo, c_hi] enclosing
+        kappa * nu(t_base) / (m_base + 1) for t_base in [t_lo_frac, t_hi_frac],
+        accounting for truncation, root bracketing, and directed arithmetic rounding."""
+        if t_hi_frac is None:
+            t_hi_frac = t_lo_frac
+        # Since eps = 1 - t is decreasing in t: eps_lo from t_hi_frac, eps_hi from t_lo_frac.
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_FLOOR
+            e_lo = Decimal(t_hi_frac.denominator - t_hi_frac.numerator) / Decimal(t_hi_frac.denominator)
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_CEILING
+            e_hi = Decimal(t_lo_frac.denominator - t_lo_frac.numerator) / Decimal(t_lo_frac.denominator)
+        k = 0
+        while True:
+            N = (m_base + 1) * (1 << k)
+            with localcontext() as ctx:
+                ctx.prec = 100
+                ctx.rounding = ROUND_FLOOR
+                w_lo = (Decimal(2) - e_hi) / e_hi
+            with localcontext() as ctx:
+                ctx.prec = 100
+                ctx.rounding = ROUND_CEILING
+                err_quad = Decimal(kap_int) / (Decimal(N) * w_lo * w_lo)
+            if err_quad < Decimal("1e-12") and e_hi < Decimal("1e-12"):
+                break
+            e_lo, e_hi = eps_next_iv(e_lo, e_hi)
+            k += 1
+        N = (m_base + 1) * (1 << k)
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_FLOOR
+            w_lo = (Decimal(2) - e_hi) / e_hi
+            ln_lo = w_lo.ln() - ULP_GUARD
+            c_lo = Decimal(kap_int) * ln_lo / Decimal(N)
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_CEILING
+            w_hi = (Decimal(2) - e_lo) / e_lo
+            ln_hi = w_hi.ln() + ULP_GUARD
+            err_quad = Decimal(kap_int) / (Decimal(N) * w_lo * w_lo)
+            c_hi = Decimal(kap_int) * ln_hi / Decimal(N) + err_quad
+        assert c_lo < c_hi and (c_hi - c_lo) < Decimal("1e-12"), (
+            f"Enclosure too wide at kappa={kap_int}, m={m_base}: [{c_lo}, {c_hi}]"
+        )
+        assert f"{c_lo:.3f}" == f"{c_hi:.3f}", f"Displayed digit ambiguity: {c_lo:.3f} vs {c_hi:.3f}"
+        return c_lo, c_hi, k, N
+
+    print("\n  Limiting Effective Log-Rate Constant c_eff = kappa * nu(t) / (m + 1) (Table 6)")
+    print("  (100-digit directed-rounding Decimal [c_lo, c_hi]; truncation + root + rounding width < 1e-12):")
     print("    kappa  | ConstGD | HernBnd | QuadCap | AP-Silv (k,N)         | HB-B2(q) (k,N)        | HB-Best (blk,k,N)        | vs Silv")
     print("    " + "-" * 118)
     for kap in [10, 100, 1000, 10000, 100000, 1000000]:
@@ -742,23 +802,20 @@ def verify_strongly_convex_suite(sc_data: dict) -> None:
             c_hern_bnd = -Decimal(kap) * (Decimal(kap - 8) / Decimal(kap)).ln()
             sq = (Decimal(1) / Decimal(kap)).sqrt()
             c_quad_cap = Decimal(kap) * ((Decimal(1) + sq) / (Decimal(1) - sq)).ln()
-        c_sil, e_sil, k_sil, N_sil = limiting_rate_enclosure(kap, 0, q_frac)
-        c_b2_lo, e_b2_lo, k_b2, N_b2 = limiting_rate_enclosure(kap, 2, lo_b2)
-        c_b2_hi, e_b2_hi, _, _ = limiting_rate_enclosure(kap, 2, hi_b2)
-        e_b2 = (c_b2_hi + e_b2_hi) - c_b2_lo
-        assert e_b2 < Decimal("1e-12"), f"B2 bracket error too wide at kappa={kap}: {e_b2}"
-        assert c_b2_lo > c_sil + e_sil
-        c_best, e_best, k_best, N_best, tag = c_b2_lo, e_b2, k_b2, N_b2, "B2"
+        c_sil_lo, c_sil_hi, k_sil, N_sil = limiting_rate_enclosure(kap, 0, q_frac)
+        c_b2_lo, c_b2_hi, k_b2, N_b2 = limiting_rate_enclosure(kap, 2, lo_b2, hi_b2)
+        assert c_b2_lo > c_sil_hi
+        c_best_lo, c_best_hi, k_best, N_best, tag = c_b2_lo, c_b2_hi, k_b2, N_b2, "B2"
         for m_cand in [4, 8]:
             if (kap, m_cand) in certified:
-                cb, eb, kb, Nb = limiting_rate_enclosure(kap, m_cand, certified[(kap, m_cand)])
-                if cb > c_best:
-                    c_best, e_best, k_best, N_best, tag = cb, eb, kb, Nb, f"B{m_cand}"
-        assert e_sil < Decimal("1e-12") and e_best < Decimal("1e-12")
+                cb_lo, cb_hi, kb, Nb = limiting_rate_enclosure(kap, m_cand, certified[(kap, m_cand)])
+                if cb_lo > c_best_hi:
+                    c_best_lo, c_best_hi, k_best, N_best, tag = cb_lo, cb_hi, kb, Nb, f"B{m_cand}"
+        assert f"{c_best_lo / c_sil_hi:.4f}" == f"{c_best_hi / c_sil_lo:.4f}"
         print(
             f"   {kap:7d} |  {c_gd:6.3f} | {c_hern_bnd:7.3f} | {c_quad_cap:7.3f} | "
-            f"{c_sil:6.3f} (k={k_sil:2d},N={N_sil:<9d}) | {c_b2_lo:6.3f} (k={k_b2:2d},N={N_b2:<9d}) | "
-            f"{c_best:6.3f} ({tag},k={k_best:2d},N={N_best:<9d}) | {c_best / c_sil:6.4f}x"
+            f"{c_sil_lo:6.3f} (k={k_sil:2d},N={N_sil:<9d}) | {c_b2_lo:6.3f} (k={k_b2:2d},N={N_b2:<9d}) | "
+            f"{c_best_lo:6.3f} ({tag},k={k_best:2d},N={N_best:<9d}) | {c_best_lo / c_sil_hi:6.4f}x"
         )
 
 
@@ -843,6 +900,11 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
             h_cands.append(blocks[n])
         H_dp.append(max_iv(h_cands))
         v_cands = [join_iv(H_dp[i], V_dp[n - 1 - i], True) for i in range(n)]
+        # Also include direct witness-reduction candidate D = 2*H_N - 1 (Eq. (15), objWitness_from_univ_s)
+        v_cands.append((2 * H_dp[n][0] - SCALE, 2 * H_dp[n][1] - SCALE))
+        if n == 8:
+            # Verify direct conversion of B_8 strictly beats every J-join split at N = 8 (+1.376% tighter)
+            assert v_cands[-1][0] > max(c[1] for c in v_cands[:-1])
         if n == 16:
             # Verify 12-step prefix + bridge + 3-step suffix is the unique maximizing split at N=16
             assert v_cands[12][0] > max(c[1] for idx, c in enumerate(v_cands) if idx != 12)
@@ -864,6 +926,7 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
         2:  ("0.068277238", "0.061923027", "0.071114744", "0.065945976"),
         3:  ("0.046551119", "0.042549325", "0.046918161", "0.042893219"),
         4:  ("0.031334923", "0.030432451", "0.034769369", "0.031169779"),
+        8:  ("0.012935304", "0.012935304", "0.015849834", "0.013934358"),
         16: ("0.005133977", "0.004918530", "0.006925149", "0.005984699"),
     }
     for n, (e_fix, e_rec, e_obss, e_obsf) in expected_table3.items():
@@ -917,7 +980,7 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
     for b_grid in range(600, 1200):
         assert beats_rho(d_ind * S_dp[(83 * b_grid) // 100 - 1][0], S_dp[b_grid][1]), f"Grid fail at b={b_grid}"
 
-    # Verify B_16-only uniform OBS-F ratio < 0.79 for all N >= 80 (Theorem 3.4(1)):
+    # Verify B_16-only uniform OBS-F ratio < 0.79 for all N >= 80 (Theorem 3.7(1)):
     # base band [400, 800] propagates via balanced GD split (c_16 = 1.326, d_16 = 3.082),
     # and direct check covers N in [80, 399] (max ~0.788573 at N = 84).
     h_b16, v_b16 = [ONE], [ONE]
@@ -926,24 +989,64 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
         if n == 16:
             hc16.append(blocks[16])
         h_b16.append(max_iv(hc16))
-        v_b16.append(max_iv([join_iv(h_b16[i], v_b16[n - 1 - i], True) for i in range(n)]))
+        vc16 = [join_iv(h_b16[i], v_b16[n - 1 - i], True) for i in range(n)]
+        vc16.append((2 * h_b16[n][0] - SCALE, 2 * h_b16[n][1] - SCALE))
+        v_b16.append(max_iv(vc16))
     c_16, d_16 = Fraction(1326, 1000), Fraction(3082, 1000)
     assert all(h_b16[n][0] > c_16 * S_dp[n][1] and v_b16[n][0] > d_16 * S_dp[n][1] for n in range(400, 801))
     assert 2 * t_test * (t_test + 1) > (d_16 / c_16) * (t_test * t_test + 1)
     assert beats_rho(Fraction(79, 100) * d_16, Fraction(1))  # rho / d_16 < 0.79
     assert all(Fraction(D_dp[n][1], v_b16[n][0]) < Fraction(79, 100) for n in range(80, 400))
 
-    # Verify outward-rounded convex normalized extrema on N in [33, 200]: [0.74586, 0.78316]
-    p_sil = math.log2(1.0 + math.sqrt(2.0))
-    c_dp_vals = [((n + 1) ** p_sil) * (SCALE / float(H_dp[n][0])) for n in range(33, 201)]
-    c_dp_lo_vals = [((n + 1) ** p_sil) * (SCALE / float(H_dp[n][1])) for n in range(33, 201)]
-    assert 0.74586 < min(c_dp_lo_vals) < 0.74587 and 0.78315 < max(c_dp_vals) < 0.78316
+    # Verify outward-rounded convex normalized extrema on N in [33, 200] in 100-digit directed-rounding Decimal:
+    # C_{HB,DP}(N) = (N + 1)^{p_S} / H_N in [0.74586, 0.78316] (rigorous transcendental enclosure, zero floats).
+    ULP_G = Decimal("1e-95")
+    with localcontext() as ctx:
+        ctx.prec = 100
+        ctx.rounding = ROUND_FLOOR
+        rho_lo = Decimal(1) + Decimal(2).sqrt()
+        ln_rho_lo = rho_lo.ln() - ULP_G
+        ln2_hi_tmp = Decimal(2).ln() + ULP_G
+    with localcontext() as ctx:
+        ctx.prec = 100
+        ctx.rounding = ROUND_CEILING
+        rho_hi = Decimal(1) + Decimal(2).sqrt()
+        ln_rho_hi = rho_hi.ln() + ULP_G
+        ln2_lo_tmp = Decimal(2).ln() - ULP_G
+    with localcontext() as ctx:
+        ctx.prec = 100
+        ctx.rounding = ROUND_FLOOR
+        p_sil_lo = ln_rho_lo / ln2_hi_tmp
+    with localcontext() as ctx:
+        ctx.prec = 100
+        ctx.rounding = ROUND_CEILING
+        p_sil_hi = ln_rho_hi / ln2_lo_tmp
+    c_dp_lo_vals: list[Decimal] = []
+    c_dp_hi_vals: list[Decimal] = []
+    scale_dec = Decimal(SCALE)
+    for n in range(33, 201):
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_FLOOR
+            ln_np1_lo = Decimal(n + 1).ln() - ULP_G
+            pow_lo = (p_sil_lo * ln_np1_lo).exp() - ULP_G
+            c_lo = pow_lo * scale_dec / Decimal(H_dp[n][1])
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_CEILING
+            ln_np1_hi = Decimal(n + 1).ln() + ULP_G
+            pow_hi = (p_sil_hi * ln_np1_hi).exp() + ULP_G
+            c_hi = pow_hi * scale_dec / Decimal(H_dp[n][0])
+        c_dp_lo_vals.append(c_lo)
+        c_dp_hi_vals.append(c_hi)
+    assert Decimal("0.74586") < min(c_dp_lo_vals) < Decimal("0.74587")
+    assert Decimal("0.78315") < max(c_dp_hi_vals) < Decimal("0.78316")
 
     print(
-        f"  [PASS] Huber S=1/eta-1, all Table 3 entries (N=2,3,4,16), compact Eq.(17) bases, "
-        f"uniform >=21.1% OBS-F reduction (N>=31, max at N=34 in (0.78871418223, 0.78871418224)), "
-        f"B_16-only OBS-F ratio <0.79 (N>=80), OBS-S ratio <0.7777 (N>=33), "
-        f"and discrete floor(0.83 N) call guarantee (N>=55) verified (exact arithmetic)"
+        f"  [PASS] Huber S=1/eta-1, all Table 3 entries (N=2,3,4,8,16; direct B_8 beats J-join at N=8), "
+        f"compact Eq.(17) bases, uniform >=21.1% OBS-F reduction (N>=31, max at N=34 in (0.78871418223, 0.78871418224)), "
+        f"B_16-only OBS-F ratio <0.79 (N>=80), OBS-S ratio <0.7777 (N>=33), C_HB,DP in [0.74586, 0.78316] (directed Decimal), "
+        f"and discrete floor(0.83 N) call guarantee (N>=55) verified"
     )
 
     # --- (b) Pure-Q[u] exact Sylvester resultant Res_c(R, M) proving P_{B_2}(q, d) < 0 ---
@@ -1177,9 +1280,131 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
     # --- (c) Compact worked convex B_2 certificate (gamma=54/35, beta=1/27, eta=7/29) ---
     # Verified in Lean 4 (hb_b2_compact_worked_certified) and independently via exact Gram check:
     assert 5488 > 2827 and 10033 > 2827 and (5488 * 10033 > 2827 * 2827)
+
+    # --- (d) Uniform quantitative strongly convex limiting log-rate speedup for ALL kappa >= 4 ---
+    # Proves T_21(t*(q)) > psi^{(6)}(q) for ALL q in (0, 1/4], which by Zhang-Jiang Lemma B.4
+    # (nu monotone, nu(psi(t)) = 2 nu(t), nu(x oplus y) <= nu(x) + nu(y)) gives:
+    #   64 nu(q) = nu(psi^{(6)}(q)) < nu(T_21(t*(q))) <= 21 nu(t*(q))
+    #   => (nu(t*(q)) / 3) / nu(q) > 64/63 > 1.01587 (+1.587% uniformly for all kappa >= 4).
+    # Part 1: Asymptotic tail q in (0, 10^{-6}] (exact Fraction + integer intervals):
+    a0 = Fraction(104, 25)  # 4.16
+    c0_q = a0**5 - 5 * a0**4 + 2 * a0**3 + 6 * a0**2 + a0 - 1
+    c1_q = 8 * a0**4 - 12 * a0**3 - 8 * a0**2 + 4 * a0
+    c2_q = -4 * a0**4 + 12 * a0**3 - 4 * a0**2
+    q_tail = Fraction(1, 10**6)
+    assert c0_q < 0 and c2_q < 0 and c0_q + c1_q * q_tail < 0
+    # Compute exact lower/upper bounds on T_21^K(1) using join_iv (SCALE = 10^24):
+    k_dp: dict[int, tuple[int, int]] = {1: ONE}
+    for n_leaf in (2, 3, 5, 6, 10, 11, 21):
+        a_l = n_leaf // 2
+        k_dp[n_leaf] = join_iv(k_dp[a_l], k_dp[n_leaf - a_l], False)
+    t21_K_lo, t21_K_hi = Fraction(k_dp[21][0], SCALE), Fraction(k_dp[21][1], SCALE)
+    assert a0 * t21_K_hi < Fraction(199)  # every node of depth-5 tree T_21(a0 q) is < 199 q
+    # Check (1 - 199 * 10^{-6})^5 * a0 * T_21^K(1) > rho^6 = 99 + 70 sqrt(2):
+    lhs_tail = ((Fraction(1) - 199 * q_tail) ** 5) * a0 * t21_K_lo
+    assert lhs_tail > 99 and (lhs_tail - 99) ** 2 > 2 * 70 * 70  # strictly > 99 + 70 sqrt(2) = rho^6
+
+    # Part 2: Compact range q in [10^{-6}, 1/4] (exact zero-float integer interval cover):
+    def _isqrt_ceil(n: int) -> int:
+        r = math.isqrt(n)
+        return r if r * r == n else r + 1
+
+    def _eps_oplus_iv(e1: tuple[int, int], e2: tuple[int, int]) -> tuple[int, int]:
+        out = []
+        for upper, (a, b) in enumerate(zip(e1, e2)):
+            B = 2 * SCALE * SCALE - (a + b) * SCALE + 2 * a * b
+            disc = B * B - 4 * SCALE * SCALE * a * b
+            if upper:
+                denom = B + math.isqrt(disc)
+                val = (2 * a * b * SCALE + denom - 1) // denom
+            else:
+                denom = B + _isqrt_ceil(disc)
+                val = (2 * a * b * SCALE) // denom
+            out.append(val)
+        return (out[0], out[1])
+
+    def _tree21_eps_hi(e_hi: int) -> int:
+        e1 = (e_hi, e_hi)
+        e2 = _eps_oplus_iv(e1, e1)
+        e3 = _eps_oplus_iv(e1, e2)
+        e5 = _eps_oplus_iv(e2, e3)
+        e6 = _eps_oplus_iv(e3, e3)
+        e10 = _eps_oplus_iv(e5, e5)
+        e11 = _eps_oplus_iv(e5, e6)
+        return _eps_oplus_iv(e10, e11)[1]
+
+    def _psi6_eps_lo(e_lo: int) -> int:
+        e = (e_lo, e_lo)
+        for _ in range(6):
+            e = _eps_oplus_iv(e, e)
+        return e[0]
+
+    def _pb2_upper_int(qL: int, qR: int, t: int, S_grid: int) -> int:
+        t2 = t * t; t3 = t2 * t; t4 = t3 * t; t5 = t4 * t
+        qL2 = qL * qL; qL3 = qL2 * qL; qL4 = qL3 * qL; qL5 = qL4 * qL
+        qR2 = qR * qR; qR3 = qR2 * qR; qR4 = qR3 * qR; qR5 = qR4 * qR
+        S2 = S_grid * S_grid
+        c1 = -5 * t4 * S2
+        c2 = 2 * t3 * S2 + 8 * t4 * S_grid
+        c3 = 6 * t2 * S2 - 12 * t3 * S_grid - 4 * t4
+        c4 = t * S2 - 8 * t2 * S_grid + 12 * t3
+        c5 = -S2 + 4 * t * S_grid - 4 * t2
+        hi = t5 * S2
+        for c, lo_k, hi_k in [(c1, qL, qR), (c2, qL2, qR2), (c3, qL3, qR3), (c4, qL4, qR4), (c5, qL5, qR5)]:
+            hi += c * (hi_k if c >= 0 else lo_k)
+        return hi
+
+    def _pb2_float_oracle(qf: float, tf: float) -> float:
+        return (
+            tf**5 - 5 * qf * tf**4 + 2 * qf**2 * tf**3 + 8 * qf**2 * tf**4
+            + 6 * qf**3 * tf**2 - 12 * qf**3 * tf**3 - 4 * qf**3 * tf**4
+            + qf**4 * tf - 8 * qf**4 * tf**2 + 12 * qf**4 * tf**3
+            - qf**5 + 4 * qf**5 * tf - 4 * qf**5 * tf**2
+        )
+
+    S_grid = 10**12
+    qL_int = 10**6          # 10^{-6}
+    q_end_int = S_grid // 4 # 1/4
+    n_cover_intervals = 0
+    while qL_int < q_end_int:
+        # Float oracle proposes candidate integer t_int; all acceptance checks are 100% exact integers.
+        qf = qL_int / S_grid
+        lo_f, hi_f = qf * (1.0 - qf + math.sqrt(2.0 - 2.0 * qf + qf * qf)), 1.0
+        for _ in range(52):
+            m_f = 0.5 * (lo_f + hi_f)
+            if _pb2_float_oracle(qf, m_f) < 0.0:
+                lo_f = m_f
+            else:
+                hi_f = m_f
+        t_int = int(lo_f * S_grid * 0.9994)
+        assert 0 < t_int < S_grid and _pb2_upper_int(qL_int, qL_int, t_int, S_grid) < 0
+        e_t_hi = (S_grid - t_int) * (SCALE // S_grid)
+        e_t21_hi = _tree21_eps_hi(e_t_hi)
+        step = max(1, int(qL_int * 0.0008))
+
+        def _interval_ok(qR_int: int) -> bool:
+            if _pb2_upper_int(qL_int, qR_int, t_int, S_grid) >= 0:
+                return False
+            e_qR_lo = (S_grid - qR_int) * (SCALE // S_grid)
+            if e_t_hi >= _eps_oplus_iv((e_qR_lo, e_qR_lo), (e_qR_lo, e_qR_lo))[0]:
+                return False
+            return e_t21_hi < _psi6_eps_lo(e_qR_lo)
+
+        while not _interval_ok(min(q_end_int, qL_int + step)):
+            step //= 2
+            assert step >= 1, f"Uniform SC interval cover stuck at q={qL_int}/{S_grid}"
+        while qL_int + 2 * step <= q_end_int and _interval_ok(qL_int + 2 * step):
+            step *= 2
+        qR_next = min(q_end_int, qL_int + step)
+        assert _interval_ok(qR_next)
+        qL_int = qR_next
+        n_cover_intervals += 1
+    assert qL_int == q_end_int
+
     print(
-        "  [PASS] Exact Sylvester resultant Res_c(R,M) = -2^20 u^14 (u-1)^13 U^20 F(u) & G(y)>0, "
-        "J(2/5+y)>0, Zhang-Jiang N=6 comparison, and compact B_2 PSD verified (0 floats)"
+        f"  [PASS] Exact Sylvester resultant Res_c(R,M) = -2^20 u^14 (u-1)^13 U^20 F(u) & G(y)>0, "
+        f"J(2/5+y)>0, Zhang-Jiang N=6 comparison, compact B_2 PSD, and uniform SC relative log-rate "
+        f"nu(t*(q))/(3 nu(q)) > 64/63 > 1.01587 for ALL kappa >= 4 (exact tail + {n_cover_intervals} integer intervals) verified"
     )
 
 
