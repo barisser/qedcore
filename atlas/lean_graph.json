@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2483,
-    "theorems": 1320,
+    "nodes": 2484,
+    "theorems": 1321,
     "defs": 1163,
     "foundations": 476,
     "edges": 7911,
     "bridge_edges": 0,
-    "modules": 125
+    "modules": 126
   },
   "modules": [
     {
@@ -58,6 +58,11 @@
       "key": "ClassicalSolid",
       "label": "Classical Solid",
       "count": 8
+    },
+    {
+      "key": "CommonScale",
+      "label": "Analysis: Common Scale",
+      "count": 1
     },
     {
       "key": "ConservationAndSymmetry",
@@ -36169,6 +36174,22 @@
         "Quot.sound"
       ],
       "ast_nodes": 417,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.CommonScale.feasible",
+      "short_name": "feasible",
+      "module_key": "CommonScale",
+      "module_label": "Analysis: Common Scale",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} (l h : \u03b9 \u2192 \u211d) (p q : \u03b9),\n  (\u2200 (i : \u03b9), 0 < l i) \u2192\n    (\u2200 (i : \u03b9), l i \u2264 h i) \u2192\n      (\u2200 (i : \u03b9), l i \u2264 l p) \u2192\n        (\u2200 (i : \u03b9), h q \u2264 h i) \u2192\n          \u2200 {a b : \u211d},\n            0 < a \u2192\n              a \u2264 b \u2192\n                ((\u2203 c,\n                    0 < c \u2227\n                      \u2200 (i : \u03b9),\n                        \u2203 s x y,\n                          l i \u2264 s \u2227 s \u2264 h i \u2227 a \u2264 x \u2227 x \u2264 b \u2227 a \u2264 y \u2227 y \u2264 b \u2227 s * x = c * y) \u2194\n                  l p * a ^ 2 \u2264 h q * b ^ 2)",
+      "docstring": "Normalized observations lie in [l i, h i]. The numerator and denominator\ncan each be rescaled independently within [a,b]. Two extremal observations\ndecide whether all observations can share one positive scale.",
+      "kernel_axioms": [],
+      "ast_nodes": 399,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
