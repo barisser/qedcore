@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2433,
-    "theorems": 1279,
-    "defs": 1154,
+    "nodes": 2435,
+    "theorems": 1280,
+    "defs": 1155,
     "foundations": 457,
-    "edges": 7820,
+    "edges": 7821,
     "bridge_edges": 0,
-    "modules": 112
+    "modules": 113
   },
   "modules": [
     {
@@ -568,6 +568,11 @@
       "key": "WaleffeGlobalStability",
       "label": "Waleffe Global Stability",
       "count": 61
+    },
+    {
+      "key": "WindowScale",
+      "label": "Algebra: Window Scale",
+      "count": 2
     }
   ],
   "nodes": [
@@ -35336,6 +35341,24 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.Algebra.MomentBalance.compatible_iff",
+      "short_name": "compatible_iff",
+      "module_key": "WindowScale",
+      "module_label": "Algebra: Window Scale",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {I : Type u_1} {J : Type u_2} {K : Type u_3} (sees : I \u2192 J \u2192 Prop) (v : I \u2192 K \u2192 \u211d) (e f : J \u2192 \u211d),\n  (\u2200 (j : J), f j \u2260 0) \u2192\n    ((\u2203 w, \u2200 (i : I) (j : J) (k : K), sees i j \u2192 e j * v i k = f j * w i k) \u2194\n      \u2200 (j l : J),\n        Relation.ReflTransGen (Trunk.Algebra.MomentBalance.overlap sees v) j l \u2192\n          e j / f j = e l / f l)",
+      "docstring": "An alternative set of nonzero efficiencies fits the same population\nobservations exactly when its relative change is constant on each connected\ncomponent. This allows missing cells, invisible rows and signed components.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 207,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.Algebra.MomentBalance.integrate",
       "short_name": "integrate",
       "module_key": "MomentBalance",
@@ -35365,6 +35388,22 @@
       "ast_nodes": 259,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.MomentBalance.overlap",
+      "short_name": "overlap",
+      "module_key": "WindowScale",
+      "module_label": "Algebra: Window Scale",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{I : Type u_1} \u2192 {J : Type u_2} \u2192 {K : Type u_3} \u2192 (I \u2192 J \u2192 Prop) \u2192 (I \u2192 K \u2192 \u211d) \u2192 J \u2192 J \u2192 Prop",
+      "docstring": "Two windows see at least one shared nonzero row.",
+      "kernel_axioms": [],
+      "ast_nodes": 94,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -73359,6 +73398,11 @@
     {
       "source": "QEDCore.Trunk.Algebra.EllipticCurveECDSA.semaev_f3_eq_symmetric_j0",
       "target": "QEDCore.Trunk.Algebra.EllipticCurveECDSA.semaevF3_j0",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.MomentBalance.compatible_iff",
+      "target": "QEDCore.Trunk.Algebra.MomentBalance.overlap",
       "kind": "depends_on"
     },
     {
