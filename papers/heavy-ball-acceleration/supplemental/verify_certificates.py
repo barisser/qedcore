@@ -12,8 +12,8 @@ reported in:
 What this script checks (all certificate decisions, polynomial identities,
 resultant factorizations, and interval-arithmetic dominance proofs use exact
 Python `fractions.Fraction` / integer-interval arithmetic with zero floating-
-point rounding; Stages 3-6 also use floating-point arithmetic for display
-summaries and the Stage 4 quadratic sweep / Stage 5 Table 4 display):
+point rounding; Stage 4 runs a floating-point 1D quadratic sanity sweep, and
+Stage 5 computes Table 5 in 100-digit Decimal arithmetic with certified error):
   1. Smooth convex (mu = 0) N = 2 full-PEP Heavy-Ball certificate (tau_2 =
      64931/1048576 < 31/500 = 0.062 < tau_2^GD ~ 0.065946): verifies lambda >= 0,
      exact function-value balance, and S = R^T R + Delta_SDD with strictly
@@ -43,13 +43,14 @@ summaries and the Stage 4 quadratic sweep / Stage 5 Table 4 display):
       indexes I(x_i, x_j); in sc_certificates_data.json [mu > 0], "i,j" indexes
       I_{q,1}(x_j, x_i) so reference-point constraints appear as "m+1,k".)
 
-Dependencies: Python >= 3.9 standard library only (`json`, `math`, `fractions`).
+Dependencies: Python >= 3.9 standard library only (`json`, `math`, `fractions`, `decimal`).
 """
 
 from __future__ import annotations
 
 import json
 import math
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
 
@@ -486,6 +487,9 @@ def verify_sc_block_exact(blk: dict) -> tuple[int, int, Fraction, Fraction]:
     gammas = [to_frac(x) for x in blk["gamma_rat"]]
     betas = [to_frac(x) for x in blk["beta_rat"]]
     assert len(gammas) == m and len(betas) == m and betas[0] == Fraction(0)
+    assert all(g > 0 for g in gammas) and all(0 <= b < 1 for b in betas), (
+        f"[SC kappa={kappa} B_{m}] inadmissible step/momentum parameter"
+    )
 
     lams: dict[tuple[int, int], Fraction] = {}
     for key, val in blk["lam_rat"].items():
@@ -685,59 +689,75 @@ def verify_strongly_convex_suite(sc_data: dict) -> None:
             assert b1_c2 > 1.0
     print("  [PASS] N = 2 ITEM algebraic identity verified identically in Q[q][s]/(s^2-(5-2q+q^2)) (0 floats) & C_2(q,t) over-momentum confirmed")
 
-    # Cancellation-free recurrence in eps_k = 1 - t_k:
+    # Cancellation-free 100-digit Decimal recurrence in eps_k = 1 - t_k:
     #   eps_{k+1} = eps_k^2 / ((1 - eps_k + eps_k^2) + (1 - eps_k) * sqrt(1 + eps_k^2))
-    def eps_next(e: float) -> float:
-        return (e * e) / ((1.0 - e + e * e) + (1.0 - e) * math.sqrt(1.0 + e * e))
+    # Since w_k = (1 + t_k)/(1 - t_k) = (2 - eps_k)/eps_k satisfies
+    #   w_k^2 < w_{k+1} = w_k^2 + 2(1 - eps_k)/(1 + sqrt(1 + eps_k^2)) < w_k^2 + 1,
+    # we have 0 < log(w_{j+1}/w_j^2) < 1/w_j^2 <= 1/w_k^2 for all j >= k, whence
+    #   0 < nu(t_0) - 2^{-k} log(w_k) < sum_{j >= k} 2^{-(j+1)} / w_k^2 = 1 / (2^k w_k^2).
+    # Thus the truncation error in c_eff = kappa * nu(t_0) / (m + 1) is strictly
+    # less than kappa / ((m + 1) * 2^k * w_k^2).
+    def eps_next_dec(e: Decimal) -> Decimal:
+        one = Decimal(1)
+        e2 = e * e
+        return e2 / ((one - e + e2) + (one - e) * (one + e2).sqrt())
 
-    def limiting_rate_enclosure(kap_int: int, m_base: int, t_base: float) -> tuple[float, float, int, int]:
-        """Compute kappa * nu(t_base) / (m_base + 1) using Zhang-Jiang (4.4):
-        at dyadic depth k (N = (m_base + 1) * 2^k calls), the error in
-        2^{-k} log w(psi^{(k)}(t)) is strictly less than 2^{-(k+1)}, so the
-        scaled error in c_eff is strictly less than kap / ((m_base + 1) * 2^{k+1}).
-        We iterate until this error bound is < 5e-5 (certifying 3+ decimal places)."""
-        e = 1.0 - t_base
-        k = 0
-        while True:
-            err = kap_int / ((m_base + 1) * float(1 << (k + 1)))
-            if err < 5e-5 and e < 1e-6:
-                break
-            if k >= 45:
-                break
-            e_next = eps_next(e)
-            if e_next == 0.0:
-                break
-            e = e_next
-            k += 1
-        N = (m_base + 1) * (1 << k)
-        c_val = kap_int * (math.log(2.0 - e) - math.log(e)) / N
-        err = kap_int / ((m_base + 1) * float(1 << (k + 1)))
-        return c_val, err, k, N
+    def limiting_rate_enclosure(kap_int: int, m_base: int, t_base_frac: Fraction) -> tuple[Decimal, Decimal, int, int]:
+        """Compute kappa * nu(t_base) / (m_base + 1) in 100-digit Decimal arithmetic
+        directly from exact Fraction t_base_frac (zero cancellation in 1 - t_base),
+        iterating until the proven quadratic truncation bound
+        err_quad = kap / ((m_base + 1) * 2^k * w_k^2) is < 1e-12 (<< 5e-5)."""
+        with localcontext() as ctx:
+            ctx.prec = 100
+            # Exact cancellation-free initialization: eps_0 = 1 - t_0 = (den - num) / den
+            e = Decimal(t_base_frac.denominator - t_base_frac.numerator) / Decimal(t_base_frac.denominator)
+            k = 0
+            while True:
+                w = (Decimal(2) - e) / e
+                N = (m_base + 1) * (1 << k)
+                err_quad = Decimal(kap_int) / (Decimal(N) * w * w)
+                if err_quad < Decimal("1e-12") and e < Decimal("1e-12"):
+                    break
+                e = eps_next_dec(e)
+                k += 1
+            N = (m_base + 1) * (1 << k)
+            w = (Decimal(2) - e) / e
+            c_val = Decimal(kap_int) * w.ln() / Decimal(N)
+            err_quad = Decimal(kap_int) / (Decimal(N) * w * w)
+            assert err_quad < Decimal("1e-12") and err_quad < Decimal("5e-5"), (
+                f"Truncation error bound too large: {err_quad}"
+            )
+            return c_val, err_quad, k, N
 
-    print("\n  Limiting Effective Log-Rate Constant c_eff = kappa * nu(t) / (m + 1)")
-    print("  (Zhang-Jiang (4.4) dyadic error < kappa / ((m+1) * 2^{k+1}) < 5e-5; HernBnd = -kappa*log(1-8/kappa) upper bound):")
+    print("\n  Limiting Effective Log-Rate Constant c_eff = kappa * nu(t) / (m + 1) (Table 5)")
+    print("  (100-digit Decimal; proven quadratic error < kappa / ((m+1) * 2^k * w_k^2) < 1e-12 << 5e-5):")
     print("    kappa  | ConstGD | HernBnd | QuadCap | AP-Silv (k,N)         | HB-B2(q) (k,N)        | HB-Best (blk,k,N)        | vs Silv")
     print("    " + "-" * 118)
     for kap in [10, 100, 1000, 10000, 100000, 1000000]:
         q_frac = Fraction(1, kap)
-        q_f = 1.0 / kap
-        lo_b2, _ = _bisect_b2_root(q_frac, bits=80)
-        t_b2 = float(lo_b2)
-        c_gd = kap * math.log((kap + 1.0) / (kap - 1.0))
-        c_hern_bnd = -kap * math.log(1.0 - 8.0 / kap)
-        c_quad_cap = 2.0 * kap * math.atanh(math.sqrt(q_f))
-        c_sil, e_sil, k_sil, N_sil = limiting_rate_enclosure(kap, 0, q_f)
-        c_b2, e_b2, k_b2, N_b2 = limiting_rate_enclosure(kap, 2, t_b2)
-        assert c_b2 - e_b2 > c_sil + e_sil
-        c_best, e_best, k_best, N_best, tag = c_b2, e_b2, k_b2, N_b2, "B2"
+        lo_b2, hi_b2 = _bisect_b2_root(q_frac, bits=120)
+        with localcontext() as ctx:
+            ctx.prec = 100
+            c_gd = Decimal(kap) * (Decimal(kap + 1) / Decimal(kap - 1)).ln()
+            c_hern_bnd = -Decimal(kap) * (Decimal(kap - 8) / Decimal(kap)).ln()
+            sq = (Decimal(1) / Decimal(kap)).sqrt()
+            c_quad_cap = Decimal(kap) * ((Decimal(1) + sq) / (Decimal(1) - sq)).ln()
+        c_sil, e_sil, k_sil, N_sil = limiting_rate_enclosure(kap, 0, q_frac)
+        c_b2_lo, e_b2_lo, k_b2, N_b2 = limiting_rate_enclosure(kap, 2, lo_b2)
+        c_b2_hi, e_b2_hi, _, _ = limiting_rate_enclosure(kap, 2, hi_b2)
+        e_b2 = (c_b2_hi + e_b2_hi) - c_b2_lo
+        assert e_b2 < Decimal("1e-12"), f"B2 bracket error too wide at kappa={kap}: {e_b2}"
+        assert c_b2_lo > c_sil + e_sil
+        c_best, e_best, k_best, N_best, tag = c_b2_lo, e_b2, k_b2, N_b2, "B2"
         for m_cand in [4, 8]:
             if (kap, m_cand) in certified:
-                cb, eb, kb, Nb = limiting_rate_enclosure(kap, m_cand, float(certified[(kap, m_cand)]))
+                cb, eb, kb, Nb = limiting_rate_enclosure(kap, m_cand, certified[(kap, m_cand)])
                 if cb > c_best:
                     c_best, e_best, k_best, N_best, tag = cb, eb, kb, Nb, f"B{m_cand}"
+        assert e_sil < Decimal("1e-12") and e_best < Decimal("1e-12")
         print(
             f"   {kap:7d} |  {c_gd:6.3f} | {c_hern_bnd:7.3f} | {c_quad_cap:7.3f} | "
-            f"{c_sil:6.3f} (k={k_sil:2d},N={N_sil:<9d}) | {c_b2:6.3f} (k={k_b2:2d},N={N_b2:<9d}) | "
+            f"{c_sil:6.3f} (k={k_sil:2d},N={N_sil:<9d}) | {c_b2_lo:6.3f} (k={k_b2:2d},N={N_b2:<9d}) | "
             f"{c_best:6.3f} ({tag},k={k_best:2d},N={N_best:<9d}) | {c_best / c_sil:6.4f}x"
         )
 
@@ -753,7 +773,7 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
           and the compact hand-checkable convex B_2 certificate (gamma=54/35, beta=1/27, eta=7/29).
     Uses Python standard library (fractions.Fraction, math.isqrt) only — zero floats, zero SymPy."""
 
-    # --- (a) Huber displacement S = 1/eta - 1, Table 2 exact verification, uniform OBS-F / OBS-S
+    # --- (a) Huber displacement S = 1/eta - 1, Table 3 exact verification, uniform OBS-F / OBS-S
     #         constant-factor bases, discrete floor(0.83 N) call-budget bases, & compact seed check ---
     SCALE = 10**24
     ONE = (SCALE, SCALE)
@@ -839,23 +859,23 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
     assert V_dp[2] == D_dp[2]
     assert n2_tau < tau_iv(D_dp[2])[0]
 
-    # Exact verification of every displayed entry in Table 2 (5-block library + separate N=2 bound)
-    expected_table2 = {
+    # Exact verification of every displayed entry in Table 3 (5-block library + separate N=2 bound)
+    expected_table3 = {
         2:  ("0.068277238", "0.061923027", "0.071114744", "0.065945976"),
         3:  ("0.046551119", "0.042549325", "0.046918161", "0.042893219"),
         4:  ("0.031334923", "0.030432451", "0.034769369", "0.031169779"),
         16: ("0.005133977", "0.004918530", "0.006925149", "0.005984699"),
     }
-    for n, (e_fix, e_rec, e_obss, e_obsf) in expected_table2.items():
+    for n, (e_fix, e_rec, e_obss, e_obsf) in expected_table3.items():
         got_fix = fmt_exact(tau_iv(T_fixed[n], True))
         got_rec = fmt_exact((n2_tau, n2_tau)) if n == 2 else fmt_exact(tau_iv(V_dp[n]))
         got_obss = fmt_exact(tau_iv(S_dp[n], True))
         got_obsf = fmt_exact(tau_iv(D_dp[n]))
         assert (got_fix, got_rec, got_obss, got_obsf) == (e_fix, e_rec, e_obss, e_obsf), (
-            f"Table 2 mismatch at N={n}: got {(got_fix, got_rec, got_obss, got_obsf)}"
+            f"Table 3 mismatch at N={n}: got {(got_fix, got_rec, got_obss, got_obsf)}"
         )
 
-    # Verify B_2-only N=16 value (0.005805323) & compact Eq.(19) seed A_2 = 29/7 qualitative bases
+    # Verify B_2-only N=16 value (0.005805323) & compact Eq.(17) seed A_2 = 29/7 qualitative bases
     h_b2, v_b2 = [ONE], [ONE]
     for n in range(1, 17):
         hc = [join_iv(h_b2[i], h_b2[n - 1 - i], False) for i in range(n)]
@@ -897,6 +917,22 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
     for b_grid in range(600, 1200):
         assert beats_rho(d_ind * S_dp[(83 * b_grid) // 100 - 1][0], S_dp[b_grid][1]), f"Grid fail at b={b_grid}"
 
+    # Verify B_16-only uniform OBS-F ratio < 0.79 for all N >= 80 (Theorem 3.4(1)):
+    # base band [400, 800] propagates via balanced GD split (c_16 = 1.326, d_16 = 3.082),
+    # and direct check covers N in [80, 399] (max ~0.788573 at N = 84).
+    h_b16, v_b16 = [ONE], [ONE]
+    for n in range(1, 801):
+        hc16 = [join_iv(h_b16[i], h_b16[n - 1 - i], False) for i in range(n)]
+        if n == 16:
+            hc16.append(blocks[16])
+        h_b16.append(max_iv(hc16))
+        v_b16.append(max_iv([join_iv(h_b16[i], v_b16[n - 1 - i], True) for i in range(n)]))
+    c_16, d_16 = Fraction(1326, 1000), Fraction(3082, 1000)
+    assert all(h_b16[n][0] > c_16 * S_dp[n][1] and v_b16[n][0] > d_16 * S_dp[n][1] for n in range(400, 801))
+    assert 2 * t_test * (t_test + 1) > (d_16 / c_16) * (t_test * t_test + 1)
+    assert beats_rho(Fraction(79, 100) * d_16, Fraction(1))  # rho / d_16 < 0.79
+    assert all(Fraction(D_dp[n][1], v_b16[n][0]) < Fraction(79, 100) for n in range(80, 400))
+
     # Verify outward-rounded convex normalized extrema on N in [33, 200]: [0.74586, 0.78316]
     p_sil = math.log2(1.0 + math.sqrt(2.0))
     c_dp_vals = [((n + 1) ** p_sil) * (SCALE / float(H_dp[n][0])) for n in range(33, 201)]
@@ -904,9 +940,10 @@ def _verify_full_dp_and_addendum_checks(data: dict) -> None:
     assert 0.74586 < min(c_dp_lo_vals) < 0.74587 and 0.78315 < max(c_dp_vals) < 0.78316
 
     print(
-        f"  [PASS] Huber S=1/eta-1, all Table 2 entries (N=2,3,4,16), compact Eq.(19) bases, "
+        f"  [PASS] Huber S=1/eta-1, all Table 3 entries (N=2,3,4,16), compact Eq.(17) bases, "
         f"uniform >=21.1% OBS-F reduction (N>=31, max at N=34 in (0.78871418223, 0.78871418224)), "
-        f"OBS-S ratio <0.7777 (N>=33), and discrete floor(0.83 N) call guarantee (N>=55) verified (exact arithmetic)"
+        f"B_16-only OBS-F ratio <0.79 (N>=80), OBS-S ratio <0.7777 (N>=33), "
+        f"and discrete floor(0.83 N) call guarantee (N>=55) verified (exact arithmetic)"
     )
 
     # --- (b) Pure-Q[u] exact Sylvester resultant Res_c(R, M) proving P_{B_2}(q, d) < 0 ---
