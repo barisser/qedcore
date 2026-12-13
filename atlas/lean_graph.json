@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2423,
-    "theorems": 1271,
+    "nodes": 2429,
+    "theorems": 1277,
     "defs": 1152,
-    "foundations": 453,
-    "edges": 7799,
+    "foundations": 457,
+    "edges": 7815,
     "bridge_edges": 0,
-    "modules": 110
+    "modules": 111
   },
   "modules": [
     {
@@ -227,7 +227,7 @@
     {
       "key": "Mathlib_MeasureTheory",
       "label": "Mathlib: MeasureTheory",
-      "count": 4
+      "count": 5
     },
     {
       "key": "Mathlib_ODE",
@@ -247,7 +247,7 @@
     {
       "key": "Mathlib_Topology",
       "label": "Mathlib: Topology",
-      "count": 69
+      "count": 72
     },
     {
       "key": "MultipoleEpicycle",
@@ -327,6 +327,11 @@
     {
       "key": "PhysicsNetwork_Adjoint",
       "label": "Physics Network (Adjoint)",
+      "count": 2
+    },
+    {
+      "key": "PhysicsNetwork_Beam",
+      "label": "Physics Network (Beam)",
       "count": 2
     },
     {
@@ -1135,6 +1140,43 @@
       "ast_nodes": 6,
       "in_deg": 6,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Beam.orbit",
+      "short_name": "orbit",
+      "module_key": "PhysicsNetwork_Beam",
+      "module_label": "Physics Network (Beam)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (g s x y : \u211d),\n  have q := x ^ 2 - y ^ 2;\n  have f := fun z => g * x + s * y * z;\n  have avg := fun n => (\u222b (z : \u211d) in -1..1, f z ^ n) / 2;\n  avg 1 = g * x \u2227\n    avg 2 = (g ^ 2 + s ^ 2 / 3) * x ^ 2 - s ^ 2 / 3 * q \u2227\n      avg 3 = (g ^ 3 + g * s ^ 2) * x ^ 3 - g * s ^ 2 / 3 * (3 * q * x) \u2227\n        avg 4 =\n            (g ^ 4 + 2 * g ^ 2 * s ^ 2 + s ^ 4 / 5) * x ^ 4 -\n                (g ^ 2 * s ^ 2 / 3 + s ^ 4 / 15) * (6 * q * x ^ 2) +\n              s ^ 4 / 30 * (6 * q ^ 2) \u2227\n          avg 5 =\n            (g ^ 5 + 10 * g ^ 3 * s ^ 2 / 3 + g * s ^ 4) * x ^ 5 -\n                (g ^ 3 * s ^ 2 / 3 + g * s ^ 4 / 5) * (10 * q * x ^ 3) +\n              g * s ^ 4 / 30 * (30 * q ^ 2 * x)",
+      "docstring": "The angular average for a power of a single Lorentz linear form.\nIts value in the rest frame is x, and its spatial length there is y.\nThe axis cosine z is uniform. Powers of linear forms span by polarization.\nNo expansion in the boost speed.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 3026,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Certs.PhysicsNetwork.Beam.recover",
+      "short_name": "recover",
+      "module_key": "PhysicsNetwork_Beam",
+      "module_label": "Physics Network (Beam)",
+      "tier": "cert",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (p t u a b c d e f : \u211d),\n  a \u2260 0 \u2192\n    d \u2260 0 \u2192\n      f \u2260 0 \u2192\n        (a * p - b * t + c * u) / a + b / (a * d) * (d * t - e * u) +\n            (b * e - c * d) / (a * d * f) * (f * u) =\n          p",
+      "docstring": "Inverse of the spherical mean on each chain P,T P,T\u00b2 P\nfor T equal to half the Minkowski wave operator. Also valid when\nthe triangular coefficients are averaged over a beam spectrum.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 443,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
@@ -3595,7 +3637,7 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 71,
-      "in_deg": 15,
+      "in_deg": 17,
       "module_reach": 8,
       "is_foundation": true
     },
@@ -3611,8 +3653,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 67,
-      "in_deg": 4,
-      "module_reach": 2,
+      "in_deg": 5,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -3629,6 +3671,38 @@
       "ast_nodes": 75,
       "in_deg": 3,
       "module_reach": 3,
+      "is_foundation": true
+    },
+    {
+      "id": "Continuous.const_add",
+      "short_name": "const_add",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : Add M] [SeparatelyContinuousAdd M]\n  {X : Type u_2} [inst_3 : TopologicalSpace X] {f : X \u2192 M},\n  Continuous f \u2192 \u2200 (b : M), Continuous fun x => b + f x",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 73,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "Continuous.const_mul",
+      "short_name": "const_mul",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : Mul M] [SeparatelyContinuousMul M]\n  {X : Type u_2} [inst_3 : TopologicalSpace X] {f : X \u2192 M},\n  Continuous f \u2192 \u2200 (b : M), Continuous fun x => b * f x",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 73,
+      "in_deg": 2,
+      "module_reach": 2,
       "is_foundation": true
     },
     {
@@ -3659,8 +3733,8 @@
       "docstring": "Eta-expanded form of `Continuous.pow`",
       "kernel_axioms": [],
       "ast_nodes": 95,
-      "in_deg": 5,
-      "module_reach": 3,
+      "in_deg": 6,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -3677,8 +3751,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 113,
-      "in_deg": 5,
-      "module_reach": 2,
+      "in_deg": 6,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -3709,6 +3783,22 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 69,
+      "in_deg": 3,
+      "module_reach": 3,
+      "is_foundation": true
+    },
+    {
+      "id": "Continuous.prodMk",
+      "short_name": "prodMk",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {X : Type u} {Y : Type v} {Z : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]\n  [inst_2 : TopologicalSpace Z] {f : Z \u2192 X} {g : Z \u2192 Y},\n  Continuous f \u2192 Continuous g \u2192 Continuous fun x => (f x, g x)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 87,
       "in_deg": 3,
       "module_reach": 3,
       "is_foundation": true
@@ -34110,8 +34200,8 @@
         "Quot.sound"
       ],
       "ast_nodes": 25,
-      "in_deg": 5,
-      "module_reach": 2,
+      "in_deg": 6,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -41013,6 +41103,24 @@
       "is_foundation": true
     },
     {
+      "id": "intervalIntegral.integral_const_mul",
+      "short_name": "integral_const_mul",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\ud835\udd5c : Type u_2} {a b : \u211d} {\u03bc : MeasureTheory.Measure \u211d} [inst : NormedDivisionRing \ud835\udd5c]\n  [inst_1 : NormedAlgebra \u211d \ud835\udd5c] (r : \ud835\udd5c) (f : \u211d \u2192 \ud835\udd5c),\n  \u222b (x : \u211d) in a..b, r * f x \u2202\u03bc = r * \u222b (x : \u211d) in a..b, f x \u2202\u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 215,
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "intervalIntegral.integral_deriv_eq_sub",
       "short_name": "integral_deriv_eq_sub",
       "module_key": "Mathlib_MeasureTheory",
@@ -41821,7 +41929,22 @@
     },
     {
       "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "target": "Continuous.const_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "target": "Continuous.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
       "target": "Continuous.fun_pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.NeutrinoGram.hit_boundary",
+      "target": "Continuous.prodMk",
       "kind": "depends_on"
     },
     {
@@ -42067,6 +42190,46 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.Adjoint.second",
       "target": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Beam.orbit",
+      "target": "Continuous.comp'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Beam.orbit",
+      "target": "Continuous.const_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Beam.orbit",
+      "target": "Continuous.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Beam.orbit",
+      "target": "Continuous.fun_pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Beam.orbit",
+      "target": "Continuous.intervalIntegrable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Beam.orbit",
+      "target": "Continuous.prodMk",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Beam.orbit",
+      "target": "Real.locallyFinite_volume",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Beam.orbit",
+      "target": "intervalIntegral.integral_const_mul",
       "kind": "depends_on"
     },
     {
@@ -44091,6 +44254,16 @@
     },
     {
       "source": "Continuous.comp'",
+      "target": "Continuous.comp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "Continuous.const_add",
+      "target": "Continuous.comp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "Continuous.const_mul",
       "target": "Continuous.comp",
       "kind": "depends_on"
     },
@@ -71425,6 +71598,11 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Thermo.Candidates.DebyeSolid.debye_exact_sandwich",
+      "target": "intervalIntegral.integral_const_mul",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Thermo.Candidates.DebyeSolid.debye_integral_uniform_bound",
       "target": "Continuous.intervalIntegrable",
       "kind": "depends_on"
@@ -71612,6 +71790,11 @@
     {
       "source": "QEDCore.Thermo.Candidates.DebyeSolid.debye_total_mode_normalization",
       "target": "QEDCore.Thermo.Candidates.DebyeSolid.phononDOS",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Thermo.Candidates.DebyeSolid.debye_total_mode_normalization",
+      "target": "intervalIntegral.integral_const_mul",
       "kind": "depends_on"
     },
     {
@@ -80557,6 +80740,11 @@
     {
       "source": "isClosed_Icc",
       "target": "IsClosed.inter",
+      "kind": "depends_on"
+    },
+    {
+      "source": "isClosed_eq",
+      "target": "Continuous.prodMk",
       "kind": "depends_on"
     },
     {
