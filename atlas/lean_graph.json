@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2458,
-    "theorems": 1298,
-    "defs": 1160,
-    "foundations": 462,
-    "edges": 7851,
+    "nodes": 2465,
+    "theorems": 1304,
+    "defs": 1161,
+    "foundations": 467,
+    "edges": 7874,
     "bridge_edges": 0,
-    "modules": 121
+    "modules": 122
   },
   "modules": [
     {
@@ -108,6 +108,11 @@
       "key": "ExcludedVolume",
       "label": "Excluded Volume",
       "count": 8
+    },
+    {
+      "key": "GaussianContrast",
+      "label": "Analysis: Gaussian Contrast",
+      "count": 2
     },
     {
       "key": "GlassViscosity",
@@ -222,7 +227,7 @@
     {
       "key": "Mathlib_Analysis",
       "label": "Mathlib: Analysis",
-      "count": 41
+      "count": 42
     },
     {
       "key": "Mathlib_Calculus",
@@ -247,7 +252,7 @@
     {
       "key": "Mathlib_MeasureTheory",
       "label": "Mathlib: MeasureTheory",
-      "count": 9
+      "count": 11
     },
     {
       "key": "Mathlib_ODE",
@@ -262,12 +267,12 @@
     {
       "key": "Mathlib_SpecialFunctions",
       "label": "Mathlib: SpecialFunctions",
-      "count": 42
+      "count": 43
     },
     {
       "key": "Mathlib_Topology",
       "label": "Mathlib: Topology",
-      "count": 72
+      "count": 73
     },
     {
       "key": "MomentBalance",
@@ -3901,8 +3906,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 101,
-      "in_deg": 14,
-      "module_reach": 7,
+      "in_deg": 15,
+      "module_reach": 8,
       "is_foundation": true
     },
     {
@@ -4986,6 +4991,22 @@
       "is_foundation": true
     },
     {
+      "id": "HasSum.mul_left",
+      "short_name": "mul_left",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} {\u03b1 : Type u_3} {L : SummationFilter \u03b9} [inst : NonUnitalNonAssocSemiring \u03b1]\n  [inst_1 : TopologicalSpace \u03b1] [IsTopologicalSemiring \u03b1] {f : \u03b9 \u2192 \u03b1} {a\u2081 : \u03b1} (a\u2082 : \u03b1),\n  HasSum f a\u2081 L \u2192 HasSum (fun i => a\u2082 * f i) (a\u2082 * a\u2081) L",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 123,
+      "in_deg": 9,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "Iio_mem_nhds",
       "short_name": "Iio_mem_nhds",
       "module_key": "Mathlib_Topology",
@@ -5144,6 +5165,42 @@
       "is_foundation": true
     },
     {
+      "id": "MeasureTheory.Integrable.const_mul",
+      "short_name": "const_mul",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {m : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1} {\ud835\udd5c : Type u_7}\n  [inst : NormedRing \ud835\udd5c] {f : \u03b1 \u2192 \ud835\udd5c},\n  MeasureTheory.Integrable f \u03bc \u2192 \u2200 (c : \ud835\udd5c), MeasureTheory.Integrable (fun x => c * f x) \u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 207,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "MeasureTheory.integral_const_mul",
+      "short_name": "integral_const_mul",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {m : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1} {L : Type u_6}\n  [inst : RCLike L] (r : L) (f : \u03b1 \u2192 L), \u222b (a : \u03b1), r * f a \u2202\u03bc = r * \u222b (a : \u03b1), f a \u2202\u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 279,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "Metric.tendsto_atTop",
       "short_name": "tendsto_atTop",
       "module_key": "Mathlib_Topology",
@@ -5175,6 +5232,24 @@
       "ast_nodes": 289,
       "in_deg": 1,
       "module_reach": 1,
+      "is_foundation": true
+    },
+    {
+      "id": "NormedSpace.expSeries_div_hasSum_exp",
+      "short_name": "expSeries_div_hasSum_exp",
+      "module_key": "Mathlib_Analysis",
+      "module_label": "Mathlib: Analysis",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\ud835\udd38 : Type u_1} [inst : NormedDivisionRing \ud835\udd38] [NormedAlgebra \u211a \ud835\udd38] [CompleteSpace \ud835\udd38] (x : \ud835\udd38),\n  HasSum (fun n => x ^ n / \u2191n.factorial) (NormedSpace.exp x)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 275,
+      "in_deg": 2,
+      "module_reach": 2,
       "is_foundation": true
     },
     {
@@ -34140,6 +34215,24 @@
       "is_foundation": true
     },
     {
+      "id": "Real.exp_eq_exp_\u211d",
+      "short_name": "exp_eq_exp_\u211d",
+      "module_key": "Mathlib_SpecialFunctions",
+      "module_label": "Mathlib: SpecialFunctions",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "Real.exp = NormedSpace.exp",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 25,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "Real.exp_le_exp",
       "short_name": "exp_le_exp",
       "module_key": "Mathlib_Analysis",
@@ -39818,6 +39911,43 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.GaussianContrast.likelihood_series",
+      "short_name": "likelihood_series",
+      "module_key": "GaussianContrast",
+      "module_label": "Analysis: Gaussian Contrast",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} (s : Finset \u03b9) (w u : \u03b9 \u2192 \u211d),\n  HasSum (fun n => (\u2211 i \u2208 s, w i * u i ^ n) ^ 2 / \u2191n.factorial)\n    (\u222b (x : \u211d),\n      (\u2211 i \u2208 s, w i * Trunk.GaussianContrast.tilt (u i) x) ^ 2 \u2202ProbabilityTheory.gaussianReal 0 1)",
+      "docstring": "Exact squared likelihood contrast of two finite mixtures in a standard\nGaussian channel. Signed coefficients need no positivity or normalization.\nThe nonnegative series makes matched moments disappear before rounding.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 289,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.GaussianContrast.tilt",
+      "short_name": "tilt",
+      "module_key": "GaussianContrast",
+      "module_label": "Analysis: Gaussian Contrast",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "Likelihood of a unit-variance location shift relative to the unshifted normal.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 112,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.ObservableCertificate.algebraic_moment_contrast",
       "short_name": "algebraic_moment_contrast",
       "module_key": "DifferenceObstruction",
@@ -45026,6 +45156,11 @@
     {
       "source": "HasDerivAt.sin",
       "target": "HasDerivAt.comp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "HasSum.mul_left",
+      "target": "Continuous.mul",
       "kind": "depends_on"
     },
     {
@@ -64609,6 +64744,16 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.RademacherTail.hasSum_real_exp",
+      "target": "NormedSpace.expSeries_div_hasSum_exp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.hasSum_real_exp",
+      "target": "Real.exp_eq_exp_\u211d",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.RademacherTail.hasSum_sinh_mul",
       "target": "QEDCore.RademacherTail.hasSum_sinh_odd",
       "kind": "depends_on"
@@ -64625,7 +64770,17 @@
     },
     {
       "source": "QEDCore.RademacherTail.hasSum_u2_sinh",
+      "target": "HasSum.mul_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.hasSum_u2_sinh",
       "target": "QEDCore.RademacherTail.hasSum_sinh_odd",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.hasSum_u3_cosh",
+      "target": "HasSum.mul_left",
       "kind": "depends_on"
     },
     {
@@ -64635,12 +64790,27 @@
     },
     {
       "source": "QEDCore.RademacherTail.hasSum_u4_sinh",
+      "target": "HasSum.mul_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.hasSum_u4_sinh",
       "target": "QEDCore.RademacherTail.hasSum_sinh_odd",
       "kind": "depends_on"
     },
     {
       "source": "QEDCore.RademacherTail.hasSum_u5_cosh",
+      "target": "HasSum.mul_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.hasSum_u5_cosh",
       "target": "QEDCore.RademacherTail.hasSum_cosh_even",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.hasSum_u_cosh_mul",
+      "target": "HasSum.mul_left",
       "kind": "depends_on"
     },
     {
@@ -64686,6 +64856,11 @@
     {
       "source": "QEDCore.RademacherTail.lemma2_variance_deficit",
       "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.lemma2_variance_deficit",
+      "target": "HasSum.mul_left",
       "kind": "depends_on"
     },
     {
@@ -64806,6 +64981,11 @@
     {
       "source": "QEDCore.RademacherTail.lemma3_mills_shift",
       "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.lemma3_mills_shift",
+      "target": "HasSum.mul_left",
       "kind": "depends_on"
     },
     {
@@ -65171,6 +65351,11 @@
     {
       "source": "QEDCore.RademacherTail.psi_lower_bound_quartic_sextic",
       "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.RademacherTail.psi_lower_bound_quartic_sextic",
+      "target": "HasSum.mul_left",
       "kind": "depends_on"
     },
     {
@@ -79979,6 +80164,36 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Trunk.GaussianContrast.likelihood_series",
+      "target": "HasSum.mul_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.GaussianContrast.likelihood_series",
+      "target": "MeasureTheory.Integrable.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.GaussianContrast.likelihood_series",
+      "target": "MeasureTheory.integral_const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.GaussianContrast.likelihood_series",
+      "target": "NormedSpace.expSeries_div_hasSum_exp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.GaussianContrast.likelihood_series",
+      "target": "Real.exp_eq_exp_\u211d",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.GaussianContrast.likelihood_series",
+      "target": "QEDCore.Trunk.GaussianContrast.tilt",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Trunk.PhaseRank.Binary.eval",
       "target": "QEDCore.Trunk.PhaseRank.Binary",
       "kind": "depends_on"
@@ -80984,6 +81199,16 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
+      "target": "MeasureTheory.Integrable.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
+      "target": "MeasureTheory.integral_const_mul",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_law_of_total_variance",
       "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.lorenzDim",
       "kind": "depends_on"
@@ -81160,6 +81385,16 @@
     },
     {
       "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
+      "target": "MeasureTheory.Integrable.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
+      "target": "MeasureTheory.integral_const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
       "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow",
       "kind": "depends_on"
     },
@@ -81181,6 +81416,16 @@
     {
       "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
       "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "target": "MeasureTheory.Integrable.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "target": "MeasureTheory.integral_const_mul",
       "kind": "depends_on"
     },
     {
