@@ -58,9 +58,7 @@ lake build QEDCore
 
 | ID | Publication | Domain | Links |
 | :---: | :--- | :--- | :--- |
-| **QED-16** | [A 2-Step Alternating Primal-Dual Hybrid Gradient Method with Exact 1.5x Accelerated Worst-Case Convergence](papers/alternating-pdhg/) | Optimization | [PDF](papers/alternating-pdhg/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/alternating-pdhg/) |
 | **QED-15** | [Certifying the Universal Non-i.i.d. Berry-Esseen Constant Strictly Below 0.544 via Trigonometric Supporting-Hyperplane Duality](papers/noniid-berry-esseen/) | Probability & Statistics | [PDF](papers/noniid-berry-esseen/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/noniid-berry-esseen/) |
-| **QED-14** | [Sharp Lorenz-Seebeck, Power-Factor, and zT Bounds for Monotone, Convex, and Bounded Transport Distributions](papers/thermoelectric-universal-bounds/) | Materials Science & Thermoelectrics | [PDF](papers/thermoelectric-universal-bounds/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/thermoelectric-universal-bounds/) |
 | **QED-13** | [Global Convergence in the Lorenz System for 0 <= rho <= 13.922](papers/lorenz-global-convergence/) | Dynamical Systems | [PDF](papers/lorenz-global-convergence/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/lorenz-global-convergence/) |
 | **QED-06** | [Exact Second-Order Asymptotics and Non-Asymptotic O(1/x^2) Gaussian Tail Bounds for Weighted Rademacher Sums](papers/rademacher-sharp-asymptotics/) | Probability & Statistics | [PDF](papers/rademacher-sharp-asymptotics/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/rademacher-sharp-asymptotics/) |
 | **QED-04A** | [Global Stability of Nine-Mode Shear Flow for All Reynolds Numbers up to 75 via Exponential-Energy Lifting](papers/mfe9-global-stability/) | Fluid Dynamics | [PDF](papers/mfe9-global-stability/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/mfe9-global-stability/) |
