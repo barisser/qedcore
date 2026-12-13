@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2539,
-    "theorems": 1353,
+    "nodes": 2540,
+    "theorems": 1354,
     "defs": 1186,
     "foundations": 477,
     "edges": 7993,
     "bridge_edges": 0,
-    "modules": 145
+    "modules": 146
   },
   "modules": [
     {
@@ -183,6 +183,11 @@
       "key": "IsotopeCalibration",
       "label": "Analysis: Isotope Calibration",
       "count": 4
+    },
+    {
+      "key": "IsotopeCut",
+      "label": "Analysis: Isotope Cut",
+      "count": 1
     },
     {
       "key": "IsotopeDrift",
@@ -40624,6 +40629,22 @@
       "ast_nodes": 217,
       "in_deg": 1,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.IsotopeCut.common_cut",
+      "short_name": "common_cut",
+      "module_key": "IsotopeCut",
+      "module_label": "Analysis: Isotope Cut",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype J] [Nonempty J] (w : J \u2192 \u211d) (R : I \u2192 J \u2192 \u211d)\n  (b : I \u2192 \u211d),\n  \u2211 j, w j = 0 \u2192\n    (\u2200 (i : I) (j k : J), R i j - R i k \u2264 b i) \u2192\n      \u2203 f a,\n        (\u2200 (j : J), f j = 0 \u2228 f j = 1) \u2227\n          \u2200 (i : I), |a i| \u2264 b i \u2227 \u2211 j, w j * R i j = a i * \u2211 j, w j * f j",
+      "docstring": "For a zero-sum contrast, every bounded-range correction to many\nobservables can be replaced by a single binary isotope pattern.\nAll row projections are preserved and no row range increases beyond\nits assigned budget. The same cut works for every row.",
+      "kernel_axioms": [],
+      "ast_nodes": 295,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
