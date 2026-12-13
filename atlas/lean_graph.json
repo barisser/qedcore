@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2524,
-    "theorems": 1344,
+    "nodes": 2525,
+    "theorems": 1345,
     "defs": 1180,
     "foundations": 476,
     "edges": 7980,
     "bridge_edges": 0,
-    "modules": 139
+    "modules": 140
   },
   "modules": [
     {
@@ -73,6 +73,11 @@
       "key": "ConservationAndSymmetry",
       "label": "Conservation & Symmetry",
       "count": 15
+    },
+    {
+      "key": "CorrelationRepair",
+      "label": "Analysis: Correlation Repair",
+      "count": 1
     },
     {
       "key": "CovarianceBox",
@@ -36431,6 +36436,22 @@
       "docstring": "Normalized observations lie in [l i, h i]. The numerator and denominator\ncan each be rescaled independently within [a,b]. Two extremal observations\ndecide whether all observations can share one positive scale.",
       "kernel_axioms": [],
       "ast_nodes": 399,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.CorrelationRepair.upper_iff",
+      "short_name": "upper_iff",
+      "module_key": "CorrelationRepair",
+      "module_label": "Analysis: Correlation Repair",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} [Fintype \u03b9] (L U : Matrix \u03b9 \u03b9 \u211d),\n  U.IsHermitian \u2192\n    (\u2200 (i j : \u03b9), L i j \u2264 U i j) \u2192\n      (\u2200 (i j : \u03b9), i \u2260 j \u2192 U i j \u2264 0) \u2192\n        ((\u2203 M, M.PosSemidef \u2227 \u2200 (i j : \u03b9), L i j \u2264 M i j \u2227 M i j \u2264 U i j) \u2194 U.PosSemidef)",
+      "docstring": "For entrywise bounds in coordinates where every off-diagonal upper\nbound is nonpositive, the upper matrix decides feasibility. In particular,\none may fix all diagonal entries and allow different error budgets on\neach pair. A simultaneous sign change of rows and columns can be made\nbefore setting the bounds.",
+      "kernel_axioms": [],
+      "ast_nodes": 237,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false

@@ -22,6 +22,7 @@ import QEDCore.Algebra.SparseCubic
 import QEDCore.Algebra.WindowScale
 import QEDCore.Analysis.AffineWalk
 import QEDCore.Analysis.CommonScale
+import QEDCore.Analysis.CorrelationRepair
 import QEDCore.Analysis.CovarianceBox
 import QEDCore.Analysis.DecayCut
 import QEDCore.Analysis.DifferenceObstruction
