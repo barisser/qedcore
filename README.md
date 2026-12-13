@@ -1,14 +1,14 @@
 # QEDCore — Machine-Verified Mathematical Theorems & Scientific Papers
 
 [![Site](https://img.shields.io/badge/QEDCore-qedcore.com-14171c)](https://qedcore.com)
-[![Atlas](https://img.shields.io/badge/Knowledge%20Atlas-2448%20Statements-0f6b5b)](https://qedcore.com/atlas/)
-[![Lean 4](https://img.shields.io/badge/Lean%204-344%20Standalone%20Theorems-2d5a8c)](theorems/)
+[![Atlas](https://img.shields.io/badge/Knowledge%20Atlas-2450%20Statements-0f6b5b)](https://qedcore.com/atlas/)
+[![Lean 4](https://img.shields.io/badge/Lean%204-346%20Standalone%20Theorems-2d5a8c)](theorems/)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
 
 Open-source flagship repository of **QEDCore** ([`qedcore.com`](https://qedcore.com)), unifying:
-1. **`theorems/`** — Standalone Mathlib-only **Lean 4** library (`39` modules, **`344` machine-checked theorems**, `0 sorry`, `0 native_decide`) spanning analysis, algebra/ECDSA, optimization, dynamical systems, spectral graph theory, thermodynamics, and power-grid stability.
+1. **`theorems/`** — Standalone Mathlib-only **Lean 4** library (`40` modules, **`346` machine-checked theorems**, `0 sorry`, `0 native_decide`) spanning analysis, algebra/ECDSA, optimization, dynamical systems, spectral graph theory, thermodynamics, and power-grid stability.
 2. **`papers/`** — Published manuscripts (`manuscript.pdf`) and minimal standalone verification packages.
-3. **`atlas/`** — Lean 4 theorem dependency graph (**`2448` statements**, **`1288` theorems**, **`7832` verified kernel edges** across **`119` modules**), visualized interactively at [`qedcore.com/atlas/`](https://qedcore.com/atlas/).
+3. **`atlas/`** — Lean 4 theorem dependency graph (**`2450` statements**, **`1290` theorems**, **`7832` verified kernel edges** across **`120` modules**), visualized interactively at [`qedcore.com/atlas/`](https://qedcore.com/atlas/).
 4. **`community/`** — Community-contributed Lean 4 theorems, verification audits, and extensions (never overwritten by automated upstream syncs).
 
 ## Standalone Lean 4 Mathematical Library (`theorems/`)
@@ -42,6 +42,7 @@ lake build QEDCore
 | [`QEDCore.Algebra.SharedScale`](theorems/QEDCore/Algebra/SharedScale.lean) | `1` |
 | [`QEDCore.Algebra.SparseCubic`](theorems/QEDCore/Algebra/SparseCubic.lean) | `3` |
 | [`QEDCore.Algebra.WindowScale`](theorems/QEDCore/Algebra/WindowScale.lean) | `1` |
+| [`QEDCore.Analysis.DifferenceObstruction`](theorems/QEDCore/Analysis/DifferenceObstruction.lean) | `2` |
 | [`QEDCore.Analysis.HingeBounds`](theorems/QEDCore/Analysis/HingeBounds.lean) | `1` |
 | [`QEDCore.Analysis.ObservableCertificate`](theorems/QEDCore/Analysis/ObservableCertificate.lean) | `1` |
 | [`QEDCore.Analysis.ResidualPrice`](theorems/QEDCore/Analysis/ResidualPrice.lean) | `1` |
