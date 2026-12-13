@@ -46,4 +46,42 @@ theorem maximum {ι : Type*} [Fintype ι]
     rw [sub_mul] at h
     exact sub_le_iff_le_add'.mp h
 
+/-- The least multiplier bounding every squared residual contrast by
+its variance. For positive definite covariance Q this equals rᵀ Q⁻¹ r:
+Cauchy-Schwarz gives the bound, with equality in direction Q⁻¹ r.
+The definition also allows restricted families of contrasts. -/
+def DualLoss {α : Type*} (signal variance : α → ℝ) (loss : ℝ) : Prop :=
+  IsLeast {t : ℝ | 0 ≤ t ∧ ∀ w, signal w ^ 2 ≤ t * variance w} loss
+
+/-- A variance comparison on one source controls the inverse loss after
+any common pullback (e.g. bin selection and rescaling) and addition of
+any unchanged nonnegative variance. No invertibility of the map or
+separate source is needed. The residual signal must be the same. -/
+theorem transfer {α β : Type*} (signal noise : α → ℝ)
+    (pull : α → β) (a b : β → ℝ) {lo hi x y : ℝ}
+    (pos : 0 < lo) (lower : lo ≤ 1) (upper : 1 ≤ hi)
+    (hn : ∀ w, 0 ≤ noise w)
+    (bounds : ∀ v, lo * a v ≤ b v ∧ b v ≤ hi * a v)
+    (old : DualLoss signal (fun w => a (pull w) + noise w) x)
+    (new : DualLoss signal (fun w => b (pull w) + noise w) y) :
+    lo * y ≤ x ∧ x ≤ hi * y := by
+  have hx : 0 ≤ x := old.1.1
+  have hy : 0 ≤ y := new.1.1
+  constructor
+  · rw [mul_comm, ← le_div_iff₀ pos]
+    refine new.2 ⟨div_nonneg hx pos.le, fun w => ?_⟩
+    have h := add_le_add (bounds (pull w)).1
+      (mul_le_mul_of_nonneg_right lower (hn w))
+    rw [one_mul, ← mul_add] at h
+    have step := mul_le_mul_of_nonneg_left h (div_nonneg hx pos.le)
+    rw [← mul_assoc, div_mul_cancel₀ _ pos.ne'] at step
+    exact (old.1.2 w).trans step
+  · refine old.2 ⟨mul_nonneg (zero_le_one.trans upper) hy, fun w => ?_⟩
+    have h := add_le_add (bounds (pull w)).2
+      (mul_le_mul_of_nonneg_right upper (hn w))
+    rw [one_mul, ← mul_add] at h
+    have step := mul_le_mul_of_nonneg_left h hy
+    rw [← mul_assoc, mul_comm y hi] at step
+    exact (new.1.2 w).trans step
+
 end QEDCore.CovarianceBox

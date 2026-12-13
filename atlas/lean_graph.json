@@ -1,10 +1,10 @@
 {
   "stats": {
-    "nodes": 2488,
-    "theorems": 1324,
-    "defs": 1164,
+    "nodes": 2490,
+    "theorems": 1325,
+    "defs": 1165,
     "foundations": 476,
-    "edges": 7912,
+    "edges": 7913,
     "bridge_edges": 0,
     "modules": 129
   },
@@ -72,7 +72,7 @@
     {
       "key": "CovarianceBox",
       "label": "Analysis: Covariance Box",
-      "count": 2
+      "count": 4
     },
     {
       "key": "CriticalScaling",
@@ -36210,6 +36210,22 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.CovarianceBox.DualLoss",
+      "short_name": "DualLoss",
+      "module_key": "CovarianceBox",
+      "module_label": "Analysis: Covariance Box",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b1 : Type u_1} \u2192 (\u03b1 \u2192 \u211d) \u2192 (\u03b1 \u2192 \u211d) \u2192 \u211d \u2192 Prop",
+      "docstring": "The least multiplier bounding every squared residual contrast by\nits variance. For positive definite covariance Q this equals r\u1d40 Q\u207b\u00b9 r:\nCauchy-Schwarz gives the bound, with equality in direction Q\u207b\u00b9 r.\nThe definition also allows restricted families of contrasts.",
+      "kernel_axioms": [],
+      "ast_nodes": 126,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.CovarianceBox.form",
       "short_name": "form",
       "module_key": "CovarianceBox",
@@ -36237,6 +36253,22 @@
       "docstring": "Exact maximum for a fixed contrast over an entrywise uncertainty box.\nWhen the centers and radii are symmetric the exhibited maximizer is\nsymmetric as well. Zero radii can keep diagonal entries fixed.",
       "kernel_axioms": [],
       "ast_nodes": 189,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.CovarianceBox.transfer",
+      "short_name": "transfer",
+      "module_key": "CovarianceBox",
+      "module_label": "Analysis: Covariance Box",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} (signal noise : \u03b1 \u2192 \u211d) (pull : \u03b1 \u2192 \u03b2) (a b : \u03b2 \u2192 \u211d) {lo hi x y : \u211d},\n  0 < lo \u2192\n    lo \u2264 1 \u2192\n      1 \u2264 hi \u2192\n        (\u2200 (w : \u03b1), 0 \u2264 noise w) \u2192\n          (\u2200 (v : \u03b2), lo * a v \u2264 b v \u2227 b v \u2264 hi * a v) \u2192\n            Trunk.CovarianceBox.DualLoss signal (fun w => a (pull w) + noise w) x \u2192\n              Trunk.CovarianceBox.DualLoss signal (fun w => b (pull w) + noise w) y \u2192\n                lo * y \u2264 x \u2227 x \u2264 hi * y",
+      "docstring": "A variance comparison on one source controls the inverse loss after\nany common pullback (e.g. bin selection and rescaling) and addition of\nany unchanged nonnegative variance. No invertibility of the map or\nseparate source is needed. The residual signal must be the same.",
+      "kernel_axioms": [],
+      "ast_nodes": 301,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
@@ -74795,6 +74827,11 @@
     {
       "source": "QEDCore.Trunk.CovarianceBox.maximum",
       "target": "QEDCore.Trunk.CovarianceBox.form",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.CovarianceBox.transfer",
+      "target": "QEDCore.Trunk.CovarianceBox.DualLoss",
       "kind": "depends_on"
     },
     {
