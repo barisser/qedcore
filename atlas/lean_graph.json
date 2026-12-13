@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2465,
-    "theorems": 1304,
-    "defs": 1161,
-    "foundations": 467,
-    "edges": 7874,
+    "nodes": 2479,
+    "theorems": 1317,
+    "defs": 1162,
+    "foundations": 476,
+    "edges": 7909,
     "bridge_edges": 0,
-    "modules": 122
+    "modules": 123
   },
   "modules": [
     {
@@ -252,7 +252,7 @@
     {
       "key": "Mathlib_MeasureTheory",
       "label": "Mathlib: MeasureTheory",
-      "count": 11
+      "count": 20
     },
     {
       "key": "Mathlib_ODE",
@@ -508,6 +508,11 @@
       "key": "RedlichKwong",
       "label": "Redlich Kwong",
       "count": 12
+    },
+    {
+      "key": "RepeatedPhase",
+      "label": "Analysis: Repeated Phase",
+      "count": 5
     },
     {
       "key": "ResidualPrice",
@@ -4986,8 +4991,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 81,
-      "in_deg": 32,
-      "module_reach": 19,
+      "in_deg": 33,
+      "module_reach": 20,
       "is_foundation": true
     },
     {
@@ -5165,6 +5170,24 @@
       "is_foundation": true
     },
     {
+      "id": "MeasureTheory.Integrable.add",
+      "short_name": "add",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {m : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1} {\u03b5' : Type u_7}\n  [inst : TopologicalSpace \u03b5'] [inst_1 : ESeminormedAddMonoid \u03b5'] [ContinuousAdd \u03b5'] {f g : \u03b1 \u2192 \u03b5'},\n  MeasureTheory.Integrable f \u03bc \u2192 MeasureTheory.Integrable g \u03bc \u2192 MeasureTheory.Integrable (f + g) \u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 167,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "MeasureTheory.Integrable.const_mul",
       "short_name": "const_mul",
       "module_key": "Mathlib_MeasureTheory",
@@ -5178,7 +5201,79 @@
         "Classical.choice"
       ],
       "ast_nodes": 207,
-      "in_deg": 4,
+      "in_deg": 6,
+      "module_reach": 3,
+      "is_foundation": true
+    },
+    {
+      "id": "MeasureTheory.integrable_const",
+      "short_name": "integrable_const",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} {m : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1}\n  [inst : NormedAddCommGroup \u03b2] [MeasureTheory.IsFiniteMeasure \u03bc] (c : \u03b2),\n  MeasureTheory.Integrable (fun x => c) \u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 95,
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "MeasureTheory.integrable_finsetSum",
+      "short_name": "integrable_finsetSum",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {m : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1} {\u03b5' : Type u_7}\n  [inst : TopologicalSpace \u03b5'] [inst_1 : ESeminormedAddCommMonoid \u03b5'] [ContinuousAdd \u03b5']\n  {\u03b9 : Type u_8} (s : Finset \u03b9) {f : \u03b9 \u2192 \u03b1 \u2192 \u03b5'},\n  (\u2200 i \u2208 s, MeasureTheory.Integrable (f i) \u03bc) \u2192 MeasureTheory.Integrable (fun a => \u2211 i \u2208 s, f i a) \u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 169,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "MeasureTheory.integral_add",
+      "short_name": "integral_add",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {G : Type u_5} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace \u211d G]\n  {m : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1} {f g : \u03b1 \u2192 G},\n  MeasureTheory.Integrable f \u03bc \u2192\n    MeasureTheory.Integrable g \u03bc \u2192 \u222b (a : \u03b1), f a + g a \u2202\u03bc = \u222b (a : \u03b1), f a \u2202\u03bc + \u222b (a : \u03b1), g a \u2202\u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 307,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "MeasureTheory.integral_const",
+      "short_name": "integral_const",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E]\n  {m : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1} [hE : CompleteSpace E] (c : E),\n  \u222b (x : \u03b1), c \u2202\u03bc = \u03bc.real Set.univ \u2022 c",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 225,
+      "in_deg": 3,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -5196,7 +5291,77 @@
         "Classical.choice"
       ],
       "ast_nodes": 279,
+      "in_deg": 6,
+      "module_reach": 3,
+      "is_foundation": true
+    },
+    {
+      "id": "MeasureTheory.integral_finsetSum",
+      "short_name": "integral_finsetSum",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {G : Type u_5} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace \u211d G]\n  {m : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1} {\u03b9 : Type u_6} (s : Finset \u03b9)\n  {f : \u03b9 \u2192 \u03b1 \u2192 G},\n  (\u2200 i \u2208 s, MeasureTheory.Integrable (f i) \u03bc) \u2192\n    \u222b (a : \u03b1), \u2211 i \u2208 s, f i a \u2202\u03bc = \u2211 i \u2208 s, \u222b (a : \u03b1), f i a \u2202\u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 225,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "MeasureTheory.integral_mono",
+      "short_name": "integral_mono",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E]\n  {m : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1} [inst_2 : PartialOrder E]\n  [IsOrderedAddMonoid E] [IsOrderedModule \u211d E] [ClosedIciTopology E] {f g : \u03b1 \u2192 E},\n  MeasureTheory.Integrable f \u03bc \u2192\n    MeasureTheory.Integrable g \u03bc \u2192 f \u2264 g \u2192 \u222b (x : \u03b1), f x \u2202\u03bc \u2264 \u222b (x : \u03b1), g x \u2202\u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 473,
       "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "MeasureTheory.integral_sub",
+      "short_name": "integral_sub",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {G : Type u_5} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace \u211d G]\n  {m : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1} {f g : \u03b1 \u2192 G},\n  MeasureTheory.Integrable f \u03bc \u2192\n    MeasureTheory.Integrable g \u03bc \u2192 \u222b (a : \u03b1), f a - g a \u2202\u03bc = \u222b (a : \u03b1), f a \u2202\u03bc - \u222b (a : \u03b1), g a \u2202\u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 299,
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "MeasureTheory.probReal_univ",
+      "short_name": "probReal_univ",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {m0 : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1}\n  [MeasureTheory.IsProbabilityMeasure \u03bc], \u03bc.real Set.univ = 1",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 47,
+      "in_deg": 3,
       "module_reach": 2,
       "is_foundation": true
     },
@@ -34066,8 +34231,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 31,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -40638,6 +40803,96 @@
       "is_foundation": true
     },
     {
+      "id": "QEDCore.Trunk.RepeatedPhase.averaged_test",
+      "short_name": "averaged_test",
+      "module_key": "RepeatedPhase",
+      "module_label": "Analysis: Repeated Phase",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} (s : Finset \u03b9),\n  0 < s.card \u2192\n    \u2200 [inst : MeasurableSpace \u03a9] (\u03bc : MeasureTheory.Measure \u03a9)\n      [MeasureTheory.IsProbabilityMeasure \u03bc] (e : \u03b9 \u2192 \u03a9 \u2192 \u211d) (v : \u211d),\n      (\u2200 i \u2208 s, \u2200 j \u2208 s, MeasureTheory.Integrable (fun x => e i x * e j x) \u03bc) \u2192\n        (\u2200 i \u2208 s, \u222b (x : \u03a9), e i x * e i x \u2202\u03bc = v) \u2192\n          (\u2200 i \u2208 s, \u2200 j \u2208 s, i \u2260 j \u2192 \u222b (x : \u03a9), e i x * e j x \u2202\u03bc = 0) \u2192\n            \u2200 (F : \u211d \u2192 \u211d) (c : \u211d),\n              (\u2200 (z : \u211d), c \u2264 F z + z ^ 2 / 2) \u2192\n                MeasureTheory.Integrable (fun x => F ((\u2211 i \u2208 s, e i x) / \u2191s.card)) \u03bc \u2192\n                  c \u2264 \u222b (x : \u03a9), F ((\u2211 i \u2208 s, e i x) / \u2191s.card) \u2202\u03bc + v / (2 * \u2191s.card)",
+      "docstring": "Transfer a pointwise quadratic lower envelope to a bound on a\nstatistic of the average of uncorrelated errors. F is the expected\nstatistic after integrating out the independent signal at fixed shift.\nThe error law need not have a density or a bounded support.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 851,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.RepeatedPhase.lift_covariance",
+      "short_name": "lift_covariance",
+      "module_key": "RepeatedPhase",
+      "module_label": "Analysis: Repeated Phase",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] [Nonempty \u03b9] (a : \u211d) (i j : \u03b9),\n  have m := \u2191(Fintype.card \u03b9);\n  have R := fun p k => a * ((m * if k = p then 1 else 0) - 1);\n  \u2211 k, R i k = 0 \u2227 a ^ 2 + (\u2211 k, R i k * R j k) / m = if i = j then m * a ^ 2 else 0",
+      "docstring": "A scalar ambiguity of variance a\u00b2 lifts to m uncorrelated readings\nof variance m a\u00b2 by adding an independent random permutation of a single\ncentered spike. The displayed second moment includes the shared variance\na\u00b2. The common shift and the spike are independent.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 379,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.RepeatedPhase.repeated_score",
+      "short_name": "repeated_score",
+      "module_key": "RepeatedPhase",
+      "module_label": "Analysis: Repeated Phase",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (\u03bc \u03bd : MeasureTheory.Measure \u211d) [MeasureTheory.IsProbabilityMeasure \u03bc]\n  [MeasureTheory.IsProbabilityMeasure \u03bd],\n  \u222b (z : \u211d), Real.sin z \u2202\u03bd = 0 \u2192\n    \u2200 (r : \u211d),\n      \u222b (x : \u211d), \u222b (a : \u211d), \u222b (b : \u211d), Trunk.RepeatedPhase.score r (x + a) (x + b) \u2202\u03bd \u2202\u03bd \u2202\u03bc =\n        (\u222b (z : \u211d), Real.cos z \u2202\u03bd) ^ 2 * (r * \u222b (x : \u211d), Real.cos (2 * x) \u2202\u03bc - (1 - r))",
+      "docstring": "Recover the side of a threshold on the doubled phase by the sign of\na bounded score. The signal law can be arbitrary. Independent errors of\nthe same law need only have zero sine moment at this frequency. The\nsquared gain makes the formula valid even for negative cosine response.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 463,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.RepeatedPhase.score",
+      "short_name": "score",
+      "module_key": "RepeatedPhase",
+      "module_label": "Analysis: Repeated Phase",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "Phases of two readings of a common latent variable.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 124,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.RepeatedPhase.shared_component",
+      "short_name": "shared_component",
+      "module_key": "RepeatedPhase",
+      "module_label": "Analysis: Repeated Phase",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u211d H] {\u03b9 : Type u_2}\n  (s : Finset \u03b9) (e : \u03b9 \u2192 H) (z : H) (v : \u211d),\n  (\u2200 i \u2208 s, \u2016e i\u2016 ^ 2 = v) \u2192\n    (\u2200 i \u2208 s, \u2200 j \u2208 s, i \u2260 j \u2192 inner \u211d (e i) (e j) = 0) \u2192\n      (\u2200 i \u2208 s, inner \u211d (e i - z) z = 0) \u2192\n        \u2016\u2211 i \u2208 s, (e i - z)\u2016 ^ 2 = \u2191s.card * (v - \u2191s.card * \u2016z\u2016 ^ 2)",
+      "docstring": "A common component of orthogonal errors cannot exceed the variance\nof their average. The identity tracks all residual slack. In L\u00b2 take\ncentered random variables, with the shared term uncorrelated with each\nremainder. This does not assume independence of the remainders.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 539,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.bathtub_boxcar_endpoints_pos_and_vieta",
       "short_name": "bathtub_boxcar_endpoints_pos_and_vieta",
       "module_key": "ThermoelectricBounds",
@@ -41549,8 +41804,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 179,
-      "in_deg": 16,
-      "module_reach": 4,
+      "in_deg": 17,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -41565,8 +41820,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 179,
-      "in_deg": 16,
-      "module_reach": 4,
+      "in_deg": 17,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -42095,8 +42350,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 67,
-      "in_deg": 18,
-      "module_reach": 5,
+      "in_deg": 19,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -42131,8 +42386,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 89,
-      "in_deg": 18,
-      "module_reach": 5,
+      "in_deg": 19,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -80175,7 +80430,17 @@
     },
     {
       "source": "QEDCore.Trunk.GaussianContrast.likelihood_series",
+      "target": "MeasureTheory.integrable_finsetSum",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.GaussianContrast.likelihood_series",
       "target": "MeasureTheory.integral_const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.GaussianContrast.likelihood_series",
+      "target": "MeasureTheory.integral_finsetSum",
       "kind": "depends_on"
     },
     {
@@ -81179,6 +81444,121 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Trunk.RepeatedPhase.averaged_test",
+      "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.averaged_test",
+      "target": "MeasureTheory.Integrable.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.averaged_test",
+      "target": "MeasureTheory.Integrable.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.averaged_test",
+      "target": "MeasureTheory.integrable_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.averaged_test",
+      "target": "MeasureTheory.integrable_finsetSum",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.averaged_test",
+      "target": "MeasureTheory.integral_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.averaged_test",
+      "target": "MeasureTheory.integral_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.averaged_test",
+      "target": "MeasureTheory.integral_const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.averaged_test",
+      "target": "MeasureTheory.integral_finsetSum",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.averaged_test",
+      "target": "MeasureTheory.integral_mono",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.averaged_test",
+      "target": "MeasureTheory.probReal_univ",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.repeated_score",
+      "target": "MeasureTheory.Integrable.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.repeated_score",
+      "target": "MeasureTheory.integrable_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.repeated_score",
+      "target": "MeasureTheory.integral_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.repeated_score",
+      "target": "MeasureTheory.integral_const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.repeated_score",
+      "target": "MeasureTheory.integral_sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.repeated_score",
+      "target": "MeasureTheory.probReal_univ",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.repeated_score",
+      "target": "Real.abs_cos_le_one",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.repeated_score",
+      "target": "QEDCore.Trunk.RepeatedPhase.score",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.shared_component",
+      "target": "inner_sub_left",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.shared_component",
+      "target": "inner_sub_right",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.shared_component",
+      "target": "real_inner_comm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.shared_component",
+      "target": "real_inner_self_eq_norm_sq",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.bathtub_boxcar_endpoints_pos_and_vieta",
       "target": "Real.sq_sqrt",
       "kind": "depends_on"
@@ -81200,12 +81580,42 @@
     },
     {
       "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
+      "target": "MeasureTheory.Integrable.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
       "target": "MeasureTheory.Integrable.const_mul",
       "kind": "depends_on"
     },
     {
       "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
+      "target": "MeasureTheory.integrable_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
+      "target": "MeasureTheory.integral_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
+      "target": "MeasureTheory.integral_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
       "target": "MeasureTheory.integral_const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
+      "target": "MeasureTheory.integral_mono",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.boltzmann_integral_mixture_tangent",
+      "target": "MeasureTheory.probReal_univ",
       "kind": "depends_on"
     },
     {
@@ -81395,6 +81805,16 @@
     },
     {
       "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
+      "target": "MeasureTheory.integral_mono",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
+      "target": "MeasureTheory.integral_sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
       "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.fermiWindow",
       "kind": "depends_on"
     },
@@ -81426,6 +81846,16 @@
     {
       "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
       "target": "MeasureTheory.integral_const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "target": "MeasureTheory.integral_mono",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "target": "MeasureTheory.integral_sub",
       "kind": "depends_on"
     },
     {

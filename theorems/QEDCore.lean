@@ -24,6 +24,7 @@ import QEDCore.Analysis.DifferenceObstruction
 import QEDCore.Analysis.GaussianContrast
 import QEDCore.Analysis.HingeBounds
 import QEDCore.Analysis.ObservableCertificate
+import QEDCore.Analysis.RepeatedPhase
 import QEDCore.Analysis.ResidualPrice
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram
