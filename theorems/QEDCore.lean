@@ -30,6 +30,7 @@ import QEDCore.Analysis.ObservableCertificate
 import QEDCore.Analysis.ProductBudget
 import QEDCore.Analysis.RapidityMixture
 import QEDCore.Analysis.RatioMixture
+import QEDCore.Analysis.RatioOverlap
 import QEDCore.Analysis.RatioPowers
 import QEDCore.Analysis.RectangleCurve
 import QEDCore.Analysis.RepeatedPhase

@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2504,
-    "theorems": 1336,
-    "defs": 1168,
+    "nodes": 2507,
+    "theorems": 1338,
+    "defs": 1169,
     "foundations": 476,
-    "edges": 7929,
+    "edges": 7944,
     "bridge_edges": 0,
-    "modules": 134
+    "modules": 135
   },
   "modules": [
     {
@@ -528,6 +528,11 @@
       "key": "RatioMixture",
       "label": "Analysis: Ratio Mixture",
       "count": 4
+    },
+    {
+      "key": "RatioOverlap",
+      "label": "Analysis: Ratio Overlap",
+      "count": 3
     },
     {
       "key": "RatioPowers",
@@ -3820,8 +3825,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 101,
-      "in_deg": 3,
-      "module_reach": 2,
+      "in_deg": 4,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -34610,8 +34615,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 231,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": true
     },
     {
@@ -34845,8 +34850,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 139,
-      "in_deg": 5,
-      "module_reach": 4,
+      "in_deg": 6,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -34953,8 +34958,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 119,
-      "in_deg": 6,
-      "module_reach": 3,
+      "in_deg": 7,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -35007,8 +35012,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 101,
-      "in_deg": 7,
-      "module_reach": 6,
+      "in_deg": 8,
+      "module_reach": 7,
       "is_foundation": true
     },
     {
@@ -35115,8 +35120,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 37,
-      "in_deg": 13,
-      "module_reach": 5,
+      "in_deg": 15,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -35133,8 +35138,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 61,
-      "in_deg": 46,
-      "module_reach": 15,
+      "in_deg": 47,
+      "module_reach": 16,
       "is_foundation": true
     },
     {
@@ -35565,8 +35570,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 65,
-      "in_deg": 8,
-      "module_reach": 7,
+      "in_deg": 9,
+      "module_reach": 8,
       "is_foundation": true
     },
     {
@@ -41154,6 +41159,60 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.RatioOverlap.separation",
+      "short_name": "separation",
+      "module_key": "RatioOverlap",
+      "module_label": "Analysis: Ratio Overlap",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (x y v w : \u03b9 \u2192 \u211d) (good : Finset \u03b9)\n  {a b H : \u211d},\n  0 \u2264 a \u2192\n    0 \u2264 b \u2192\n      a + b = 1 \u2192\n        0 \u2264 H \u2192\n          (\u2200 (i : \u03b9), 0 \u2264 x i) \u2192\n            (\u2200 (i : \u03b9), 0 \u2264 y i) \u2192\n              (\u2200 (i : \u03b9), 0 \u2264 v i) \u2192\n                (\u2200 (i : \u03b9), 0 \u2264 w i) \u2192\n                  \u2211 i, x i = 1 \u2192\n                    \u2211 i, y i = 1 \u2192\n                      \u2211 i, v i = 1 \u2192\n                        \u2211 i, w i = 1 \u2192\n                          (\u2200 i \u2208 good, x i ^ a * y i ^ b \u2264 H * (v i ^ a * w i ^ b)) \u2192\n                            1 - H \u2264\n                              Trunk.RatioOverlap.tv x y + \u2211 i \u2208 Finset.univ \\ good, min (x i) (y i)",
+      "docstring": "Four distributions on the same sites. On the good sites suppose\nx^a y^b \u2264 H v^a w^b, where a+b=1. For K = P^q take a=1/(1+q),\nb=1-a, H=K^a/P^b, x=K+, y=antiprotons, v=K-, w=protons\n(all normalized separately). Swap signs when H > 1.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 635,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.RatioOverlap.sharp",
+      "short_name": "sharp",
+      "module_key": "RatioOverlap",
+      "module_label": "Analysis: Ratio Overlap",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b H \u03b5 : \u211d},\n  0 < a \u2192\n    0 < b \u2192\n      a + b = 1 \u2192\n        0 < H \u2192\n          H < 1 \u2192\n            0 < \u03b5 \u2192\n              \u2203 x y v,\n                (\u2200 (i : Fin 3), 0 < x i \u2227 0 < y i \u2227 0 < v i) \u2227\n                  \u2211 i, x i = 1 \u2227\n                    \u2211 i, y i = 1 \u2227\n                      \u2211 i, v i = 1 \u2227\n                        (\u2200 (i : Fin 3), x i ^ a * y i ^ b = H * (v i ^ a * v i ^ b)) \u2227\n                          Trunk.RatioOverlap.tv x y < 1 - H + \u03b5",
+      "docstring": "Sharp with strictly positive shares. Three sites suffice to approach\nthe bound while satisfying equality everywhere and v=w.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 779,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.RatioOverlap.tv",
+      "short_name": "tv",
+      "module_key": "RatioOverlap",
+      "module_label": "Analysis: Ratio Overlap",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 \u211d) \u2192 (\u03b9 \u2192 \u211d) \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 108,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.RatioPowers.forced",
       "short_name": "forced",
       "module_key": "RatioPowers",
@@ -42194,8 +42253,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 63,
-      "in_deg": 4,
-      "module_reach": 3,
+      "in_deg": 5,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -42668,8 +42727,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 139,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -42684,8 +42743,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 51,
-      "in_deg": 34,
-      "module_reach": 15,
+      "in_deg": 35,
+      "module_reach": 16,
       "is_foundation": true
     },
     {
@@ -42908,8 +42967,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 37,
-      "in_deg": 30,
-      "module_reach": 15,
+      "in_deg": 31,
+      "module_reach": 16,
       "is_foundation": true
     },
     {
@@ -81986,6 +82045,81 @@
     {
       "source": "QEDCore.Trunk.RatioMixture.spread",
       "target": "QEDCore.Trunk.RatioMixture.moment",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.separation",
+      "target": "Real.geom_mean_le_arith_mean2_weighted",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.separation",
+      "target": "Real.rpow_le_rpow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.separation",
+      "target": "Real.rpow_one",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.separation",
+      "target": "QEDCore.Trunk.RatioOverlap.tv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.sharp",
+      "target": "Continuous.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.sharp",
+      "target": "Real.mul_rpow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.sharp",
+      "target": "Real.rpow_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.sharp",
+      "target": "Real.rpow_one",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.sharp",
+      "target": "Real.rpow_pos_of_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.sharp",
+      "target": "Real.zero_rpow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.sharp",
+      "target": "QEDCore.Trunk.RatioOverlap.tv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.sharp",
+      "target": "gt_mem_nhds",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.sharp",
+      "target": "nhdsGT_neBot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.sharp",
+      "target": "nhdsWithin_le_nhds",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RatioOverlap.sharp",
+      "target": "self_mem_nhdsWithin",
       "kind": "depends_on"
     },
     {
