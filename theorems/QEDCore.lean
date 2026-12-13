@@ -22,6 +22,7 @@ import QEDCore.Algebra.SparseCubic
 import QEDCore.Algebra.WindowScale
 import QEDCore.Analysis.HingeBounds
 import QEDCore.Analysis.ObservableCertificate
+import QEDCore.Analysis.ResidualPrice
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram
 import QEDCore.DynamicalSystems.LorenzCert01

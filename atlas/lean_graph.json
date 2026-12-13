@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2446,
-    "theorems": 1286,
+    "nodes": 2447,
+    "theorems": 1287,
     "defs": 1160,
     "foundations": 457,
     "edges": 7832,
     "bridge_edges": 0,
-    "modules": 117
+    "modules": 118
   },
   "modules": [
     {
@@ -488,6 +488,11 @@
       "key": "RedlichKwong",
       "label": "Redlich Kwong",
       "count": 12
+    },
+    {
+      "key": "ResidualPrice",
+      "label": "Analysis: Residual Price",
+      "count": 1
     },
     {
       "key": "SCHeavyBall",
@@ -39774,6 +39779,22 @@
       "docstring": "A two-sided dual certificate for an observable under noisy moment constraints.\nThe reference observable has expectation one. Only the listed constraints are used.",
       "kernel_axioms": [],
       "ast_nodes": 1431,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.ObservableCertificate.residual_price",
+      "short_name": "residual_price",
+      "module_key": "ResidualPrice",
+      "module_label": "Analysis: Residual Price",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] (p upper : I \u2192 \u211d)\n  (d residual w actual : J \u2192 \u211d) (K : I \u2192 J \u2192 \u211d),\n  (\u2200 (i : I), 0 \u2264 p i) \u2192\n    (\u2200 (j : J), 0 \u2264 residual j) \u2192\n      (\u2200 (j : J), d j = residual j + \u2211 i, p i * K i j) \u2192\n        (\u2200 (i : I), \u2211 j, K i j * w j \u2264 upper i) \u2192\n          (\u2200 (j : J), w j \u2264 actual j) \u2192\n            \u2211 j, d j * w j - \u2211 i, p i * upper i \u2264 \u2211 j, residual j * actual j",
+      "docstring": "Aggregate a common allocation before taking extrema. Rows of K describe\nthe average output per unit input, including mixtures within an input bin.\nA signed price w bounds each remaining unit from below. Only the unassigned\npart of each output needs that price bound.",
+      "kernel_axioms": [],
+      "ast_nodes": 359,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
