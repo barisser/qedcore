@@ -20,6 +20,7 @@ import QEDCore.Algebra.RadialOverlap
 import QEDCore.Algebra.SharedScale
 import QEDCore.Algebra.SparseCubic
 import QEDCore.Algebra.WindowScale
+import QEDCore.Analysis.HingeBounds
 import QEDCore.Analysis.ObservableCertificate
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram
