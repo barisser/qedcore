@@ -27,6 +27,7 @@ import QEDCore.Analysis.DifferenceObstruction
 import QEDCore.Analysis.GaussianContrast
 import QEDCore.Analysis.HingeBounds
 import QEDCore.Analysis.ObservableCertificate
+import QEDCore.Analysis.ProductBudget
 import QEDCore.Analysis.RatioPowers
 import QEDCore.Analysis.RepeatedPhase
 import QEDCore.Analysis.ResidualPrice
