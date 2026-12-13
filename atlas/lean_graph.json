@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2525,
-    "theorems": 1345,
-    "defs": 1180,
+    "nodes": 2529,
+    "theorems": 1347,
+    "defs": 1182,
     "foundations": 476,
-    "edges": 7980,
+    "edges": 7985,
     "bridge_edges": 0,
-    "modules": 140
+    "modules": 141
   },
   "modules": [
     {
@@ -298,6 +298,11 @@
       "key": "Mathlib_Topology",
       "label": "Mathlib: Topology",
       "count": 73
+    },
+    {
+      "key": "MirrorMass",
+      "label": "Analysis: Mirror Mass",
+      "count": 4
     },
     {
       "key": "MomentBalance",
@@ -40499,6 +40504,70 @@
       "ast_nodes": 112,
       "in_deg": 1,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.MirrorMass.Fits",
+      "short_name": "Fits",
+      "module_key": "MirrorMass",
+      "module_label": "Analysis: Mirror Mass",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 370,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.MirrorMass.attainable",
+      "short_name": "attainable",
+      "module_key": "MirrorMass",
+      "module_label": "Analysis: Mirror Mass",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x a c e g h u v w : \u211d),\n  0 \u2264 u \u2192\n    0 \u2264 v \u2192\n      0 \u2264 w \u2192\n        (Trunk.MirrorMass.Fits x a c e g h u v w \u2194\n          |x - Trunk.MirrorMass.center a c e g h| \u2264 u + v + w)",
+      "docstring": "Every point of the interval is attainable for every assignment of\nthe observed entries. In particular zero budgets force a unique answer.",
+      "kernel_axioms": [],
+      "ast_nodes": 175,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.MirrorMass.center",
+      "short_name": "center",
+      "module_key": "MirrorMass",
+      "module_label": "Analysis: Mirror Mass",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 86,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.MirrorMass.guarantee",
+      "short_name": "guarantee",
+      "module_key": "MirrorMass",
+      "module_label": "Analysis: Mirror Mass",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (y a c e g h u v w radius : \u211d),\n  0 \u2264 u \u2192\n    0 \u2264 v \u2192\n      0 \u2264 w \u2192\n        ((\u2200 (x : \u211d), Trunk.MirrorMass.Fits x a c e g h u v w \u2192 |x - y| \u2264 radius) \u2194\n          |y - Trunk.MirrorMass.center a c e g h| + (u + v + w) \u2264 radius)",
+      "docstring": "Pointwise guarantee for any predicted value y, regardless of the\nalgorithm that supplied it or its use of the three fixed points.",
+      "kernel_axioms": [],
+      "ast_nodes": 229,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
@@ -81462,6 +81531,31 @@
     {
       "source": "QEDCore.Trunk.GaussianContrast.likelihood_series",
       "target": "QEDCore.Trunk.GaussianContrast.tilt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.MirrorMass.attainable",
+      "target": "QEDCore.Trunk.MirrorMass.Fits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.MirrorMass.attainable",
+      "target": "QEDCore.Trunk.MirrorMass.center",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.MirrorMass.guarantee",
+      "target": "QEDCore.Trunk.MirrorMass.Fits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.MirrorMass.guarantee",
+      "target": "QEDCore.Trunk.MirrorMass.attainable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.MirrorMass.guarantee",
+      "target": "QEDCore.Trunk.MirrorMass.center",
       "kind": "depends_on"
     },
     {

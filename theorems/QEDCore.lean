@@ -28,6 +28,7 @@ import QEDCore.Analysis.DecayCut
 import QEDCore.Analysis.DifferenceObstruction
 import QEDCore.Analysis.GaussianContrast
 import QEDCore.Analysis.HingeBounds
+import QEDCore.Analysis.MirrorMass
 import QEDCore.Analysis.ObservableCertificate
 import QEDCore.Analysis.PredictionOverlap
 import QEDCore.Analysis.ProductBudget
