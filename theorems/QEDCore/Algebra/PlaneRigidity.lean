@@ -9,7 +9,7 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
 /-- The scalar on each plane is forced by any common non-null line.
 Three coordinate planes cover all pairs of basis vectors. -/
-@[trunk_theorem] theorem proportional (b : Module.Basis (Fin 3) K V)
+theorem proportional (b : Module.Basis (Fin 3) K V)
     (H G : V →ₗ[K] V →ₗ[K] K) (a : Fin 3 → K)
     (nonzero : ∀ i, G (b i) (b i) ≠ 0)
     (plane : ∀ i x y, b.repr x i = 0 → b.repr y i = 0 → H x y = a i * G x y) :

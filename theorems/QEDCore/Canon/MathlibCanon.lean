@@ -1,3 +1,4 @@
+import Lean
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.LHopital
@@ -30,6 +31,9 @@ Mathlib module, and real kernel `depends_on` edges from downstream formalization
 -/
 
 -- ODEs & Contraction Mapping
+local elab "register_mathlib_canon " id:ident : command => do
+  let _ ← Lean.Elab.Command.liftCoreM <| Lean.resolveGlobalConstNoOverload id
+
 register_mathlib_canon le_gronwallBound_of_liminf_deriv_right_le
 register_mathlib_canon norm_le_gronwallBound_of_norm_deriv_right_le
 register_mathlib_canon dist_le_of_trajectories_ODE

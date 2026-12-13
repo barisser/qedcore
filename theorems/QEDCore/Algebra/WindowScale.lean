@@ -15,7 +15,7 @@ def overlap (sees : I → J → Prop) (v : I → K → ℝ) (j l : J) : Prop :=
 /-- An alternative set of nonzero efficiencies fits the same population
 observations exactly when its relative change is constant on each connected
 component. This allows missing cells, invisible rows and signed components. -/
-@[trunk_theorem] theorem compatible_iff (sees : I → J → Prop)
+theorem compatible_iff (sees : I → J → Prop)
     (v : I → K → ℝ) (e f : J → ℝ) (hf : ∀ j, f j ≠ 0) :
     (∃ w : I → K → ℝ, ∀ i j k, sees i j → e j * v i k = f j * w i k) ↔
     ∀ j l, Relation.ReflTransGen (overlap sees v) j l → e j / f j = e l / f l := by

@@ -91,7 +91,7 @@ private theorem restrict (l : List A) (he : total s.L l = value p l) :
 
 /-- Every maximizer reaching the bound must exhaust the cap and
 have the prescribed interference, even for arbitrarily many components. -/
-@[trunk_theorem] theorem rigidity {x y c : ℝ} {l : List A} (hl : p.fits x y c l) :
+theorem rigidity {x y c : ℝ} {l : List A} (hl : p.fits x y c l) :
     total s.L l ≤ p.limit x y c ∧
     (total s.L l = p.limit x y c → Y s l = y ∧ C s l = c) := by
   obtain ⟨hf,hh,hd,hr⟩ := hl
@@ -155,7 +155,7 @@ private theorem columns {x c : ℝ} (hx : 0 < x) :
 
 /-- A single real component attains the supporting value exactly on
 the rank-one boundary. -/
-@[trunk_theorem] theorem real_iff {x y c : ℝ} (hx : 0 < x) :
+theorem real_iff {x y c : ℝ} (hx : 0 < x) :
     (∃ z : A, p.fits x y c [z] ∧ total s.L [z] = p.limit x y c) ↔ c^2 = x*y := by
   constructor
   · rintro ⟨z,fit,he⟩
@@ -176,7 +176,7 @@ the rank-one boundary. -/
 
 /-- Two real components (a complex vector for real quadratic forms)
 suffice whenever any finite collection attains the bound. -/
-@[trunk_theorem] theorem complex_iff {x y c : ℝ} (hx : 0 < x) :
+theorem complex_iff {x y c : ℝ} (hx : 0 < x) :
     ((∃ l : List A, p.fits x y c l ∧ total s.L l = p.limit x y c) ↔ c^2 ≤ x*y) ∧
     (c^2 ≤ x*y → ∃ z w : A, p.fits x y c [z,w] ∧
       total s.L [z,w] = p.limit x y c) := by
@@ -210,7 +210,7 @@ suffice whenever any finite collection attains the bound. -/
 
 /-- For a single complex optimizer the signed area of the two
 amplitudes is fixed up to conjugation, and both components are tight. -/
-@[trunk_theorem] theorem pair_area {x y c : ℝ} {z w : A}
+theorem pair_area {x y c : ℝ} {z w : A}
     (fit : p.fits x y c [z,w]) (he : total s.L [z,w] = p.limit x y c) :
     z = p.lift (s.f z) (s.h z) ∧ w = p.lift (s.f w) (s.h w) ∧
       (s.f z*s.h w - s.f w*s.h z)^2 = x*y - c^2 := by

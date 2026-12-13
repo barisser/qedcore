@@ -20,7 +20,7 @@ variable {V ι : Type*} [AddCommGroup V] [Module ℝ V] [Preorder V]
 
 /-- A two-sided dual certificate for an observable under noisy moment constraints.
 The reference observable has expectation one. Only the listed constraints are used. -/
-@[trunk_theorem] theorem moment_interval (E : V →ₗ[ℝ] ℝ) (hE : Monotone E)
+theorem moment_interval (E : V →ₗ[ℝ] ℝ) (hE : Monotone E)
     (unit obs : V) (hu : E unit = 1) (s : Finset ι) (g : ι → V)
     (a target tol : ι → ℝ) (lo hi : ℝ)
     (hm : ∀ i ∈ s, |E (g i) - target i| ≤ tol i)

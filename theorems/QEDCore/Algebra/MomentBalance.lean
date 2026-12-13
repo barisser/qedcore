@@ -19,7 +19,7 @@ def represents (X : I → J → ℝ) (b : J → ℝ) (w : I → ℝ) : Prop :=
 /-- Any exact rule integrates a density in the feature span.
 Taking this sum over the possible locations of the distinguished
 observation avoids an independence assumption on the fitted weights. -/
-@[trunk_theorem] theorem integrate (X : I → J → ℝ) (b c : J → ℝ) (w : I → ℝ)
+theorem integrate (X : I → J → ℝ) (b c : J → ℝ) (w : I → ℝ)
     (hw : represents X b w) :
     ∑ i, w i * predict X c i = ∑ j, b j * c j := by
   unfold predict
@@ -30,7 +30,7 @@ observation avoids an independence assumption on the fitted weights. -/
 
 /-- If XᵀX a = b, the excess squared norm of another exact
 rule w is precisely the squared distance to X a. -/
-@[trunk_theorem] theorem minimum (X : I → J → ℝ) (a b : J → ℝ) (w : I → ℝ)
+theorem minimum (X : I → J → ℝ) (a b : J → ℝ) (w : I → ℝ)
     (ha : represents X b (predict X a)) (hw : represents X b w) :
     ∑ i, w i ^ 2 = (∑ j, b j * a j) + ∑ i, (w i - predict X a i)^2 := by
   have eq (i : I) : (w i - predict X a i)^2 =
