@@ -30,6 +30,7 @@ import QEDCore.Analysis.FaultRadius
 import QEDCore.Analysis.GaussianContrast
 import QEDCore.Analysis.HingeBounds
 import QEDCore.Analysis.IsotopeCalibration
+import QEDCore.Analysis.IsotopeDrift
 import QEDCore.Analysis.MirrorMass
 import QEDCore.Analysis.ObservableCertificate
 import QEDCore.Analysis.PredictionOverlap

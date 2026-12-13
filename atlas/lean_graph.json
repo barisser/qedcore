@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2538,
-    "theorems": 1352,
+    "nodes": 2539,
+    "theorems": 1353,
     "defs": 1186,
     "foundations": 477,
     "edges": 7993,
     "bridge_edges": 0,
-    "modules": 144
+    "modules": 145
   },
   "modules": [
     {
@@ -183,6 +183,11 @@
       "key": "IsotopeCalibration",
       "label": "Analysis: Isotope Calibration",
       "count": 4
+    },
+    {
+      "key": "IsotopeDrift",
+      "label": "Analysis: Isotope Drift",
+      "count": 1
     },
     {
       "key": "JointCosmology",
@@ -40619,6 +40624,22 @@
       "ast_nodes": 217,
       "in_deg": 1,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.IsotopeDrift.affine_bands_iff",
+      "short_name": "affine_bands_iff",
+      "module_key": "IsotopeDrift",
+      "module_label": "Analysis: Isotope Drift",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} [Nonempty \u03b9] (l m n u v w : \u03b9 \u2192 \u211d) (t d : \u211d),\n  0 \u2264 t \u2192\n    t \u2264 1 \u2192\n      0 \u2264 d \u2192\n        (\u2200 (i : \u03b9), l i \u2264 u i) \u2192\n          (\u2200 (i : \u03b9), m i \u2264 v i) \u2192\n            (\u2200 (i : \u03b9), n i \u2264 w i) \u2192\n              ((\u2203 c x y z,\n                  \u2200 (i : \u03b9),\n                    (l i \u2264 x i \u2227 x i \u2264 u i) \u2227\n                      (m i \u2264 y i \u2227 y i \u2264 v i) \u2227\n                        (n i \u2264 z i \u2227 z i \u2264 w i) \u2227 |y i - (1 - t) * x i - t * z i - c| \u2264 d) \u2194\n                \u2200 (i r : \u03b9),\n                  m i - (1 - t) * u i - t * w i - (v r - (1 - t) * l r - t * n r) \u2264 2 * d)",
+      "docstring": "Exact feasibility of three interval-valued series on any common index set.\nRescale the three mass coordinates to 0, t, 1. The two outer curves may vary\narbitrarily. A constant offset absorbs any fixed isotope-specific biases.\nThe middle series has an additional free deviation of radius d at each site.\nPairwise testing is complete for these marginal bands.",
+      "kernel_axioms": [],
+      "ast_nodes": 681,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
