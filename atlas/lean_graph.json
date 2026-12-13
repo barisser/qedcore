@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2481,
-    "theorems": 1319,
-    "defs": 1162,
+    "nodes": 2483,
+    "theorems": 1320,
+    "defs": 1163,
     "foundations": 476,
-    "edges": 7910,
+    "edges": 7911,
     "bridge_edges": 0,
-    "modules": 124
+    "modules": 125
   },
   "modules": [
     {
@@ -78,6 +78,11 @@
       "key": "DebyeSolid",
       "label": "Debye Solid",
       "count": 19
+    },
+    {
+      "key": "DecayCut",
+      "label": "Analysis: Decay Cut",
+      "count": 2
     },
     {
       "key": "DifferenceObstruction",
@@ -36166,6 +36171,38 @@
       "ast_nodes": 417,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DecayCut.exclude",
+      "short_name": "exclude",
+      "module_key": "DecayCut",
+      "module_label": "Analysis: Decay Cut",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {h B t a b u E P e p r q : \u211d},\n  E + P \u2264 h \u2192\n    e + r = E \u2192\n      p \u2264 P + q \u2192\n        q \u2264 r \u2192\n          0 \u2264 e \u2192\n            0 \u2264 p \u2192\n              e ^ 2 - p ^ 2 = u \u2192\n                a \u2264 u \u2192\n                  u \u2264 b \u2192\n                    0 < Trunk.DecayCut.gap h B t a \u2192\n                      0 < Trunk.DecayCut.gap h B t b \u2192 p ^ 2 < t ^ 2 * (B ^ 2 - u)",
+      "docstring": "Two endpoint tests exclude a scaled-momentum cut for a whole\nmass range. The daughter has energy e and momentum magnitude p.\nThe residual system has energy r and momentum magnitude q. Only\nthe momentum triangle inequality and a causal residual are needed,\nso the bound also applies to multibody decays.",
+      "kernel_axioms": [],
+      "ast_nodes": 461,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.DecayCut.gap",
+      "short_name": "gap",
+      "module_key": "DecayCut",
+      "module_label": "Analysis: Decay Cut",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "Squared margin at daughter mass squared u. The scaled momentum uses\nbeam energy B and h bounds the parent energy plus momentum magnitude.",
+      "kernel_axioms": [],
+      "ast_nodes": 298,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -74653,6 +74690,11 @@
     {
       "source": "QEDCore.Trunk.BinaryMixture.quadratic_mass",
       "target": "intervalIntegral.integral_nonneg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.DecayCut.exclude",
+      "target": "QEDCore.Trunk.DecayCut.gap",
       "kind": "depends_on"
     },
     {
