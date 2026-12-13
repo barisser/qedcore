@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2531,
-    "theorems": 1348,
-    "defs": 1183,
-    "foundations": 476,
-    "edges": 7986,
+    "nodes": 2534,
+    "theorems": 1349,
+    "defs": 1185,
+    "foundations": 477,
+    "edges": 7989,
     "bridge_edges": 0,
-    "modules": 142
+    "modules": 143
   },
   "modules": [
     {
@@ -653,6 +653,11 @@
       "key": "SparseCubic",
       "label": "Algebra: Sparse Cubic",
       "count": 12
+    },
+    {
+      "key": "SpectralPath",
+      "label": "Analysis: Spectral Path",
+      "count": 3
     },
     {
       "key": "StronglyConvexGluing",
@@ -40486,9 +40491,9 @@
       "docstring": "Bounded errors on S with up to k arbitrary replacements.\nReadings elsewhere are completely unconstrained.",
       "kernel_axioms": [],
       "ast_nodes": 158,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.FaultRadius.radius_iff",
@@ -40504,8 +40509,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 433,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -41805,6 +41810,54 @@
       "docstring": "Feasible lower and upper endpoints of an envelope containing a\nfixed reference c and one value per interval [l i, h i]. If distinct\nindices attain the outermost endpoints, the separate tests are jointly\nsufficient. Without distinctness, one moving value in [-1,1] around\nzero cannot simultaneously attain both -1 and 1.",
       "kernel_axioms": [],
       "ast_nodes": 299,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.SpectralPath.Path",
+      "short_name": "Path",
+      "module_key": "SpectralPath",
+      "module_label": "Analysis: Spectral Path",
+      "tier": "trunk",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type u_1} \u2192 {I : Type u_2} \u2192 (I \u2192 V) \u2192 (I \u2192 V) \u2192 (I \u2192 \u211d) \u2192 (I \u2192 Prop) \u2192 V \u2192 V \u2192 \u211d \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 27,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.SpectralPath.Step",
+      "short_name": "Step",
+      "module_key": "SpectralPath",
+      "module_label": "Analysis: Spectral Path",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type u_1} \u2192 {I : Type u_2} \u2192 (I \u2192 V) \u2192 (I \u2192 V) \u2192 (I \u2192 \u211d) \u2192 (I \u2192 Prop) \u2192 V \u2192 V \u2192 \u211d \u2192 Prop",
+      "docstring": "Edges are undirected for propagation of absolute errors.",
+      "kernel_axioms": [],
+      "ast_nodes": 122,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.SpectralPath.recovery_iff",
+      "short_name": "recovery_iff",
+      "module_key": "SpectralPath",
+      "module_label": "Analysis: Spectral Path",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {V : Type u_1} {I : Type u_2} (a b : I \u2192 V) (u : I \u2192 \u211d) (S : Finset I) (k : \u2115) (j : I) (r : \u211d),\n  0 \u2264 r \u2192\n    (\u2200 i \u2208 S, 0 \u2264 u i) \u2192\n      ((\u2203 A,\n          \u2200 (y : I \u2192 \u211d) (p : V \u2192 \u211d),\n            (Trunk.FaultRadius.Consistent S k u y fun i => p (a i) - p (b i)) \u2192\n              |A y - (p (a j) - p (b j))| \u2264 r) \u2194\n        \u2200 (E F : Finset I),\n          E.card \u2264 k \u2192\n            F.card \u2264 k \u2192\n              \u2200 (\u03b5 : \u211d),\n                0 < \u03b5 \u2192\n                  \u2203 d,\n                    Trunk.SpectralPath.Path a b u (fun i => i \u2208 S \u2227 i \u2209 E \u2227 i \u2209 F) (b j) (a j) d \u2227\n                      d < r + \u03b5)",
+      "docstring": "Any estimator of a difference of two potentials, including nonlinear\nones, can attain radius r iff paths of length arbitrarily close to r or\nshorter survive the union of any two possible fault sets.",
+      "kernel_axioms": [],
+      "ast_nodes": 413,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
@@ -82890,6 +82943,21 @@
     {
       "source": "QEDCore.Trunk.RepeatedPhase.shared_component",
       "target": "real_inner_self_eq_norm_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.SpectralPath.recovery_iff",
+      "target": "QEDCore.Trunk.FaultRadius.Consistent",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.SpectralPath.recovery_iff",
+      "target": "QEDCore.Trunk.FaultRadius.radius_iff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.SpectralPath.recovery_iff",
+      "target": "QEDCore.Trunk.SpectralPath.Path",
       "kind": "depends_on"
     },
     {

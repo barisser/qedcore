@@ -44,6 +44,7 @@ import QEDCore.Analysis.RepeatedPhase
 import QEDCore.Analysis.ResidualPrice
 import QEDCore.Analysis.SharedCalibration
 import QEDCore.Analysis.SignedEnvelope
+import QEDCore.Analysis.SpectralPath
 import QEDCore.Analysis.TiltedTest
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram
