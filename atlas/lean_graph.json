@@ -1,18 +1,23 @@
 {
   "stats": {
-    "nodes": 2509,
-    "theorems": 1340,
-    "defs": 1169,
+    "nodes": 2520,
+    "theorems": 1341,
+    "defs": 1179,
     "foundations": 476,
-    "edges": 7947,
+    "edges": 7976,
     "bridge_edges": 0,
-    "modules": 136
+    "modules": 137
   },
   "modules": [
     {
       "key": "AdsorptionGrandPotential",
       "label": "Adsorption Grand Potential",
       "count": 35
+    },
+    {
+      "key": "AffineWalk",
+      "label": "Analysis: Affine Walk",
+      "count": 11
     },
     {
       "key": "AnisoEliashberg",
@@ -35578,6 +35583,182 @@
       "in_deg": 9,
       "module_reach": 8,
       "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.AffineWalk.Arc",
+      "short_name": "Arc",
+      "module_key": "AffineWalk",
+      "module_label": "Analysis: Affine Walk",
+      "tier": "trunk",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "Type u_2 \u2192 Type u_2",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 3,
+      "in_deg": 10,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AffineWalk.Arc.c",
+      "short_name": "c",
+      "module_key": "AffineWalk",
+      "module_label": "Analysis: Affine Walk",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type u_2} \u2192 Trunk.AffineWalk.Arc V \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 15,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AffineWalk.Arc.dst",
+      "short_name": "dst",
+      "module_key": "AffineWalk",
+      "module_label": "Analysis: Affine Walk",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type u_2} \u2192 Trunk.AffineWalk.Arc V \u2192 V",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 15,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AffineWalk.Arc.m",
+      "short_name": "m",
+      "module_key": "AffineWalk",
+      "module_label": "Analysis: Affine Walk",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type u_2} \u2192 Trunk.AffineWalk.Arc V \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 15,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AffineWalk.Arc.src",
+      "short_name": "src",
+      "module_key": "AffineWalk",
+      "module_label": "Analysis: Affine Walk",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type u_2} \u2192 Trunk.AffineWalk.Arc V \u2192 V",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 15,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AffineWalk.Fits",
+      "short_name": "Fits",
+      "module_key": "AffineWalk",
+      "module_label": "Analysis: Affine Walk",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type u_1} \u2192 Finset (Trunk.AffineWalk.Arc V) \u2192 \u211d \u2192 (V \u2192 \u211d) \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 110,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AffineWalk.Pairs",
+      "short_name": "Pairs",
+      "module_key": "AffineWalk",
+      "module_label": "Analysis: Affine Walk",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type u_1} \u2192 Finset (Trunk.AffineWalk.Arc V) \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 154,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AffineWalk.Walk",
+      "short_name": "Walk",
+      "module_key": "AffineWalk",
+      "module_label": "Analysis: Affine Walk",
+      "tier": "trunk",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type u_1} \u2192 Finset (Trunk.AffineWalk.Arc V) \u2192 Trunk.AffineWalk.Arc V \u2192 Prop",
+      "docstring": "Paths may repeat vertices. Parallel edges retain their distinct costs.",
+      "kernel_axioms": [],
+      "ast_nodes": 13,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AffineWalk.join",
+      "short_name": "join",
+      "module_key": "AffineWalk",
+      "module_label": "Analysis: Affine Walk",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type u_1} \u2192 Trunk.AffineWalk.Arc V \u2192 Trunk.AffineWalk.Arc V \u2192 Trunk.AffineWalk.Arc V",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 90,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AffineWalk.price",
+      "short_name": "price",
+      "module_key": "AffineWalk",
+      "module_label": "Analysis: Affine Walk",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type u_1} \u2192 Trunk.AffineWalk.Arc V \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 58,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AffineWalk.two_walks",
+      "short_name": "two_walks",
+      "module_key": "AffineWalk",
+      "module_label": "Analysis: Affine Walk",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {V : Type u_1} (E : Finset (Trunk.AffineWalk.Arc V)),\n  (\u2203 q, 0 \u2264 q \u2227 \u2203 p, Trunk.AffineWalk.Fits E q p) \u2194 Trunk.AffineWalk.Pairs E",
+      "docstring": "A finite family of affine difference constraints admits a common\nnonnegative parameter and arbitrary vertex potentials iff each pair\nof closed walks admits a common nonnegative parameter. A walk may be\npaired with itself. No connectedness or boundedness assumption.",
+      "kernel_axioms": [],
+      "ast_nodes": 63,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
     },
     {
       "id": "QEDCore.Trunk.Algebra.BandCurvature.excludes_concave",
@@ -74869,6 +75050,151 @@
     {
       "source": "Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero",
       "target": "tendsto_inv_atTop_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Arc.c",
+      "target": "QEDCore.Trunk.AffineWalk.Arc",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Arc.dst",
+      "target": "QEDCore.Trunk.AffineWalk.Arc",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Arc.m",
+      "target": "QEDCore.Trunk.AffineWalk.Arc",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Arc.src",
+      "target": "QEDCore.Trunk.AffineWalk.Arc",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Fits",
+      "target": "QEDCore.Trunk.AffineWalk.Arc",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Fits",
+      "target": "QEDCore.Trunk.AffineWalk.Arc.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Fits",
+      "target": "QEDCore.Trunk.AffineWalk.Arc.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Fits",
+      "target": "QEDCore.Trunk.AffineWalk.price",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Pairs",
+      "target": "QEDCore.Trunk.AffineWalk.Arc",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Pairs",
+      "target": "QEDCore.Trunk.AffineWalk.Arc.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Pairs",
+      "target": "QEDCore.Trunk.AffineWalk.Arc.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Pairs",
+      "target": "QEDCore.Trunk.AffineWalk.Walk",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Pairs",
+      "target": "QEDCore.Trunk.AffineWalk.price",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.Walk",
+      "target": "QEDCore.Trunk.AffineWalk.Arc",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.join",
+      "target": "QEDCore.Trunk.AffineWalk.Arc",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.join",
+      "target": "QEDCore.Trunk.AffineWalk.Arc.c",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.join",
+      "target": "QEDCore.Trunk.AffineWalk.Arc.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.join",
+      "target": "QEDCore.Trunk.AffineWalk.Arc.m",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.join",
+      "target": "QEDCore.Trunk.AffineWalk.Arc.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.price",
+      "target": "QEDCore.Trunk.AffineWalk.Arc",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.price",
+      "target": "QEDCore.Trunk.AffineWalk.Arc.c",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.price",
+      "target": "QEDCore.Trunk.AffineWalk.Arc.m",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.two_walks",
+      "target": "QEDCore.Trunk.AffineWalk.Arc",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.two_walks",
+      "target": "QEDCore.Trunk.AffineWalk.Arc.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.two_walks",
+      "target": "QEDCore.Trunk.AffineWalk.Arc.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.two_walks",
+      "target": "QEDCore.Trunk.AffineWalk.Fits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.two_walks",
+      "target": "QEDCore.Trunk.AffineWalk.Pairs",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.two_walks",
+      "target": "QEDCore.Trunk.AffineWalk.Walk",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AffineWalk.two_walks",
+      "target": "QEDCore.Trunk.AffineWalk.price",
       "kind": "depends_on"
     },
     {

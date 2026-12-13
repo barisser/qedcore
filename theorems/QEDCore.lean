@@ -20,6 +20,7 @@ import QEDCore.Algebra.RadialOverlap
 import QEDCore.Algebra.SharedScale
 import QEDCore.Algebra.SparseCubic
 import QEDCore.Algebra.WindowScale
+import QEDCore.Analysis.AffineWalk
 import QEDCore.Analysis.CommonScale
 import QEDCore.Analysis.CovarianceBox
 import QEDCore.Analysis.DecayCut
