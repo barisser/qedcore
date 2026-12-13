@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2534,
-    "theorems": 1349,
-    "defs": 1185,
+    "nodes": 2538,
+    "theorems": 1352,
+    "defs": 1186,
     "foundations": 477,
-    "edges": 7989,
+    "edges": 7993,
     "bridge_edges": 0,
-    "modules": 143
+    "modules": 144
   },
   "modules": [
     {
@@ -178,6 +178,11 @@
       "key": "IdealGas",
       "label": "Ideal Gas",
       "count": 18
+    },
+    {
+      "key": "IsotopeCalibration",
+      "label": "Analysis: Isotope Calibration",
+      "count": 4
     },
     {
       "key": "JointCosmology",
@@ -40546,6 +40551,72 @@
         "Classical.choice"
       ],
       "ast_nodes": 112,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.IsotopeCalibration.Fits",
+      "short_name": "Fits",
+      "module_key": "IsotopeCalibration",
+      "module_label": "Analysis: Isotope Calibration",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Finset \u211d \u2192 \u2115 \u2192 (\u211d \u2192 \u211d) \u2192 Polynomial \u211d \u2192 Prop",
+      "docstring": "Exact readings except for at most k arbitrary replacements.",
+      "kernel_axioms": [],
+      "ast_nodes": 128,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.IsotopeCalibration.local_iff",
+      "short_name": "local_iff",
+      "module_key": "IsotopeCalibration",
+      "module_label": "Analysis: Isotope Calibration",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (S : Finset \u211d) (k : \u2115),\n  (\u2200 x \u2208 S, 0 < x) \u2192\n    ((\u2203 A,\n        \u2200 (y : \u211d \u2192 \u211d) (p : Polynomial \u211d),\n          p.natDegree \u2264 2 \u2192 Trunk.IsotopeCalibration.Fits S k y p \u2192 A y = p.coeff 1) \u2194\n      2 + 2 * k < S.card)",
+      "docstring": "A local quadratic sampled only at positive h needs three readings\nto recover its linear coefficient, plus two per arbitrary replacement.",
+      "kernel_axioms": [],
+      "ast_nodes": 241,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.IsotopeCalibration.mixed_iff",
+      "short_name": "mixed_iff",
+      "module_key": "IsotopeCalibration",
+      "module_label": "Analysis: Isotope Calibration",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (S : Finset \u211d) (k : \u2115) (a b c e : \u211d),\n  a * e \u2260 b * c \u2192\n    have g := fun p => (a * p.coeff 1 + b * p.coeff 3, c * p.coeff 1 + e * p.coeff 3);\n    (\u2203 A,\n        \u2200 (y : \u211d \u2192 \u211d) (p : Polynomial \u211d),\n          p.natDegree \u2264 3 \u2192 Trunk.IsotopeCalibration.Fits S k y p \u2192 A y = g p) \u2194\n      3 + 2 * k < S.card",
+      "docstring": "At two vibrational levels the rectangle gives a linear combination\nof the first and third coefficients. An invertible pair needs 4+2k\nsamples, even though the constant and quadratic coefficients disappear.",
+      "kernel_axioms": [],
+      "ast_nodes": 554,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.IsotopeCalibration.projected_iff",
+      "short_name": "projected_iff",
+      "module_key": "IsotopeCalibration",
+      "module_label": "Analysis: Isotope Calibration",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b2 : Type u_1} (S : Finset \u211d) (k d : \u2115) (g : Polynomial \u211d \u2192 \u03b2),\n  (\u2200 (p : Polynomial \u211d), p.natDegree = d \u2192 p.Monic \u2192 g p \u2260 g 0) \u2192\n    ((\u2203 A,\n        \u2200 (y : \u211d \u2192 \u211d) (p : Polynomial \u211d),\n          p.natDegree \u2264 d \u2192 Trunk.IsotopeCalibration.Fits S k y p \u2192 A y = g p) \u2194\n      d + 2 * k < S.card)",
+      "docstring": "A projected polynomial response retains the entire sampling cost\nif it can distinguish every monic highest-degree perturbation from zero.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 217,
       "in_deg": 1,
       "module_reach": 1,
       "is_foundation": false
@@ -81628,6 +81699,26 @@
     {
       "source": "QEDCore.Trunk.GaussianContrast.likelihood_series",
       "target": "QEDCore.Trunk.GaussianContrast.tilt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.IsotopeCalibration.local_iff",
+      "target": "QEDCore.Trunk.IsotopeCalibration.Fits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.IsotopeCalibration.mixed_iff",
+      "target": "QEDCore.Trunk.IsotopeCalibration.Fits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.IsotopeCalibration.mixed_iff",
+      "target": "QEDCore.Trunk.IsotopeCalibration.projected_iff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.IsotopeCalibration.projected_iff",
+      "target": "QEDCore.Trunk.IsotopeCalibration.Fits",
       "kind": "depends_on"
     },
     {
