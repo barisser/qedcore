@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2435,
-    "theorems": 1280,
+    "nodes": 2436,
+    "theorems": 1281,
     "defs": 1155,
     "foundations": 457,
     "edges": 7821,
     "bridge_edges": 0,
-    "modules": 113
+    "modules": 114
   },
   "modules": [
     {
@@ -428,6 +428,11 @@
       "key": "PhysicsNetwork_Visible",
       "label": "Physics Network (Visible)",
       "count": 16
+    },
+    {
+      "key": "PlaneRigidity",
+      "label": "Algebra: Plane Rigidity",
+      "count": 1
     },
     {
       "key": "PolynomialEpicycle",
@@ -35436,6 +35441,24 @@
       "ast_nodes": 94,
       "in_deg": 2,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.PlaneRigidity.proportional",
+      "short_name": "proportional",
+      "module_key": "PlaneRigidity",
+      "module_label": "Algebra: Plane Rigidity",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {K : Type u_1} {V : Type u_2} [inst : Field K] [inst_1 : AddCommGroup V] [inst_2 : Module K V]\n  (b : Module.Basis (Fin 3) K V) (H G : V \u2192\u2097[K] V \u2192\u2097[K] K) (a : Fin 3 \u2192 K),\n  (\u2200 (i : Fin 3), (G (b i)) (b i) \u2260 0) \u2192\n    (\u2200 (i : Fin 3) (x y : V), (b.repr x) i = 0 \u2192 (b.repr y) i = 0 \u2192 (H x) y = a i * (G x) y) \u2192\n      (\u2200 (i : Fin 3), a i = a 0) \u2227 H = a 0 \u2022 G",
+      "docstring": "The scalar on each plane is forced by any common non-null line.\nThree coordinate planes cover all pairs of basis vectors.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 13757,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
