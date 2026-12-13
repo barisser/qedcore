@@ -16,6 +16,7 @@ import QEDCore.Algebra.BandCurvature
 import QEDCore.Algebra.EllipticCurveECDSA
 import QEDCore.Algebra.MomentBalance
 import QEDCore.Algebra.PlaneRigidity
+import QEDCore.Algebra.RadialOverlap
 import QEDCore.Algebra.SharedScale
 import QEDCore.Algebra.SparseCubic
 import QEDCore.Algebra.WindowScale

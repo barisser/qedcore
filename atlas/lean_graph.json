@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2436,
-    "theorems": 1281,
-    "defs": 1155,
+    "nodes": 2440,
+    "theorems": 1283,
+    "defs": 1157,
     "foundations": 457,
-    "edges": 7821,
+    "edges": 7827,
     "bridge_edges": 0,
-    "modules": 114
+    "modules": 115
   },
   "modules": [
     {
@@ -463,6 +463,11 @@
       "key": "RademacherTail",
       "label": "Rademacher Tail",
       "count": 49
+    },
+    {
+      "key": "RadialOverlap",
+      "label": "Algebra: Radial Overlap",
+      "count": 4
     },
     {
       "key": "RecursiveGluing",
@@ -35459,6 +35464,70 @@
       "ast_nodes": 13757,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.RadialOverlap.meets",
+      "short_name": "meets",
+      "module_key": "RadialOverlap",
+      "module_label": "Algebra: Radial Overlap",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 Prop",
+      "docstring": "Two radii can meet when they and the center distance form a triangle.",
+      "kernel_axioms": [],
+      "ast_nodes": 94,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.RadialOverlap.offset_bound",
+      "short_name": "offset_bound",
+      "module_key": "RadialOverlap",
+      "module_label": "Algebra: Radial Overlap",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b h \u03b5 : \u211d},\n  0 \u2264 a \u2192\n    0 \u2264 h \u2192\n      h \u2264 a + b \u2192\n        \u2200 (f g : \u211d \u2192 \u211d),\n          (\u2200 (x w : \u211d),\n              a \u2264 x \u2192\n                x \u2264 b \u2192 a \u2264 w \u2192 w \u2264 b \u2192 Trunk.Algebra.RadialOverlap.meets h x w \u2192 |f x - g w| \u2264 \u03b5) \u2192\n            \u2200 (n : \u2115) {x y : \u211d},\n              a \u2264 x \u2192 x \u2264 b \u2192 a \u2264 y \u2192 y \u2264 b \u2192 |x - y| \u2264 2 * \u2191n * h \u2192 |f x - f y| \u2264 2 * \u2191n * \u03b5",
+      "docstring": "Stability for two families of shell offsets. An error bound per intersection\naccumulates over the shortest alternating path, with no smoothness assumption.",
+      "kernel_axioms": [],
+      "ast_nodes": 437,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.RadialOverlap.rounds",
+      "short_name": "rounds",
+      "module_key": "RadialOverlap",
+      "module_label": "Algebra: Radial Overlap",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u2115 \u2192 \u211d \u2192 \u211d \u2192 Prop",
+      "docstring": "Each round goes from a shell around the first center to a shell around\nthe second center and back. Every intermediate radius stays in the band.",
+      "kernel_axioms": [],
+      "ast_nodes": 48,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.RadialOverlap.rounds_iff",
+      "short_name": "rounds_iff",
+      "module_key": "RadialOverlap",
+      "module_label": "Algebra: Radial Overlap",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b h : \u211d},\n  0 \u2264 a \u2192\n    0 \u2264 h \u2192\n      h \u2264 a + b \u2192\n        \u2200 (n : \u2115) {x y : \u211d},\n          a \u2264 x \u2192\n            x \u2264 b \u2192\n              a \u2264 y \u2192\n                y \u2264 b \u2192 (Trunk.Algebra.RadialOverlap.rounds a b h n x y \u2194 |x - y| \u2264 2 * \u2191n * h)",
+      "docstring": "Exact reach of alternating comparisons on a complete closed band.\nThe span hypothesis is sharp since h > a+b isolates radius a.\nThe conclusion includes coincident centers, which allow no radial transfer.",
+      "kernel_axioms": [],
+      "ast_nodes": 241,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -73451,6 +73520,36 @@
     {
       "source": "QEDCore.Trunk.Algebra.MomentBalance.minimum",
       "target": "QEDCore.Trunk.Algebra.MomentBalance.represents",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.RadialOverlap.offset_bound",
+      "target": "QEDCore.Trunk.Algebra.RadialOverlap.meets",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.RadialOverlap.offset_bound",
+      "target": "QEDCore.Trunk.Algebra.RadialOverlap.rounds",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.RadialOverlap.offset_bound",
+      "target": "QEDCore.Trunk.Algebra.RadialOverlap.rounds_iff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.RadialOverlap.rounds",
+      "target": "QEDCore.Trunk.Algebra.RadialOverlap.meets",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.RadialOverlap.rounds_iff",
+      "target": "QEDCore.Trunk.Algebra.RadialOverlap.meets",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.RadialOverlap.rounds_iff",
+      "target": "QEDCore.Trunk.Algebra.RadialOverlap.rounds",
       "kind": "depends_on"
     },
     {
