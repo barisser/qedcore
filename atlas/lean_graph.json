@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2507,
-    "theorems": 1338,
+    "nodes": 2509,
+    "theorems": 1340,
     "defs": 1169,
     "foundations": 476,
-    "edges": 7944,
+    "edges": 7947,
     "bridge_edges": 0,
-    "modules": 135
+    "modules": 136
   },
   "modules": [
     {
@@ -542,6 +542,11 @@
     {
       "key": "RectangleCurve",
       "label": "Analysis: Rectangle Curve",
+      "count": 2
+    },
+    {
+      "key": "RectangleRepair",
+      "label": "Analysis: Rectangle Repair",
       "count": 2
     },
     {
@@ -3971,8 +3976,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 101,
-      "in_deg": 15,
-      "module_reach": 8,
+      "in_deg": 16,
+      "module_reach": 9,
       "is_foundation": true
     },
     {
@@ -5051,8 +5056,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 81,
-      "in_deg": 34,
-      "module_reach": 21,
+      "in_deg": 35,
+      "module_reach": 22,
       "is_foundation": true
     },
     {
@@ -41242,8 +41247,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 525,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -41258,6 +41263,40 @@
       "docstring": "A certificate against one change of direction, allowing flat pieces.\nApply to the measured curve divided by a fixed power. Two continuous\npower pieces would give monotone residuals on each side of their join.",
       "kernel_axioms": [],
       "ast_nodes": 567,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.RectangleRepair.minimum",
+      "short_name": "minimum",
+      "module_key": "RectangleRepair",
+      "module_label": "Analysis: Rectangle Repair",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} {\u03b1 : Type u_2} {\u03b2 : Type u_3} [inst : Fintype \u03b2] (fits : \u03b1 \u2192 \u03b9 \u2192 Prop)\n  (u v : \u03b2 \u2192 \u03b9),\n  Function.Injective u \u2192\n    Function.Injective v \u2192\n      (\u2200 (i j : \u03b2), u i \u2260 v j) \u2192\n        (\u2200 (f : \u03b1) (i : \u03b2), fits f (u i) \u2192 \u00acfits f (v i)) \u2192\n          \u2200 (S : Finset \u03b9),\n            (\u2200 (i : \u03b2), u i \u2208 S \u2227 v i \u2208 S) \u2192\n              \u2200 (D : Finset \u03b9),\n                D.card = Fintype.card \u03b2 \u2192\n                  (\u2203 f, \u2200 i \u2208 S, i \u2209 D \u2192 fits f i) \u2192\n                    IsLeast {n | \u2203 T, T.card = n \u2227 \u2203 f, \u2200 i \u2208 S, i \u2209 T \u2192 fits f i} D.card",
+      "docstring": "A disjoint family of incompatible pairs certifies the exact repair\ncost whenever a model fits after removing that many entries. Applies\nalso to parameter intervals and other model classes.",
+      "kernel_axioms": [],
+      "ast_nodes": 327,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.RectangleRepair.thread",
+      "short_name": "thread",
+      "module_key": "RectangleRepair",
+      "module_label": "Analysis: Rectangle Repair",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} [Fintype \u03b9] (s : Finset \u03b9),\n  s.Nonempty \u2192\n    \u2200 (a b c d : \u03b9 \u2192 \u211d),\n      (\u2200 i \u2208 s, a i \u2264 b i) \u2192\n        (\u2200 i \u2208 s, c i \u2264 d i) \u2192\n          ((\u2203 f,\n              Continuous f \u2227\n                Monotone f \u2227 \u2200 i \u2208 s, \u2203 x \u2208 Set.Icc (a i) (b i), f x \u2208 Set.Icc (c i) (d i)) \u2194\n            \u2200 i \u2208 s, \u2200 j \u2208 s, b j \u2264 a i \u2192 c j \u2264 d i)",
+      "docstring": "Finitely many closed rectangles can be hit by one continuous\nnondecreasing graph precisely when there is no forced reversal.\nTouching horizontal endpoints count as ordered.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 339,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
@@ -82140,6 +82179,21 @@
     {
       "source": "QEDCore.Trunk.RectangleCurve.feasible",
       "target": "intermediate_value_Icc",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RectangleRepair.thread",
+      "target": "Continuous.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RectangleRepair.thread",
+      "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RectangleRepair.thread",
+      "target": "QEDCore.Trunk.RectangleCurve.feasible",
       "kind": "depends_on"
     },
     {

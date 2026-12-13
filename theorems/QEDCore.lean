@@ -33,6 +33,7 @@ import QEDCore.Analysis.RatioMixture
 import QEDCore.Analysis.RatioOverlap
 import QEDCore.Analysis.RatioPowers
 import QEDCore.Analysis.RectangleCurve
+import QEDCore.Analysis.RectangleRepair
 import QEDCore.Analysis.RepeatedPhase
 import QEDCore.Analysis.ResidualPrice
 import QEDCore.Analysis.SharedCalibration
