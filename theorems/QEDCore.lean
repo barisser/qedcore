@@ -34,5 +34,6 @@ import QEDCore.DynamicalSystems.LorenzHybridReduction
 import QEDCore.DynamicalSystems.LorenzIntervalCert
 import QEDCore.DynamicalSystems.LorenzMainTheorems
 import QEDCore.Optimization.AlternatingPDHG
+import QEDCore.Optimization.CappedReversal
 import QEDCore.Optimization.PhaseRank
 import QEDCore.Thermodynamics.ThermoelectricBounds

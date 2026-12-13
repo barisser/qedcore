@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2447,
-    "theorems": 1287,
+    "nodes": 2448,
+    "theorems": 1288,
     "defs": 1160,
     "foundations": 457,
     "edges": 7832,
     "bridge_edges": 0,
-    "modules": 118
+    "modules": 119
   },
   "modules": [
     {
@@ -38,6 +38,11 @@
       "key": "BandCurvature",
       "label": "Algebra: Band Curvature",
       "count": 2
+    },
+    {
+      "key": "CappedReversal",
+      "label": "Optimization: Capped Reversal",
+      "count": 1
     },
     {
       "key": "ChebIntGram",
@@ -39745,6 +39750,22 @@
       "docstring": "**Corollary (Nonexistence of Periodic Orbits for Lorenz-63 on `[0, 13]`):**\nFor every real `\u03c1 \u2208 [0, 13]`, every periodic global solution of the classical Lorenz-63\nsystem (`\u03c3 = 10, \u03b2 = 8/3`) with period `T > 0` is constant (an equilibrium).",
       "kernel_axioms": [],
       "ast_nodes": 273,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.ObservableCertificate.capped_reversal",
+      "short_name": "capped_reversal",
+      "module_key": "CappedReversal",
+      "module_label": "Optimization: Capped Reversal",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {I : Type u_1} [inst : Fintype I] (loss cap x : I \u2192 \u211d) (t margin : \u211d),\n  0 < t \u2192\n    (\u2200 (i : I), x i \u2264 cap i) \u2192\n      margin \u2264 \u2211 i, loss i * x i \u2192\n        have y := fun i => min (loss i) (t * cap i);\n        2 * t * margin + \u2211 i, (t * x i - y i) ^ 2 \u2264\n          t ^ 2 * \u2211 i, x i ^ 2 + \u2211 i, (y i ^ 2 + 2 * t * (loss i - y i) * cap i)",
+      "docstring": "A failed sign test forces a minimum quadratic cost and constrains the\ndirection of the perturbation. Each source with amplitude at most `cap i`\ncan reduce the margin by at most `loss i * x i`. Choose any positive scale\n`t`. The extra squared distances quantify how much it costs to depart\nfrom the clipped adverse direction. No independence hypothesis is needed.",
+      "kernel_axioms": [],
+      "ast_nodes": 610,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
