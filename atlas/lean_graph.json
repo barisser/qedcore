@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2490,
-    "theorems": 1325,
+    "nodes": 2491,
+    "theorems": 1326,
     "defs": 1165,
     "foundations": 476,
     "edges": 7913,
     "bridge_edges": 0,
-    "modules": 129
+    "modules": 130
   },
   "modules": [
     {
@@ -513,6 +513,11 @@
       "key": "RadialOverlap",
       "label": "Algebra: Radial Overlap",
       "count": 4
+    },
+    {
+      "key": "RatioPowers",
+      "label": "Analysis: Ratio Powers",
+      "count": 1
     },
     {
       "key": "RecursiveGluing",
@@ -40943,6 +40948,22 @@
       "in_deg": 10,
       "module_reach": 2,
       "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.RatioPowers.forced",
+      "short_name": "forced",
+      "module_key": "RatioPowers",
+      "module_label": "Analysis: Ratio Powers",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {p l x k : \u2115} {u v : \u211d},\n  0 \u2264 u \u2192\n    u \u2264 1 \u2192\n      0 \u2264 v \u2192\n        v \u2264 1 \u2192\n          (v ^ p) ^ 9 < (v ^ l) ^ 10 \u2192\n            (u ^ l) ^ 11 < (u ^ p) ^ 9 \u2192\n              (u ^ l) ^ 8 < (u ^ x) ^ 11 \u2192\n                (u ^ x) ^ 2 < (u ^ k) ^ 5 \u2192\n                  (u ^ k) ^ 6 < (u ^ p) ^ 1 \u2192 p \u2264 14 \u2192 p = 14 \u2227 l = 12 \u2227 x = 8 \u2227 k = 3",
+      "docstring": "Two rows constrain shared integer powers. The five strict comparisons\nare hypotheses about the allowed values at the two rows. No relation\nbetween the row scales is assumed. Even a cap on p alone suffices.",
+      "kernel_axioms": [],
+      "ast_nodes": 829,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
     },
     {
       "id": "QEDCore.Trunk.RepeatedPhase.averaged_test",
