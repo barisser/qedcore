@@ -14,6 +14,7 @@ import QEDCore.Principles.StronglyConvexGluing
 import QEDCore.Principles.ThermodynamicsAndNetworks
 import QEDCore.Algebra.BandCurvature
 import QEDCore.Algebra.EllipticCurveECDSA
+import QEDCore.Algebra.MomentBalance
 import QEDCore.Algebra.SharedScale
 import QEDCore.Algebra.SparseCubic
 import QEDCore.Analysis.ObservableCertificate

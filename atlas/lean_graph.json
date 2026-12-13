@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2429,
-    "theorems": 1277,
-    "defs": 1152,
+    "nodes": 2433,
+    "theorems": 1279,
+    "defs": 1154,
     "foundations": 457,
-    "edges": 7815,
+    "edges": 7820,
     "bridge_edges": 0,
-    "modules": 111
+    "modules": 112
   },
   "modules": [
     {
@@ -248,6 +248,11 @@
       "key": "Mathlib_Topology",
       "label": "Mathlib: Topology",
       "count": 72
+    },
+    {
+      "key": "MomentBalance",
+      "label": "Algebra: Moment Balance",
+      "count": 4
     },
     {
       "key": "MultipoleEpicycle",
@@ -35328,6 +35333,70 @@
       "ast_nodes": 785,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.MomentBalance.integrate",
+      "short_name": "integrate",
+      "module_key": "MomentBalance",
+      "module_label": "Algebra: Moment Balance",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] (X : I \u2192 J \u2192 \u211d)\n  (b c : J \u2192 \u211d) (w : I \u2192 \u211d),\n  Trunk.Algebra.MomentBalance.represents X b w \u2192\n    \u2211 i, w i * Trunk.Algebra.MomentBalance.predict X c i = \u2211 j, b j * c j",
+      "docstring": "Any exact rule integrates a density in the feature span.\nTaking this sum over the possible locations of the distinguished\nobservation avoids an independence assumption on the fitted weights.",
+      "kernel_axioms": [],
+      "ast_nodes": 133,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.MomentBalance.minimum",
+      "short_name": "minimum",
+      "module_key": "MomentBalance",
+      "module_label": "Algebra: Moment Balance",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] (X : I \u2192 J \u2192 \u211d)\n  (a b : J \u2192 \u211d) (w : I \u2192 \u211d),\n  Trunk.Algebra.MomentBalance.represents X b (Trunk.Algebra.MomentBalance.predict X a) \u2192\n    Trunk.Algebra.MomentBalance.represents X b w \u2192\n      \u2211 i, w i ^ 2 = \u2211 j, b j * a j + \u2211 i, (w i - Trunk.Algebra.MomentBalance.predict X a i) ^ 2",
+      "docstring": "If X\u1d40X a = b, the excess squared norm of another exact\nrule w is precisely the squared distance to X a.",
+      "kernel_axioms": [],
+      "ast_nodes": 259,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.MomentBalance.predict",
+      "short_name": "predict",
+      "module_key": "MomentBalance",
+      "module_label": "Algebra: Moment Balance",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{I : Type u_1} \u2192 {J : Type u_2} \u2192 [Fintype J] \u2192 (I \u2192 J \u2192 \u211d) \u2192 (J \u2192 \u211d) \u2192 I \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 80,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.Algebra.MomentBalance.represents",
+      "short_name": "represents",
+      "module_key": "MomentBalance",
+      "module_label": "Algebra: Moment Balance",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{I : Type u_1} \u2192 {J : Type u_2} \u2192 [Fintype I] \u2192 (I \u2192 J \u2192 \u211d) \u2192 (J \u2192 \u211d) \u2192 (I \u2192 \u211d) \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 94,
+      "in_deg": 2,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -73290,6 +73359,31 @@
     {
       "source": "QEDCore.Trunk.Algebra.EllipticCurveECDSA.semaev_f3_eq_symmetric_j0",
       "target": "QEDCore.Trunk.Algebra.EllipticCurveECDSA.semaevF3_j0",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.MomentBalance.integrate",
+      "target": "QEDCore.Trunk.Algebra.MomentBalance.predict",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.MomentBalance.integrate",
+      "target": "QEDCore.Trunk.Algebra.MomentBalance.represents",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.MomentBalance.minimum",
+      "target": "QEDCore.Trunk.Algebra.MomentBalance.integrate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.MomentBalance.minimum",
+      "target": "QEDCore.Trunk.Algebra.MomentBalance.predict",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Algebra.MomentBalance.minimum",
+      "target": "QEDCore.Trunk.Algebra.MomentBalance.represents",
       "kind": "depends_on"
     },
     {
