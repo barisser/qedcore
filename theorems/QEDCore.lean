@@ -26,6 +26,7 @@ import QEDCore.Analysis.CorrelationRepair
 import QEDCore.Analysis.CovarianceBox
 import QEDCore.Analysis.DecayCut
 import QEDCore.Analysis.DifferenceObstruction
+import QEDCore.Analysis.FaultRadius
 import QEDCore.Analysis.GaussianContrast
 import QEDCore.Analysis.HingeBounds
 import QEDCore.Analysis.MirrorMass

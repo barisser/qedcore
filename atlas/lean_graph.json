@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2529,
-    "theorems": 1347,
-    "defs": 1182,
+    "nodes": 2531,
+    "theorems": 1348,
+    "defs": 1183,
     "foundations": 476,
-    "edges": 7985,
+    "edges": 7986,
     "bridge_edges": 0,
-    "modules": 141
+    "modules": 142
   },
   "modules": [
     {
@@ -133,6 +133,11 @@
       "key": "ExcludedVolume",
       "label": "Excluded Volume",
       "count": 8
+    },
+    {
+      "key": "FaultRadius",
+      "label": "Analysis: Fault Radius",
+      "count": 2
     },
     {
       "key": "GaussianContrast",
@@ -40465,6 +40470,40 @@
       "docstring": "**Corollary (Nonexistence of Periodic Orbits for Lorenz-63 on `[0, 13]`):**\nFor every real `\u03c1 \u2208 [0, 13]`, every periodic global solution of the classical Lorenz-63\nsystem (`\u03c3 = 10, \u03b2 = 8/3`) with period `T > 0` is constant (an equilibrium).",
       "kernel_axioms": [],
       "ast_nodes": 273,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.FaultRadius.Consistent",
+      "short_name": "Consistent",
+      "module_key": "FaultRadius",
+      "module_label": "Analysis: Fault Radius",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b9 : Type u_1} \u2192 Finset \u03b9 \u2192 \u2115 \u2192 (\u03b9 \u2192 \u211d) \u2192 (\u03b9 \u2192 \u211d) \u2192 (\u03b9 \u2192 \u211d) \u2192 Prop",
+      "docstring": "Bounded errors on S with up to k arbitrary replacements.\nReadings elsewhere are completely unconstrained.",
+      "kernel_axioms": [],
+      "ast_nodes": 158,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.FaultRadius.radius_iff",
+      "short_name": "radius_iff",
+      "module_key": "FaultRadius",
+      "module_label": "Analysis: Fault Radius",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} (S : Finset \u03b9) (k : \u2115) (u : \u03b9 \u2192 \u211d) (M : (\u03b9 \u2192 \u211d) \u2192 Prop) (j : \u03b9) (r : \u211d),\n  (\u2200 i \u2208 S, 0 \u2264 u i) \u2192\n    (\u2200 (f : \u03b9 \u2192 \u211d), M f \u2192 M fun i => -f i) \u2192\n      (\u2200 (f g : \u03b9 \u2192 \u211d), M f \u2192 M g \u2192 M fun i => (f i - g i) / 2) \u2192\n        ((\u2203 A, \u2200 (y f : \u03b9 \u2192 \u211d), M f \u2192 Trunk.FaultRadius.Consistent S k u y f \u2192 |A y - f j| \u2264 r) \u2194\n          \u2200 (E F : Finset \u03b9),\n            E.card \u2264 k \u2192\n              F.card \u2264 k \u2192 \u2200 (f : \u03b9 \u2192 \u211d), M f \u2192 (\u2200 i \u2208 S, i \u2209 E \u2192 i \u2209 F \u2192 |f i| \u2264 u i) \u2192 |f j| \u2264 r)",
+      "docstring": "A predictor for one requested coordinate exists iff every signal\ninside the noise box after two allowed deletions is small at that\ncoordinate. The predictor may be nonlinear. A half-difference closed,\nsymmetric model suffices.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 433,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
@@ -81491,6 +81530,11 @@
     {
       "source": "QEDCore.Trunk.DynamicalSystems.LorenzMainTheorems.lorenz_no_periodic_orbits_0_to_13",
       "target": "QEDCore.Trunk.DynamicalSystems.LorenzMainTheorems.lorenz_globally_stable_0_to_13",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.FaultRadius.radius_iff",
+      "target": "QEDCore.Trunk.FaultRadius.Consistent",
       "kind": "depends_on"
     },
     {
