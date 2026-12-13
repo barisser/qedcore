@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2485,
-    "theorems": 1322,
+    "nodes": 2486,
+    "theorems": 1323,
     "defs": 1163,
     "foundations": 476,
     "edges": 7911,
     "bridge_edges": 0,
-    "modules": 127
+    "modules": 128
   },
   "modules": [
     {
@@ -553,6 +553,11 @@
       "key": "SchwarzschildGR",
       "label": "Schwarzschild GR",
       "count": 19
+    },
+    {
+      "key": "SharedCalibration",
+      "label": "Analysis: Shared Calibration",
+      "count": 1
     },
     {
       "key": "SharedScale",
@@ -40956,6 +40961,22 @@
         "Classical.choice"
       ],
       "ast_nodes": 539,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.SharedCalibration.cost",
+      "short_name": "cost",
+      "module_key": "SharedCalibration",
+      "module_label": "Analysis: Shared Calibration",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} {\u03b1 : Type u_2} [inst : DecidableEq \u03b9] [inst_1 : DecidableEq \u03b1]\n  (rows paid anchors : Finset \u03b9) (f : \u03b9 \u2192 \u03b1) (allowed : \u03b9 \u2192 Set \u03b1),\n  paid \u2286 rows \u2192\n    anchors \u2286 paid \u2192\n      (\u2200 i \u2208 rows, f i \u2208 allowed i) \u2192\n        (\u2200 i \u2208 anchors \u222a rows \\ paid,\n            \u2200 j \u2208 anchors \u222a rows \\ paid, i \u2260 j \u2192 Disjoint (allowed i) (allowed j)) \u2192\n          rows.card + anchors.card \u2264 (Finset.image f rows).card + paid.card",
+      "docstring": "A row may pay for an extra observation. Keep a subset of paid rows\nas anchors. If their allowed calibrations and those of all unpaid rows\nare pairwise disjoint, each of these rows needs a separate calibration.\nThe sum of distinct calibrations and paid rows therefore covers the\nwhole sample plus the anchor count. Taking all rows as paid also gives\nthe usual packing bound on the number of calibrations alone.",
+      "kernel_axioms": [],
+      "ast_nodes": 391,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
