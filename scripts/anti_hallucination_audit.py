@@ -30,6 +30,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import zlib
 from difflib import SequenceMatcher
 
 # Files excluded from placeholder/meta-comment scanning (templates & docs about the rules)
@@ -59,7 +60,7 @@ UNRESOLVED_LATEX_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("undefined_control_seq", re.compile(r"Undefined control sequence")),
 ]
 
-DOI_RE = re.compile(r"\b(10\.\d{4,9}/[-._;()/:A-Za-z0-9]+)\b")
+DOI_RE = re.compile(r"\b(10\.\d{4,9}/[-._;()/:<>A-Za-z0-9]+)")
 ARXIV_RE = re.compile(
     r"(?:arXiv:|arxiv\.org/(?:abs|pdf)/)(\d{4}\.\d{4,5}(?:v\d+)?)",
     re.IGNORECASE,
@@ -68,6 +69,28 @@ ARXIV_RE = re.compile(
 
 def clean_doi(raw: str) -> str:
     return raw.rstrip(".,;:)]}>\"'")
+
+
+def extract_pdf_uris(pdf_path: pathlib.Path) -> list[str]:
+    """Extract verbatim /URI (...) link annotations from PDF bytes/streams."""
+    try:
+        raw = pdf_path.read_bytes()
+    except Exception:
+        return []
+    chunks = [raw]
+    for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", raw, re.DOTALL):
+        try:
+            chunks.append(zlib.decompress(m.group(1)))
+        except Exception:
+            pass
+    uris: list[str] = []
+    uri_re = re.compile(rb"/URI\s*\(((?:\\.|[^()\\])*)\)")
+    for chunk in chunks:
+        for m in uri_re.finditer(chunk):
+            s = m.group(1).decode("latin1", errors="ignore")
+            s = s.replace(r"\(", "(").replace(r"\)", ")").replace(r"\\", "\\")
+            uris.append(s)
+    return uris
 
 
 def extract_pdf_text(pdf_path: pathlib.Path) -> tuple[str | None, str | None]:
@@ -270,6 +293,17 @@ def main() -> None:
 
             elif suffix == ".pdf":
                 files_scanned += 1
+                uri_dois: list[str] = []
+                for uri in extract_pdf_uris(path):
+                    for m in DOI_RE.finditer(uri):
+                        doi = clean_doi(m.group(1))
+                        uri_dois.append(doi)
+                        found_dois.setdefault(doi, set()).add(rel)
+                    for m in ARXIV_RE.finditer(uri):
+                        found_arxiv.setdefault(m.group(1), set()).add(rel)
+                uri_doi_by_nodash = {d.replace("-", "").lower(): d for d in uri_dois}
+                uri_dois_lower = [d.lower() for d in uri_dois]
+
                 pdf_text, err = extract_pdf_text(path)
                 if err:
                     warnings.append(f"{rel}: {err}")
@@ -277,6 +311,13 @@ def main() -> None:
                     leakage_findings.extend(scan_text(rel, pdf_text, check_latex=True))
                     for m in DOI_RE.finditer(pdf_text):
                         doi = clean_doi(m.group(1))
+                        doi_nodash = doi.replace("-", "").lower()
+                        if doi_nodash in uri_doi_by_nodash:
+                            # Prefer verbatim PDF URI over pdftotext's line-wrap de-hyphenated text
+                            doi = uri_doi_by_nodash[doi_nodash]
+                        elif any(u.startswith(doi.lower()) and len(u) > len(doi) for u in uri_dois_lower):
+                            # Skip line-wrapped text prefix when full URI is already captured
+                            continue
                         found_dois.setdefault(doi, set()).add(rel)
                     for m in ARXIV_RE.finditer(pdf_text):
                         aid = m.group(1)
