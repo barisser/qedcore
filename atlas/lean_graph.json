@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2494,
-    "theorems": 1327,
+    "nodes": 2496,
+    "theorems": 1329,
     "defs": 1167,
     "foundations": 476,
-    "edges": 7915,
+    "edges": 7919,
     "bridge_edges": 0,
-    "modules": 131
+    "modules": 132
   },
   "modules": [
     {
@@ -523,6 +523,11 @@
       "key": "RatioPowers",
       "label": "Analysis: Ratio Powers",
       "count": 1
+    },
+    {
+      "key": "RectangleCurve",
+      "label": "Analysis: Rectangle Curve",
+      "count": 2
     },
     {
       "key": "RecursiveGluing",
@@ -3821,8 +3826,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 71,
-      "in_deg": 17,
-      "module_reach": 8,
+      "in_deg": 18,
+      "module_reach": 9,
       "is_foundation": true
     },
     {
@@ -3999,8 +4004,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 101,
-      "in_deg": 9,
-      "module_reach": 5,
+      "in_deg": 10,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -5031,8 +5036,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 81,
-      "in_deg": 33,
-      "module_reach": 20,
+      "in_deg": 34,
+      "module_reach": 21,
       "is_foundation": true
     },
     {
@@ -41025,6 +41030,40 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.RectangleCurve.feasible",
+      "short_name": "feasible",
+      "module_key": "RectangleCurve",
+      "module_label": "Analysis: Rectangle Curve",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} (s : Finset \u03b9),\n  s.Nonempty \u2192\n    \u2200 (a b c d : \u03b9 \u2192 \u211d),\n      (\u2200 i \u2208 s, a i \u2264 b i) \u2192\n        (\u2200 i \u2208 s, c i \u2264 d i) \u2192\n          \u2200 (W : \u211d \u2192 \u211d),\n            W 0 = 0 \u2192\n              Monotone W \u2192\n                Continuous W \u2192\n                  (\u2200 (u v : \u211d), W (u + v) \u2264 W u + W v) \u2192\n                    ((\u2203 f,\n                        Continuous f \u2227\n                          (\u2200 (x y : \u211d), f y - f x \u2264 W (y - x)) \u2227\n                            \u2200 i \u2208 s, \u2203 x \u2208 Set.Icc (a i) (b i), f x \u2208 Set.Icc (c i) (d i)) \u2194\n                      \u2200 i \u2208 s, \u2200 j \u2208 s, c j - d i \u2264 W (b j - a i))",
+      "docstring": "The graph meets every rectangle iff the bottom right of every rectangle\nis compatible with the top left of every other one. W can take negative\nvalues on negative arguments, imposing a positive lower slope as well.\nFor example W t = max (m*t) (M*t) with 0 \u2264 m \u2264 M bounds every secant.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 525,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.RectangleCurve.two_turns",
+      "short_name": "two_turns",
+      "module_key": "RectangleCurve",
+      "module_label": "Analysis: Rectangle Curve",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} [inst : LinearOrder \u03b1] [inst_1 : LinearOrder \u03b2] {a b c d : \u03b1},\n  a < b \u2192\n    b < c \u2192\n      c < d \u2192\n        \u2200 (f : \u03b1 \u2192 \u03b2),\n          f b < f a \u2192\n            f b < f c \u2192\n              f d < f c \u2192\n                \u2200 (t : \u03b1),\n                  MonotoneOn f (Set.Iic t) \u2228 AntitoneOn f (Set.Iic t) \u2192\n                    MonotoneOn f (Set.Ici t) \u2228 AntitoneOn f (Set.Ici t) \u2192 False",
+      "docstring": "A certificate against one change of direction, allowing flat pieces.\nApply to the measured curve divided by a fixed power. Two continuous\npower pieces would give monotone residuals on each side of their join.",
+      "kernel_axioms": [],
+      "ast_nodes": 567,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.RepeatedPhase.averaged_test",
       "short_name": "averaged_test",
       "module_key": "RepeatedPhase",
@@ -42210,8 +42249,8 @@
       "docstring": "**Intermediate Value Theorem** for continuous functions on closed intervals, case\n`f a \u2264 t \u2264 f b`.",
       "kernel_axioms": [],
       "ast_nodes": 271,
-      "in_deg": 5,
-      "module_reach": 4,
+      "in_deg": 6,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -81757,6 +81796,26 @@
     {
       "source": "QEDCore.Trunk.ProductBudget.bound",
       "target": "QEDCore.Trunk.ProductBudget.price",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RectangleCurve.feasible",
+      "target": "Continuous.comp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RectangleCurve.feasible",
+      "target": "Continuous.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RectangleCurve.feasible",
+      "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RectangleCurve.feasible",
+      "target": "intermediate_value_Icc",
       "kind": "depends_on"
     },
     {
