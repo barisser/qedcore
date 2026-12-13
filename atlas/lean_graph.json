@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2479,
-    "theorems": 1317,
+    "nodes": 2481,
+    "theorems": 1319,
     "defs": 1162,
     "foundations": 476,
-    "edges": 7909,
+    "edges": 7910,
     "bridge_edges": 0,
-    "modules": 123
+    "modules": 124
   },
   "modules": [
     {
@@ -593,6 +593,11 @@
       "key": "ThermoelectricBounds",
       "label": "Thermodynamics: Thermoelectric Bounds",
       "count": 31
+    },
+    {
+      "key": "TiltedTest",
+      "label": "Analysis: Tilted Test",
+      "count": 2
     },
     {
       "key": "UnifiedGlassStatistics",
@@ -34411,8 +34416,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 10,
-      "module_reach": 6,
+      "in_deg": 11,
+      "module_reach": 7,
       "is_foundation": true
     },
     {
@@ -41448,6 +41453,43 @@
         "Classical.choice"
       ],
       "ast_nodes": 155,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TiltedTest.product_bound",
+      "short_name": "product_bound",
+      "module_key": "TiltedTest",
+      "module_label": "Analysis: Tilted Test",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] (n : \u2115) (p g : Fin n \u2192 \u03b9 \u2192 \u211d),\n  (\u2200 (i : Fin n) (j : \u03b9), 0 \u2264 p i j) \u2192\n    (\u2200 (i : Fin n) (j : \u03b9), 0 \u2264 g i j) \u2192\n      \u2200 (c : \u211d),\n        (\u2200 (i : Fin n), \u2211 j, p i j * g i j \u2264 c) \u2192\n          \u2200 (err : (Fin n \u2192 \u03b9) \u2192 \u211d),\n            (\u2200 (x : Fin n \u2192 \u03b9), err x \u2264 \u220f i, g i (x i)) \u2192 \u2211 x, (\u220f i, p i (x i)) * err x \u2264 c ^ n",
+      "docstring": "A positive factor per observation yields a product test. Bins need\nnot be identically distributed. For the other hypothesis use reciprocal\nfactors with the complementary decision.",
+      "kernel_axioms": [
+        "Quot.sound"
+      ],
+      "ast_nodes": 331,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TiltedTest.product_error",
+      "short_name": "product_error",
+      "module_key": "TiltedTest",
+      "module_label": "Analysis: Tilted Test",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] (n : \u2115) (p q w L : \u03b9 \u2192 \u211d),\n  (\u2200 (i : \u03b9), 0 \u2264 w i) \u2192\n    (\u2200 (i : \u03b9), w i * Real.exp (L i) \u2264 p i) \u2192\n      (\u2200 (i : \u03b9), w i * Real.exp (-L i) \u2264 q i) \u2192\n        \u2200 (h : \u211d \u2192 \u211d),\n          (\u2200 (z : \u211d), h z \u2264 Real.exp (-|z|)) \u2192\n            \u2200 (test : (Fin n \u2192 \u03b9) \u2192 \u211d),\n              (\u2200 (x : Fin n \u2192 \u03b9), test x \u2208 Set.Icc 0 1) \u2192\n                \u2211 x, (\u220f j, w (x j)) * h (\u2211 j, L (x j)) \u2264\n                  \u2211 x, ((\u220f j, p (x j)) * test x + (\u220f j, q (x j)) * (1 - test x))",
+      "docstring": "A common subprobability and two opposite exponential tilts certify a\nlower bound on the sum of testing errors. Works with atoms outside the\ncommon support and arbitrary randomized decisions on the entire sample.\nThe minorant need not be positive, and neither tilt needs to be exact.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 541,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
@@ -82021,6 +82063,11 @@
     {
       "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.thermoelectric_zT_le_sq_div_L",
       "target": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.seebeckDim",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TiltedTest.product_error",
+      "target": "Real.exp_le_exp",
       "kind": "depends_on"
     },
     {

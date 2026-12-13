@@ -26,6 +26,7 @@ import QEDCore.Analysis.HingeBounds
 import QEDCore.Analysis.ObservableCertificate
 import QEDCore.Analysis.RepeatedPhase
 import QEDCore.Analysis.ResidualPrice
+import QEDCore.Analysis.TiltedTest
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram
 import QEDCore.DynamicalSystems.LorenzCert01
