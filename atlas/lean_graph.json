@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2520,
-    "theorems": 1341,
-    "defs": 1179,
+    "nodes": 2523,
+    "theorems": 1343,
+    "defs": 1180,
     "foundations": 476,
-    "edges": 7976,
+    "edges": 7980,
     "bridge_edges": 0,
-    "modules": 137
+    "modules": 138
   },
   "modules": [
     {
@@ -508,6 +508,11 @@
       "key": "PowerGridSwingROA",
       "label": "Power Grid Swing ROA",
       "count": 26
+    },
+    {
+      "key": "PredictionOverlap",
+      "label": "Analysis: Prediction Overlap",
+      "count": 3
     },
     {
       "key": "ProductBudget",
@@ -36160,8 +36165,8 @@
       "docstring": "Finite observations permit a shared value exactly when no two bounds\nconflict. The value type only needs a linear order. No physical law is assumed.",
       "kernel_axioms": [],
       "ast_nodes": 223,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -41159,6 +41164,54 @@
       "in_deg": 10,
       "module_reach": 2,
       "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PredictionOverlap.Overlap",
+      "short_name": "Overlap",
+      "module_key": "PredictionOverlap",
+      "module_label": "Analysis: Prediction Overlap",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b9 : Type u_1} \u2192 Finset \u03b9 \u2192 (\u03b9 \u2192 \u211d) \u2192 (\u03b9 \u2192 \u211d) \u2192 (\u03b9 \u2192 \u211d) \u2192 (\u03b9 \u2192 \u211d) \u2192 (\u03b9 \u2192 \u211d) \u2192 Prop",
+      "docstring": "A common observation after one relative shift of the second prediction.\nThe two models may choose different points inside their prediction intervals.",
+      "kernel_axioms": [],
+      "ast_nodes": 260,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PredictionOverlap.optimal_pair",
+      "short_name": "optimal_pair",
+      "module_key": "PredictionOverlap",
+      "module_label": "Analysis: Prediction Overlap",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} (s : Finset \u03b9),\n  s.Nonempty \u2192\n    \u2200 (a b c d : \u03b9 \u2192 \u211d),\n      (\u2200 i \u2208 s, a i \u2264 b i) \u2192\n        (\u2200 i \u2208 s, c i \u2264 d i) \u2192\n          \u2203 i \u2208 s,\n            \u2203 j \u2208 s,\n              \u2200 (e : \u211d),\n                0 \u2264 e \u2192\n                  ((Trunk.PredictionOverlap.Overlap s a b c d fun x => e) \u2194\n                    a i - d i - (b j - c j) \u2264 4 * e)",
+      "docstring": "One pair attains the full design's discrimination limit simultaneously\nat every uniform measurement precision, even when all intervals differ.",
+      "kernel_axioms": [],
+      "ast_nodes": 331,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PredictionOverlap.pairwise_iff",
+      "short_name": "pairwise_iff",
+      "module_key": "PredictionOverlap",
+      "module_label": "Analysis: Prediction Overlap",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} (s : Finset \u03b9),\n  s.Nonempty \u2192\n    \u2200 (a b c d \u03b5 : \u03b9 \u2192 \u211d),\n      (\u2200 i \u2208 s, a i \u2264 b i) \u2192\n        (\u2200 i \u2208 s, c i \u2264 d i) \u2192\n          (\u2200 i \u2208 s, 0 \u2264 \u03b5 i) \u2192\n            (Trunk.PredictionOverlap.Overlap s a b c d \u03b5 \u2194\n              \u2200 i \u2208 s, \u2200 j \u2208 s, a i - d i - (b j - c j) \u2264 2 * (\u03b5 i + \u03b5 j))",
+      "docstring": "Exact discrimination test for two interval predictions with unknown\nrelative offset and row-specific error allowances. A pair that breaks\nthe inequality separates the entire families of possible observations.",
+      "kernel_axioms": [],
+      "ast_nodes": 367,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
     },
     {
       "id": "QEDCore.Trunk.ProductBudget.bound",
@@ -82350,6 +82403,26 @@
     {
       "source": "QEDCore.Trunk.PhaseRank.rigidity",
       "target": "QEDCore.Trunk.PhaseRank.total",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PredictionOverlap.optimal_pair",
+      "target": "QEDCore.Trunk.PredictionOverlap.Overlap",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PredictionOverlap.optimal_pair",
+      "target": "QEDCore.Trunk.PredictionOverlap.pairwise_iff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PredictionOverlap.pairwise_iff",
+      "target": "QEDCore.Trunk.Algebra.SharedScale.feasible_iff",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PredictionOverlap.pairwise_iff",
+      "target": "QEDCore.Trunk.PredictionOverlap.Overlap",
       "kind": "depends_on"
     },
     {

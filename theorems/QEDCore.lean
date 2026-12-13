@@ -28,6 +28,7 @@ import QEDCore.Analysis.DifferenceObstruction
 import QEDCore.Analysis.GaussianContrast
 import QEDCore.Analysis.HingeBounds
 import QEDCore.Analysis.ObservableCertificate
+import QEDCore.Analysis.PredictionOverlap
 import QEDCore.Analysis.ProductBudget
 import QEDCore.Analysis.RapidityMixture
 import QEDCore.Analysis.RatioMixture
