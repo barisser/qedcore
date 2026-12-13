@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 Standalone Reproducible Verification Suite for:
-  "An Omega~(T^{-4/3}) Lower Bound and Exact Symplectic Stability Boundary
-   for Deterministic Heavy-Ball on Smooth Convex Functions"
+  "An Omega~(T^{-4/3}) Last-Iterate Lower Bound for Heavy-Ball
+   with Predetermined Bounded Momentum"
 
 100% Python 3.9+ standard library (math, random, fractions, time) — ZERO external
 dependencies (no NumPy, SciPy, CVXPY, or third-party packages required).
 
 Stages:
-  Stage 1: Sharp general-c sinh capacity inequality, exact rational bending
+  Stage 1: General-c sinh capacity inequality, exact rational bending
            constants, Double-Retained Block Partition (12 beta schedules),
            and Self-Adjoint Sturm-Liouville identities (Discrete Picone,
            Exact Wronskian-Concavity, Exact Green's Symmetry).
@@ -16,15 +16,16 @@ Stages:
            cocoercivity (2,000 random pairs), zero/decoupling regions,
            200 adversarial nonuniform (eta, beta) single-link schedules,
            and multi-link decoupled bending chain vs. Huber chain benchmark.
-  Stage 3: End-to-End Constructive Witness Verification for Theorems 1 & 2
+  Stage 3: End-to-End Constructive Witness Verification for Theorems 1.1 & 1.2
            across 15 diverse schedules (T = 250) and horizon scaling
            T in {100, 250, 500, 1000}: exact tridiagonal lambda_max(H) <= 1,
            zero recoil, zero re-activation, and exact f(x_T) lower bounds.
-  Stage 4: Exact 2D Sawtooth Bowl (0 <= grad^2 f <= I), closed-form
+  Stage 4: Appendix A 2D Sawtooth Bowl (0 <= grad^2 f <= I), closed-form
            eigen-spiral x_k = lambda^k R_{k*theta} x_0 (< 1e-12 match),
-           bare beta = 1 rate 0.125011 -> 1/8 and c_* = (sqrt(2)-1)^2,
+           undamped beta = 1 rate 0.125011 -> 1/8 and c_* = (sqrt(2)-1)^2,
            exact stability boundary eta_crit(delta)/delta -> 8.0000, and
-           deterministic vs. 20-seed randomized He-Zhang fixed-4/3 contrast.
+           deterministic vs. 20-seed randomized He-Zhang fixed-4/3 contrast
+           with rest-start controls.
 """
 
 from fractions import Fraction
@@ -55,10 +56,10 @@ ETA_FILTER = float(Fraction(2, 1) / DELTA_FRAC)  # 50.0
 
 NU_54 = 1.0 / math.log2(1.0 + math.sqrt(1.0 + C_EFF))   # 1 / log2(5/2) ~ 0.7564708
 POLYLOG_P = 1.0 + 1.0 / NU_54                            # 1 + log2(5/2) ~ 2.3219281 < 7/3
-NU_STAR = 1.0 / math.log2(1.0 + math.sqrt(3.0))          # Tier-1 (c = 2): ~ 0.6896657
-ALPHA_STAR = math.log2(1.0 + math.sqrt(3.0))             # Tier-1 exponent: ~ 1.4499780
+NU_STAR = 1.0 / math.log2(1.0 + math.sqrt(3.0))          # Huber-only (c = 2): ~ 0.6896626
+ALPHA_STAR = math.log2(1.0 + math.sqrt(3.0))             # Huber-only exponent: ~ 1.4499843
 
-# Exact Bernoulli telescoping and Case I/II constants (Module 2)
+# Exact Bernoulli telescoping and Case I/II constants (Section 4.2)
 M_EXP = R_ARC / GAM
 W_MAX = (1.0 + GAM) * ((C_BEND * (1.0 + GAM)) / (GAM * EPS)) ** (M_EXP - 1.0) - GAM
 W_TOP = W_MAX + 1.0
@@ -781,7 +782,7 @@ def stage1_capacity_blocks_sturm_liouville():
 # =============================================================================
 
 def build_and_verify_huber_chain(etas, betas, checkpoints):
-    """Exact static 1-smooth convex Huber chain (Theorem 2 / baseline comparison)."""
+    """Exact static 1-smooth convex Huber chain (Theorem 1.2 / baseline comparison)."""
     T = len(etas)
     m, h, _, Delta = compute_schedule_quantities(etas, betas)
     H = sum(h)
@@ -899,7 +900,7 @@ def build_and_verify_huber_chain(etas, betas, checkpoints):
 
 
 def build_and_verify_bending_chain(etas, betas, checkpoints, verify_smoothness=True):
-    """Exact static 1-smooth convex Decoupled 2D Moreau-Envelope Bending Chain (Theorem 1)."""
+    """Exact static 1-smooth convex Decoupled 2D Moreau-Envelope Bending Chain (Theorem 1.1)."""
     T = len(etas)
     m, h, _, _ = compute_schedule_quantities(etas, betas)
     H = sum(h)
@@ -1245,7 +1246,7 @@ def stage2_bending_link_and_chains():
 
 
 # =============================================================================
-# STAGE 3: END-TO-END CONSTRUCTIVE WITNESS VERIFICATION (THEOREMS 1 & 2)
+# STAGE 3: END-TO-END CONSTRUCTIVE WITNESS VERIFICATION (THEOREMS 1.1 & 1.2)
 # =============================================================================
 
 def single_bounce_1d(etas, betas, tau, mu, t_max):
@@ -1626,7 +1627,7 @@ def run_e2e_audit(name, etas, betas, check_tier1=True):
     assert sel_th["best_cert"] >= th_floor * (1.0 - 1e-9)
     bres = build_and_verify_bending_chain(etas, betas, sel_b["best_subset"], verify_smoothness=(T <= 300))
 
-    # Theorem 2 (Tier 1): unfiltered Huber chain (c = 2)
+    # Theorem 1.2 (Huber-only): unfiltered Huber chain (c = 2)
     huber_fT = 0.0
     if check_tier1:
         cands_all = sorted(raw_cands)
@@ -1659,7 +1660,7 @@ def run_e2e_audit(name, etas, betas, check_tier1=True):
 def stage3_end_to_end_witnesses():
     t0 = time.perf_counter()
     print("=" * 96)
-    print("STAGE 3: END-TO-END CONSTRUCTIVE WITNESS VERIFICATION (THEOREMS 1 & 2)")
+    print("STAGE 3: END-TO-END CONSTRUCTIVE WITNESS VERIFICATION (THEOREMS 1.1 & 1.2)")
     print("=" * 96)
 
     rng = random.Random(12345)
@@ -1681,7 +1682,7 @@ def stage3_end_to_end_witnesses():
         ("huge_eta_100", [100.0] * T, [0.5] * T),
         ("reset_plus_spikes", [80.0 if k % 60 == 30 else 0.2 for k in range(T)], [0.0 if k % 30 == 0 else 0.95 for k in range(T)]),
     ]
-    print(f"  [3A] 15 Diverse Schedules at T = {T} (Theorems 1 & 2 Constructive Audit):")
+    print(f"  [3A] 15 Diverse Schedules at T = {T} (Theorems 1.1 & 1.2 Constructive Audit):")
     ratios = []
     for name, etas, betas in schedules:
         res = run_e2e_audit(name, etas, betas, check_tier1=True)

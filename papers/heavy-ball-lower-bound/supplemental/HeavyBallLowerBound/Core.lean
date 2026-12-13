@@ -6,19 +6,19 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
-# Core Formalization: $\widetilde{\Omega}(T^{-4/3})$ Lower Bound and Exact Symplectic Stability Boundary for Deterministic Heavy-Ball on Smooth Convex Functions
+# Core Formalization: An $\widetilde{\Omega}(T^{-4/3})$ Last-Iterate Lower Bound for Heavy-Ball with Predetermined Bounded Momentum
 (`HeavyBallLowerBound.Core`)
 
 Machine-checked formalization (Lean 4 `v4.36.0` + Mathlib, `0 sorry`, `0 native_decide`, standard
-axioms `[propext, Classical.choice, Quot.sound]` only) of the algebraic and analytical core:
+axioms `[propext, Classical.choice, Quot.sound]` only) of the 20 supporting lemmas:
 
-1. **Symplectic Modified Energy & Trapezoidal Residual Bound** over arbitrary real inner product
+1. **Appendix A Symplectic Modified Energy & Bare-Rate Calculus** over arbitrary real inner product
    spaces `(E, ⟪·, ·⟫_ℝ)`:
    - `symplectic_modified_energy_identity`
    - `trapezoidal_residual_le_eighth`
    - `symplectic_energy_step_bound`
    - `bare_max_growth_rate_optimal`
-2. **Asymmetric Super-Elastic Newton's Cradle Algebra:**
+2. **Asymmetric Zero-Recoil Newton's Cradle Algebra:**
    - `cradle_zero_recoil_and_gain`
    - `cradle_link_one_smooth_bound`
    - `cradle_chain_one_smooth`
@@ -30,7 +30,7 @@ axioms `[propext, Classical.choice, Quot.sound]` only) of the algebraic and anal
    - `discrete_picone_interior_sum`
    - `sturm_wronskian_invariant` & `sturm_wronskian_const`
    - `sturm_greens_symmetry`
-4. **Sharp General-$c$ Capacity Inequality (`lem:capacity`):**
+4. **General-$c$ Weighted-Capacity Inequality (`prop:capacity`):**
    - `strictMonoOn_mul_coth`
    - `capacity_nu_general_c`
    - `capacity_c2_and_c54_corollaries`
@@ -137,7 +137,7 @@ theorem bare_max_growth_rate_optimal :
   · rw [div_eq_iff (by linarith : 1 + (Real.sqrt 2 - 1) ≠ 0), hval]
     nlinarith [hsq2]
 
-/-! ### Section 2: Asymmetric Super-Elastic Newton's Cradle Algebra -/
+/-! ### Section 2: Asymmetric Zero-Recoil Newton's Cradle Algebra -/
 
 /-- Exact zero-recoil and retention-normalized gain identities for an asymmetric Newton's cradle
     bounce link with $b = 1/\sqrt{2}$ and $a = b / \sqrt{\widetilde{G}}$ ($\widetilde{G} \ge 1$).
@@ -464,7 +464,7 @@ theorem discrete_picone_nonneg {a b : ℕ} (hab : a + 2 ≤ b) (μ : ℝ)
   have hright_nn : 0 ≤ c (b - 1) * (u b / u (b - 1)) * w (b - 1) ^ 2 := by positivity
   linarith
 
-/-- One-step interior sum bound (eq. (2a)): if a positive solution $u$ exists on $\{a+1,\dots,b-1\}$
+/-- One-step interior sum bound (Eq. (eq:picone_sum) of Lemma 3.1): if a positive solution $u$ exists on $\{a+1,\dots,b-1\}$
     with $u_a, u_b \ge 0$, then testing with $w = \mathbf{1}_{(a, b)}$ gives
     $\mu \sum_{s=a+1}^{b-1} \tilde\eta_s \le c_a + c_{b-1}$. -/
 theorem discrete_picone_interior_sum {a b : ℕ} (hab : a + 2 ≤ b) (μ : ℝ)
@@ -1114,7 +1114,7 @@ theorem hb_turning_slope_step {β η ρ p₀ p₁ q₀ q₁ negVu vy : ℝ}
     linarith
   · positivity
 
-/-- Exact discrete slope-ratio step identity (eq. (2.4) of Lemma 2) and monotonicity:
+/-- Exact discrete slope-ratio step identity (Eq. (eq:sigma_mono) of Lemma 4.2) and monotonicity:
     for $\sigma_k = (w_k + \gamma)/u_k$, $u_{k+1} = u_k - \Delta u > 0$, $w_{k+1} = w_k - \Delta w$,
     $\sigma_{k+1} - \sigma_k = \frac{\sigma_k \Delta u - \Delta w}{u_{k+1}}$, so
     $\Delta w \le \phi \Delta u$ ($\phi \le \sigma_k$, $\Delta u \ge 0$) implies

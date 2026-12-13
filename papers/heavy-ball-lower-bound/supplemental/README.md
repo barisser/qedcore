@@ -45,6 +45,6 @@ shasum -a 256 -c SHA256SUMS.txt
 lake build HeavyBallLowerBound
 lake env lean HeavyBallLowerBound/Audit.lean
 
-# 3. Run all 4 constructive verification stages (Python 3.9+ stdlib only, ~10s)
+# 3. Run all 4 constructive verification stages (Python 3.9+ stdlib only, ~5-10s)
 python3 verify_lower_bound.py
 ```
