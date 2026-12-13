@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2450,
-    "theorems": 1290,
+    "nodes": 2458,
+    "theorems": 1298,
     "defs": 1160,
-    "foundations": 457,
-    "edges": 7832,
+    "foundations": 462,
+    "edges": 7851,
     "bridge_edges": 0,
-    "modules": 120
+    "modules": 121
   },
   "modules": [
     {
@@ -38,6 +38,11 @@
       "key": "BandCurvature",
       "label": "Algebra: Band Curvature",
       "count": 2
+    },
+    {
+      "key": "BinaryMixture",
+      "label": "Optimization: Binary Mixture",
+      "count": 3
     },
     {
       "key": "CappedReversal",
@@ -242,7 +247,7 @@
     {
       "key": "Mathlib_MeasureTheory",
       "label": "Mathlib: MeasureTheory",
-      "count": 5
+      "count": 9
     },
     {
       "key": "Mathlib_ODE",
@@ -257,7 +262,7 @@
     {
       "key": "Mathlib_SpecialFunctions",
       "label": "Mathlib: SpecialFunctions",
-      "count": 41
+      "count": 42
     },
     {
       "key": "Mathlib_Topology",
@@ -3830,8 +3835,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 73,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -3862,8 +3867,8 @@
       "docstring": "Eta-expanded form of `Continuous.pow`",
       "kernel_axioms": [],
       "ast_nodes": 95,
-      "in_deg": 6,
-      "module_reach": 4,
+      "in_deg": 7,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -3880,8 +3885,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 113,
-      "in_deg": 6,
-      "module_reach": 3,
+      "in_deg": 7,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -4976,7 +4981,7 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 81,
-      "in_deg": 30,
+      "in_deg": 32,
       "module_reach": 19,
       "is_foundation": true
     },
@@ -34329,8 +34334,8 @@
         "Quot.sound"
       ],
       "ast_nodes": 25,
-      "in_deg": 6,
-      "module_reach": 3,
+      "in_deg": 7,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -35846,6 +35851,59 @@
       "in_deg": 4,
       "module_reach": 2,
       "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BinaryMixture.binary_risk",
+      "short_name": "binary_risk",
+      "module_key": "BinaryMixture",
+      "module_label": "Optimization: Binary Mixture",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (p m q k s : \u211d),\n  0 \u2264 m \u2192\n    m \u2264 1 \u2192\n      p \u2264 m \u2192\n        m ^ 3 \u2264 p \u2192\n          m \u2264 q \u2192\n            q - p = k * (m - p) \u2192\n              \u2203 r \u2208 Set.Icc p q, 27 * ((q - p) * s) ^ 2 \u2264 16 * k ^ 2 * (r * (1 - r) * s ^ 2)",
+      "docstring": "Some mixture has variance at least 27/(16k\u00b2) times the squared\nendpoint contrast, for any unbiased two-output estimator with output\ndifference s. The conclusion also covers unbalanced bits which can\nnever have probability one half.",
+      "kernel_axioms": [],
+      "ast_nodes": 523,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BinaryMixture.central_bit",
+      "short_name": "central_bit",
+      "module_key": "BinaryMixture",
+      "module_label": "Optimization: Binary Mixture",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (c k : \u211d),\n  0 \u2264 c \u2192\n    3 * c ^ 2 = 1 \u2192\n      1 \u2264 k \u2192\n        k \u2264 3 / 2 \u2192\n          have p := c ^ 3;\n          have q := p + k * (c - p);\n          0 \u2264 p \u2227\n            p \u2264 1 / 2 \u2227\n              1 / 2 \u2264 q \u2227\n                q \u2264 1 \u2227\n                  27 * (q - p) ^ 2 = 4 * k ^ 2 \u2227\n                    \u2200 (r s : \u211d), 16 * k ^ 2 * (r * (1 - r) * s ^ 2) \u2264 27 * ((q - p) * s) ^ 2",
+      "docstring": "The left interval of length 1/\u221a3 attains the bound. Its two\nprobabilities bracket one half, and its endpoint gap is maximal.\nThe variance inequality is tight at the attainable value r = 1/2.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1061,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BinaryMixture.quadratic_mass",
+      "short_name": "quadratic_mass",
+      "module_key": "BinaryMixture",
+      "module_label": "Optimization: Binary Mixture",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (b : \u211d \u2192 \u211d),\n  (\u2200 x \u2208 Set.Icc 0 1, b x \u2208 Set.Icc 0 1) \u2192\n    IntervalIntegrable b MeasureTheory.volume 0 1 \u2192\n      (\u222b (x : \u211d) in 0..1, b x) ^ 3 \u2264 \u222b (x : \u211d) in 0..1, 3 * x ^ 2 * b x",
+      "docstring": "Among binary reports of a given uniform mass, taking the left\ninterval minimizes the mass seen by a quadratic density.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 417,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
     },
     {
       "id": "QEDCore.Trunk.DynamicalSystems.ChebIntGram.ChebPolyZ",
@@ -41414,6 +41472,25 @@
       "is_foundation": true
     },
     {
+      "id": "integral_pow",
+      "short_name": "integral_pow",
+      "module_key": "Mathlib_SpecialFunctions",
+      "module_label": "Mathlib: SpecialFunctions",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {a b : \u211d} (n : \u2115), \u222b (x : \u211d) in a..b, x ^ n = (b ^ (n + 1) - a ^ (n + 1)) / (\u2191n + 1)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 245,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "interior_Ici'",
       "short_name": "interior_Ici'",
       "module_key": "Mathlib_Topology",
@@ -41494,6 +41571,43 @@
       "is_foundation": true
     },
     {
+      "id": "intervalIntegral.integral_add_adjacent_intervals",
+      "short_name": "integral_add_adjacent_intervals",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_5} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] {a b c : \u211d} {f : \u211d \u2192 E}\n  {\u03bc : MeasureTheory.Measure \u211d},\n  IntervalIntegrable f \u03bc a b \u2192\n    IntervalIntegrable f \u03bc b c \u2192\n      \u222b (x : \u211d) in a..b, f x \u2202\u03bc + \u222b (x : \u211d) in b..c, f x \u2202\u03bc = \u222b (x : \u211d) in a..c, f x \u2202\u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 213,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "intervalIntegral.integral_const",
+      "short_name": "integral_const",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E : Type u_5} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] {a b : \u211d}\n  [CompleteSpace E] (c : E), \u222b (x : \u211d) in a..b, c = (b - a) \u2022 c",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 227,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "intervalIntegral.integral_const_mul",
       "short_name": "integral_const_mul",
       "module_key": "Mathlib_MeasureTheory",
@@ -41507,8 +41621,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 215,
-      "in_deg": 3,
-      "module_reach": 2,
+      "in_deg": 4,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -41547,6 +41661,42 @@
       "ast_nodes": 357,
       "in_deg": 7,
       "module_reach": 4,
+      "is_foundation": true
+    },
+    {
+      "id": "intervalIntegral.integral_mono_on",
+      "short_name": "integral_mono_on",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {f g : \u211d \u2192 \u211d} {a b : \u211d} {\u03bc : MeasureTheory.Measure \u211d},\n  a \u2264 b \u2192\n    IntervalIntegrable f \u03bc a b \u2192\n      IntervalIntegrable g \u03bc a b \u2192\n        (\u2200 x \u2208 Set.Icc a b, f x \u2264 g x) \u2192 \u222b (u : \u211d) in a..b, f u \u2202\u03bc \u2264 \u222b (u : \u211d) in a..b, g u \u2202\u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 213,
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "intervalIntegral.integral_nonneg",
+      "short_name": "integral_nonneg",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {f : \u211d \u2192 \u211d} {a b : \u211d} {\u03bc : MeasureTheory.Measure \u211d},\n  a \u2264 b \u2192 (\u2200 u \u2208 Set.Icc a b, 0 \u2264 f u) \u2192 0 \u2264 \u222b (u : \u211d) in a..b, f u \u2202\u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 127,
+      "in_deg": 3,
+      "module_reach": 2,
       "is_foundation": true
     },
     {
@@ -42616,6 +42766,16 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.Beam.orbit",
       "target": "Real.locallyFinite_volume",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Beam.orbit",
+      "target": "integral_pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.Beam.orbit",
+      "target": "intervalIntegral.integral_const",
       "kind": "depends_on"
     },
     {
@@ -72019,6 +72179,11 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Thermo.Candidates.DebyeSolid.debye_exact_sandwich",
+      "target": "intervalIntegral.integral_mono_on",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Thermo.Candidates.DebyeSolid.debye_integral_uniform_bound",
       "target": "Continuous.intervalIntegrable",
       "kind": "depends_on"
@@ -72075,7 +72240,22 @@
     },
     {
       "source": "QEDCore.Thermo.Candidates.DebyeSolid.debye_integral_uniform_bound",
+      "target": "intervalIntegral.integral_add_adjacent_intervals",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Thermo.Candidates.DebyeSolid.debye_integral_uniform_bound",
       "target": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Thermo.Candidates.DebyeSolid.debye_integral_uniform_bound",
+      "target": "intervalIntegral.integral_mono_on",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Thermo.Candidates.DebyeSolid.debye_integral_uniform_bound",
+      "target": "intervalIntegral.integral_nonneg",
       "kind": "depends_on"
     },
     {
@@ -72281,6 +72461,11 @@
     {
       "source": "QEDCore.Thermo.Candidates.DebyeSolid.exp_sub_one_ge_mul_exp_half",
       "target": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Thermo.Candidates.DebyeSolid.exp_sub_one_ge_mul_exp_half",
+      "target": "intervalIntegral.integral_nonneg",
       "kind": "depends_on"
     },
     {
@@ -73936,6 +74121,56 @@
     {
       "source": "QEDCore.Trunk.Algebra.SparseCubic.term_bounds",
       "target": "QEDCore.Trunk.Algebra.SparseCubic.minor3",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BinaryMixture.quadratic_mass",
+      "target": "Continuous.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BinaryMixture.quadratic_mass",
+      "target": "Continuous.fun_pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BinaryMixture.quadratic_mass",
+      "target": "Continuous.intervalIntegrable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BinaryMixture.quadratic_mass",
+      "target": "Real.locallyFinite_volume",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BinaryMixture.quadratic_mass",
+      "target": "integral_pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BinaryMixture.quadratic_mass",
+      "target": "intervalIntegral.integral_add_adjacent_intervals",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BinaryMixture.quadratic_mass",
+      "target": "intervalIntegral.integral_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BinaryMixture.quadratic_mass",
+      "target": "intervalIntegral.integral_const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BinaryMixture.quadratic_mass",
+      "target": "intervalIntegral.integral_mono_on",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BinaryMixture.quadratic_mass",
+      "target": "intervalIntegral.integral_nonneg",
       "kind": "depends_on"
     },
     {
@@ -81211,6 +81446,16 @@
     {
       "source": "intervalIntegral.integral_deriv_eq_sub",
       "target": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "intervalIntegral.integral_mono_on",
+      "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "intervalIntegral.integral_nonneg",
+      "target": "HasSolidNorm.orderClosedTopology",
       "kind": "depends_on"
     },
     {
