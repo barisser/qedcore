@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2755,
-    "theorems": 1471,
+    "nodes": 2756,
+    "theorems": 1472,
     "defs": 1284,
     "foundations": 519,
-    "edges": 8564,
+    "edges": 8566,
     "bridge_edges": 0,
-    "modules": 180
+    "modules": 181
   },
   "modules": [
     {
@@ -103,6 +103,11 @@
       "key": "ClockDiamond",
       "label": "Analysis: Clock Diamond",
       "count": 6
+    },
+    {
+      "key": "CoherentRead",
+      "label": "Analysis: Coherent Read",
+      "count": 1
     },
     {
       "key": "CommonScale",
@@ -38279,6 +38284,24 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.CoherentRead.coherent",
+      "short_name": "coherent",
+      "module_key": "CoherentRead",
+      "module_label": "Analysis: Coherent Read",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E F : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u2102 E]\n  [inst_2 : CompleteSpace E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace \u2102 F]\n  [CompleteSpace F] {\u03b9 : Type} (J : \u03b9 \u2192 E \u2192L[\u2102] F) (H : F \u2192L[\u2102] F) (s : \u211d) (R D Z : E \u2192L[\u2102] E),\n  D * R - R * D = Z \u2192\n    Z * R - R * Z = -2 \u2022 R \u2192\n      Z * D - D * Z = 2 \u2022 D \u2192\n        IsSelfAdjoint (R + D) \u2192\n          (\u2200 (i : \u03b9) (v : E), s \u2022 H ((J i) v) = (J i) ((R + D) v)) \u2192\n            \u2200 (x y : E),\n              \u2016x\u2016 = 1 \u2192\n                \u2016y\u2016 = 1 \u2192\n                  \u2200 (\u03bc : \u2102),\n                    Z x = \u03bc \u2022 x \u2192\n                      (\u2200 (v : E), Z v = -\u03bc \u2022 v \u2192 \u2203 a, v = a \u2022 y) \u2192\n                        \u2203 a,\n                          \u2016a\u2016 = 1 \u2227\n                            \u2200 (S : Finset \u03b9) (c : \u03b9 \u2192 \u2102),\n                              (NormedSpace.exp ((Real.pi / 2 * s) \u2022 -Complex.I \u2022 H))\n                                  (\u2211 i \u2208 S, c i \u2022 (J i) x) =\n                                a \u2022 \u2211 i \u2208 S, c i \u2022 (J i) y",
+      "docstring": "All embedded copies of a clock transfer with the same phase.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 18479,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.CommonScale.feasible",
       "short_name": "feasible",
       "module_key": "CommonScale",
@@ -43635,8 +43658,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 756,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -47236,8 +47259,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 93,
-      "in_deg": 8,
-      "module_reach": 6,
+      "in_deg": 9,
+      "module_reach": 7,
       "is_foundation": true
     },
     {
@@ -81255,6 +81278,16 @@
     {
       "source": "QEDCore.Trunk.ClockDiamond.up",
       "target": "QEDCore.Trunk.ClockDiamond.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.CoherentRead.coherent",
+      "target": "QEDCore.Trunk.PassiveClock.mirror",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.CoherentRead.coherent",
+      "target": "norm_smul",
       "kind": "depends_on"
     },
     {

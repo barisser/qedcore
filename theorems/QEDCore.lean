@@ -30,6 +30,7 @@ import QEDCore.Analysis.BellMaximum
 import QEDCore.Analysis.BellScalar
 import QEDCore.Analysis.BoundaryKernel
 import QEDCore.Analysis.ClockDiamond
+import QEDCore.Analysis.CoherentRead
 import QEDCore.Analysis.CommonScale
 import QEDCore.Analysis.CorrelationRepair
 import QEDCore.Analysis.CovarianceBox
