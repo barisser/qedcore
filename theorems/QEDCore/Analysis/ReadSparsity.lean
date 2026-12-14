@@ -1,0 +1,45 @@
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+
+namespace QEDCore.ReadSparsity
+open Finset
+
+/-- Rows are data spins, columns are distinct incident Pauli strings.
+Entries represent scaled time integrals of absolute coefficients. -/
+theorem budget {ι κ : Type*} (s : Finset ι)
+    (terms : ι → Finset κ) (w : ι → κ → ℝ)
+    (read : ∀ i ∈ s, 1 ≤ ∑ j ∈ terms i, w i j) :
+    (s.card : ℝ)^3 ≤ (∑ i ∈ s, ((terms i).card : ℝ)) *
+      (∑ i ∈ s, Real.sqrt (∑ j ∈ terms i, (w i j)^2))^2 := by
+  let d := fun i => Real.sqrt ((terms i).card : ℝ)
+  let r := fun i => Real.sqrt (∑ j ∈ terms i, (w i j)^2)
+  have dn (i) : 0 ≤ d i := Real.sqrt_nonneg _
+  have rn (i) : 0 ≤ r i := Real.sqrt_nonneg _
+  have ds (i) : d i ^ 2 = ((terms i).card : ℝ) := Real.sq_sqrt (by positivity)
+  have row (i) (hi : i ∈ s) : 1 ≤ d i * r i := by
+    have h := sum_mul_sq_le_sq_mul_sq (terms i) (fun _ => (1 : ℝ)) (w i)
+    simp only [one_mul, one_pow, sum_const, nsmul_eq_mul, mul_one] at h
+    have he : (d i * r i)^2 = ((terms i).card : ℝ) * ∑ j ∈ terms i, (w i j)^2 := by
+      rw [mul_pow, ds, show r i ^ 2 = _ from Real.sq_sqrt (sum_nonneg
+        (fun j _ => sq_nonneg (w i j)) : 0 ≤ ∑ j ∈ terms i, (w i j)^2)]
+    nlinarith [read i hi, mul_nonneg (dn i) (rn i)]
+  have a : (s.card : ℝ) ≤ ∑ i ∈ s, Real.sqrt (d i) * Real.sqrt (r i) := by
+    simpa using sum_le_sum (s := s) (f := fun _ => (1 : ℝ))
+      (g := fun i => Real.sqrt (d i) * Real.sqrt (r i)) (fun i hi => by
+        rw [← Real.sqrt_mul (dn i)]
+        exact Real.one_le_sqrt.mpr (row i hi))
+  have b := sum_mul_sq_le_sq_mul_sq s (fun i => Real.sqrt (d i)) (fun i => Real.sqrt (r i))
+  simp only [Real.sq_sqrt (dn _), Real.sq_sqrt (rn _)] at b
+  have c := sum_mul_sq_le_sq_mul_sq s (fun _ => (1 : ℝ)) d
+  simp only [one_mul, one_pow, sum_const, nsmul_eq_mul, mul_one, ds] at c
+  rcases s.eq_empty_or_nonempty with e | e
+  · simp [e]
+  have p : 0 < (s.card : ℝ) := by exact_mod_cast card_pos.mpr e
+  have h := pow_le_pow_left₀ (sq_nonneg _) ((pow_le_pow_left₀ p.le a 2).trans b) 2
+  rw [mul_pow] at h
+  apply le_of_mul_le_mul_left _ p
+  rw [← mul_assoc]
+  convert h.trans (mul_le_mul_of_nonneg_right c (sq_nonneg _)) using 1
+  ring
+end QEDCore.ReadSparsity

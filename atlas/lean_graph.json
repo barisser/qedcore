@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2699,
-    "theorems": 1445,
+    "nodes": 2700,
+    "theorems": 1446,
     "defs": 1254,
     "foundations": 518,
-    "edges": 8416,
+    "edges": 8418,
     "bridge_edges": 0,
-    "modules": 172
+    "modules": 173
   },
   "modules": [
     {
@@ -687,6 +687,11 @@
     {
       "key": "RatioPowers",
       "label": "Analysis: Ratio Powers",
+      "count": 1
+    },
+    {
+      "key": "ReadSparsity",
+      "label": "Analysis: Read Sparsity",
       "count": 1
     },
     {
@@ -35589,8 +35594,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 65,
-      "in_deg": 62,
-      "module_reach": 26,
+      "in_deg": 63,
+      "module_reach": 27,
       "is_foundation": true
     },
     {
@@ -35679,8 +35684,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 69,
-      "in_deg": 19,
-      "module_reach": 11,
+      "in_deg": 20,
+      "module_reach": 12,
       "is_foundation": true
     },
     {
@@ -44381,6 +44386,24 @@
       "docstring": "Two rows constrain shared integer powers. The five strict comparisons\nare hypotheses about the allowed values at the two rows. No relation\nbetween the row scales is assumed. Even a cap on p alone suffices.",
       "kernel_axioms": [],
       "ast_nodes": 829,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.ReadSparsity.budget",
+      "short_name": "budget",
+      "module_key": "ReadSparsity",
+      "module_label": "Analysis: Read Sparsity",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} {\u03ba : Type u_2} (s : Finset \u03b9) (terms : \u03b9 \u2192 Finset \u03ba) (w : \u03b9 \u2192 \u03ba \u2192 \u211d),\n  (\u2200 i \u2208 s, 1 \u2264 \u2211 j \u2208 terms i, w i j) \u2192\n    \u2191s.card ^ 3 \u2264 (\u2211 i \u2208 s, \u2191(terms i).card) * (\u2211 i \u2208 s, \u221a(\u2211 j \u2208 terms i, w i j ^ 2)) ^ 2",
+      "docstring": "Rows are data spins, columns are distinct incident Pauli strings.\nEntries represent scaled time integrals of absolute coefficients.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 277,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
@@ -87830,6 +87853,16 @@
     {
       "source": "QEDCore.Trunk.RatioOverlap.sharp",
       "target": "self_mem_nhdsWithin",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ReadSparsity.budget",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ReadSparsity.budget",
+      "target": "Real.sqrt_mul",
       "kind": "depends_on"
     },
     {

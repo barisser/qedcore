@@ -60,6 +60,7 @@ import QEDCore.Analysis.RapidityMixture
 import QEDCore.Analysis.RatioMixture
 import QEDCore.Analysis.RatioOverlap
 import QEDCore.Analysis.RatioPowers
+import QEDCore.Analysis.ReadSparsity
 import QEDCore.Analysis.RectangleCurve
 import QEDCore.Analysis.RectangleRepair
 import QEDCore.Analysis.RepeatDesign
