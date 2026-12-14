@@ -14,6 +14,7 @@ import QEDCore.Principles.StronglyConvexGluing
 import QEDCore.Principles.ThermodynamicsAndNetworks
 import QEDCore.Algebra.BandCurvature
 import QEDCore.Algebra.EllipticCurveECDSA
+import QEDCore.Algebra.FlagParity
 import QEDCore.Algebra.MomentBalance
 import QEDCore.Algebra.PlaneRigidity
 import QEDCore.Algebra.RadialOverlap

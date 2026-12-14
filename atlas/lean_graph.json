@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2658,
-    "theorems": 1424,
-    "defs": 1234,
+    "nodes": 2662,
+    "theorems": 1425,
+    "defs": 1237,
     "foundations": 515,
-    "edges": 8358,
+    "edges": 8362,
     "bridge_edges": 0,
-    "modules": 164
+    "modules": 165
   },
   "modules": [
     {
@@ -188,6 +188,11 @@
       "key": "FaultRadius",
       "label": "Analysis: Fault Radius",
       "count": 2
+    },
+    {
+      "key": "FlagParity",
+      "label": "Algebra: Flag Parity",
+      "count": 4
     },
     {
       "key": "GaussianContrast",
@@ -42446,6 +42451,70 @@
       "ast_nodes": 433,
       "in_deg": 1,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.FlagParity.parity",
+      "short_name": "parity",
+      "module_key": "FlagParity",
+      "module_label": "Algebra: Flag Parity",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b9 : Type u_1} \u2192 List (Option \u03b9) \u2192 Bool",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 36,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.FlagParity.phase",
+      "short_name": "phase",
+      "module_key": "FlagParity",
+      "module_label": "Algebra: Flag Parity",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b9 : Type u_1} \u2192 {A : Type u_2} \u2192 [Monoid A] \u2192 (\u03b9 \u2192 A) \u2192 List (Option \u03b9) \u2192 A",
+      "docstring": "Only faults preceded in time by an odd number of flips enter.",
+      "kernel_axioms": [],
+      "ast_nodes": 62,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.FlagParity.product",
+      "short_name": "product",
+      "module_key": "FlagParity",
+      "module_label": "Algebra: Flag Parity",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b9 : Type u_1} \u2192 {A : Type u_2} \u2192 [Monoid A] \u2192 A \u2192 (\u03b9 \u2192 A) \u2192 List (Option \u03b9) \u2192 A",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 68,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.FlagParity.word_form",
+      "short_name": "word_form",
+      "module_key": "FlagParity",
+      "module_label": "Algebra: Flag Parity",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} {A : Type u_2} [inst : Monoid A] (u : A) (e c : \u03b9 \u2192 A),\n  u * u = 1 \u2192\n    (\u2200 (i : \u03b9), e i * u = c i * (u * e i)) \u2192\n      (\u2200 (i : \u03b9), Commute u (c i)) \u2192\n        (\u2200 (i j : \u03b9), Commute (e i) (c j)) \u2192\n          \u2200 (w : List (Option \u03b9)),\n            Trunk.FlagParity.product u e w =\n              Trunk.FlagParity.phase c w *\n                ((if Trunk.FlagParity.parity w = true then u else 1) *\n                  Trunk.FlagParity.product 1 e w)",
+      "docstring": "No commutation assumption between different faults is needed.\nThe flag determines the entire surviving involution, with exactly\nthe displayed phase and the original ordered fault product.",
+      "kernel_axioms": [],
+      "ast_nodes": 407,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
@@ -85565,6 +85634,26 @@
     {
       "source": "QEDCore.Trunk.FaultRadius.radius_iff",
       "target": "QEDCore.Trunk.FaultRadius.Consistent",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.FlagParity.phase",
+      "target": "QEDCore.Trunk.FlagParity.parity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.FlagParity.word_form",
+      "target": "QEDCore.Trunk.FlagParity.parity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.FlagParity.word_form",
+      "target": "QEDCore.Trunk.FlagParity.phase",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.FlagParity.word_form",
+      "target": "QEDCore.Trunk.FlagParity.product",
       "kind": "depends_on"
     },
     {
