@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2662,
-    "theorems": 1425,
+    "nodes": 2663,
+    "theorems": 1426,
     "defs": 1237,
     "foundations": 515,
     "edges": 8362,
     "bridge_edges": 0,
-    "modules": 165
+    "modules": 166
   },
   "modules": [
     {
@@ -183,6 +183,11 @@
       "key": "ExcludedVolume",
       "label": "Excluded Volume",
       "count": 8
+    },
+    {
+      "key": "FaultDeletion",
+      "label": "Analysis: Fault Deletion",
+      "count": 1
     },
     {
       "key": "FaultRadius",
@@ -42415,6 +42420,22 @@
         "Classical.choice"
       ],
       "ast_nodes": 371,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.FaultDeletion.insertion_bound",
+      "short_name": "insertion_bound",
+      "module_key": "FaultDeletion",
+      "module_label": "Analysis: Fault Deletion",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {X : Type u_1} {Y : Type u_2} {\u03b9 : Type u_3} [inst : PseudoMetricSpace X]\n  [inst_1 : PseudoMetricSpace Y] (s : Finset \u03b9) (x y : X) (U V : X \u2192 Y) (L R : \u03b9 \u2192 X \u2192 X)\n  (S : \u03b9 \u2192 Y \u2192 Y) (p : \u03b9 \u2192 Y \u2192 \u211d) (\u03b5 : \u211d),\n  dist x y \u2264 \u03b5 \u2192\n    (\u2200 (a b : X), dist (U a) (U b) \u2264 dist a b) \u2192\n      (\u2200 i \u2208 s, \u2200 (a b : X), dist (R i a) (R i b) \u2264 dist a b) \u2192\n        (\u2200 i \u2208 s, \u2200 (a b : Y), dist (S i a) (S i b) \u2264 dist a b) \u2192\n          dist (U y) (V y) \u2264 \u03b5 \u2192\n            (\u2200 i \u2208 s, dist (U (R i y)) (V (R i y)) \u2264 \u03b5) \u2192\n              (\u2200 i \u2208 s, V (R i y) = S i (V y)) \u2192\n                (\u2200 i \u2208 s, \u2200 (a b : Y), p i a \u2264 p i b + dist a b) \u2192\n                  (\u2200 i \u2208 s, 0 \u2264 p i (U (L i x))) \u2192\n                    \u2211 i \u2208 s, p i (U (L i x)) ^ 2 \u2264\n                      3 * \u2211 i \u2208 s, p i (S i (U x)) ^ 2 + 3 * \u2211 i \u2208 s, dist (L i x) (R i x) ^ 2 +\n                        48 * \u2191s.card * \u03b5 ^ 2",
+      "docstring": "Compare an insertion L before U to a label shift S after U. The\nauxiliary propagation V only has to intertwine on a single vector y.\nThe score p can be any nonexpansive nonnegative readout.",
+      "kernel_axioms": [],
+      "ast_nodes": 963,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
