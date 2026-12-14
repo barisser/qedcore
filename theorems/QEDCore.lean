@@ -68,6 +68,7 @@ import QEDCore.Analysis.SignTwirling
 import QEDCore.Analysis.SignedEnvelope
 import QEDCore.Analysis.SpectralPath
 import QEDCore.Analysis.SpinBalance
+import QEDCore.Analysis.SquaredSelector
 import QEDCore.Analysis.TiltedTest
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram
