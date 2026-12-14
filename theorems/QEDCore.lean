@@ -39,6 +39,7 @@ import QEDCore.Analysis.LindbladCongruence
 import QEDCore.Analysis.MirrorMass
 import QEDCore.Analysis.NetworkPolarization
 import QEDCore.Analysis.ObservableCertificate
+import QEDCore.Analysis.PolarizationStability
 import QEDCore.Analysis.PredictionOverlap
 import QEDCore.Analysis.ProductBudget
 import QEDCore.Analysis.RapidityMixture

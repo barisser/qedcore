@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2550,
-    "theorems": 1362,
+    "nodes": 2553,
+    "theorems": 1365,
     "defs": 1188,
     "foundations": 477,
     "edges": 8005,
     "bridge_edges": 0,
-    "modules": 152
+    "modules": 153
   },
   "modules": [
     {
@@ -538,6 +538,11 @@
       "key": "PlaneRigidity",
       "label": "Algebra: Plane Rigidity",
       "count": 1
+    },
+    {
+      "key": "PolarizationStability",
+      "label": "Analysis: Polarization Stability",
+      "count": 3
     },
     {
       "key": "PolynomialEpicycle",
@@ -41578,6 +41583,56 @@
       "in_deg": 10,
       "module_reach": 2,
       "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.PolarizationStability.average",
+      "short_name": "average",
+      "module_key": "PolarizationStability",
+      "module_label": "Analysis: Polarization Stability",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type} (I : Finset \u03b9) (w u S F : \u03b9 \u2192 \u211d) (g v H : \u211d),\n  (\u2200 i \u2208 I, 0 \u2264 w i) \u2192\n    \u2211 i \u2208 I, w i = 1 \u2192\n      \u2211 i \u2208 I, w i * u i = v \u2192\n        (\u2200 i \u2208 I, g * (S i - 1 + 2 * u i * v - v ^ 2) \u2264 2 * F i) \u2192\n          \u2211 i \u2208 I, w i * F i \u2264 H \u2192 g * (\u2211 i \u2208 I, w i * S i - 1 + v ^ 2) \u2264 2 * H",
+      "docstring": "Finite weighted form of the integrated supporting-plane argument.\nS is the squared effective Bloch length, including the squared transverse\nblock coherence. H is any upper bound on the integrated entropy rate.",
+      "kernel_axioms": [],
+      "ast_nodes": 645,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PolarizationStability.penalty",
+      "short_name": "penalty",
+      "module_key": "PolarizationStability",
+      "module_label": "Analysis: Polarization Stability",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (m C P V : \u211d),\n  0 \u2264 P \u2192 C + V \u2264 2 * m * (1 - m) \u2192 (1 - m) ^ 2 \u2264 P * C \u2192 1 - m + P * V \u2264 (1 - m) * (1 + 2 * P) * m",
+      "docstring": "Mean-square power P, mean-square coherence C and polarization variance V.",
+      "kernel_axioms": [],
+      "ast_nodes": 437,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PolarizationStability.support",
+      "short_name": "support",
+      "module_key": "PolarizationStability",
+      "module_label": "Analysis: Polarization Stability",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (u v s t : \u211d),\n  0 \u2264 t \u2192\n    t < 1 \u2192\n      s \u2264 1 \u2192 (s - 1 + 2 * u * v - v ^ 2) / (1 - t * (1 - v ^ 2)) \u2264 (u ^ 2 + s - 1) / (1 - t * s)",
+      "docstring": "A supporting plane at (v,1-v\u00b2) for the entropy-rate integrand in\nexcitation u and squared length s. No interior assumption on s at t<1.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 497,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
     },
     {
       "id": "QEDCore.Trunk.PredictionOverlap.Overlap",
