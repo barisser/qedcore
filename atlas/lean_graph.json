@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2756,
-    "theorems": 1472,
-    "defs": 1284,
-    "foundations": 519,
-    "edges": 8566,
+    "nodes": 2778,
+    "theorems": 1480,
+    "defs": 1298,
+    "foundations": 523,
+    "edges": 8625,
     "bridge_edges": 0,
-    "modules": 181
+    "modules": 182
   },
   "modules": [
     {
@@ -883,6 +883,11 @@
       "key": "TriangleReservoir",
       "label": "Analysis: Triangle Reservoir",
       "count": 9
+    },
+    {
+      "key": "TriangleStep",
+      "label": "Analysis: Triangle Step",
+      "count": 22
     },
     {
       "key": "UnifiedGlassStatistics",
@@ -46153,9 +46158,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 3,
-      "in_deg": 8,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 14,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TrianglePorts.Front.closed",
@@ -46169,9 +46174,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 101,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TrianglePorts.Front.done",
@@ -46185,8 +46190,344 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 19,
-      "in_deg": 7,
+      "in_deg": 12,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Front.mk.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {m : \u2115} (done done_1 : \u2115 \u2192 \u2115 \u2192 Prop) (e_done : done = done_1)\n  (closed : \u2200 {i j r c : \u2115}, 1 \u2264 j \u2192 j \u2264 i \u2192 i \u2264 r \u2192 j \u2264 c \u2192 c \u2264 r \u2192 r \u2264 m \u2192 done r c \u2192 done i j),\n  { done := done, closed := closed } = { done := done_1, closed := \u22ef }",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 243,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link",
+      "short_name": "Link",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 Type",
+      "docstring": "Ordered endpoints of a single rail, in execution order.",
+      "kernel_axioms": [],
+      "ast_nodes": 3,
+      "in_deg": 16,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.a",
+      "short_name": "a",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{m : \u2115} \u2192 Trunk.TrianglePorts.Link m \u2192 \u2115",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 15,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.b",
+      "short_name": "b",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{m : \u2115} \u2192 Trunk.TrianglePorts.Link m \u2192 \u2115",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 15,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.c",
+      "short_name": "c",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{m : \u2115} \u2192 Trunk.TrianglePorts.Link m \u2192 \u2115",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 15,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.east",
+      "short_name": "east",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{m : \u2115} \u2192 (i j : \u2115) \u2192 1 \u2264 j \u2192 j < i \u2192 i \u2264 m \u2192 Trunk.TrianglePorts.Link m",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 140,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.east.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {m : \u2115} (i i_1 : \u2115) (e_i : i = i_1) (j j_1 : \u2115) (e_j : j = j_1) (a : 1 \u2264 j) (b : j < i)\n  (c : i \u2264 m), Trunk.TrianglePorts.Link.east i j a b c = Trunk.TrianglePorts.Link.east i_1 j_1 \u22ef \u22ef \u22ef",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 193,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.inside",
+      "short_name": "inside",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{m : \u2115} \u2192 Trunk.TrianglePorts.Link m \u2192 Trunk.TrianglePorts.Front m \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 60,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.mk.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {m : \u2115} (a a_1 : \u2115) (e_a : a = a_1) (b b_1 : \u2115) (e_b : b = b_1) (r r_1 : \u2115) (e_r : r = r_1)\n  (c c_1 : \u2115) (e_c : c = c_1)\n  (valid : 1 \u2264 b \u2227 b \u2264 a \u2227 a \u2264 r \u2227 b \u2264 c \u2227 c \u2264 r \u2227 r \u2264 m \u2227 (a \u2260 r \u2228 b \u2260 c)),\n  { a := a, b := b, r := r, c := c, valid := valid } =\n    { a := a_1, b := b_1, r := r_1, c := c_1, valid := \u22ef }",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 621,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.outside",
+      "short_name": "outside",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{m : \u2115} \u2192 Trunk.TrianglePorts.Link m \u2192 Trunk.TrianglePorts.Front m \u2192 Prop \u2192 Prop \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 76,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.r",
+      "short_name": "r",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{m : \u2115} \u2192 Trunk.TrianglePorts.Link m \u2192 \u2115",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 15,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.reconstruct",
+      "short_name": "reconstruct",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {m : \u2115} (f g : Trunk.TrianglePorts.Front m),\n  (\u00acf.done 1 1 \u2194 \u00acg.done 1 1) \u2192\n    (\u2200 (i j : \u2115) (a : 1 \u2264 j) (b : j < i) (c : i \u2264 m),\n        (Trunk.TrianglePorts.Link.east i j a b c).inside f \u2194\n          (Trunk.TrianglePorts.Link.east i j a b c).inside g) \u2192\n      (\u2200 (i j : \u2115) (a : 1 \u2264 j) (b : j \u2264 i) (c : i < m),\n          (Trunk.TrianglePorts.Link.south i j a b c).inside f \u2194\n            (Trunk.TrianglePorts.Link.south i j a b c).inside g) \u2192\n        \u2200 (i j : \u2115), 1 \u2264 j \u2192 j \u2264 i \u2192 i \u2264 m \u2192 (f.done i j \u2194 g.done i j)",
+      "docstring": "Even after forgetting all labels, the start trigger and internal\noccupancies distinguish any two ideals on the triangle.",
+      "kernel_axioms": [],
+      "ast_nodes": 299,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.shared",
+      "short_name": "shared",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(L k : \u2115) \u2192 1 \u2264 k \u2192 k \u2264 L \u2192 Trunk.TrianglePorts.Link (2 * L)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 232,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.south",
+      "short_name": "south",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{m : \u2115} \u2192 (i j : \u2115) \u2192 1 \u2264 j \u2192 j \u2264 i \u2192 i < m \u2192 Trunk.TrianglePorts.Link m",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 140,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.south.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {m : \u2115} (i i_1 : \u2115) (e_i : i = i_1) (j j_1 : \u2115) (e_j : j = j_1) (a : 1 \u2264 j) (b : j \u2264 i)\n  (c : i < m),\n  Trunk.TrianglePorts.Link.south i j a b c = Trunk.TrianglePorts.Link.south i_1 j_1 \u22ef \u22ef \u22ef",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 193,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.southStore",
+      "short_name": "southStore",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(L k : \u2115) \u2192 1 \u2264 k \u2192 2 * k < L \u2192 Trunk.TrianglePorts.Link (2 * L)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 424,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.spin",
+      "short_name": "spin",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Prop \u2192 Prop \u2192 Prop \u2192 Prop \u2192 Prop",
+      "docstring": "Matrix element of a product of lowering and raising operators,\non one site. Unused sites carry the identity.",
+      "kernel_axioms": [],
+      "ast_nodes": 54,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "short_name": "step",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {m : \u2115} (l : Trunk.TrianglePorts.Link m) (f : Trunk.TrianglePorts.Front m) (i j : \u2115)\n  (h : Trunk.TrianglePorts.addable f i j) (input output : Prop),\n  have g := Trunk.TrianglePorts.advance f i j h;\n  have start := l.a = i \u2227 l.b = j;\n  have stop := l.r = i \u2227 l.c = j;\n  Trunk.TrianglePorts.Link.spin (l.inside f) (l.inside g) stop start \u2227\n    Trunk.TrianglePorts.Link.spin (l.outside f input output) (l.outside g input output)\n      (input \u2227 start) (output \u2227 stop)",
+      "docstring": "Internal rails (including storage) and shared boundary rails have\nexact forward and adjoint matrix elements. The input and output labels\nmay select different physical sites.",
+      "kernel_axioms": [],
+      "ast_nodes": 158,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.uniqueStep",
+      "short_name": "uniqueStep",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type} (x y lower raise : A \u2192 Prop),\n  (\u2200 (k : A), Trunk.TrianglePorts.Link.spin (x k) (y k) (lower k) (raise k)) \u2192\n    \u2200 (v : A \u2192 Prop),\n      ((\u2200 (k : A), Trunk.TrianglePorts.Link.spin (x k) (v k) (lower k) (raise k)) \u2194 v = y) \u2227\n        ((\u2200 (k : A), Trunk.TrianglePorts.Link.spin (y k) (v k) (raise k) (lower k)) \u2194 v = x)",
+      "docstring": "A valid spin transition determines its destination, and the adjoint\ndetermines the source. This also covers sites untouched by the move.",
+      "kernel_axioms": [],
+      "ast_nodes": 107,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.valid",
+      "short_name": "valid",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {m : \u2115} (self : Trunk.TrianglePorts.Link m),\n  1 \u2264 self.b \u2227\n    self.b \u2264 self.a \u2227\n      self.a \u2264 self.r \u2227\n        self.b \u2264 self.c \u2227 self.c \u2264 self.r \u2227 self.r \u2264 m \u2227 (self.a \u2260 self.r \u2228 self.b \u2260 self.c)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 159,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.Link.westStore",
+      "short_name": "westStore",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(L k : \u2115) \u2192 1 \u2264 k \u2192 2 * k < L \u2192 Trunk.TrianglePorts.Link (2 * L)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 264,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
@@ -46201,6 +46542,22 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 132,
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.TrianglePorts.advance",
+      "short_name": "advance",
+      "module_key": "TriangleStep",
+      "module_label": "Analysis: Triangle Step",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{m : \u2115} \u2192\n  (f : Trunk.TrianglePorts.Front m) \u2192\n    (i j : \u2115) \u2192 Trunk.TrianglePorts.addable f i j \u2192 Trunk.TrianglePorts.Front m",
+      "docstring": "A legal forward move yields a closed front, even on the diagonal.",
+      "kernel_axioms": [],
+      "ast_nodes": 92,
       "in_deg": 1,
       "module_reach": 1,
       "is_foundation": false
@@ -90131,6 +90488,281 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Trunk.TrianglePorts.Front.mk.congr_simp",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.a",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.b",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.c",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.east",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.east.congr_simp",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.east.congr_simp",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.east",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.inside",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.inside",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.inside",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.inside",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.a",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.inside",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.b",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.inside",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.c",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.inside",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.r",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.mk.congr_simp",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.outside",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.outside",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.outside",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.outside",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.a",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.outside",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.b",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.outside",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.c",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.outside",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.r",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.r",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.reconstruct",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.reconstruct",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.closed",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.reconstruct",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.reconstruct",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.east",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.reconstruct",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.inside",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.reconstruct",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.south",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.shared",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.south",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.south.congr_simp",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.south.congr_simp",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.south",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.southStore",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.closed",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.a",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.b",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.c",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.inside",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.outside",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.r",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.spin",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.valid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.addable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.step",
+      "target": "QEDCore.Trunk.TrianglePorts.advance",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.uniqueStep",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.spin",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.valid",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.valid",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.a",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.valid",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.b",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.valid",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.c",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.valid",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.r",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.Link.westStore",
+      "target": "QEDCore.Trunk.TrianglePorts.Link",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Trunk.TrianglePorts.addable",
       "target": "QEDCore.Trunk.TrianglePorts.Front",
       "kind": "depends_on"
@@ -90138,6 +90770,26 @@
     {
       "source": "QEDCore.Trunk.TrianglePorts.addable",
       "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.advance",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.advance",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.closed",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.advance",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TrianglePorts.advance",
+      "target": "QEDCore.Trunk.TrianglePorts.addable",
       "kind": "depends_on"
     },
     {

@@ -82,6 +82,7 @@ import QEDCore.Analysis.TriangleIsolation
 import QEDCore.Analysis.TriangleLabels
 import QEDCore.Analysis.TrianglePorts
 import QEDCore.Analysis.TriangleReservoir
+import QEDCore.Analysis.TriangleStep
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram
 import QEDCore.DynamicalSystems.CoolingSweep
