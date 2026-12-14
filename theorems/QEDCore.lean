@@ -32,6 +32,7 @@ import QEDCore.Analysis.HingeBounds
 import QEDCore.Analysis.IsotopeCalibration
 import QEDCore.Analysis.IsotopeCut
 import QEDCore.Analysis.IsotopeDrift
+import QEDCore.Analysis.IsotopeMoment
 import QEDCore.Analysis.IsotopeResponse
 import QEDCore.Analysis.MirrorMass
 import QEDCore.Analysis.ObservableCertificate

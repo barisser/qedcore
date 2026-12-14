@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2541,
-    "theorems": 1355,
+    "nodes": 2542,
+    "theorems": 1356,
     "defs": 1186,
     "foundations": 477,
     "edges": 7993,
     "bridge_edges": 0,
-    "modules": 147
+    "modules": 148
   },
   "modules": [
     {
@@ -192,6 +192,11 @@
     {
       "key": "IsotopeDrift",
       "label": "Analysis: Isotope Drift",
+      "count": 1
+    },
+    {
+      "key": "IsotopeMoment",
+      "label": "Analysis: Isotope Moment",
       "count": 1
     },
     {
@@ -40664,6 +40669,22 @@
       "docstring": "Exact feasibility of three interval-valued series on any common index set.\nRescale the three mass coordinates to 0, t, 1. The two outer curves may vary\narbitrarily. A constant offset absorbs any fixed isotope-specific biases.\nThe middle series has an additional free deviation of radius d at each site.\nPairwise testing is complete for these marginal bands.",
       "kernel_axioms": [],
       "ast_nodes": 681,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.IsotopeMoment.moment_obstruction",
+      "short_name": "moment_obstruction",
+      "module_key": "IsotopeMoment",
+      "module_label": "Analysis: Isotope Moment",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a b c l h x y z t : \u211d),\n  0 < (a - b * l) ^ 2 + b * l ^ 2 - a \u2192\n    0 <\n        b * (a * h - c * l) ^ 2 + c * (a - b * l) ^ 2 + b * c * l ^ 2 - a * (b * h - c) ^ 2 -\n            a * b * h ^ 2 -\n          a * c \u2192\n      (a * x - b * y - c * z) ^ 2 = a * x ^ 2 - b * y ^ 2 - c * z ^ 2 \u2192\n        -l * x + y + h * z = 0 \u2192 t * (-l * x ^ 2 + y ^ 2 + h * z ^ 2) = 1 \u2192 False",
+      "docstring": "Incompatible first and second moments after elimination of a common\nresponse. x, y, z are the three remaining radius differences. The last\ntwo hypotheses normalize the contrast against the quadratic response.",
+      "kernel_axioms": [],
+      "ast_nodes": 1295,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
