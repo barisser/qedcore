@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2548,
-    "theorems": 1360,
+    "nodes": 2550,
+    "theorems": 1362,
     "defs": 1188,
     "foundations": 477,
-    "edges": 7999,
+    "edges": 8005,
     "bridge_edges": 0,
-    "modules": 151
+    "modules": 152
   },
   "modules": [
     {
@@ -353,6 +353,11 @@
       "key": "MultipoleEpicycle",
       "label": "Multipole Epicycle",
       "count": 11
+    },
+    {
+      "key": "NetworkPolarization",
+      "label": "Analysis: Network Polarization",
+      "count": 2
     },
     {
       "key": "NeutrinoGram_Bounds",
@@ -4491,8 +4496,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 127,
-      "in_deg": 35,
-      "module_reach": 20,
+      "in_deg": 36,
+      "module_reach": 21,
       "is_foundation": true
     },
     {
@@ -4523,8 +4528,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 103,
-      "in_deg": 63,
-      "module_reach": 29,
+      "in_deg": 64,
+      "module_reach": 30,
       "is_foundation": true
     },
     {
@@ -4603,8 +4608,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 127,
-      "in_deg": 14,
-      "module_reach": 5,
+      "in_deg": 15,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -4651,8 +4656,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 135,
-      "in_deg": 8,
-      "module_reach": 8,
+      "in_deg": 9,
+      "module_reach": 9,
       "is_foundation": true
     },
     {
@@ -4667,8 +4672,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 127,
-      "in_deg": 29,
-      "module_reach": 21,
+      "in_deg": 30,
+      "module_reach": 22,
       "is_foundation": true
     },
     {
@@ -40851,6 +40856,40 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.NetworkPolarization.bound",
+      "short_name": "bound",
+      "module_key": "NetworkPolarization",
+      "module_label": "Analysis: Network Polarization",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (m x y R : \u211d),\n  x ^ 2 + y ^ 2 \u2264 2 * m * (1 - m) \u2192 (1 - m) ^ 2 \u2264 R ^ 2 * x ^ 2 \u2192 1 \u2264 (1 + 2 * R ^ 2) * m",
+      "docstring": "The longitudinal balance divided by total decay rate gives a sharp\nlower bound even at zero drive or full polarization.",
+      "kernel_axioms": [],
+      "ast_nodes": 497,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.NetworkPolarization.ellipsoid",
+      "short_name": "ellipsoid",
+      "module_key": "NetworkPolarization",
+      "module_label": "Analysis: Network Polarization",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (m x y q err : \u2115 \u2192 \u211d) (a b c : \u211d),\n  Filter.Tendsto m Filter.atTop (nhds a) \u2192\n    Filter.Tendsto x Filter.atTop (nhds b) \u2192\n      Filter.Tendsto y Filter.atTop (nhds c) \u2192\n        Filter.Tendsto err Filter.atTop (nhds 0) \u2192\n          Filter.Tendsto q Filter.atTop (nhds 0) \u2192\n            (\u2200 (n : \u2115), 0 < q n) \u2192\n              (\u2200 (n : \u2115),\n                  (m n + q n * (1 - m n)) ^ 2 + (1 - q n) * (x n ^ 2 + y n ^ 2) \u2265\n                    m n ^ 2 + (x n ^ 2 + y n ^ 2) - q n * err n) \u2192\n                b ^ 2 + c ^ 2 \u2264 2 * a * (1 - a)",
+      "docstring": "After loss of excitation probability q, the averaged spin has\nlongitudinal polarization m + q(1-m) and squared transverse components\nscaled by 1-q. If normalized purity growth has vanishing lower slack,\nthe limiting spin lies inside the stationary ellipsoid.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 841,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.ObservableCertificate.algebraic_moment_contrast",
       "short_name": "algebraic_moment_contrast",
       "module_key": "DifferenceObstruction",
@@ -43857,8 +43896,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 33,
-      "in_deg": 60,
-      "module_reach": 33,
+      "in_deg": 61,
+      "module_reach": 34,
       "is_foundation": true
     },
     {
@@ -81968,6 +82007,36 @@
     {
       "source": "QEDCore.Trunk.MirrorMass.guarantee",
       "target": "QEDCore.Trunk.MirrorMass.center",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.NetworkPolarization.ellipsoid",
+      "target": "Filter.Tendsto.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.NetworkPolarization.ellipsoid",
+      "target": "Filter.Tendsto.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.NetworkPolarization.ellipsoid",
+      "target": "Filter.Tendsto.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.NetworkPolarization.ellipsoid",
+      "target": "Filter.Tendsto.pow",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.NetworkPolarization.ellipsoid",
+      "target": "Filter.Tendsto.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.NetworkPolarization.ellipsoid",
+      "target": "tendsto_const_nhds",
       "kind": "depends_on"
     },
     {

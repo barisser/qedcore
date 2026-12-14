@@ -37,6 +37,7 @@ import QEDCore.Analysis.IsotopeMoment
 import QEDCore.Analysis.IsotopeResponse
 import QEDCore.Analysis.LindbladCongruence
 import QEDCore.Analysis.MirrorMass
+import QEDCore.Analysis.NetworkPolarization
 import QEDCore.Analysis.ObservableCertificate
 import QEDCore.Analysis.PredictionOverlap
 import QEDCore.Analysis.ProductBudget
