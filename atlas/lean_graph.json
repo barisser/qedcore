@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2733,
-    "theorems": 1461,
-    "defs": 1272,
+    "nodes": 2755,
+    "theorems": 1471,
+    "defs": 1284,
     "foundations": 519,
-    "edges": 8483,
+    "edges": 8564,
     "bridge_edges": 0,
-    "modules": 179
+    "modules": 180
   },
   "modules": [
     {
@@ -863,6 +863,11 @@
       "key": "TriangleIsolation",
       "label": "Analysis: Triangle Isolation",
       "count": 2
+    },
+    {
+      "key": "TriangleLabels",
+      "label": "Analysis: Triangle Labels",
+      "count": 22
     },
     {
       "key": "TrianglePorts",
@@ -45738,6 +45743,382 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.TriangleLabels.Word",
+      "short_name": "Word",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 4,
+      "in_deg": 12,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.across",
+      "short_name": "across",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (L i j : \u2115),\n  j < i \u2192\n    \u2200 (table : Trunk.TriangleLabels.Word \u2192 Bool) (w : Trunk.TriangleLabels.Word),\n      Trunk.TriangleLabels.view (Trunk.TriangleLabels.vertical L j i)\n          (Trunk.TriangleLabels.before L i table w) =\n        Trunk.TriangleLabels.view (Trunk.TriangleLabels.vertical L j i)\n          (Trunk.TriangleLabels.before L (i + 1) table w)",
+      "docstring": "A vertical edge produced off the diagonal has exactly the label\nrequired in the next row, even across the read row.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 89,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.address",
+      "short_name": "address",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 Trunk.TriangleLabels.Word \u2192 Trunk.TriangleLabels.Word",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 82,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.before",
+      "short_name": "before",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 (Trunk.TriangleLabels.Word \u2192 Bool) \u2192 Trunk.TriangleLabels.Word \u2192 Trunk.TriangleLabels.Word",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 50,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.coverage",
+      "short_name": "coverage",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (L i j k : \u2115),\n  1 \u2264 j \u2192\n    j < i \u2192\n      i \u2264 2 * L \u2192\n        (Trunk.TriangleLabels.horizontal L i (j - 1) k \u2228\n              Trunk.TriangleLabels.vertical L j (i - 1) k \u2194\n            Trunk.TriangleLabels.visible L i j k) \u2227\n          (Trunk.TriangleLabels.horizontal L i j k \u2228 Trunk.TriangleLabels.vertical L j i k \u2194\n              Trunk.TriangleLabels.visible L i j k) \u2227\n            (Trunk.TriangleLabels.visible L i j k \u2192\n                k = Trunk.TriangleLabels.foldAt L j \u2228\n                  Trunk.TriangleLabels.horizontal L i (j - 1) k \u2227\n                    Trunk.TriangleLabels.horizontal L i j k) \u2227\n              (Trunk.TriangleLabels.visible L i j k \u2192\n                k = Trunk.TriangleLabels.foldAt L i \u2228\n                  Trunk.TriangleLabels.vertical L j (i - 1) k \u2227\n                    Trunk.TriangleLabels.vertical L j i k)",
+      "docstring": "At every strict tile both directed pairs determine exactly the\nsame bits. One horizontal or vertical rail misses at most one of them.",
+      "kernel_axioms": [],
+      "ast_nodes": 331,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.deterministic",
+      "short_name": "deterministic",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (L i j : \u2115),\n  1 \u2264 j \u2192\n    j < i \u2192\n      i \u2264 2 * L \u2192\n        \u2200 (u v : Trunk.TriangleLabels.Word),\n          Trunk.TriangleLabels.input L i j u = Trunk.TriangleLabels.input L i j v \u2194\n            Trunk.TriangleLabels.output L i j u = Trunk.TriangleLabels.output L i j v",
+      "docstring": "The transition relation generated by all Boolean words is a partial\nbijection. Equal incoming labels give equal outgoing labels and vice versa.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 129,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.diagonal",
+      "short_name": "diagonal",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (L i : \u2115),\n  1 \u2264 i \u2192\n    i \u2264 2 * L \u2192\n      \u2200 (table : Trunk.TriangleLabels.Word \u2192 Bool) (w : Trunk.TriangleLabels.Word),\n        Trunk.TriangleLabels.view (Trunk.TriangleLabels.vertical L i i)\n            (Trunk.TriangleLabels.before L (i + 1) table w) =\n          Trunk.TriangleLabels.view (Trunk.TriangleLabels.horizontal L i (i - 1))\n            (if i = L then\n              Trunk.TriangleLabels.read L table (Trunk.TriangleLabels.before L i table w)\n            else Trunk.TriangleLabels.before L i table w)",
+      "docstring": "The output of the diagonal tile uses the next row's word.\nThis is the only place where a lookup is performed.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 187,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "short_name": "foldAt",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 82,
+      "in_deg": 12,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.horizontal",
+      "short_name": "horizontal",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 126,
+      "in_deg": 9,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.incidence",
+      "short_name": "incidence",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (L i j : \u2115),\n  1 \u2264 j \u2192\n    j < i \u2192\n      i \u2264 2 * L \u2192\n        \u2200 (u v : Trunk.TriangleLabels.Word),\n          ((Trunk.TriangleLabels.input L i j u).1 = (Trunk.TriangleLabels.input L i j v).1 \u2228\n                  (Trunk.TriangleLabels.output L i j u).1 =\n                    (Trunk.TriangleLabels.output L i j v).1) \u2227\n                u (Trunk.TriangleLabels.foldAt L j) = v (Trunk.TriangleLabels.foldAt L j) \u2228\n              ((Trunk.TriangleLabels.input L i j u).2 = (Trunk.TriangleLabels.input L i j v).2 \u2228\n                  (Trunk.TriangleLabels.output L i j u).2 =\n                    (Trunk.TriangleLabels.output L i j v).2) \u2227\n                u (Trunk.TriangleLabels.foldAt L i) = v (Trunk.TriangleLabels.foldAt L i) \u2192\n            Trunk.TriangleLabels.input L i j u = Trunk.TriangleLabels.input L i j v \u2227\n              Trunk.TriangleLabels.output L i j u = Trunk.TriangleLabels.output L i j v",
+      "docstring": "For any fixed one of the four physical labels, the full rule is\ndetermined by one more Boolean value.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 323,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.input",
+      "short_name": "input",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Trunk.TriangleLabels.Word \u2192 Trunk.TriangleLabels.Word \u00d7 Trunk.TriangleLabels.Word",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 98,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.omitted",
+      "short_name": "omitted",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (L i k : \u2115),\n  1 \u2264 i \u2192\n    i \u2264 2 * L \u2192\n      L < i \u2228 i % 2 = 0 \u2192\n        \u00acTrunk.TriangleLabels.horizontal L i 0 k \u2227\n          \u00acTrunk.TriangleLabels.vertical L (2 * L + 1 - i) (2 * L) k",
+      "docstring": "Zero padding and non-payload ports contain no variable bit, so\ndropping those labels does not change either equality test.",
+      "kernel_axioms": [],
+      "ast_nodes": 231,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.output",
+      "short_name": "output",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Trunk.TriangleLabels.Word \u2192 Trunk.TriangleLabels.Word \u00d7 Trunk.TriangleLabels.Word",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 50,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.ports",
+      "short_name": "ports",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (L i : \u2115),\n  1 \u2264 i \u2192\n    i \u2264 L \u2192\n      \u2200 (table : Trunk.TriangleLabels.Word \u2192 Bool) (w : Trunk.TriangleLabels.Word),\n        have j := 2 * L + 1 - i;\n        Trunk.TriangleLabels.view (Trunk.TriangleLabels.horizontal L i 0)\n              (Trunk.TriangleLabels.before L i table w) =\n            Trunk.TriangleLabels.view (fun k => k = i \u2227 k % 2 = 1) w \u2227\n          Trunk.TriangleLabels.view (Trunk.TriangleLabels.vertical L j (2 * L))\n              (Trunk.TriangleLabels.before L (2 * L + 1) table w) =\n            Trunk.TriangleLabels.view (fun k => k = i \u2227 k % 2 = 1)\n              (Trunk.TriangleLabels.read L table w)",
+      "docstring": "The input word and the updated output word occupy the very same\nindices at the two ends of the array.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 352,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.prefixBit",
+      "short_name": "prefixBit",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 94,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.read",
+      "short_name": "read",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 (Trunk.TriangleLabels.Word \u2192 Bool) \u2192 Trunk.TriangleLabels.Word \u2192 Trunk.TriangleLabels.Word",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 54,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.readInverse",
+      "short_name": "readInverse",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (L : \u2115) (table : Trunk.TriangleLabels.Word \u2192 Bool) (w : Trunk.TriangleLabels.Word),\n  Trunk.TriangleLabels.address L (Trunk.TriangleLabels.read L table w) =\n      Trunk.TriangleLabels.address L w \u2227\n    Trunk.TriangleLabels.read L table (Trunk.TriangleLabels.read L table w) = w",
+      "docstring": "The central turn consults the same memory cell in both directions,\nincluding for arbitrary tables.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 51,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.storage",
+      "short_name": "storage",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (L n k : \u2115),\n  1 < n \u2192\n    n < 2 * L \u2192\n      n \u2264 L \u2227 n % 2 = 0 \u2228 L < n \u2227 n % 2 = 1 \u2192\n        Trunk.TriangleLabels.visible L n 1 k \u2228\n            Trunk.TriangleLabels.visible L (2 * L) (2 * L + 1 - n) k \u2192\n          k = 1",
+      "docstring": "A temporary storage qubit has no payload. At either use of it,\nonly the first address bit can vary in the entire tile.",
+      "kernel_axioms": [],
+      "ast_nodes": 297,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.turn",
+      "short_name": "turn",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (L i k : \u2115),\n  1 \u2264 i \u2192\n    i \u2264 2 * L \u2192\n      (Trunk.TriangleLabels.horizontal L i (i - 1) k \u2194\n          0 < k \u2227 k % 2 = 1 \u2227 k \u2264 Trunk.TriangleLabels.foldAt L i) \u2227\n        (Trunk.TriangleLabels.vertical L i i k \u2194\n          0 < k \u2227 k % 2 = 1 \u2227 k \u2264 Trunk.TriangleLabels.foldAt L i)",
+      "docstring": "Every diagonal turn sees the full folded prefix on each side.",
+      "kernel_axioms": [],
+      "ast_nodes": 259,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.vertical",
+      "short_name": "vertical",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 166,
+      "in_deg": 10,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.view",
+      "short_name": "view",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(\u2115 \u2192 Prop) \u2192 Trunk.TriangleLabels.Word \u2192 Trunk.TriangleLabels.Word",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 34,
+      "in_deg": 9,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLabels.visible",
+      "short_name": "visible",
+      "module_key": "TriangleLabels",
+      "module_label": "Analysis: Triangle Labels",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 152,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.TrianglePorts.Front",
       "short_name": "Front",
       "module_key": "TrianglePorts",
@@ -89294,6 +89675,411 @@
     {
       "source": "QEDCore.Trunk.TriangleIsolation.guard",
       "target": "QEDCore.Trunk.TriangleIsolation.depth",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.across",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.across",
+      "target": "QEDCore.Trunk.TriangleLabels.address",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.across",
+      "target": "QEDCore.Trunk.TriangleLabels.before",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.across",
+      "target": "QEDCore.Trunk.TriangleLabels.read",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.across",
+      "target": "QEDCore.Trunk.TriangleLabels.vertical",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.across",
+      "target": "QEDCore.Trunk.TriangleLabels.view",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.address",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.address",
+      "target": "QEDCore.Trunk.TriangleLabels.view",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.before",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.before",
+      "target": "QEDCore.Trunk.TriangleLabels.read",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.coverage",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.coverage",
+      "target": "QEDCore.Trunk.TriangleLabels.horizontal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.coverage",
+      "target": "QEDCore.Trunk.TriangleLabels.prefixBit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.coverage",
+      "target": "QEDCore.Trunk.TriangleLabels.vertical",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.coverage",
+      "target": "QEDCore.Trunk.TriangleLabels.visible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.deterministic",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.deterministic",
+      "target": "QEDCore.Trunk.TriangleLabels.coverage",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.deterministic",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.deterministic",
+      "target": "QEDCore.Trunk.TriangleLabels.horizontal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.deterministic",
+      "target": "QEDCore.Trunk.TriangleLabels.input",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.deterministic",
+      "target": "QEDCore.Trunk.TriangleLabels.output",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.deterministic",
+      "target": "QEDCore.Trunk.TriangleLabels.vertical",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.deterministic",
+      "target": "QEDCore.Trunk.TriangleLabels.view",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.deterministic",
+      "target": "QEDCore.Trunk.TriangleLabels.visible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.diagonal",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.diagonal",
+      "target": "QEDCore.Trunk.TriangleLabels.before",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.diagonal",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.diagonal",
+      "target": "QEDCore.Trunk.TriangleLabels.horizontal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.diagonal",
+      "target": "QEDCore.Trunk.TriangleLabels.read",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.diagonal",
+      "target": "QEDCore.Trunk.TriangleLabels.turn",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.diagonal",
+      "target": "QEDCore.Trunk.TriangleLabels.vertical",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.diagonal",
+      "target": "QEDCore.Trunk.TriangleLabels.view",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.horizontal",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.horizontal",
+      "target": "QEDCore.Trunk.TriangleLabels.prefixBit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.incidence",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.incidence",
+      "target": "QEDCore.Trunk.TriangleLabels.coverage",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.incidence",
+      "target": "QEDCore.Trunk.TriangleLabels.deterministic",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.incidence",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.incidence",
+      "target": "QEDCore.Trunk.TriangleLabels.horizontal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.incidence",
+      "target": "QEDCore.Trunk.TriangleLabels.input",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.incidence",
+      "target": "QEDCore.Trunk.TriangleLabels.output",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.incidence",
+      "target": "QEDCore.Trunk.TriangleLabels.vertical",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.incidence",
+      "target": "QEDCore.Trunk.TriangleLabels.view",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.incidence",
+      "target": "QEDCore.Trunk.TriangleLabels.visible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.input",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.input",
+      "target": "QEDCore.Trunk.TriangleLabels.horizontal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.input",
+      "target": "QEDCore.Trunk.TriangleLabels.vertical",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.input",
+      "target": "QEDCore.Trunk.TriangleLabels.view",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.omitted",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.omitted",
+      "target": "QEDCore.Trunk.TriangleLabels.horizontal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.omitted",
+      "target": "QEDCore.Trunk.TriangleLabels.prefixBit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.omitted",
+      "target": "QEDCore.Trunk.TriangleLabels.vertical",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.output",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.output",
+      "target": "QEDCore.Trunk.TriangleLabels.horizontal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.output",
+      "target": "QEDCore.Trunk.TriangleLabels.vertical",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.output",
+      "target": "QEDCore.Trunk.TriangleLabels.view",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.ports",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.ports",
+      "target": "QEDCore.Trunk.TriangleLabels.before",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.ports",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.ports",
+      "target": "QEDCore.Trunk.TriangleLabels.horizontal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.ports",
+      "target": "QEDCore.Trunk.TriangleLabels.prefixBit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.ports",
+      "target": "QEDCore.Trunk.TriangleLabels.read",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.ports",
+      "target": "QEDCore.Trunk.TriangleLabels.vertical",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.ports",
+      "target": "QEDCore.Trunk.TriangleLabels.view",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.prefixBit",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.read",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.read",
+      "target": "QEDCore.Trunk.TriangleLabels.address",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.readInverse",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.readInverse",
+      "target": "QEDCore.Trunk.TriangleLabels.address",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.readInverse",
+      "target": "QEDCore.Trunk.TriangleLabels.read",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.readInverse",
+      "target": "QEDCore.Trunk.TriangleLabels.view",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.storage",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.storage",
+      "target": "QEDCore.Trunk.TriangleLabels.visible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.turn",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.turn",
+      "target": "QEDCore.Trunk.TriangleLabels.horizontal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.turn",
+      "target": "QEDCore.Trunk.TriangleLabels.prefixBit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.turn",
+      "target": "QEDCore.Trunk.TriangleLabels.vertical",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.vertical",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.vertical",
+      "target": "QEDCore.Trunk.TriangleLabels.prefixBit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.view",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLabels.visible",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
       "kind": "depends_on"
     },
     {
