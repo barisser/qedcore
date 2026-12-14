@@ -40,6 +40,7 @@ import QEDCore.Analysis.EntropyMarginal
 import QEDCore.Analysis.EntropyQubit
 import QEDCore.Analysis.FaultDeletion
 import QEDCore.Analysis.FaultRadius
+import QEDCore.Analysis.FiniteTransport
 import QEDCore.Analysis.GaussianContrast
 import QEDCore.Analysis.HingeBounds
 import QEDCore.Analysis.IsotopeCalibration
