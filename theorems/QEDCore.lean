@@ -21,6 +21,7 @@ import QEDCore.Algebra.RadialOverlap
 import QEDCore.Algebra.SharedScale
 import QEDCore.Algebra.SparseCubic
 import QEDCore.Algebra.WindowScale
+import QEDCore.Analysis.AddressPulse
 import QEDCore.Analysis.AffineWalk
 import QEDCore.Analysis.BellCertificate
 import QEDCore.Analysis.BellDynamics

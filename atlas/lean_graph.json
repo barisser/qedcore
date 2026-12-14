@@ -1,14 +1,19 @@
 {
   "stats": {
-    "nodes": 2679,
-    "theorems": 1436,
-    "defs": 1243,
-    "foundations": 515,
-    "edges": 8384,
+    "nodes": 2691,
+    "theorems": 1441,
+    "defs": 1250,
+    "foundations": 518,
+    "edges": 8408,
     "bridge_edges": 0,
-    "modules": 169
+    "modules": 170
   },
   "modules": [
+    {
+      "key": "AddressPulse",
+      "label": "Analysis: Address Pulse",
+      "count": 9
+    },
     {
       "key": "AdsorptionGrandPotential",
       "label": "Adsorption Grand Potential",
@@ -352,7 +357,7 @@
     {
       "key": "Mathlib_Analysis",
       "label": "Mathlib: Analysis",
-      "count": 43
+      "count": 46
     },
     {
       "key": "Mathlib_Calculus",
@@ -34606,6 +34611,24 @@
       "is_foundation": true
     },
     {
+      "id": "Real.cos_zero",
+      "short_name": "cos_zero",
+      "module_key": "Mathlib_Analysis",
+      "module_label": "Mathlib: Analysis",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "Real.cos 0 = 1",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 29,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "Real.cosh_eq",
       "short_name": "cosh_eq",
       "module_key": "Mathlib_Analysis",
@@ -35453,6 +35476,42 @@
       "is_foundation": true
     },
     {
+      "id": "Real.sin_neg",
+      "short_name": "sin_neg",
+      "module_key": "Mathlib_Analysis",
+      "module_label": "Mathlib: Analysis",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (x : \u211d), Real.sin (-x) = -Real.sin x",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 25,
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "Real.sin_zero",
+      "short_name": "sin_zero",
+      "module_key": "Mathlib_Analysis",
+      "module_label": "Mathlib: Analysis",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "Real.sin 0 = 0",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 29,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "Real.sinh_eq",
       "short_name": "sinh_eq",
       "module_key": "Mathlib_Analysis",
@@ -35520,8 +35579,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 65,
-      "in_deg": 61,
-      "module_reach": 25,
+      "in_deg": 62,
+      "module_reach": 26,
       "is_foundation": true
     },
     {
@@ -35829,6 +35888,166 @@
       "in_deg": 9,
       "module_reach": 8,
       "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.AddressPulse.Q",
+      "short_name": "Q",
+      "module_key": "AddressPulse",
+      "module_label": "Analysis: Address Pulse",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 10,
+      "in_deg": 7,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AddressPulse.angle",
+      "short_name": "angle",
+      "module_key": "AddressPulse",
+      "module_label": "Analysis: Address Pulse",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 110,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AddressPulse.bisector",
+      "short_name": "bisector",
+      "module_key": "AddressPulse",
+      "module_label": "Analysis: Address Pulse",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 Trunk.AddressPulse.Q",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 212,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AddressPulse.pulse",
+      "short_name": "pulse",
+      "module_key": "AddressPulse",
+      "module_label": "Analysis: Address Pulse",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 Trunk.AddressPulse.Q",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 342,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AddressPulse.reject",
+      "short_name": "reject",
+      "module_key": "AddressPulse",
+      "module_label": "Analysis: Address Pulse",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (q t : \u211d),\n  4 \u2264 q \u2192\n    t = 0 \u2228 t = 1 / q \u2228 t = -(1 / q) \u2192\n      Trunk.AddressPulse.pulse (Trunk.AddressPulse.angle q * t) (Real.pi / 2 * t) = 1",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 319,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AddressPulse.rx",
+      "short_name": "rx",
+      "module_key": "AddressPulse",
+      "module_label": "Analysis: Address Pulse",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 Trunk.AddressPulse.Q",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 88,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AddressPulse.ry",
+      "short_name": "ry",
+      "module_key": "AddressPulse",
+      "module_label": "Analysis: Address Pulse",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 Trunk.AddressPulse.Q",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 88,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AddressPulse.sandwich",
+      "short_name": "sandwich",
+      "module_key": "AddressPulse",
+      "module_label": "Analysis: Address Pulse",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 Trunk.AddressPulse.Q",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 152,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.AddressPulse.selected",
+      "short_name": "selected",
+      "module_key": "AddressPulse",
+      "module_label": "Analysis: Address Pulse",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a : \u211d), Trunk.AddressPulse.pulse a (Real.pi / 2) = { re := 0, imI := 0, imJ := 0, imK := 1 }",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 167,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
     },
     {
       "id": "QEDCore.Trunk.AffineWalk.Arc",
@@ -68573,6 +68792,11 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.RademacherTail.gv_outer_decay_lower",
+      "target": "Real.sin_zero",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.RademacherTail.hasDerivAt_psi",
       "target": "HasDerivAt.div_const",
       "kind": "depends_on"
@@ -73254,6 +73478,11 @@
     },
     {
       "source": "QEDCore.Principles.PowerGridStability.abs_cos_sub_cos_le_sin_mul_abs",
+      "target": "Real.sin_neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.PowerGridStability.abs_cos_sub_cos_le_sin_mul_abs",
       "target": "exists_deriv_eq_slope",
       "kind": "depends_on"
     },
@@ -73635,6 +73864,11 @@
     {
       "source": "QEDCore.Principles.PowerGridStability.damping_matched_time_deriv",
       "target": "QEDCore.Principles.PowerGridStability.syncGrad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Principles.PowerGridStability.damping_matched_time_deriv",
+      "target": "Real.sin_neg",
       "kind": "depends_on"
     },
     {
@@ -77915,6 +78149,106 @@
     {
       "source": "Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero",
       "target": "tendsto_inv_atTop_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.bisector",
+      "target": "QEDCore.Trunk.AddressPulse.Q",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.pulse",
+      "target": "QEDCore.Trunk.AddressPulse.Q",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.pulse",
+      "target": "QEDCore.Trunk.AddressPulse.bisector",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.pulse",
+      "target": "QEDCore.Trunk.AddressPulse.sandwich",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.reject",
+      "target": "Real.cos_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.reject",
+      "target": "Real.sin_neg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.reject",
+      "target": "Real.sin_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.reject",
+      "target": "QEDCore.Trunk.AddressPulse.Q",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.reject",
+      "target": "QEDCore.Trunk.AddressPulse.angle",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.reject",
+      "target": "QEDCore.Trunk.AddressPulse.pulse",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.rx",
+      "target": "QEDCore.Trunk.AddressPulse.Q",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.ry",
+      "target": "QEDCore.Trunk.AddressPulse.Q",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.sandwich",
+      "target": "QEDCore.Trunk.AddressPulse.Q",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.sandwich",
+      "target": "QEDCore.Trunk.AddressPulse.rx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.sandwich",
+      "target": "QEDCore.Trunk.AddressPulse.ry",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.selected",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.selected",
+      "target": "QEDCore.Trunk.AddressPulse.Q",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.selected",
+      "target": "QEDCore.Trunk.AddressPulse.bisector",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.selected",
+      "target": "QEDCore.Trunk.AddressPulse.pulse",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.AddressPulse.selected",
+      "target": "QEDCore.Trunk.AddressPulse.sandwich",
       "kind": "depends_on"
     },
     {
@@ -87430,6 +87764,11 @@
     {
       "source": "QEDCore.Trunk.RepeatedPhase.repeated_score",
       "target": "Real.abs_cos_le_one",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.repeated_score",
+      "target": "Real.cos_zero",
       "kind": "depends_on"
     },
     {
