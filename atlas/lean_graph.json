@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2543,
-    "theorems": 1357,
-    "defs": 1186,
+    "nodes": 2548,
+    "theorems": 1360,
+    "defs": 1188,
     "foundations": 477,
-    "edges": 7996,
+    "edges": 7999,
     "bridge_edges": 0,
-    "modules": 149
+    "modules": 151
   },
   "modules": [
     {
@@ -47,6 +47,11 @@
     {
       "key": "BinaryMixture",
       "label": "Optimization: Binary Mixture",
+      "count": 3
+    },
+    {
+      "key": "BoundaryKernel",
+      "label": "Analysis: Boundary Kernel",
       "count": 3
     },
     {
@@ -688,6 +693,11 @@
       "key": "SpectralPath",
       "label": "Analysis: Spectral Path",
       "count": 3
+    },
+    {
+      "key": "SpinBalance",
+      "label": "Analysis: Spin Balance",
+      "count": 2
     },
     {
       "key": "StronglyConvexGluing",
@@ -34379,8 +34389,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 39,
-      "in_deg": 14,
-      "module_reach": 9,
+      "in_deg": 15,
+      "module_reach": 10,
       "is_foundation": true
     },
     {
@@ -36465,6 +36475,54 @@
         "Quot.sound"
       ],
       "ast_nodes": 417,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BoundaryKernel.Solves",
+      "short_name": "Solves",
+      "module_key": "BoundaryKernel",
+      "module_label": "Analysis: Boundary Kernel",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type} \u2192 (V \u2192 V \u2192 \u211d \u2192 Prop) \u2192 (V \u2192 Prop) \u2192 (V \u2192 \u211d) \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 106,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BoundaryKernel.Walk",
+      "short_name": "Walk",
+      "module_key": "BoundaryKernel",
+      "module_label": "Analysis: Boundary Kernel",
+      "tier": "trunk",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "{V : Type} \u2192 (V \u2192 V \u2192 \u211d \u2192 Prop) \u2192 V \u2192 V \u2192 \u211d \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 17,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BoundaryKernel.component",
+      "short_name": "component",
+      "module_key": "BoundaryKernel",
+      "module_label": "Analysis: Boundary Kernel",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {V : Type} (edge : V \u2192 V \u2192 \u211d \u2192 Prop) (pin : V \u2192 Prop) (root : V) (w : V \u2192 \u211d),\n  (\u2200 (v : V), Trunk.BoundaryKernel.Walk edge root v (w v)) \u2192\n    \u2200 (x : V \u2192 \u211d),\n      Trunk.BoundaryKernel.Solves edge pin x \u2194\n        x = 0 \u2228 Trunk.BoundaryKernel.Solves edge pin w \u2227 \u2203 c, \u2200 (v : V), x v = w v * c",
+      "docstring": "A chosen nonzero path gain to each vertex gives a complete kernel\ndescription. A failed edge or pin test forces the entire component to zero.",
+      "kernel_axioms": [],
+      "ast_nodes": 135,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
@@ -42036,6 +42094,40 @@
       "docstring": "Any estimator of a difference of two potentials, including nonlinear\nones, can attain radius r iff paths of length arbitrarily close to r or\nshorter survive the union of any two possible fault sets.",
       "kernel_axioms": [],
       "ast_nodes": 413,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.SpinBalance.flow",
+      "short_name": "flow",
+      "module_key": "SpinBalance",
+      "module_label": "Analysis: Spin Balance",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type} (E : Finset \u03b9) (u v w s : \u03b9 \u2192 \u211d),\n  (\u2200 i \u2208 E, 0 \u2264 w i) \u2192\n    (\u2200 i \u2208 E, u i = 0 \u2228 v i = u i * Real.exp (-s i)) \u2192\n      \u2211 i \u2208 E, w i * (2 * u i ^ 2 * s i) = 0 \u2192\n        \u2211 i \u2208 E, w i * (u i - v i) ^ 2 \u2264 \u2211 i \u2208 E, w i * (v i ^ 2 - u i ^ 2)",
+      "docstring": "Directed spectral transitions weighted by squared jump amplitudes.\nThe variables u and v are the square roots of the source and target\npopulations. Zero sources need no logarithm.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 521,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.SpinBalance.spin_bound",
+      "short_name": "spin_bound",
+      "module_key": "SpinBalance",
+      "module_label": "Analysis: Spin Balance",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (d m y t a b : \u211d),\n  d * (1 - m) = y - 2 * t \u2192\n    a + b \u2264 4 * m \u2192 y ^ 2 \u2264 a \u2192 t ^ 2 \u2264 a \u2192 t ^ 2 \u2264 b \u2192 (d * (1 - m)) ^ 2 \u2264 18 * m",
+      "docstring": "Scalar endpoint after the spin commutator estimates, in units with\nfield and coupling difference both equal to one.",
+      "kernel_axioms": [],
+      "ast_nodes": 477,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
@@ -75944,6 +76036,16 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Trunk.BoundaryKernel.component",
+      "target": "QEDCore.Trunk.BoundaryKernel.Solves",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BoundaryKernel.component",
+      "target": "QEDCore.Trunk.BoundaryKernel.Walk",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Trunk.CovarianceBox.maximum",
       "target": "QEDCore.Trunk.CovarianceBox.form",
       "kind": "depends_on"
@@ -83171,6 +83273,11 @@
     {
       "source": "QEDCore.Trunk.SpectralPath.recovery_iff",
       "target": "QEDCore.Trunk.SpectralPath.Path",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.SpinBalance.flow",
+      "target": "Real.add_one_le_exp",
       "kind": "depends_on"
     },
     {

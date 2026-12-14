@@ -21,6 +21,7 @@ import QEDCore.Algebra.SharedScale
 import QEDCore.Algebra.SparseCubic
 import QEDCore.Algebra.WindowScale
 import QEDCore.Analysis.AffineWalk
+import QEDCore.Analysis.BoundaryKernel
 import QEDCore.Analysis.CommonScale
 import QEDCore.Analysis.CorrelationRepair
 import QEDCore.Analysis.CovarianceBox
@@ -51,6 +52,7 @@ import QEDCore.Analysis.ResidualPrice
 import QEDCore.Analysis.SharedCalibration
 import QEDCore.Analysis.SignedEnvelope
 import QEDCore.Analysis.SpectralPath
+import QEDCore.Analysis.SpinBalance
 import QEDCore.Analysis.TiltedTest
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram

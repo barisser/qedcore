@@ -1,14 +1,14 @@
 # QEDCore — Machine-Verified Mathematical Theorems & Scientific Papers
 
 [![Site](https://img.shields.io/badge/QEDCore-qedcore.com-14171c)](https://qedcore.com)
-[![Atlas](https://img.shields.io/badge/Knowledge%20Atlas-2543%20Statements-0f6b5b)](https://qedcore.com/atlas/)
-[![Lean 4](https://img.shields.io/badge/Lean%204-394%20Standalone%20Theorems-2d5a8c)](theorems/)
+[![Atlas](https://img.shields.io/badge/Knowledge%20Atlas-2548%20Statements-0f6b5b)](https://qedcore.com/atlas/)
+[![Lean 4](https://img.shields.io/badge/Lean%204-397%20Standalone%20Theorems-2d5a8c)](theorems/)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
 
 Open-source flagship repository of **QEDCore** ([`qedcore.com`](https://qedcore.com)), unifying:
-1. **`theorems/`** — Standalone Mathlib-only **Lean 4** library (`69` modules, **`394` machine-checked theorems**, `0 sorry`, `0 native_decide`) spanning analysis, algebra/ECDSA, optimization, dynamical systems, spectral graph theory, thermodynamics, and power-grid stability.
+1. **`theorems/`** — Standalone Mathlib-only **Lean 4** library (`71` modules, **`397` machine-checked theorems**, `0 sorry`, `0 native_decide`) spanning analysis, algebra/ECDSA, optimization, dynamical systems, spectral graph theory, thermodynamics, and power-grid stability.
 2. **`papers/`** — Published manuscripts (`manuscript.pdf`) and minimal standalone verification packages.
-3. **`atlas/`** — Lean 4 theorem dependency graph (**`2543` statements**, **`1357` theorems**, **`7996` verified kernel edges** across **`149` modules**), visualized interactively at [`qedcore.com/atlas/`](https://qedcore.com/atlas/).
+3. **`atlas/`** — Lean 4 theorem dependency graph (**`2548` statements**, **`1360` theorems**, **`7999` verified kernel edges** across **`151` modules**), visualized interactively at [`qedcore.com/atlas/`](https://qedcore.com/atlas/).
 4. **`community/`** — Community-contributed Lean 4 theorems, verification audits, and extensions (never overwritten by automated upstream syncs).
 
 ## Standalone Lean 4 Mathematical Library (`theorems/`)
@@ -43,6 +43,7 @@ lake build QEDCore
 | [`QEDCore.Algebra.SparseCubic`](theorems/QEDCore/Algebra/SparseCubic.lean) | `3` |
 | [`QEDCore.Algebra.WindowScale`](theorems/QEDCore/Algebra/WindowScale.lean) | `1` |
 | [`QEDCore.Analysis.AffineWalk`](theorems/QEDCore/Analysis/AffineWalk.lean) | `1` |
+| [`QEDCore.Analysis.BoundaryKernel`](theorems/QEDCore/Analysis/BoundaryKernel.lean) | `1` |
 | [`QEDCore.Analysis.CommonScale`](theorems/QEDCore/Analysis/CommonScale.lean) | `1` |
 | [`QEDCore.Analysis.CorrelationRepair`](theorems/QEDCore/Analysis/CorrelationRepair.lean) | `1` |
 | [`QEDCore.Analysis.CovarianceBox`](theorems/QEDCore/Analysis/CovarianceBox.lean) | `2` |
@@ -73,6 +74,7 @@ lake build QEDCore
 | [`QEDCore.Analysis.SharedCalibration`](theorems/QEDCore/Analysis/SharedCalibration.lean) | `1` |
 | [`QEDCore.Analysis.SignedEnvelope`](theorems/QEDCore/Analysis/SignedEnvelope.lean) | `1` |
 | [`QEDCore.Analysis.SpectralPath`](theorems/QEDCore/Analysis/SpectralPath.lean) | `1` |
+| [`QEDCore.Analysis.SpinBalance`](theorems/QEDCore/Analysis/SpinBalance.lean) | `2` |
 | [`QEDCore.Analysis.TiltedTest`](theorems/QEDCore/Analysis/TiltedTest.lean) | `2` |
 | [`QEDCore.Canon.MathlibCanon`](theorems/QEDCore/Canon/MathlibCanon.lean) | `0` |
 | [`QEDCore.DynamicalSystems.ChebIntGram`](theorems/QEDCore/DynamicalSystems/ChebIntGram.lean) | `60` |
