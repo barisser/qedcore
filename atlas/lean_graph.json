@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2702,
-    "theorems": 1448,
+    "nodes": 2703,
+    "theorems": 1449,
     "defs": 1254,
     "foundations": 518,
     "edges": 8422,
     "bridge_edges": 0,
-    "modules": 173
+    "modules": 174
   },
   "modules": [
     {
@@ -793,6 +793,11 @@
       "key": "SparseCubic",
       "label": "Algebra: Sparse Cubic",
       "count": 12
+    },
+    {
+      "key": "SparseWalsh",
+      "label": "Analysis: Sparse Walsh",
+      "count": 1
     },
     {
       "key": "SpectralPath",
@@ -44744,6 +44749,24 @@
       "docstring": "Feasible lower and upper endpoints of an envelope containing a\nfixed reference c and one value per interval [l i, h i]. If distinct\nindices attain the outermost endpoints, the separate tests are jointly\nsufficient. Without distinctness, one moving value in [-1,1] around\nzero cannot simultaneously attain both -1 and 1.",
       "kernel_axioms": [],
       "ast_nodes": 299,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.SparseWalsh.exactFilter",
+      "short_name": "exactFilter",
+      "module_key": "SparseWalsh",
+      "module_label": "Analysis: Sparse Walsh",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {G : Type u_1} {F : Type u_2} {J : Type u_3} [inst : AddCommGroup G] [inst_1 : AddCommGroup F]\n  [inst_2 : Fintype F] [inst_3 : Fintype J] [Nonempty J] (\u03c0 : G \u2192+ F) (pick : F \u2192 J \u2192 G),\n  (\u2200 (a : F) (j : J), \u03c0 (pick a j) = a) \u2192\n    \u2200 (\u03c7 : AddChar G \u211d) [inst_5 : Decidable (\u03c7 = 0)],\n      (\u2200 (g : G), \u03c0 g = 0 \u2192 \u03c7 g = 1) \u2192\n        (\u2211 a, \u2211 j, \u03c7 (pick a j)) / (\u2191(Fintype.card F) * \u2191(Fintype.card J)) = if \u03c7 = 0 then 1 else 0",
+      "docstring": "Sample the same positive number of representatives per frequency.\nEvery address character trivial on the projection kernel is integrated\nexactly, even if the chosen representatives are unrelated across rows.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 831,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
