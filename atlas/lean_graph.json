@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2586,
-    "theorems": 1377,
-    "defs": 1209,
-    "foundations": 489,
-    "edges": 8087,
+    "nodes": 2657,
+    "theorems": 1423,
+    "defs": 1234,
+    "foundations": 515,
+    "edges": 8357,
     "bridge_edges": 0,
-    "modules": 158
+    "modules": 163
   },
   "modules": [
     {
@@ -45,9 +45,29 @@
       "count": 2
     },
     {
+      "key": "BellCertificate",
+      "label": "Analysis: Bell Certificate",
+      "count": 6
+    },
+    {
+      "key": "BellDynamics",
+      "label": "Analysis: Bell Dynamics",
+      "count": 30
+    },
+    {
       "key": "BellFidelity",
       "label": "Analysis: Bell Fidelity",
       "count": 1
+    },
+    {
+      "key": "BellMaximum",
+      "label": "Analysis: Bell Maximum",
+      "count": 14
+    },
+    {
+      "key": "BellScalar",
+      "label": "Analysis: Bell Scalar",
+      "count": 18
     },
     {
       "key": "BinaryMixture",
@@ -312,7 +332,7 @@
     {
       "key": "Mathlib_Analysis",
       "label": "Mathlib: Analysis",
-      "count": 42
+      "count": 43
     },
     {
       "key": "Mathlib_Calculus",
@@ -328,6 +348,11 @@
       "key": "Mathlib_InnerProductSpace",
       "label": "Mathlib: InnerProductSpace",
       "count": 17
+    },
+    {
+      "key": "Mathlib_LinearAlgebra",
+      "label": "Mathlib: LinearAlgebra",
+      "count": 2
     },
     {
       "key": "Mathlib_Matrix",
@@ -3897,6 +3922,24 @@
       "is_foundation": true
     },
     {
+      "id": "Complex.sq_norm",
+      "short_name": "sq_norm",
+      "module_key": "Mathlib_Analysis",
+      "module_label": "Mathlib: Analysis",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (z : \u2102), \u2016z\u2016 ^ 2 = Complex.normSq z",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 95,
+      "in_deg": 6,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "ConcaveOn.le_map_sum",
       "short_name": "le_map_sum",
       "module_key": "Mathlib_Convex",
@@ -5342,6 +5385,38 @@
       "ast_nodes": 157,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": true
+    },
+    {
+      "id": "Matrix.cons_val'",
+      "short_name": "cons_val'",
+      "module_key": "Mathlib_LinearAlgebra",
+      "module_label": "Mathlib: LinearAlgebra",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u} {m : \u2115} {n' : Type u\u2099} (v : n' \u2192 \u03b1) (B : Fin m \u2192 n' \u2192 \u03b1) (i : Fin m.succ) (j : n'),\n  Matrix.vecCons v B i j = Matrix.vecCons (v j) (fun i => B i j) i",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 67,
+      "in_deg": 10,
+      "module_reach": 3,
+      "is_foundation": true
+    },
+    {
+      "id": "Matrix.ext",
+      "short_name": "ext",
+      "module_key": "Mathlib_LinearAlgebra",
+      "module_label": "Mathlib: LinearAlgebra",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {m : Type u_2} {n : Type u_3} {\u03b1 : Type v} {M N : Matrix m n \u03b1},\n  (\u2200 (i : m) (j : n), M i j = N i j) \u2192 M = N",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 55,
+      "in_deg": 5,
+      "module_reach": 2,
       "is_foundation": true
     },
     {
@@ -35415,8 +35490,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 65,
-      "in_deg": 56,
-      "module_reach": 22,
+      "in_deg": 61,
+      "module_reach": 25,
       "is_foundation": true
     },
     {
@@ -35505,8 +35580,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 69,
-      "in_deg": 18,
-      "module_reach": 10,
+      "in_deg": 19,
+      "module_reach": 11,
       "is_foundation": true
     },
     {
@@ -35559,8 +35634,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 45,
-      "in_deg": 59,
-      "module_reach": 22,
+      "in_deg": 60,
+      "module_reach": 23,
       "is_foundation": true
     },
     {
@@ -35631,8 +35706,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 7,
-      "module_reach": 3,
+      "in_deg": 8,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -36498,6 +36573,908 @@
       "is_foundation": true
     },
     {
+      "id": "QEDCore.Trunk.BellFidelity.Covers",
+      "short_name": "Covers",
+      "module_key": "BellCertificate",
+      "module_label": "Analysis: Bell Certificate",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 Prop",
+      "docstring": "A box for b and z = (b-d)/b. The interval for \u03b2 encloses the\nunique tangent point of the quadratic bound.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 744,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Feasible",
+      "short_name": "Feasible",
+      "module_key": "BellCertificate",
+      "module_label": "Analysis: Bell Certificate",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 Prop",
+      "docstring": "Multipliers and outward bounds used in phase elimination.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1126,
+      "in_deg": 5,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments",
+      "short_name": "Moments",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 Prop",
+      "docstring": "Scalar consequences of the two trace equations. The last inequality\nretains the phase of the off-diagonal rows for every multiplier H.",
+      "kernel_axioms": [],
+      "ast_nodes": 19,
+      "in_deg": 15,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.cross",
+      "short_name": "cross",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d},\n  Trunk.BellFidelity.Moments b d c r x y w j p \u2192\n    \u2200 (H : \u211d), \u2203 z, z ^ 2 = (36 * c ^ 2 + H ^ 2) * y ^ 2 + 12 * c * H * w \u2227 6 * p + H * j \u2264 x * z",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 485,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.cubic",
+      "short_name": "cubic",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d},\n  Trunk.BellFidelity.Moments b d c r x y w j p \u2192\n    2 * (b - d) *\n                      (b * (1 - 4 * b) + (b - d) * (1 - 2 * b) -\n                        (r ^ 2 + (x ^ 2 + 3 * y ^ 2) / 2 - j)) +\n                    2 * (1 + d - 5 * b) * r ^ 2 +\n                  (2 * d - 2 * r) * x ^ 2 +\n                (3 - 10 * b - 4 * d - 4 * r) * y ^ 2 -\n              6 * p +\n            2 * c * w +\n          2 * (b - d) * j -\n        2 * r * x * y \u2264\n      0",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1691,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.hb",
+      "short_name": "hb",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d}, Trunk.BellFidelity.Moments b d c r x y w j p \u2192 0 \u2264 b",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 57,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.hc",
+      "short_name": "hc",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d}, Trunk.BellFidelity.Moments b d c r x y w j p \u2192 0 \u2264 c",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 57,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.hd",
+      "short_name": "hd",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d}, Trunk.BellFidelity.Moments b d c r x y w j p \u2192 0 \u2264 d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 57,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.hj",
+      "short_name": "hj",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d}, Trunk.BellFidelity.Moments b d c r x y w j p \u2192 j \u2264 x * y",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 63,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.hjl",
+      "short_name": "hjl",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d}, Trunk.BellFidelity.Moments b d c r x y w j p \u2192 -(x * y) \u2264 j",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 69,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.hr",
+      "short_name": "hr",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d}, Trunk.BellFidelity.Moments b d c r x y w j p \u2192 0 \u2264 r",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 57,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.hw",
+      "short_name": "hw",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d}, Trunk.BellFidelity.Moments b d c r x y w j p \u2192 w \u2264 y ^ 2",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 81,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.hwl",
+      "short_name": "hwl",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d}, Trunk.BellFidelity.Moments b d c r x y w j p \u2192 -y ^ 2 \u2264 w",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 87,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.hx",
+      "short_name": "hx",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d}, Trunk.BellFidelity.Moments b d c r x y w j p \u2192 0 \u2264 x",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 57,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.hy",
+      "short_name": "hy",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d}, Trunk.BellFidelity.Moments b d c r x y w j p \u2192 0 \u2264 y",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 57,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Moments.purity",
+      "short_name": "purity",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d},\n  Trunk.BellFidelity.Moments b d c r x y w j p \u2192\n    c ^ 2 = b - 3 * b ^ 2 - d ^ 2 - (r ^ 2 + (x ^ 2 + 3 * y ^ 2) / 2 - j)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 505,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Op",
+      "short_name": "Op",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 28,
+      "in_deg": 20,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Row",
+      "short_name": "Row",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 6,
+      "in_deg": 33,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.Stationary",
+      "short_name": "Stationary",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.BellFidelity.Op \u2192 Trunk.BellFidelity.Op \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 660,
+      "in_deg": 6,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.attainment",
+      "short_name": "attainment",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03c3 : \u211d},\n  \u03c3 ^ 2 = 1 \u2192\n    Matrix.IsHermitian (Trunk.BellFidelity.drive (\u03c3 * (2 * Trunk.BellFidelity.k))) \u2227\n      Matrix.PosSemidef (Trunk.BellFidelity.maximizer \u03c3) \u2227\n        Matrix.trace (Trunk.BellFidelity.maximizer \u03c3) = 1 \u2227\n          Trunk.BellFidelity.Stationary (Trunk.BellFidelity.drive (\u03c3 * (2 * Trunk.BellFidelity.k)))\n              (Trunk.BellFidelity.maximizer \u03c3) \u2227\n            Trunk.BellFidelity.fidelity \u03c3 (Trunk.BellFidelity.maximizer \u03c3) = (3 + \u221a5) / 8",
+      "docstring": "Finite coherent drive attaining the bound for either Bell projector.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 513,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.beta",
+      "short_name": "beta",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 92,
+      "in_deg": 7,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.byT",
+      "short_name": "byT",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u2102 \u2192 Trunk.BellFidelity.Row \u2192 Trunk.BellFidelity.Row",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 214,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.constants",
+      "short_name": "constants",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "3 / 20 < Trunk.BellFidelity.k \u2227\n  6909 / 100000 \u2264 Trunk.BellFidelity.beta \u2227\n    Trunk.BellFidelity.beta \u2264 691 / 10000 \u2227\n      16 * Trunk.BellFidelity.k ^ 2 + 4 * Trunk.BellFidelity.k - 1 = 0",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 509,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.coordinates",
+      "short_name": "coordinates",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (\u03c1 : Trunk.BellFidelity.Op),\n  Matrix.PosSemidef \u03c1 \u2192\n    Matrix.trace \u03c1 = 1 \u2192 \u2203 b d t a f u v, 0 \u2264 b \u2227 0 \u2264 d \u2227 \u03c1 = Trunk.BellFidelity.state b d t a f u v",
+      "docstring": "No restriction beyond trace and positivity is used to obtain coordinates.",
+      "kernel_axioms": [],
+      "ast_nodes": 181,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.cover",
+      "short_name": "cover",
+      "module_key": "BellCertificate",
+      "module_label": "Analysis: Bell Certificate",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "Trunk.BellFidelity.Covers 0 (1 / 7) 0 1",
+      "docstring": "Rational subdivision certificate. Every leaf is checked by the kernel.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 105,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.cs",
+      "short_name": "cs",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (u v : Trunk.BellFidelity.Row),\n  Trunk.BellFidelity.dot u v \u2264 Trunk.BellFidelity.len u * Trunk.BellFidelity.len v \u2227\n    -(Trunk.BellFidelity.len u * Trunk.BellFidelity.len v) \u2264 Trunk.BellFidelity.dot u v",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 79,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.cubicPoly",
+      "short_name": "cubicPoly",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u2102 \u2192 \u2102 \u2192 Trunk.BellFidelity.Row \u2192 Trunk.BellFidelity.Row \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1088,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.decay",
+      "short_name": "decay",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u2102 \u2192 \u2102 \u2192 Trunk.BellFidelity.Row \u2192 Trunk.BellFidelity.Row \u2192 Trunk.BellFidelity.Op",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 2020,
+      "in_deg": 5,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.dissipator",
+      "short_name": "dissipator",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.BellFidelity.Op \u2192 Trunk.BellFidelity.Op \u2192 Matrix (Fin 4) (Fin 4) \u2102",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1424,
+      "in_deg": 5,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.dot",
+      "short_name": "dot",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.BellFidelity.Row \u2192 Trunk.BellFidelity.Row \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 220,
+      "in_deg": 16,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.dotpos",
+      "short_name": "dotpos",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (u : Trunk.BellFidelity.Row), 0 \u2264 Trunk.BellFidelity.dot u u",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 25,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.drive",
+      "short_name": "drive",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 Trunk.BellFidelity.Op",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 912,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.drive_hermitian",
+      "short_name": "drive_hermitian",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (h : \u211d), Matrix.IsHermitian (Trunk.BellFidelity.drive h)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 71,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.driven",
+      "short_name": "driven",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (b h j : \u211d),\n  h * j = b \u2192\n    h * (1 - 4 * b) = j \u2192\n      Trunk.BellFidelity.Stationary (Trunk.BellFidelity.drive h)\n        (Trunk.BellFidelity.state b b 0 (\u2191j) 0 0 0)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 211,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.fidelity",
+      "short_name": "fidelity",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 Trunk.BellFidelity.Op \u2192 \u211d",
+      "docstring": "Overlap with the projector onto (|00> + \u03c3 |11>)/\u221a2 for \u03c3 = \u00b11.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 372,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.flip",
+      "short_name": "flip",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.BellFidelity.Row \u2192 Trunk.BellFidelity.Row",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 162,
+      "in_deg": 9,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.fliplen",
+      "short_name": "fliplen",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (v : Trunk.BellFidelity.Row),\n  Trunk.BellFidelity.len (Trunk.BellFidelity.flip v) = Trunk.BellFidelity.len v",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 15,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.gram",
+      "short_name": "gram",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (s t : \u211d),\n  t ^ 2 = 1 - 4 * s ^ 2 \u2192\n    Matrix.PosSemidef (Trunk.BellFidelity.state (s ^ 2) (s ^ 2) 0 (\u2191(t * s)) 0 0 0)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 337,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.jump_formula",
+      "short_name": "jump_formula",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (b d t : \u211d) (a f : \u2102) (u v : Trunk.BellFidelity.Row),\n  Trunk.BellFidelity.dissipator Trunk.BellFidelity.jump\u2081 (Trunk.BellFidelity.state b d t a f u v) +\n      Trunk.BellFidelity.dissipator Trunk.BellFidelity.jump\u2082\n        (Trunk.BellFidelity.state b d t a f u v) =\n    Trunk.BellFidelity.decay b d t a f u v",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 245,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.jump\u2081",
+      "short_name": "jump\u2081",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.BellFidelity.Op",
+      "docstring": "Independent lowering operators in the parity basis 00,11,01,10.\nTime is in units of the common inverse decay rate.",
+      "kernel_axioms": [],
+      "ast_nodes": 886,
+      "in_deg": 5,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.jump\u2082",
+      "short_name": "jump\u2082",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.BellFidelity.Op",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 886,
+      "in_deg": 5,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.k",
+      "short_name": "k",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 78,
+      "in_deg": 8,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.len",
+      "short_name": "len",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Trunk.BellFidelity.Row \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 12,
+      "in_deg": 9,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.len2",
+      "short_name": "len2",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (u : Trunk.BellFidelity.Row), Trunk.BellFidelity.len u ^ 2 = Trunk.BellFidelity.dot u u",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 49,
+      "in_deg": 5,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.len_zero",
+      "short_name": "len_zero",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {u : Trunk.BellFidelity.Row}, Trunk.BellFidelity.len u = 0 \u2192 u = 0",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 47,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.loss",
+      "short_name": "loss",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u2102 \u2192 Trunk.BellFidelity.Row \u2192 Trunk.BellFidelity.Row \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 234,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.maximizer",
+      "short_name": "maximizer",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 Trunk.BellFidelity.Op",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 110,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.mix",
+      "short_name": "mix",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2102 \u2192 \u211d \u2192 Trunk.BellFidelity.Row \u2192 Trunk.BellFidelity.Row",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 342,
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.mixdot",
+      "short_name": "mixdot",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a : \u2102) (H : \u211d) (u v : Trunk.BellFidelity.Row),\n  Trunk.BellFidelity.dot u (Trunk.BellFidelity.mix a H v) =\n    6 * Trunk.BellFidelity.dot u (Trunk.BellFidelity.times a v) +\n      H * Trunk.BellFidelity.dot u (Trunk.BellFidelity.flip v)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 123,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.mixsq",
+      "short_name": "mixsq",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a : \u2102) (H : \u211d) (v : Trunk.BellFidelity.Row),\n  Trunk.BellFidelity.len (Trunk.BellFidelity.mix a H v) ^ 2 =\n    (36 * \u2016a\u2016 ^ 2 + H ^ 2) * Trunk.BellFidelity.len v ^ 2 +\n      12 * H * Trunk.BellFidelity.dot (Trunk.BellFidelity.times a v) (Trunk.BellFidelity.flip v)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 343,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.optimal_value",
+      "short_name": "optimal_value",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03c3 : \u211d}, \u03c3 ^ 2 = 1 \u2192 Trunk.BellFidelity.fidelity \u03c3 (Trunk.BellFidelity.maximizer \u03c3) = (3 + \u221a5) / 8",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 213,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.optimizer_psd",
+      "short_name": "optimizer_psd",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03c3 : \u211d}, \u03c3 ^ 2 = 1 \u2192 Matrix.PosSemidef (Trunk.BellFidelity.maximizer \u03c3)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 79,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.overlap",
+      "short_name": "overlap",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (\u03c3 b d t : \u211d) (a f : \u2102) (u v : Trunk.BellFidelity.Row),\n  Trunk.BellFidelity.fidelity \u03c3 (Trunk.BellFidelity.state b d t a f u v) = 1 / 2 - b + \u03c3 * a.re",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 157,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.BellFidelity.phase_elimination",
       "short_name": "phase_elimination",
       "module_key": "BellFidelity",
@@ -36509,8 +37486,274 @@
       "docstring": "For cross-block row lengths x,y, w is the real overlap of v with its\nflipped conjugate and z the length of 6 c v + H Jv. The determinant test\nat aligned phase, with upper bounds C, K, controls every phase.",
       "kernel_axioms": [],
       "ast_nodes": 1321,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "short_name": "physical_moments",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (b d t : \u211d) (a f : \u2102) (u v : Trunk.BellFidelity.Row) {H : Trunk.BellFidelity.Op},\n  0 \u2264 b \u2192\n    0 \u2264 d \u2192\n      0 < \u2016a\u2016 \u2192\n        Trunk.BellFidelity.Stationary H (Trunk.BellFidelity.state b d t a f u v) \u2192\n          Trunk.BellFidelity.Moments b d \u2016a\u2016 (\u221a(t ^ 2 + \u2016f\u2016 ^ 2)) (Trunk.BellFidelity.len u)\n            (Trunk.BellFidelity.len v)\n            (Trunk.BellFidelity.dot (Trunk.BellFidelity.times a v) (Trunk.BellFidelity.flip v) /\n              \u2016a\u2016)\n            (Trunk.BellFidelity.dot u (Trunk.BellFidelity.flip v))\n            (Trunk.BellFidelity.dot u (Trunk.BellFidelity.times a v))",
+      "docstring": "Extract the real scalar constraints directly from the two trace identities.\nThe complex phase is retained via the real inner product of a v and Jv.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 273,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.purityPoly",
+      "short_name": "purityPoly",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u2102 \u2192 \u2102 \u2192 Trunk.BellFidelity.Row \u2192 Trunk.BellFidelity.Row \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 240,
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.rigidity",
+      "short_name": "rigidity",
+      "module_key": "BellScalar",
+      "module_label": "Analysis: Bell Scalar",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {b d c r x y w j p : \u211d},\n  Trunk.BellFidelity.Moments b d c r x y w j p \u2192\n    b + Trunk.BellFidelity.k \u2264 c \u2192\n      b = Trunk.BellFidelity.beta \u2227\n        d = Trunk.BellFidelity.beta \u2227\n          c = Trunk.BellFidelity.beta + Trunk.BellFidelity.k \u2227 r = 0 \u2227 x = 0 \u2227 y = 0",
+      "docstring": "Rigidity at and above the conjectured fidelity.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 167,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.splitB",
+      "short_name": "splitB",
+      "module_key": "BellCertificate",
+      "module_label": "Analysis: Bell Certificate",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {l u m n : \u211d} (t : \u211d),\n  Trunk.BellFidelity.Covers l t m n \u2192\n    Trunk.BellFidelity.Covers t u m n \u2192 Trunk.BellFidelity.Covers l u m n",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 39,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.splitZ",
+      "short_name": "splitZ",
+      "module_key": "BellCertificate",
+      "module_label": "Analysis: Bell Certificate",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {l u m n : \u211d} (t : \u211d),\n  Trunk.BellFidelity.Covers l u m t \u2192\n    Trunk.BellFidelity.Covers l u t n \u2192 Trunk.BellFidelity.Covers l u m n",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 39,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.state",
+      "short_name": "state",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u2102 \u2192 \u2102 \u2192 Trunk.BellFidelity.Row \u2192 Trunk.BellFidelity.Row \u2192 Trunk.BellFidelity.Op",
+      "docstring": "Coordinates in the order |00>, |11>, |01>, |10>.",
+      "kernel_axioms": [],
+      "ast_nodes": 1328,
+      "in_deg": 12,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.tile",
+      "short_name": "tile",
+      "module_key": "BellCertificate",
+      "module_label": "Analysis: Bell Certificate",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {l u m n : \u211d} (e M R C q : \u211d),\n  0 \u2264 l \u2227\n      u \u2264 1 / 7 \u2227\n        0 \u2264 m \u2227\n          n \u2264 1 \u2227\n            (e = 0 \u2228 u + e \u2264 6909 / 100000 \u2227 0 \u2264 e \u2228 691 / 10000 + e \u2264 l \u2227 0 \u2264 e) \u2227\n              M = u ^ 2 * n * (2 - n) - 5 * e ^ 2 \u2227\n                (M \u2264 0 \u2228\n                  0 \u2264 R \u2227\n                    M \u2264 R ^ 2 \u2227\n                      0 \u2264 C \u2227\n                        u - 3 * u ^ 2 - (l * (1 - n)) ^ 2 \u2264 C ^ 2 \u2227\n                          3 * u \u2264 q \u2227\n                            q * (2 - m) * M \u2264 2 * (1 - 4 * u) * (1 + m) * (M + 5 * e ^ 2) \u2227\n                              0 < 2 * l * (1 - n) + q / 2 - 2 * R \u2227\n                                (6 * C + (q - 2 * l * m) + 2 * R) ^ 2 <\n                                  4 * (2 * l * (1 - n) + q / 2 - 2 * R) *\n                                    (3 - 14 * u + 4 * l * m + 3 * q / 2 - 4 * R + 2 * C)) \u2192\n    Trunk.BellFidelity.Covers l u m n",
+      "docstring": "e bounds the distance to \u03b2 from below. M bounds the loss from above.\nEmpty boxes are discharged by M \u2264 0. Otherwise the certificate supplies\nsquare root bounds R,C and a feasible multiplier q.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 2777,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.times",
+      "short_name": "times",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2102 \u2192 Trunk.BellFidelity.Row \u2192 Trunk.BellFidelity.Row",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 62,
+      "in_deg": 7,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.timeslen",
+      "short_name": "timeslen",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (a : \u2102) (v : Trunk.BellFidelity.Row),\n  Trunk.BellFidelity.len (Trunk.BellFidelity.times a v) = \u2016a\u2016 * Trunk.BellFidelity.len v",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 41,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.tlen",
+      "short_name": "tlen",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (t : \u211d) (f : \u2102) (u : Trunk.BellFidelity.Row),\n  Trunk.BellFidelity.len (Trunk.BellFidelity.byT t f u) =\n    \u221a(t ^ 2 + \u2016f\u2016 ^ 2) * Trunk.BellFidelity.len u",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 131,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.trace_three",
+      "short_name": "trace_three",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (b d t : \u211d) (a f : \u2102) (u v : Trunk.BellFidelity.Row),\n  (Trunk.BellFidelity.state b d t a f u v * Trunk.BellFidelity.state b d t a f u v *\n          Trunk.BellFidelity.decay b d t a f u v).trace.re =\n    Trunk.BellFidelity.cubicPoly b d t a f u v +\n      2 * (1 - 2 * b - (b - d)) * Trunk.BellFidelity.purityPoly b d t a f u v",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 527,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.trace_two",
+      "short_name": "trace_two",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (b d t : \u211d) (a f : \u2102) (u v : Trunk.BellFidelity.Row),\n  (Trunk.BellFidelity.state b d t a f u v * Trunk.BellFidelity.decay b d t a f u v).trace.re =\n    2 * Trunk.BellFidelity.purityPoly b d t a f u v",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 239,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "short_name": "unique_at_threshold",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {H \u03c1 : Trunk.BellFidelity.Op} {\u03c3 : \u211d},\n  \u03c3 ^ 2 = 1 \u2192\n    Matrix.PosSemidef \u03c1 \u2192\n      Matrix.trace \u03c1 = 1 \u2192\n        Trunk.BellFidelity.Stationary H \u03c1 \u2192\n          (3 + \u221a5) / 8 \u2264 Trunk.BellFidelity.fidelity \u03c3 \u03c1 \u2192 \u03c1 = Trunk.BellFidelity.maximizer \u03c3",
+      "docstring": "All stationary density matrices reaching the threshold coincide with\nthe indicated optimizer. Hermiticity of H is not needed for this direction.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 305,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.upper_bound",
+      "short_name": "upper_bound",
+      "module_key": "BellMaximum",
+      "module_label": "Analysis: Bell Maximum",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {H \u03c1 : Trunk.BellFidelity.Op} {\u03c3 : \u211d},\n  \u03c3 ^ 2 = 1 \u2192\n    Matrix.PosSemidef \u03c1 \u2192\n      Matrix.trace \u03c1 = 1 \u2192\n        Trunk.BellFidelity.Stationary H \u03c1 \u2192 Trunk.BellFidelity.fidelity \u03c3 \u03c1 \u2264 (3 + \u221a5) / 8",
+      "docstring": "The conjectured upper bound for either sign, for any fixed Hamiltonian.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 295,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.zero_trace",
+      "short_name": "zero_trace",
+      "module_key": "BellDynamics",
+      "module_label": "Analysis: Bell Dynamics",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {H \u03c1 : Trunk.BellFidelity.Op},\n  Trunk.BellFidelity.Stationary H \u03c1 \u2192\n    \u2200 (P : Trunk.BellFidelity.Op),\n      P * \u03c1 = \u03c1 * P \u2192\n        (P *\n              (Trunk.BellFidelity.dissipator Trunk.BellFidelity.jump\u2081 \u03c1 +\n                Trunk.BellFidelity.dissipator Trunk.BellFidelity.jump\u2082 \u03c1)).trace =\n          0",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 551,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -46234,6 +47477,11 @@
     {
       "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
       "target": "QEDCore.Certs.PhysicsNetwork.FiniteShift.transport",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Certs.PhysicsNetwork.FiniteShift.rank",
+      "target": "Matrix.cons_val'",
       "kind": "depends_on"
     },
     {
@@ -76674,6 +77922,1351 @@
     {
       "source": "QEDCore.Trunk.Algebra.SparseCubic.term_bounds",
       "target": "QEDCore.Trunk.Algebra.SparseCubic.minor3",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Covers",
+      "target": "QEDCore.Trunk.BellFidelity.Feasible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.cross",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.cubic",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.hb",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.hc",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.hd",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.hj",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.hjl",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.hr",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.hw",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.hwl",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.hx",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.hy",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Moments.purity",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Stationary",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Stationary",
+      "target": "QEDCore.Trunk.BellFidelity.dissipator",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Stationary",
+      "target": "QEDCore.Trunk.BellFidelity.jump\u2081",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.Stationary",
+      "target": "QEDCore.Trunk.BellFidelity.jump\u2082",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "Matrix.cons_val'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "QEDCore.Trunk.BellFidelity.Stationary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "QEDCore.Trunk.BellFidelity.beta",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "QEDCore.Trunk.BellFidelity.constants",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "QEDCore.Trunk.BellFidelity.drive",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "QEDCore.Trunk.BellFidelity.drive_hermitian",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "QEDCore.Trunk.BellFidelity.driven",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "QEDCore.Trunk.BellFidelity.fidelity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "QEDCore.Trunk.BellFidelity.k",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "QEDCore.Trunk.BellFidelity.maximizer",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "QEDCore.Trunk.BellFidelity.optimal_value",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.attainment",
+      "target": "QEDCore.Trunk.BellFidelity.optimizer_psd",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.beta",
+      "target": "QEDCore.Trunk.BellFidelity.k",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.byT",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.constants",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.constants",
+      "target": "QEDCore.Trunk.BellFidelity.beta",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.constants",
+      "target": "QEDCore.Trunk.BellFidelity.k",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.coordinates",
+      "target": "Matrix.cons_val'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.coordinates",
+      "target": "Matrix.ext",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.coordinates",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.coordinates",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.coordinates",
+      "target": "QEDCore.Trunk.BellFidelity.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cover",
+      "target": "QEDCore.Trunk.BellFidelity.Covers",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cover",
+      "target": "QEDCore.Trunk.BellFidelity.splitB",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cover",
+      "target": "QEDCore.Trunk.BellFidelity.splitZ",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cover",
+      "target": "QEDCore.Trunk.BellFidelity.tile",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cs",
+      "target": "Real.sqrt_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cs",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cs",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cs",
+      "target": "QEDCore.Trunk.BellFidelity.dotpos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cs",
+      "target": "QEDCore.Trunk.BellFidelity.len",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cs",
+      "target": "QEDCore.Trunk.BellFidelity.len2",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cs",
+      "target": "QEDCore.Trunk.BellFidelity.len_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cubicPoly",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cubicPoly",
+      "target": "QEDCore.Trunk.BellFidelity.byT",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cubicPoly",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cubicPoly",
+      "target": "QEDCore.Trunk.BellFidelity.flip",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cubicPoly",
+      "target": "QEDCore.Trunk.BellFidelity.loss",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.cubicPoly",
+      "target": "QEDCore.Trunk.BellFidelity.times",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.decay",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.decay",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.dissipator",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.dot",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.dotpos",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.dotpos",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.drive",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.drive_hermitian",
+      "target": "Matrix.cons_val'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.drive_hermitian",
+      "target": "Matrix.ext",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.drive_hermitian",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.drive_hermitian",
+      "target": "QEDCore.Trunk.BellFidelity.drive",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.driven",
+      "target": "Matrix.cons_val'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.driven",
+      "target": "Matrix.ext",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.driven",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.driven",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.driven",
+      "target": "QEDCore.Trunk.BellFidelity.Stationary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.driven",
+      "target": "QEDCore.Trunk.BellFidelity.decay",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.driven",
+      "target": "QEDCore.Trunk.BellFidelity.dissipator",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.driven",
+      "target": "QEDCore.Trunk.BellFidelity.drive",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.driven",
+      "target": "QEDCore.Trunk.BellFidelity.jump_formula",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.driven",
+      "target": "QEDCore.Trunk.BellFidelity.jump\u2081",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.driven",
+      "target": "QEDCore.Trunk.BellFidelity.jump\u2082",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.driven",
+      "target": "QEDCore.Trunk.BellFidelity.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.fidelity",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.flip",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.fliplen",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.fliplen",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.fliplen",
+      "target": "QEDCore.Trunk.BellFidelity.flip",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.fliplen",
+      "target": "QEDCore.Trunk.BellFidelity.len",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.gram",
+      "target": "Matrix.cons_val'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.gram",
+      "target": "Matrix.ext",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.gram",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.gram",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.gram",
+      "target": "QEDCore.Trunk.BellFidelity.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.jump_formula",
+      "target": "Matrix.cons_val'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.jump_formula",
+      "target": "Matrix.ext",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.jump_formula",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.jump_formula",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.jump_formula",
+      "target": "QEDCore.Trunk.BellFidelity.decay",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.jump_formula",
+      "target": "QEDCore.Trunk.BellFidelity.dissipator",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.jump_formula",
+      "target": "QEDCore.Trunk.BellFidelity.jump\u2081",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.jump_formula",
+      "target": "QEDCore.Trunk.BellFidelity.jump\u2082",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.jump_formula",
+      "target": "QEDCore.Trunk.BellFidelity.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.jump\u2081",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.jump\u2082",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.len",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.len",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.len2",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.len2",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.len2",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.len2",
+      "target": "QEDCore.Trunk.BellFidelity.dotpos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.len2",
+      "target": "QEDCore.Trunk.BellFidelity.len",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.len_zero",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.len_zero",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.len_zero",
+      "target": "QEDCore.Trunk.BellFidelity.len",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.len_zero",
+      "target": "QEDCore.Trunk.BellFidelity.len2",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.loss",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.loss",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.loss",
+      "target": "QEDCore.Trunk.BellFidelity.flip",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.maximizer",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.maximizer",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.maximizer",
+      "target": "QEDCore.Trunk.BellFidelity.beta",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.maximizer",
+      "target": "QEDCore.Trunk.BellFidelity.k",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.maximizer",
+      "target": "QEDCore.Trunk.BellFidelity.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mix",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixdot",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixdot",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixdot",
+      "target": "QEDCore.Trunk.BellFidelity.flip",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixdot",
+      "target": "QEDCore.Trunk.BellFidelity.mix",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixdot",
+      "target": "QEDCore.Trunk.BellFidelity.times",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixsq",
+      "target": "Complex.sq_norm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixsq",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixsq",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixsq",
+      "target": "QEDCore.Trunk.BellFidelity.flip",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixsq",
+      "target": "QEDCore.Trunk.BellFidelity.len",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixsq",
+      "target": "QEDCore.Trunk.BellFidelity.len2",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixsq",
+      "target": "QEDCore.Trunk.BellFidelity.mix",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.mixsq",
+      "target": "QEDCore.Trunk.BellFidelity.times",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimal_value",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimal_value",
+      "target": "QEDCore.Trunk.BellFidelity.beta",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimal_value",
+      "target": "QEDCore.Trunk.BellFidelity.fidelity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimal_value",
+      "target": "QEDCore.Trunk.BellFidelity.k",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimal_value",
+      "target": "QEDCore.Trunk.BellFidelity.maximizer",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimal_value",
+      "target": "QEDCore.Trunk.BellFidelity.overlap",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimal_value",
+      "target": "QEDCore.Trunk.BellFidelity.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimizer_psd",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimizer_psd",
+      "target": "Real.sqrt_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimizer_psd",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimizer_psd",
+      "target": "QEDCore.Trunk.BellFidelity.beta",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimizer_psd",
+      "target": "QEDCore.Trunk.BellFidelity.constants",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimizer_psd",
+      "target": "QEDCore.Trunk.BellFidelity.gram",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimizer_psd",
+      "target": "QEDCore.Trunk.BellFidelity.k",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimizer_psd",
+      "target": "QEDCore.Trunk.BellFidelity.maximizer",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.optimizer_psd",
+      "target": "QEDCore.Trunk.BellFidelity.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.overlap",
+      "target": "Matrix.cons_val'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.overlap",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.overlap",
+      "target": "QEDCore.Trunk.BellFidelity.fidelity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.overlap",
+      "target": "QEDCore.Trunk.BellFidelity.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.Stationary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.byT",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.cs",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.cubicPoly",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.decay",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.dissipator",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.flip",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.fliplen",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.jump_formula",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.jump\u2081",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.jump\u2082",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.len",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.len2",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.mix",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.mixdot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.mixsq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.purityPoly",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.times",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.timeslen",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.tlen",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.trace_three",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.trace_two",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "target": "QEDCore.Trunk.BellFidelity.zero_trace",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.purityPoly",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.purityPoly",
+      "target": "QEDCore.Trunk.BellFidelity.loss",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.rigidity",
+      "target": "QEDCore.Trunk.BellFidelity.Feasible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.rigidity",
+      "target": "QEDCore.Trunk.BellFidelity.Moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.rigidity",
+      "target": "QEDCore.Trunk.BellFidelity.beta",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.rigidity",
+      "target": "QEDCore.Trunk.BellFidelity.constants",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.rigidity",
+      "target": "QEDCore.Trunk.BellFidelity.cover",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.rigidity",
+      "target": "QEDCore.Trunk.BellFidelity.k",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.rigidity",
+      "target": "QEDCore.Trunk.BellFidelity.phase_elimination",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.splitB",
+      "target": "QEDCore.Trunk.BellFidelity.Covers",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.splitB",
+      "target": "QEDCore.Trunk.BellFidelity.Feasible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.splitZ",
+      "target": "QEDCore.Trunk.BellFidelity.Covers",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.splitZ",
+      "target": "QEDCore.Trunk.BellFidelity.Feasible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.state",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.state",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.tile",
+      "target": "QEDCore.Trunk.BellFidelity.Covers",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.tile",
+      "target": "QEDCore.Trunk.BellFidelity.Feasible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.times",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.timeslen",
+      "target": "Complex.sq_norm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.timeslen",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.timeslen",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.timeslen",
+      "target": "QEDCore.Trunk.BellFidelity.len",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.timeslen",
+      "target": "QEDCore.Trunk.BellFidelity.len2",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.timeslen",
+      "target": "QEDCore.Trunk.BellFidelity.times",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.tlen",
+      "target": "Complex.sq_norm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.tlen",
+      "target": "Real.sqrt_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.tlen",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.tlen",
+      "target": "QEDCore.Trunk.BellFidelity.byT",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.tlen",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.tlen",
+      "target": "QEDCore.Trunk.BellFidelity.len",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "Complex.sq_norm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "Matrix.cons_val'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "QEDCore.Trunk.BellFidelity.byT",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "QEDCore.Trunk.BellFidelity.cubicPoly",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "QEDCore.Trunk.BellFidelity.decay",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "QEDCore.Trunk.BellFidelity.flip",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "QEDCore.Trunk.BellFidelity.loss",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "QEDCore.Trunk.BellFidelity.purityPoly",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "QEDCore.Trunk.BellFidelity.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_three",
+      "target": "QEDCore.Trunk.BellFidelity.times",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_two",
+      "target": "Complex.sq_norm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_two",
+      "target": "Matrix.cons_val'",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_two",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_two",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_two",
+      "target": "QEDCore.Trunk.BellFidelity.decay",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_two",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_two",
+      "target": "QEDCore.Trunk.BellFidelity.flip",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_two",
+      "target": "QEDCore.Trunk.BellFidelity.loss",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_two",
+      "target": "QEDCore.Trunk.BellFidelity.purityPoly",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.trace_two",
+      "target": "QEDCore.Trunk.BellFidelity.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "Complex.sq_norm",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "Real.sq_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.Row",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.Stationary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.beta",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.constants",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.coordinates",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.dot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.fidelity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.flip",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.k",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.len",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.len_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.maximizer",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.overlap",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.physical_moments",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.rigidity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "target": "QEDCore.Trunk.BellFidelity.times",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.upper_bound",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.upper_bound",
+      "target": "QEDCore.Trunk.BellFidelity.Stationary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.upper_bound",
+      "target": "QEDCore.Trunk.BellFidelity.fidelity",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.upper_bound",
+      "target": "QEDCore.Trunk.BellFidelity.maximizer",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.upper_bound",
+      "target": "QEDCore.Trunk.BellFidelity.optimal_value",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.upper_bound",
+      "target": "QEDCore.Trunk.BellFidelity.unique_at_threshold",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.zero_trace",
+      "target": "QEDCore.Trunk.BellFidelity.Op",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.zero_trace",
+      "target": "QEDCore.Trunk.BellFidelity.Stationary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.zero_trace",
+      "target": "QEDCore.Trunk.BellFidelity.dissipator",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.zero_trace",
+      "target": "QEDCore.Trunk.BellFidelity.jump\u2081",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.BellFidelity.zero_trace",
+      "target": "QEDCore.Trunk.BellFidelity.jump\u2082",
       "kind": "depends_on"
     },
     {
