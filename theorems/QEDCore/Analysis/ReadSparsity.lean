@@ -42,4 +42,32 @@ theorem budget {ι κ : Type*} (s : Finset ι)
   rw [← mul_assoc]
   convert h.trans (mul_le_mul_of_nonneg_right c (sq_nonneg _)) using 1
   ring
+
+/-- Normalized commutator sizes f are bounded by one and also by
+the root incidence count d times the normalized row norm r. -/
+theorem peak {ι : Type*} (s : Finset ι) (d r f : ι → ℝ)
+    (dn : ∀ i, 0 ≤ d i) (rn : ∀ i, 0 ≤ r i)
+    (fn : ∀ i, 0 ≤ f i) (cap : ∀ i, f i ≤ 1) (row : ∀ i, f i ≤ d i * r i) :
+    (∑ i ∈ s, f i)^3 ≤ (∑ i ∈ s, d i ^ 2) * (∑ i ∈ s, r i)^2 := by
+  have a : (∑ i ∈ s, f i) ≤ ∑ i ∈ s, Real.sqrt (d i * f i) * Real.sqrt (r i) := by
+    apply sum_le_sum
+    intro i _
+    rw [← Real.sqrt_mul (mul_nonneg (dn i) (fn i))]
+    apply Real.le_sqrt (fn i) (mul_nonneg (mul_nonneg (dn i) (fn i)) (rn i)) |>.mpr
+    nlinarith [mul_le_mul_of_nonneg_right (row i) (fn i)]
+  have b := sum_mul_sq_le_sq_mul_sq s (fun i => Real.sqrt (d i * f i)) (fun i => Real.sqrt (r i))
+  have df (i) : 0 ≤ d i * f i := mul_nonneg (dn i) (fn i)
+  simp only [Real.sq_sqrt (df _), Real.sq_sqrt (rn _)] at b
+  have c := sum_mul_sq_le_sq_mul_sq s d f
+  have small : (∑ i ∈ s, f i ^ 2) ≤ ∑ i ∈ s, f i :=
+    sum_le_sum fun i _ => by nlinarith [cap i, fn i]
+  have e := c.trans (mul_le_mul_of_nonneg_left small (sum_nonneg fun i _ => sq_nonneg _))
+  rcases (sum_nonneg (s := s) fun i _ => fn i).eq_or_lt with p | p
+  · rw [← p]
+    simp only [zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true]
+    exact mul_nonneg (sum_nonneg fun i _ => sq_nonneg _) (sq_nonneg _)
+  have h := pow_le_pow_left₀ (sq_nonneg _) ((pow_le_pow_left₀ p.le a 2).trans b) 2
+  rw [mul_pow] at h
+  apply le_of_mul_le_mul_left _ p
+  convert h.trans (mul_le_mul_of_nonneg_right e (sq_nonneg _)) using 1 <;> ring
 end QEDCore.ReadSparsity
