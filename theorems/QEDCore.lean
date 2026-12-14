@@ -76,6 +76,7 @@ import QEDCore.Analysis.SpectralPath
 import QEDCore.Analysis.SpinBalance
 import QEDCore.Analysis.SquaredSelector
 import QEDCore.Analysis.TiltedTest
+import QEDCore.Analysis.TrianglePorts
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram
 import QEDCore.DynamicalSystems.CoolingSweep
