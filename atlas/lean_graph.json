@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2584,
-    "theorems": 1375,
+    "nodes": 2585,
+    "theorems": 1376,
     "defs": 1209,
     "foundations": 489,
     "edges": 8087,
     "bridge_edges": 0,
-    "modules": 156
+    "modules": 157
   },
   "modules": [
     {
@@ -657,6 +657,11 @@
     {
       "key": "ResidualPrice",
       "label": "Analysis: Residual Price",
+      "count": 1
+    },
+    {
+      "key": "RydbergOrder",
+      "label": "Analysis: Rydberg Order",
       "count": 1
     },
     {
@@ -42653,6 +42658,22 @@
         "Classical.choice"
       ],
       "ast_nodes": 539,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.RydbergOrder.order_bound",
+      "short_name": "order_bound",
+      "module_key": "RydbergOrder",
+      "module_label": "Analysis: Rydberg Order",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type} (I : Finset \u03b9) (w g a b : \u03b9 \u2192 \u211d) (P p N M : \u211d),\n  (\u2200 i \u2208 I, 0 \u2264 w i) \u2192\n    0 \u2264 P \u2192\n      0 < N * (N - 2) * M + p * (1 - p) \u2192\n        \u2211 i \u2208 I, w i * g i ^ 2 = N * (N - 2) * M + p * (1 - p) \u2192\n          \u2211 i \u2208 I, w i * (g i * a i) = N * M - p * (1 - p) \u2192\n            \u2211 i \u2208 I, w i * (g i * b i) = N * M - p * (1 - p) \u2192\n              P * \u2211 i \u2208 I, w i * a i ^ 2 + \u2211 i \u2208 I, w i * b i ^ 2 + p ^ 2 \u2264 P * p * (1 - 2 * p) \u2192\n                (1 + P) * (N * M - p * (1 - p)) ^ 2 \u2264\n                  (N * (N - 2) * M + p * (1 - p)) * (P * p * (1 - 2 * p) - p ^ 2)",
+      "docstring": "Population and current have the same projection on the spectator statistic.\nThe inputs a and b are centered, and the entropy budget is a hypothesis.",
+      "kernel_axioms": [],
+      "ast_nodes": 1551,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
