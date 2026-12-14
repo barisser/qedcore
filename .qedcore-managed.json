@@ -4,8 +4,8 @@
     ".github/workflows/verify.yml": "79a1c3918a62ae31cb4cda63d09c1e6cbfe9ac062af118f3a85c4dcc9e158c53",
     ".gitignore": "64d051f8ba0a4c408eb91caf3ca06925db9991d336fc5d2b2e2084788a871518",
     "LICENSE": "c32f545aadcb1507e0269b3094ff9f4211dff64fd96b7a0ad99878ce99f31e10",
-    "README.md": "e96939050b75cb8da562ae6e1672688f5a7513a3131d50ca80a310caf40fa092",
-    "atlas/lean_graph.json": "ab41f2d9db400d4c7c82ee58243440f4f037819cdf79c5eb87bd8fc9ac8718e3",
+    "README.md": "0443c8379ed4586f4536a4d635f46d7de4ee5d5a4ed71e385c400cd2967385c0",
+    "atlas/lean_graph.json": "d67c865577b6581d67e66d512f7a7f125e7e0ba20932c3b9a89c56c279bb0a46",
     "papers/README.md": "46f614c2a6d1f8d1ee2450cbc5aead9fa346851acfde6fca8ee33b9daf0814ce",
     "papers/heavy-ball-acceleration/manuscript.pdf": "3c8e68943f1b188e1eb0eefa921169d590d9094044889f30d9c6e287e4f37918",
     "papers/heavy-ball-acceleration/supplemental/HeavyBallPEP/Audit.lean": "5326eafc205a87ace994515e5c63d9a5b5b9471443473e138a04213bbc5a8169",
@@ -174,6 +174,7 @@
     "theorems/QEDCore/Analysis/TiltedTest.lean": "ba0bc1c3bc19e951bf9ee696c68397e17271257205b4691c97c7d705299d0ea5",
     "theorems/QEDCore/Canon/MathlibCanon.lean": "bbd71b7ffc24ca00c32a57bd848a92d358210061355396cd1f5d4045da208241",
     "theorems/QEDCore/DynamicalSystems/ChebIntGram.lean": "364216e7c309008a1375f91e69a01e8b722fd0945f46d99b603296d53910fcbe",
+    "theorems/QEDCore/DynamicalSystems/CoolingSweep.lean": "e7b07bf7e8e39d002bf52bdab62f24b42a56e790d80edf459de4cd8bd014d526",
     "theorems/QEDCore/DynamicalSystems/LorenzCert01.lean": "a8e841568f70657acb769e85661295cac4c4a24ef925a13a018264b31344a6ef",
     "theorems/QEDCore/DynamicalSystems/LorenzCert02.lean": "759db4eaf8eba0f58b3567871395c3880a03ef18108d1b332cdf7e89144889c3",
     "theorems/QEDCore/DynamicalSystems/LorenzCert03.lean": "8871352d1971667af4acea79b65d3274cf460c518f4dff4925787d3d638bdc24",
@@ -201,7 +202,7 @@
     "theorems/QEDCore/Principles/StronglyConvexGluing.lean": "192f29542ece0fc906e79eb98a5454a79e3b4f75cf54a55f06ffc617f6050b87",
     "theorems/QEDCore/Principles/ThermodynamicsAndNetworks.lean": "18f34013f7bc52c0d278ede7c2f03e97d9a34a21f1be156a5e8ced3a9f2a3a1a",
     "theorems/QEDCore/Thermodynamics/ThermoelectricBounds.lean": "c39ccd2476b75a9b150001bdae3a5ac3806ac2045a31012cfb53d5643d6bc843",
-    "theorems/QEDCore.lean": "8f135176d4e85a9b01b8c10de2ab28f2bca9564d631dd8123ff75c1fa6ffca7a",
+    "theorems/QEDCore.lean": "2563af1207b0dbe6ae99ff6987888ab1c4f7fde4c858a851c4ab2da5fee2d321",
     "theorems/lakefile.toml": "788a69a9648439be44178632e34a12d603473d418d1bcdccd55976bad6fdd64f",
     "theorems/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
   }

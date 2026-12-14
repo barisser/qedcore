@@ -71,6 +71,7 @@ import QEDCore.Analysis.SpinBalance
 import QEDCore.Analysis.TiltedTest
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram
+import QEDCore.DynamicalSystems.CoolingSweep
 import QEDCore.DynamicalSystems.LorenzCert01
 import QEDCore.DynamicalSystems.LorenzCert02
 import QEDCore.DynamicalSystems.LorenzCert03
