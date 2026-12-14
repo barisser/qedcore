@@ -1,10 +1,10 @@
 {
   "stats": {
-    "nodes": 2701,
-    "theorems": 1447,
+    "nodes": 2702,
+    "theorems": 1448,
     "defs": 1254,
     "foundations": 518,
-    "edges": 8420,
+    "edges": 8422,
     "bridge_edges": 0,
     "modules": 173
   },
@@ -692,7 +692,7 @@
     {
       "key": "ReadSparsity",
       "label": "Analysis: Read Sparsity",
-      "count": 2
+      "count": 3
     },
     {
       "key": "RectangleCurve",
@@ -35162,8 +35162,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 49,
-      "in_deg": 5,
-      "module_reach": 4,
+      "in_deg": 6,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -44422,6 +44422,22 @@
       "ast_nodes": 317,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.ReadSparsity.witnessCharge",
+      "short_name": "witnessCharge",
+      "module_key": "ReadSparsity",
+      "module_label": "Analysis: Read Sparsity",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} {\u03ba : Type u_2} (s : Finset \u03b9) (blocks : Finset \u03ba) (d r f : \u03b9 \u2192 \u211d)\n  (count : \u03b9 \u2192 \u03ba \u2192 \u211d) (price : \u03ba \u2192 \u211d) (B : \u211d),\n  0 \u2264 B \u2192\n    (\u2200 j \u2208 blocks, 0 \u2264 price j) \u2192\n      (\u2200 (i : \u03b9), 0 \u2264 d i) \u2192\n        (\u2200 (i : \u03b9), 0 \u2264 r i) \u2192\n          (\u2200 (i : \u03b9), 0 \u2264 f i) \u2192\n            (\u2200 (i : \u03b9), f i \u2264 d i * r i) \u2192\n              (\u2200 i \u2208 s, d i ^ 2 \u2264 \u2211 j \u2208 blocks, count i j) \u2192\n                (\u2200 i \u2208 s, \u2200 j \u2208 blocks, count i j * f i \u2264 count i j * price j) \u2192\n                  (\u2200 j \u2208 blocks, \u2211 i \u2208 s, count i j \u2264 B) \u2192\n                    (\u2211 i \u2208 s, f i) ^ 3 \u2264 (B * \u2211 j \u2208 blocks, price j) * (\u2211 i \u2208 s, r i) ^ 2",
+      "docstring": "Rows may charge several earlier witness blocks. Each block carries\nat most B incidences, all at its own price or less.",
+      "kernel_axioms": [],
+      "ast_nodes": 607,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -87883,11 +87899,21 @@
     },
     {
       "source": "QEDCore.Trunk.ReadSparsity.peak",
+      "target": "QEDCore.Trunk.ReadSparsity.witnessCharge",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ReadSparsity.witnessCharge",
+      "target": "Real.mul_self_sqrt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ReadSparsity.witnessCharge",
       "target": "Real.sq_sqrt",
       "kind": "depends_on"
     },
     {
-      "source": "QEDCore.Trunk.ReadSparsity.peak",
+      "source": "QEDCore.Trunk.ReadSparsity.witnessCharge",
       "target": "Real.sqrt_mul",
       "kind": "depends_on"
     },
