@@ -81,6 +81,7 @@ import QEDCore.Analysis.TiltedTest
 import QEDCore.Analysis.TriangleFinite
 import QEDCore.Analysis.TriangleIsolation
 import QEDCore.Analysis.TriangleLabels
+import QEDCore.Analysis.TriangleOperator
 import QEDCore.Analysis.TrianglePorts
 import QEDCore.Analysis.TriangleReservoir
 import QEDCore.Analysis.TriangleSites

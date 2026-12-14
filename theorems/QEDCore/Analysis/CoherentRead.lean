@@ -8,7 +8,7 @@ open NormedSpace ContinuousLinearMap
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-private theorem intertwine (A : E →L[ℂ] E) (B : F →L[ℂ] F)
+theorem expIntertwine (A : E →L[ℂ] E) (B : F →L[ℂ] F)
     (J : E →L[ℂ] F) (h : ∀ v, B (J v) = J (A v)) (x : E) :
     exp B (J x) = J (exp A x) := by
   have hp (n : ℕ) : (B^n) (J x) = J ((A^n) x) := by
@@ -83,7 +83,7 @@ theorem coherent {ι : Type} (J : ι → E →L[ℂ] F)
   simp only [map_sum,map_smul,Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro i _
-  have t := intertwine ((Real.pi/2) • K) (((Real.pi/2)*s) • ((-I) • H)) (J i) (by
+  have t := expIntertwine ((Real.pi/2) • K) (((Real.pi/2)*s) • ((-I) • H)) (J i) (by
     intro v
     simp only [K, smul_apply, mul_smul, map_smul_of_tower, map_smul]
     rw [smul_comm s, embed]) x

@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2845,
-    "theorems": 1509,
-    "defs": 1336,
-    "foundations": 571,
-    "edges": 9204,
+    "nodes": 2876,
+    "theorems": 1520,
+    "defs": 1356,
+    "foundations": 584,
+    "edges": 9449,
     "bridge_edges": 0,
-    "modules": 185
+    "modules": 186
   },
   "modules": [
     {
@@ -107,7 +107,7 @@
     {
       "key": "CoherentRead",
       "label": "Analysis: Coherent Read",
-      "count": 1
+      "count": 2
     },
     {
       "key": "CommonScale",
@@ -397,7 +397,7 @@
     {
       "key": "Mathlib_LinearAlgebra",
       "label": "Mathlib: LinearAlgebra",
-      "count": 2
+      "count": 3
     },
     {
       "key": "Mathlib_Matrix",
@@ -427,7 +427,7 @@
     {
       "key": "Mathlib_Topology",
       "label": "Mathlib: Topology",
-      "count": 73
+      "count": 74
     },
     {
       "key": "MirrorMass",
@@ -878,6 +878,11 @@
       "key": "TriangleLabels",
       "label": "Analysis: Triangle Labels",
       "count": 22
+    },
+    {
+      "key": "TriangleOperator",
+      "label": "Analysis: Triangle Operator",
+      "count": 28
     },
     {
       "key": "TrianglePorts",
@@ -4404,6 +4409,22 @@
       "is_foundation": true
     },
     {
+      "id": "ContinuousLinearMap.map_smul_of_tower",
+      "short_name": "map_smul_of_tower",
+      "module_key": "Mathlib_Topology",
+      "module_label": "Mathlib: Topology",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {M\u2081 : Type u_4} [inst : TopologicalSpace M\u2081] [inst_1 : AddCommMonoid M\u2081] {M\u2082 : Type u_6}\n  [inst_2 : TopologicalSpace M\u2082] [inst_3 : AddCommMonoid M\u2082] {R : Type u_9} {S : Type u_10}\n  [inst_4 : Semiring S] [inst_5 : SMul R M\u2081] [inst_6 : Module S M\u2081] [inst_7 : SMul R M\u2082]\n  [inst_8 : Module S M\u2082] [LinearMap.CompatibleSMul M\u2081 M\u2082 R S] (f : M\u2081 \u2192L[S] M\u2082) (c : R) (x : M\u2081),\n  f (c \u2022 x) = c \u2022 f x",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 331,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "ContinuousOn.add",
       "short_name": "add",
       "module_key": "Mathlib_Topology",
@@ -5404,6 +5425,22 @@
       "is_foundation": true
     },
     {
+      "id": "IsScalarTower.complexToReal",
+      "short_name": "complexToReal",
+      "module_key": "Mathlib_LinearAlgebra",
+      "module_label": "Mathlib: LinearAlgebra",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {M : Type u_1} {E : Type u_2} [inst : AddCommGroup M] [inst_1 : Module \u2102 M]\n  [inst_2 : AddCommGroup E] [inst_3 : Module \u2102 E] [inst_4 : SMul M E] [IsScalarTower \u2102 M E],\n  IsScalarTower \u211d M E",
+      "docstring": "The scalar action of `\u211d` on a `\u2102`-module `E` induced by `Module.complexToReal` associates with\nanother scalar action of `M` on `E` whenever the action of `\u2102` associates with the action of `M`.",
+      "kernel_axioms": [],
+      "ast_nodes": 461,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "Matrix.IsHermitian.eigenvalues_mem_spectrum_real",
       "short_name": "eigenvalues_mem_spectrum_real",
       "module_key": "Mathlib_Matrix",
@@ -5525,8 +5562,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 55,
-      "in_deg": 6,
-      "module_reach": 3,
+      "in_deg": 7,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -38317,9 +38354,27 @@
         "Classical.choice"
       ],
       "ast_nodes": 18479,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.CoherentRead.expIntertwine",
+      "short_name": "expIntertwine",
+      "module_key": "CoherentRead",
+      "module_label": "Analysis: Coherent Read",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {E F : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u2102 E] [CompleteSpace E]\n  [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace \u2102 F] [CompleteSpace F] (A : E \u2192L[\u2102] E)\n  (B : F \u2192L[\u2102] F) (J : E \u2192L[\u2102] F),\n  (\u2200 (v : E), B (J v) = J (A v)) \u2192 \u2200 (x : E), (NormedSpace.exp B) (J x) = J ((NormedSpace.exp A) x)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 4459,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.CommonScale.feasible",
@@ -45765,9 +45820,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 10,
-      "in_deg": 4,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 17,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleFinite.Basis",
@@ -45783,9 +45838,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 42,
-      "in_deg": 5,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 8,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleFinite.Layout",
@@ -45815,9 +45870,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 27,
-      "in_deg": 6,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 7,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleFinite.Layout.index",
@@ -45901,8 +45956,8 @@
         "Quot.sound"
       ],
       "ast_nodes": 4047,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -45937,9 +45992,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 198,
-      "in_deg": 2,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleFinite.finiteColumn",
@@ -45991,9 +46046,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 7,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
@@ -46009,8 +46064,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -46028,9 +46083,9 @@
         "Quot.sound"
       ],
       "ast_nodes": 502,
-      "in_deg": 2,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 13,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleFinite.locality",
@@ -46063,9 +46118,9 @@
         "Quot.sound"
       ],
       "ast_nodes": 848,
-      "in_deg": 3,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 6,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleFinite.pad",
@@ -46079,9 +46134,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 392,
-      "in_deg": 3,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 7,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleFinite.slot",
@@ -46129,9 +46184,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 254,
-      "in_deg": 7,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 15,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleIsolation.depth",
@@ -46177,8 +46232,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 4,
-      "in_deg": 55,
-      "module_reach": 4,
+      "in_deg": 57,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -46521,8 +46576,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 34,
-      "in_deg": 18,
-      "module_reach": 3,
+      "in_deg": 20,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -46542,6 +46597,500 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.TriangleOperator.Device",
+      "short_name": "Device",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d : \u2115} \u2192 (Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 174,
+      "in_deg": 11,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.H",
+      "short_name": "H",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d : \u2115} \u2192\n  (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) \u2192\n    EuclideanSpace \u2102 (Trunk.TriangleOperator.Device t) \u2192L[\u2102]\n      EuclideanSpace \u2102 (Trunk.TriangleOperator.Device t)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 11018,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "short_name": "Ideal",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 Type",
+      "docstring": "Remove irrelevant values of a front outside the triangle.",
+      "kernel_axioms": [],
+      "ast_nodes": 166,
+      "in_deg": 17,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.J",
+      "short_name": "J",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d : \u2115} \u2192\n  (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) \u2192\n    Trunk.TriangleOperator.Query d \u2192\n      Matrix (Trunk.TriangleOperator.Device t) (Trunk.TriangleOperator.Ideal (2 * d + 1)) \u2102",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 1588,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.K",
+      "short_name": "K",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d : \u2115} \u2192\n  (Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) \u2192\n    EuclideanSpace \u2102 (Trunk.TriangleOperator.Ideal (2 * d + 1)) \u2192L[\u2102]\n      EuclideanSpace \u2102 (Trunk.TriangleOperator.Ideal (2 * d + 1))",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 28582,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.Query",
+      "short_name": "Query",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 20,
+      "in_deg": 10,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.Space",
+      "short_name": "Space",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(n : Type) \u2192 [Fintype n] \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 18,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.action",
+      "short_name": "action",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d : \u2115} (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) (q : Trunk.TriangleOperator.Query d)\n  (v : Trunk.TriangleOperator.Space (Trunk.TriangleOperator.Ideal (2 * d + 1))),\n  (Trunk.TriangleOperator.H t) ((Trunk.TriangleOperator.embed t q) v) =\n    (Trunk.TriangleOperator.embed t q) ((Trunk.TriangleOperator.K t) v)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 12915,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.clock",
+      "short_name": "clock",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192\n  (Trunk.TriangleSum.Cell L \u2192 \u211d) \u2192\n    Matrix (Trunk.TriangleOperator.Ideal L) (Trunk.TriangleOperator.Ideal L) \u2102",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 2504,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.code",
+      "short_name": "code",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d : \u2115} \u2192\n  (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) \u2192\n    Trunk.TriangleOperator.Query d \u2192\n      Trunk.TriangleOperator.Ideal (2 * d + 1) \u2192 Trunk.TriangleOperator.Device t",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 720,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "short_name": "deviceFintype",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d : \u2115} \u2192 (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) \u2192 Fintype (Trunk.TriangleOperator.Device t)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 132,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.distinct",
+      "short_name": "distinct",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d : \u2115} (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) (done : Bool),\n  Function.Injective fun q => Trunk.TriangleOperator.io t q done",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 83,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.down",
+      "short_name": "down",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192\n  (f : Trunk.TriangleOperator.Ideal L) \u2192\n    (c : Trunk.TriangleSum.Cell L) \u2192\n      Trunk.TrianglePorts.removable (\u2191f) c.i c.j \u2192 Trunk.TriangleOperator.Ideal L",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 774,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.down.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} (f f_1 : Trunk.TriangleOperator.Ideal L) (e_f : f = f_1)\n  (c c_1 : Trunk.TriangleSum.Cell L) (e_c : c = c_1)\n  (h : Trunk.TrianglePorts.removable (\u2191f) c.i c.j),\n  Trunk.TriangleOperator.down f c h = Trunk.TriangleOperator.down f_1 c_1 \u22ef",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 707,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.embed",
+      "short_name": "embed",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d : \u2115} \u2192\n  (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) \u2192\n    Trunk.TriangleOperator.Query d \u2192\n      Trunk.TriangleOperator.Space (Trunk.TriangleOperator.Ideal (2 * d + 1)) \u2192L[\u2102]\n        Trunk.TriangleOperator.Space (Trunk.TriangleOperator.Device t)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 55718,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.empty",
+      "short_name": "empty",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(L : \u2115) \u2192 Trunk.TriangleOperator.Ideal L",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 210,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.evolution",
+      "short_name": "evolution",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d : \u2115} (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) (z : \u2102)\n  (Q : Finset (Trunk.TriangleOperator.Query d)) (b : Trunk.TriangleOperator.Query d \u2192 \u2102),\n  (NormedSpace.exp (z \u2022 Trunk.TriangleOperator.H t))\n      (\u2211 q \u2208 Q, b q \u2022 Trunk.TriangleOperator.ket (Trunk.TriangleOperator.io t q false)) =\n    \u2211 q \u2208 Q,\n      b q \u2022\n        (Trunk.TriangleOperator.embed t q)\n          ((NormedSpace.exp (z \u2022 Trunk.TriangleOperator.K t))\n            (Trunk.TriangleOperator.ket (Trunk.TriangleOperator.empty (2 * d + 1))))",
+      "docstring": "Exact reduction at every time, without any bracket or spectral hypotheses.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 59121,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.full",
+      "short_name": "full",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(L : \u2115) \u2192 Trunk.TriangleOperator.Ideal L",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 410,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "short_name": "idealFintype",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 Fintype (Trunk.TriangleOperator.Ideal L)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 18,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.instFiniteIdeal",
+      "short_name": "instFiniteIdeal",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115}, Finite (Trunk.TriangleOperator.Ideal L)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "short_name": "intertwine",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d : \u2115} (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) (q : Trunk.TriangleOperator.Query d),\n  Trunk.TriangleFinite.matrix (Trunk.TriangleFinite.layout d t) * Trunk.TriangleOperator.J t q =\n    Trunk.TriangleOperator.J t q * Trunk.TriangleOperator.clock t",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 1241,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.io",
+      "short_name": "io",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d : \u2115} \u2192\n  (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) \u2192\n    Trunk.TriangleOperator.Query d \u2192 Bool \u2192 Trunk.TriangleOperator.Device t",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 832,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.ket",
+      "short_name": "ket",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{n : Type} \u2192 [inst : Fintype n] \u2192 [DecidableEq n] \u2192 n \u2192 Trunk.TriangleOperator.Space n",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 52,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.portState",
+      "short_name": "portState",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 Trunk.TriangleLabels.Word \u2192 Bool \u2192 Trunk.TriangleSites.Site L \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 192,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.readout",
+      "short_name": "readout",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d : \u2115} (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) (s : \u211d)\n  (R D Z :\n    Trunk.TriangleOperator.Space (Trunk.TriangleOperator.Ideal (2 * d + 1)) \u2192L[\u2102]\n      Trunk.TriangleOperator.Space (Trunk.TriangleOperator.Ideal (2 * d + 1))),\n  s \u2022 Trunk.TriangleOperator.K t = R + D \u2192\n    D * R - R * D = Z \u2192\n      Z * R - R * Z = -2 \u2022 R \u2192\n        Z * D - D * Z = 2 \u2022 D \u2192\n          IsSelfAdjoint (R + D) \u2192\n            \u2200 (\u03bc : \u2102),\n              Z (Trunk.TriangleOperator.ket (Trunk.TriangleOperator.empty (2 * d + 1))) =\n                  \u03bc \u2022 Trunk.TriangleOperator.ket (Trunk.TriangleOperator.empty (2 * d + 1)) \u2192\n                (\u2200 (v : Trunk.TriangleOperator.Space (Trunk.TriangleOperator.Ideal (2 * d + 1))),\n                    Z v = -\u03bc \u2022 v \u2192\n                      \u2203 a,\n                        v =\n                          a \u2022\n                            Trunk.TriangleOperator.ket (Trunk.TriangleOperator.full (2 * d + 1))) \u2192\n                  \u2203 a,\n                    \u2016a\u2016 = 1 \u2227\n                      \u2200 (Q : Finset (Trunk.TriangleOperator.Query d))\n                        (b : Trunk.TriangleOperator.Query d \u2192 \u2102),\n                        (NormedSpace.exp\n                              ((Real.pi / 2 * s) \u2022 -Complex.I \u2022 Trunk.TriangleOperator.H t))\n                            (\u2211 q \u2208 Q,\n                              b q \u2022\n                                Trunk.TriangleOperator.ket (Trunk.TriangleOperator.io t q false)) =\n                          a \u2022\n                            \u2211 q \u2208 Q,\n                              b q \u2022\n                                Trunk.TriangleOperator.ket\n                                  (Trunk.TriangleOperator.io t (Trunk.TriangleOperator.xorRead q)\n                                    true)",
+      "docstring": "All hypotheses on the dynamics are now confined to the finite clock.\nThe Hamiltonian and the maps for each binary input are fixed above.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 238779,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.up",
+      "short_name": "up",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192\n  (f : Trunk.TriangleOperator.Ideal L) \u2192\n    (c : Trunk.TriangleSum.Cell L) \u2192\n      Trunk.TrianglePorts.addable (\u2191f) c.i c.j \u2192 Trunk.TriangleOperator.Ideal L",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 808,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.up.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} (f f_1 : Trunk.TriangleOperator.Ideal L) (e_f : f = f_1)\n  (c c_1 : Trunk.TriangleSum.Cell L) (e_c : c = c_1) (h : Trunk.TrianglePorts.addable (\u2191f) c.i c.j),\n  Trunk.TriangleOperator.up f c h = Trunk.TriangleOperator.up f_1 c_1 \u22ef",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 707,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleOperator.xorRead",
+      "short_name": "xorRead",
+      "module_key": "TriangleOperator",
+      "module_label": "Analysis: Triangle Operator",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d : \u2115} \u2192 Trunk.TriangleOperator.Query d \u2192 Trunk.TriangleOperator.Query d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 154,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.TrianglePorts.Front",
       "short_name": "Front",
       "module_key": "TrianglePorts",
@@ -46553,8 +47102,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 3,
-      "in_deg": 32,
-      "module_reach": 5,
+      "in_deg": 47,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -46585,8 +47134,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 19,
-      "in_deg": 22,
-      "module_reach": 4,
+      "in_deg": 37,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -46953,8 +47502,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 132,
-      "in_deg": 11,
-      "module_reach": 5,
+      "in_deg": 15,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -46969,8 +47518,8 @@
       "docstring": "A legal forward move yields a closed front, even on the diagonal.",
       "kernel_axioms": [],
       "ast_nodes": 92,
-      "in_deg": 8,
-      "module_reach": 3,
+      "in_deg": 10,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -47065,8 +47614,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 126,
-      "in_deg": 10,
-      "module_reach": 4,
+      "in_deg": 14,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -47243,8 +47792,8 @@
       "docstring": "Ambient names. Only labels in the finite transition list are wired.",
       "kernel_axioms": [],
       "ast_nodes": 3,
-      "in_deg": 28,
-      "module_reach": 2,
+      "in_deg": 37,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47373,9 +47922,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 46,
-      "in_deg": 6,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 7,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSites.enabled",
@@ -47545,8 +48094,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 268,
-      "in_deg": 6,
-      "module_reach": 2,
+      "in_deg": 8,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47649,8 +48198,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 3,
-      "in_deg": 42,
-      "module_reach": 3,
+      "in_deg": 61,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -47665,8 +48214,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 43,
-      "in_deg": 7,
-      "module_reach": 3,
+      "in_deg": 8,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -47681,8 +48230,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 15,
-      "in_deg": 28,
-      "module_reach": 3,
+      "in_deg": 35,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -47697,8 +48246,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 15,
-      "in_deg": 25,
-      "module_reach": 3,
+      "in_deg": 32,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -47713,8 +48262,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 27,
-      "in_deg": 7,
-      "module_reach": 3,
+      "in_deg": 8,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -47729,8 +48278,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 23,
-      "in_deg": 6,
-      "module_reach": 2,
+      "in_deg": 7,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -82798,6 +83347,21 @@
     },
     {
       "source": "QEDCore.Trunk.CoherentRead.coherent",
+      "target": "ContinuousLinearMap.map_smul_of_tower",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.CoherentRead.coherent",
+      "target": "IsScalarTower.complexToReal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.CoherentRead.coherent",
+      "target": "QEDCore.Trunk.CoherentRead.expIntertwine",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.CoherentRead.coherent",
       "target": "QEDCore.Trunk.PassiveClock.mirror",
       "kind": "depends_on"
     },
@@ -92649,6 +93213,1216 @@
     {
       "source": "QEDCore.Trunk.TriangleLabels.visible",
       "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.Device",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.Device",
+      "target": "QEDCore.Trunk.TriangleFinite.Basis",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.Device",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.Device",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.H",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.H",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.H",
+      "target": "QEDCore.Trunk.TriangleFinite.matrix",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.H",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.H",
+      "target": "QEDCore.Trunk.TriangleOperator.Device",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.H",
+      "target": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.H",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.H",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.J",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.J",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.J",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.J",
+      "target": "QEDCore.Trunk.TriangleOperator.Device",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.J",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.J",
+      "target": "QEDCore.Trunk.TriangleOperator.Query",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.J",
+      "target": "QEDCore.Trunk.TriangleOperator.code",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.J",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.J",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.K",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.K",
+      "target": "QEDCore.Trunk.TriangleOperator.clock",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.K",
+      "target": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.K",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.K",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.K",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.Query",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleFinite.Basis",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleFinite.matrix",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleOperator.Device",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleOperator.H",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleOperator.J",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleOperator.K",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleOperator.Query",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleOperator.Space",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleOperator.clock",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleOperator.embed",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.action",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.clock",
+      "target": "QEDCore.Trunk.TriangleFinite.instFiniteCell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.clock",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.clock",
+      "target": "QEDCore.Trunk.TriangleOperator.down",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.clock",
+      "target": "QEDCore.Trunk.TriangleOperator.up",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.clock",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.clock",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.clock",
+      "target": "QEDCore.Trunk.TrianglePorts.addable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.clock",
+      "target": "QEDCore.Trunk.TrianglePorts.removable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.clock",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.clock",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.clock",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.code",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.code",
+      "target": "QEDCore.Trunk.TriangleFinite.encode",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.code",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.code",
+      "target": "QEDCore.Trunk.TriangleFinite.pad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.code",
+      "target": "QEDCore.Trunk.TriangleOperator.Device",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.code",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.code",
+      "target": "QEDCore.Trunk.TriangleOperator.Query",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.code",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.code",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.code",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "target": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "target": "QEDCore.Trunk.TriangleOperator.Device",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.distinct",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.distinct",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.distinct",
+      "target": "QEDCore.Trunk.TriangleFinite.pad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.distinct",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.distinct",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.distinct",
+      "target": "QEDCore.Trunk.TriangleLabels.view",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.distinct",
+      "target": "QEDCore.Trunk.TriangleOperator.Device",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.distinct",
+      "target": "QEDCore.Trunk.TriangleOperator.Query",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.distinct",
+      "target": "QEDCore.Trunk.TriangleOperator.io",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.distinct",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.distinct",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down",
+      "target": "QEDCore.Trunk.TrianglePorts.removable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down",
+      "target": "QEDCore.Trunk.TriangleSites.atCell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down",
+      "target": "QEDCore.Trunk.TriangleSites.retreat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down.congr_simp",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down.congr_simp",
+      "target": "QEDCore.Trunk.TriangleOperator.down",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down.congr_simp",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down.congr_simp",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down.congr_simp",
+      "target": "QEDCore.Trunk.TrianglePorts.removable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down.congr_simp",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down.congr_simp",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.down.congr_simp",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.embed",
+      "target": "QEDCore.Trunk.TriangleOperator.Device",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.embed",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.embed",
+      "target": "QEDCore.Trunk.TriangleOperator.J",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.embed",
+      "target": "QEDCore.Trunk.TriangleOperator.Query",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.embed",
+      "target": "QEDCore.Trunk.TriangleOperator.Space",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.embed",
+      "target": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.embed",
+      "target": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.embed",
+      "target": "QEDCore.Trunk.TriangleOperator.instFiniteIdeal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.embed",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.embed",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.embed",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.empty",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.empty",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.empty",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.CoherentRead.expIntertwine",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.Device",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.H",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.K",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.Query",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.Space",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.action",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.code",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.embed",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.empty",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.io",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleOperator.ket",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.full",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.full",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.full",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "target": "QEDCore.Trunk.TriangleOperator.instFiniteIdeal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.instFiniteIdeal",
+      "target": "QEDCore.Trunk.TriangleFinite.instFiniteCell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.instFiniteIdeal",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.instFiniteIdeal",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.instFiniteIdeal",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.instFiniteIdeal",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.instFiniteIdeal",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.instFiniteIdeal",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "Matrix.ext",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleFinite.Basis",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleFinite.encode",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleFinite.instFiniteCell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleFinite.matrix",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleFinite.pad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleOperator.Device",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleOperator.J",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleOperator.Query",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleOperator.clock",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleOperator.code",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleOperator.down",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleOperator.up",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TrianglePorts.addable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TrianglePorts.advance",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TrianglePorts.removable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleSites.retreat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.intertwine",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.io",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.io",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.io",
+      "target": "QEDCore.Trunk.TriangleFinite.pad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.io",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.io",
+      "target": "QEDCore.Trunk.TriangleOperator.Device",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.io",
+      "target": "QEDCore.Trunk.TriangleOperator.Query",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.io",
+      "target": "QEDCore.Trunk.TriangleOperator.portState",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.io",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.io",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.ket",
+      "target": "QEDCore.Trunk.TriangleOperator.Space",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.portState",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.portState",
+      "target": "QEDCore.Trunk.TriangleLabels.view",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.portState",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "ContinuousLinearMap.map_smul_of_tower",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "IsScalarTower.complexToReal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.CoherentRead.coherent",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.Device",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.H",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.K",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.Query",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.Space",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.action",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.code",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.embed",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.empty",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.full",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.io",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.ket",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleOperator.xorRead",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up",
+      "target": "QEDCore.Trunk.TrianglePorts.addable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up",
+      "target": "QEDCore.Trunk.TrianglePorts.advance",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.hi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.lo",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.mid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up.congr_simp",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up.congr_simp",
+      "target": "QEDCore.Trunk.TriangleOperator.up",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up.congr_simp",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up.congr_simp",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up.congr_simp",
+      "target": "QEDCore.Trunk.TrianglePorts.addable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up.congr_simp",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up.congr_simp",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.up.congr_simp",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.xorRead",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.xorRead",
+      "target": "QEDCore.Trunk.TriangleOperator.Query",
       "kind": "depends_on"
     },
     {
