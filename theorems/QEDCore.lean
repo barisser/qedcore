@@ -82,6 +82,7 @@ import QEDCore.Analysis.TriangleIsolation
 import QEDCore.Analysis.TriangleLabels
 import QEDCore.Analysis.TrianglePorts
 import QEDCore.Analysis.TriangleReservoir
+import QEDCore.Analysis.TriangleSites
 import QEDCore.Analysis.TriangleStep
 import QEDCore.Analysis.TriangleSum
 import QEDCore.Canon.MathlibCanon
