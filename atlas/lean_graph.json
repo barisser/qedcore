@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2718,
-    "theorems": 1456,
-    "defs": 1262,
+    "nodes": 2727,
+    "theorems": 1459,
+    "defs": 1268,
     "foundations": 519,
-    "edges": 8461,
+    "edges": 8472,
     "bridge_edges": 0,
-    "modules": 177
+    "modules": 178
   },
   "modules": [
     {
@@ -862,6 +862,11 @@
     {
       "key": "TrianglePorts",
       "label": "Analysis: Triangle Ports",
+      "count": 9
+    },
+    {
+      "key": "TriangleReservoir",
+      "label": "Analysis: Triangle Reservoir",
       "count": 9
     },
     {
@@ -45768,6 +45773,150 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.TriangleReservoir.balance",
+      "short_name": "balance",
+      "module_key": "TriangleReservoir",
+      "module_label": "Analysis: Triangle Reservoir",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (d i : \u2115),\n  0 < d \u2192\n    1 \u2264 i \u2192\n      i < 2 * (2 * d + 1) \u2192\n        have L := 2 * d + 1;\n        1 \u2264 Trunk.TriangleReservoir.vertical L i \u2227\n          Trunk.TriangleReservoir.vertical L i \u2264 4 \u2227\n            (if i = 1 then 1 else Trunk.TriangleReservoir.vertical L (i - 1)) +\n                    Trunk.TriangleReservoir.word L i +\n                  Trunk.TriangleReservoir.cost (Trunk.TriangleReservoir.spend L i) =\n                (Trunk.TriangleReservoir.vertical L i + if i = 1 then 0 else 1) +\n                  Trunk.TriangleReservoir.cost (Trunk.TriangleReservoir.store L i) \u2227\n              Trunk.TriangleReservoir.store L i \u2264 d \u2227 Trunk.TriangleReservoir.spend L i \u2264 d",
+      "docstring": "The first column starts with one trigger and a word rail.\nEvery interior row emits a unit horizontal token. The last row\nturns the last vertical token into the first token of the reflected\nschedule. Both sides of each equality are in units of the minimum gap.",
+      "kernel_axioms": [],
+      "ast_nodes": 468,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleReservoir.cost",
+      "short_name": "cost",
+      "module_key": "TriangleReservoir",
+      "module_label": "Analysis: Triangle Reservoir",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 58,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleReservoir.guard",
+      "short_name": "guard",
+      "module_key": "TriangleReservoir",
+      "module_label": "Analysis: Triangle Reservoir",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (d i k : \u2115),\n  1 \u2264 k \u2192\n    k \u2264 d \u2192\n      1 \u2264 i \u2192\n        i < 2 * (2 * d + 1) \u2192\n          have L := 2 * d + 1;\n          (Trunk.TriangleReservoir.store L i = k \u2194\n              \u00acTrunk.TriangleReservoir.held L (i - 1) k \u2227 Trunk.TriangleReservoir.held L i k) \u2227\n            (Trunk.TriangleReservoir.spend L i = k \u2194\n              Trunk.TriangleReservoir.held L (i - 1) k \u2227 \u00acTrunk.TriangleReservoir.held L i k)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 302,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleReservoir.held",
+      "short_name": "held",
+      "module_key": "TriangleReservoir",
+      "module_label": "Analysis: Triangle Reservoir",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Prop",
+      "docstring": "A schedule executed through position t has a unit of occupancy\non rail k precisely between its two events.",
+      "kernel_axioms": [],
+      "ast_nodes": 98,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleReservoir.pairing",
+      "short_name": "pairing",
+      "module_key": "TriangleReservoir",
+      "module_label": "Analysis: Triangle Reservoir",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (d i k : \u2115),\n  1 \u2264 k \u2192\n    k \u2264 d \u2192\n      1 \u2264 i \u2192\n        i < 2 * (2 * d + 1) \u2192\n          have L := 2 * d + 1;\n          (Trunk.TriangleReservoir.store L i = k \u2194 i = 2 * k) \u2227\n            (Trunk.TriangleReservoir.spend L i = k \u2194 i = L + 2 * k) \u2227\n              1 < 2 * k \u2227 2 * k < L + 2 * k \u2227 L + 2 * k < 2 * L",
+      "docstring": "Every temporary rail has a unique producer and a unique consumer.\nThese are strictly ordered, even when the rest of the grid advances\nasynchronously.",
+      "kernel_axioms": [],
+      "ast_nodes": 490,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleReservoir.spend",
+      "short_name": "spend",
+      "module_key": "TriangleReservoir",
+      "module_label": "Analysis: Triangle Reservoir",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 390,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleReservoir.store",
+      "short_name": "store",
+      "module_key": "TriangleReservoir",
+      "module_label": "Analysis: Triangle Reservoir",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 196,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleReservoir.vertical",
+      "short_name": "vertical",
+      "module_key": "TriangleReservoir",
+      "module_label": "Analysis: Triangle Reservoir",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 140,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleReservoir.word",
+      "short_name": "word",
+      "module_key": "TriangleReservoir",
+      "module_label": "Analysis: Triangle Reservoir",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 224,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "abs_real_inner_le_norm",
       "short_name": "abs_real_inner_le_norm",
       "module_key": "Mathlib_InnerProductSpace",
@@ -89096,6 +89245,61 @@
     {
       "source": "QEDCore.Trunk.TrianglePorts.removable",
       "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleReservoir.balance",
+      "target": "QEDCore.Trunk.TriangleReservoir.cost",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleReservoir.balance",
+      "target": "QEDCore.Trunk.TriangleReservoir.spend",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleReservoir.balance",
+      "target": "QEDCore.Trunk.TriangleReservoir.store",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleReservoir.balance",
+      "target": "QEDCore.Trunk.TriangleReservoir.vertical",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleReservoir.balance",
+      "target": "QEDCore.Trunk.TriangleReservoir.word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleReservoir.guard",
+      "target": "QEDCore.Trunk.TriangleReservoir.held",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleReservoir.guard",
+      "target": "QEDCore.Trunk.TriangleReservoir.pairing",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleReservoir.guard",
+      "target": "QEDCore.Trunk.TriangleReservoir.spend",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleReservoir.guard",
+      "target": "QEDCore.Trunk.TriangleReservoir.store",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleReservoir.pairing",
+      "target": "QEDCore.Trunk.TriangleReservoir.spend",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleReservoir.pairing",
+      "target": "QEDCore.Trunk.TriangleReservoir.store",
       "kind": "depends_on"
     },
     {

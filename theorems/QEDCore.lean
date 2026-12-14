@@ -78,6 +78,7 @@ import QEDCore.Analysis.SquaredSelector
 import QEDCore.Analysis.TiltedTest
 import QEDCore.Analysis.TriangleIsolation
 import QEDCore.Analysis.TrianglePorts
+import QEDCore.Analysis.TriangleReservoir
 import QEDCore.Canon.MathlibCanon
 import QEDCore.DynamicalSystems.ChebIntGram
 import QEDCore.DynamicalSystems.CoolingSweep
