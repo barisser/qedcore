@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2540,
-    "theorems": 1354,
+    "nodes": 2541,
+    "theorems": 1355,
     "defs": 1186,
     "foundations": 477,
     "edges": 7993,
     "bridge_edges": 0,
-    "modules": 146
+    "modules": 147
   },
   "modules": [
     {
@@ -192,6 +192,11 @@
     {
       "key": "IsotopeDrift",
       "label": "Analysis: Isotope Drift",
+      "count": 1
+    },
+    {
+      "key": "IsotopeResponse",
+      "label": "Analysis: Isotope Response",
       "count": 1
     },
     {
@@ -40659,6 +40664,24 @@
       "docstring": "Exact feasibility of three interval-valued series on any common index set.\nRescale the three mass coordinates to 0, t, 1. The two outer curves may vary\narbitrarily. A constant offset absorbs any fixed isotope-specific biases.\nThe middle series has an additional free deviation of radius d at each site.\nPairwise testing is complete for these marginal bands.",
       "kernel_axioms": [],
       "ast_nodes": 681,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.IsotopeResponse.recover_response",
+      "short_name": "recover_response",
+      "module_key": "IsotopeResponse",
+      "module_label": "Analysis: Isotope Response",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {K : Type u_1} {V : Type u_2} {U : Type u_3} {W : Type u_4} [inst : Field K]\n  [inst_1 : AddCommGroup V] [inst_2 : Module K V] [FiniteDimensional K V] [inst_4 : AddCommGroup U]\n  [inst_5 : Module K U] [FiniteDimensional K U] [inst_7 : AddCommGroup W] [inst_8 : Module K W]\n  (T : V \u2192\u2097[K] W) (N : V \u2192\u2097[K] U) (A : U \u2192\u2097[K] W) (p : V \u2192\u2097[K] K) (X : W),\n  Module.finrank K U < Module.finrank K V \u2192\n    Function.Injective \u21d1T \u2192 (\u2200 (v : V), T v = A (N v) + p v \u2022 X) \u2192 \u2203! w, T w = X \u2227 N w = 0 \u2227 p w = 1",
+      "docstring": "A full-column-rank observation map built from fewer nuisance coordinates\nthan inputs and one separable term determines a contrast for the electronic\nresponse. The contrast kills every nuisance coordinate, even if the isotope\ndependence of the separable term was not specified in advance.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 2217,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
