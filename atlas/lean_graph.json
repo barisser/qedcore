@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2727,
-    "theorems": 1459,
-    "defs": 1268,
+    "nodes": 2733,
+    "theorems": 1461,
+    "defs": 1272,
     "foundations": 519,
-    "edges": 8472,
+    "edges": 8483,
     "bridge_edges": 0,
-    "modules": 178
+    "modules": 179
   },
   "modules": [
     {
@@ -98,6 +98,11 @@
       "key": "ClassicalSolid",
       "label": "Classical Solid",
       "count": 8
+    },
+    {
+      "key": "ClockDiamond",
+      "label": "Analysis: Clock Diamond",
+      "count": 6
     },
     {
       "key": "CommonScale",
@@ -38162,6 +38167,110 @@
       "ast_nodes": 135,
       "in_deg": 0,
       "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.ClockDiamond.add",
+      "short_name": "add",
+      "module_key": "ClockDiamond",
+      "module_label": "Analysis: Clock Diamond",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b1 : Type u_1} \u2192 [PartialOrder \u03b1] \u2192 Set \u03b1 \u2192 \u03b1 \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 74,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.ClockDiamond.cancel",
+      "short_name": "cancel",
+      "module_key": "ClockDiamond",
+      "module_label": "Analysis: Clock Diamond",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} [inst : PartialOrder \u03b1] (s : Set \u03b1),\n  IsLowerSet s \u2192\n    \u2200 (x y : \u03b1),\n      x \u2260 y \u2192\n        \u2200 (f : Set \u03b1 \u2192 \u211d),\n          Trunk.ClockDiamond.up x (Trunk.ClockDiamond.down y f) s =\n            Trunk.ClockDiamond.down y (Trunk.ClockDiamond.up x f) s",
+      "docstring": "All different-tile terms cancel on order ideals, regardless of the\nedge weights assigned to the tiles.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 87,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.ClockDiamond.commutator",
+      "short_name": "commutator",
+      "module_key": "ClockDiamond",
+      "module_label": "Analysis: Clock Diamond",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} [inst : PartialOrder \u03b1] (s : Set \u03b1),\n  IsLowerSet s \u2192\n    \u2200 (tiles : Finset \u03b1) (w : \u03b1 \u2192 \u211d) (f : Set \u03b1 \u2192 \u211d),\n      \u2211 x \u2208 tiles,\n            \u2211 y \u2208 tiles, w x * w y * Trunk.ClockDiamond.up x (Trunk.ClockDiamond.down y f) s -\n          \u2211 y \u2208 tiles,\n            \u2211 x \u2208 tiles, w y * w x * Trunk.ClockDiamond.down y (Trunk.ClockDiamond.up x f) s =\n        (\u2211 x \u2208 tiles,\n            w x ^ 2 *\n              ((if Trunk.ClockDiamond.add s x then 1 else 0) -\n                if Trunk.ClockDiamond.drop s x then 1 else 0)) *\n          f s",
+      "docstring": "Full two-step action, including the diagonal boundary terms.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 413,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.ClockDiamond.down",
+      "short_name": "down",
+      "module_key": "ClockDiamond",
+      "module_label": "Analysis: Clock Diamond",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b1 : Type u_1} \u2192 [PartialOrder \u03b1] \u2192 \u03b1 \u2192 (Set \u03b1 \u2192 \u211d) \u2192 Set \u03b1 \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 102,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.ClockDiamond.drop",
+      "short_name": "drop",
+      "module_key": "ClockDiamond",
+      "module_label": "Analysis: Clock Diamond",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b1 : Type u_1} \u2192 [PartialOrder \u03b1] \u2192 Set \u03b1 \u2192 \u03b1 \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 82,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.ClockDiamond.up",
+      "short_name": "up",
+      "module_key": "ClockDiamond",
+      "module_label": "Analysis: Clock Diamond",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b1 : Type u_1} \u2192 [PartialOrder \u03b1] \u2192 \u03b1 \u2192 (Set \u03b1 \u2192 \u211d) \u2192 Set \u03b1 \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 92,
+      "in_deg": 2,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -80710,6 +80819,61 @@
     {
       "source": "QEDCore.Trunk.BoundaryKernel.component",
       "target": "QEDCore.Trunk.BoundaryKernel.Walk",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ClockDiamond.cancel",
+      "target": "QEDCore.Trunk.ClockDiamond.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ClockDiamond.cancel",
+      "target": "QEDCore.Trunk.ClockDiamond.down",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ClockDiamond.cancel",
+      "target": "QEDCore.Trunk.ClockDiamond.drop",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ClockDiamond.cancel",
+      "target": "QEDCore.Trunk.ClockDiamond.up",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ClockDiamond.commutator",
+      "target": "QEDCore.Trunk.ClockDiamond.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ClockDiamond.commutator",
+      "target": "QEDCore.Trunk.ClockDiamond.cancel",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ClockDiamond.commutator",
+      "target": "QEDCore.Trunk.ClockDiamond.down",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ClockDiamond.commutator",
+      "target": "QEDCore.Trunk.ClockDiamond.drop",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ClockDiamond.commutator",
+      "target": "QEDCore.Trunk.ClockDiamond.up",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ClockDiamond.down",
+      "target": "QEDCore.Trunk.ClockDiamond.drop",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.ClockDiamond.up",
+      "target": "QEDCore.Trunk.ClockDiamond.add",
       "kind": "depends_on"
     },
     {
