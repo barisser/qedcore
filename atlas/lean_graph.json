@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2542,
-    "theorems": 1356,
+    "nodes": 2543,
+    "theorems": 1357,
     "defs": 1186,
     "foundations": 477,
-    "edges": 7993,
+    "edges": 7996,
     "bridge_edges": 0,
-    "modules": 148
+    "modules": 149
   },
   "modules": [
     {
@@ -208,6 +208,11 @@
       "key": "JointCosmology",
       "label": "Joint Cosmology",
       "count": 5
+    },
+    {
+      "key": "LindbladCongruence",
+      "label": "Analysis: Lindblad Congruence",
+      "count": 1
     },
     {
       "key": "LorenzCert01",
@@ -5215,8 +5220,8 @@
         "Quot.sound"
       ],
       "ast_nodes": 281,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": true
     },
     {
@@ -5234,8 +5239,8 @@
         "Quot.sound"
       ],
       "ast_nodes": 207,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": true
     },
     {
@@ -34482,8 +34487,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 47,
-      "in_deg": 11,
-      "module_reach": 3,
+      "in_deg": 12,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -40703,6 +40708,22 @@
         "Classical.choice"
       ],
       "ast_nodes": 2217,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.LindbladCongruence.certificate",
+      "short_name": "certificate",
+      "module_key": "LindbladCongruence",
+      "module_label": "Analysis: Lindblad Congruence",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] (A R : Matrix n n \u211d),\n  A.IsHermitian \u2192\n    (\u2200 (i : n), \u2211 j \u2208 Finset.univ.erase i, \u2016(star R * A * R) i j\u2016 < (star R * A * R) i i) \u2192 A.PosDef",
+      "docstring": "The rounding procedure for R is arbitrary. Strict diagonal dominance\nof the congruence with positive diagonal also proves R nonsingular.",
+      "kernel_axioms": [],
+      "ast_nodes": 479,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
@@ -81805,6 +81826,21 @@
     {
       "source": "QEDCore.Trunk.IsotopeCalibration.projected_iff",
       "target": "QEDCore.Trunk.IsotopeCalibration.Fits",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.LindbladCongruence.certificate",
+      "target": "Matrix.IsHermitian.eigenvalues_mem_spectrum_real",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.LindbladCongruence.certificate",
+      "target": "Matrix.IsHermitian.posDef_iff_eigenvalues_pos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.LindbladCongruence.certificate",
+      "target": "Real.dist_eq",
       "kind": "depends_on"
     },
     {

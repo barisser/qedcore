@@ -34,6 +34,7 @@ import QEDCore.Analysis.IsotopeCut
 import QEDCore.Analysis.IsotopeDrift
 import QEDCore.Analysis.IsotopeMoment
 import QEDCore.Analysis.IsotopeResponse
+import QEDCore.Analysis.LindbladCongruence
 import QEDCore.Analysis.MirrorMass
 import QEDCore.Analysis.ObservableCertificate
 import QEDCore.Analysis.PredictionOverlap
