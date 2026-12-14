@@ -66,4 +66,26 @@ theorem balance (m : ℕ) (n : ℕ → ℝ) :
     push_cast
     ring
 
+/-- Gibbs detailed balance for the transitions of a lowering operator.
+w is the forward spectral weight, δ the dimensionless energy change.
+A negative weighted mean gives an exponential occupancy bound. -/
+theorem thermal {ι : Type*} (s : Finset ι)
+    (w δ : ι → ℝ) (g : ℝ) (hw : ∀ i ∈ s, 0 ≤ w i)
+    (reverse : ∑ i ∈ s, w i * Real.exp (-δ i) = 1 - ∑ i ∈ s, w i)
+    (drift : (∑ i ∈ s, w i * δ i) ≤ -g * ∑ i ∈ s, w i) :
+    (1 + Real.exp g) * (∑ i ∈ s, w i) ≤ 1 := by
+  have term (i) (hi : i ∈ s) :
+      w i * (Real.exp g * ((-δ i - g) + 1)) ≤ w i * Real.exp (-δ i) := by
+    apply mul_le_mul_of_nonneg_left _ (hw i hi)
+    have h := mul_le_mul_of_nonneg_left (Real.add_one_le_exp (-δ i - g))
+      (Real.exp_pos g).le
+    rwa [← Real.exp_add, show g + (-δ i - g) = -δ i by ring] at h
+  have h := sum_le_sum term
+  rw [reverse] at h
+  have e (i : ι) : w i * (Real.exp g * ((-δ i - g) + 1)) =
+      Real.exp g * ((1-g) * w i - w i * δ i) := by ring
+  simp_rw [e] at h
+  rw [← mul_sum, sum_sub_distrib, ← mul_sum] at h
+  nlinarith [mul_le_mul_of_nonneg_left drift (Real.exp_pos g).le]
+
 end QEDCore.PassiveClock
