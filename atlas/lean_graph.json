@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2818,
-    "theorems": 1496,
-    "defs": 1322,
-    "foundations": 557,
-    "edges": 8992,
+    "nodes": 2845,
+    "theorems": 1509,
+    "defs": 1336,
+    "foundations": 571,
+    "edges": 9204,
     "bridge_edges": 0,
-    "modules": 184
+    "modules": 185
   },
   "modules": [
     {
@@ -863,6 +863,11 @@
       "key": "TiltedTest",
       "label": "Analysis: Tilted Test",
       "count": 2
+    },
+    {
+      "key": "TriangleFinite",
+      "label": "Analysis: Triangle Finite",
+      "count": 27
     },
     {
       "key": "TriangleIsolation",
@@ -5520,8 +5525,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 55,
-      "in_deg": 5,
-      "module_reach": 2,
+      "in_deg": 6,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -45749,6 +45754,386 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.TriangleFinite.Addr",
+      "short_name": "Addr",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 10,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.Basis",
+      "short_name": "Basis",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 {\u03b9 : Type} \u2192 Trunk.TriangleFinite.Layout L \u03b9 \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 42,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.Layout",
+      "short_name": "Layout",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "structure",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 Type \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 5,
+      "in_deg": 15,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.Layout.cells",
+      "short_name": "cells",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 {\u03b9 : Type} \u2192 Trunk.TriangleFinite.Layout L \u03b9 \u2192 Finset (Trunk.TriangleSum.Cell L)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 27,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "short_name": "index",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 {\u03b9 : Type} \u2192 Trunk.TriangleFinite.Layout L \u03b9 \u2192 Trunk.TriangleLabels.Word \u2192 \u03b9",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 25,
+      "in_deg": 9,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.Layout.weight",
+      "short_name": "weight",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 {\u03b9 : Type} \u2192 Trunk.TriangleFinite.Layout L \u03b9 \u2192 Trunk.TriangleSum.Cell L \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 27,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.Layout.words",
+      "short_name": "words",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 {\u03b9 : Type} \u2192 Trunk.TriangleFinite.Layout L \u03b9 \u2192 Finset Trunk.TriangleLabels.Word",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 25,
+      "in_deg": 7,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.binary",
+      "short_name": "binary",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d : \u2115} (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) (D : Trunk.TriangleFinite.Addr d \u2192 Bool)\n  (a : Trunk.TriangleFinite.Addr d) (b : Bool),\n  have B := Trunk.TriangleFinite.layout d t;\n  Trunk.TriangleFinite.pad a b \u2208 B.words \u2227\n    Trunk.TriangleLabels.read (2 * d + 1) (D \u2218 B.index) (Trunk.TriangleFinite.pad a b) =\n        Trunk.TriangleFinite.pad a (b ^^ D a) \u2227\n      Trunk.TriangleLabels.read (2 * d + 1) (D \u2218 B.index) (Trunk.TriangleFinite.pad a b) \u2208 B.words",
+      "docstring": "The hardware word list is independent of data. The selected bit\nis at the original binary address, for both values of the answer.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 574,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "short_name": "binaryColumn",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d : \u2115} (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) (D : Trunk.TriangleFinite.Addr d \u2192 Bool)\n  (a : Trunk.TriangleFinite.Addr d) (b : Bool) (f : Trunk.TrianglePorts.Front (2 * (2 * d + 1)))\n  (y : Trunk.TriangleFinite.Basis (Trunk.TriangleFinite.layout d t)),\n  let B := Trunk.TriangleFinite.layout d t;\n  have x := Trunk.TriangleFinite.encode B D (Trunk.TriangleFinite.pad a b);\n  Trunk.TriangleFinite.matrix B y (x f) =\n    \u2211 c \u2208 B.cells,\n      ((if h : Trunk.TrianglePorts.addable f c.i c.j then\n          if y = x (Trunk.TrianglePorts.advance f c.i c.j h) then \u2191(t c) else 0\n        else 0) +\n        if h : Trunk.TrianglePorts.removable f c.i c.j then\n          if y = x (Trunk.TriangleSites.retreat c f h) then \u2191(t c) else 0\n        else 0)",
+      "docstring": "Exact full matrix column including the data register.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 4047,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.control",
+      "short_name": "control",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} {\u03b9 : Type} (B : Trunk.TriangleFinite.Layout L \u03b9) (c : Trunk.TriangleSum.Cell L)\n  (u : Trunk.TriangleLabels.Word) (D E : \u03b9 \u2192 Bool),\n  1 < L \u2192\n    ((c.i = L \u2192\n          c.j = L \u2192\n            D (B.index (Trunk.TriangleLabels.address L (Trunk.TriangleSum.src c u).1)) =\n              E (B.index (Trunk.TriangleLabels.address L (Trunk.TriangleSum.src c u).1))) \u2192\n        Trunk.TriangleSum.dst c (D \u2218 B.index) u = Trunk.TriangleSum.dst c (E \u2218 B.index) u) \u2227\n      (c.i = L \u2192\n        c.j = L \u2192\n          \u2200\n            s \u2208\n              Trunk.TriangleFinite.supp c (Trunk.TriangleSum.src c u)\n                (Trunk.TriangleSum.dst c (D \u2218 B.index) u),\n            Trunk.TriangleFinite.slot c s = 0 \u2228 Trunk.TriangleFinite.slot c s = 3)",
+      "docstring": "Only the central turn requires a memory control. Its routing\nsupport is contained in the incoming and outgoing diagonal rails.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 401,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.encode",
+      "short_name": "encode",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192\n  {\u03b9 : Type} \u2192\n    (B : Trunk.TriangleFinite.Layout L \u03b9) \u2192\n      (\u03b9 \u2192 Bool) \u2192\n        Trunk.TriangleLabels.Word \u2192 Trunk.TrianglePorts.Front (2 * L) \u2192 Trunk.TriangleFinite.Basis B",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 198,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "short_name": "finiteColumn",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} {\u03b9 : Type} [inst : Fintype \u03b9] (B : Trunk.TriangleFinite.Layout L \u03b9) (D : \u03b9 \u2192 Bool)\n  (w : Trunk.TriangleLabels.Word),\n  L % 2 = 1 \u2192\n    \u2200 (f : Trunk.TrianglePorts.Front (2 * L)),\n      w \u2208 B.words \u2192\n        Trunk.TriangleLabels.read L (D \u2218 B.index) w \u2208 B.words \u2192\n          \u2200 (y : Trunk.TriangleFinite.Basis B),\n            Trunk.TriangleFinite.matrix B y (Trunk.TriangleFinite.encode B D w f) =\n              if y.1 = D then\n                \u2211 c \u2208 B.cells,\n                  ((if\n                        Trunk.TrianglePorts.addable f c.i c.j \u2227\n                          y.2 = fun s => Trunk.TriangleSites.next (D \u2218 B.index) w f c \u2191s then\n                      \u2191(B.weight c)\n                    else 0) +\n                    if\n                        Trunk.TrianglePorts.removable f c.i c.j \u2227\n                          y.2 = fun s => Trunk.TriangleSites.prev (D \u2218 B.index) w f c \u2191s then\n                      \u2191(B.weight c)\n                    else 0)\n              else 0",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 1399,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "short_name": "hermitian",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} {\u03b9 : Type} [inst : Fintype \u03b9] (B : Trunk.TriangleFinite.Layout L \u03b9),\n  (Trunk.TriangleFinite.matrix B).IsHermitian",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 85,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.instFiniteCell",
+      "short_name": "instFiniteCell",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115}, Finite (Trunk.TriangleSum.Cell L)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 7,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "short_name": "instFiniteElemSiteWires",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} {\u03b9 : Type} [Fintype \u03b9] (B : Trunk.TriangleFinite.Layout L \u03b9),\n  Finite \u2191(Trunk.TriangleFinite.wires B)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 29,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.layout",
+      "short_name": "layout",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(d : \u2115) \u2192\n  (Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) \u2192\n    Trunk.TriangleFinite.Layout (2 * d + 1) (Trunk.TriangleFinite.Addr d)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 502,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.locality",
+      "short_name": "locality",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} (c : Trunk.TriangleSum.Cell L) (p q : Trunk.TriangleSum.Label),\n  Set.InjOn (Trunk.TriangleFinite.slot c) (Trunk.TriangleFinite.supp c p q)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 43,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.matrix",
+      "short_name": "matrix",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192\n  {\u03b9 : Type} \u2192\n    [Fintype \u03b9] \u2192\n      (B : Trunk.TriangleFinite.Layout L \u03b9) \u2192\n        Matrix (Trunk.TriangleFinite.Basis B) (Trunk.TriangleFinite.Basis B) \u2102",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 848,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.pad",
+      "short_name": "pad",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d : \u2115} \u2192 Trunk.TriangleFinite.Addr d \u2192 Bool \u2192 Trunk.TriangleLabels.Word",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 392,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.slot",
+      "short_name": "slot",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 Trunk.TriangleSum.Cell L \u2192 Trunk.TriangleSites.Site L \u2192 Fin 4",
+      "docstring": "Two input slots and two output slots. Buffers reuse absent boundary\nslots regardless of the sign of the buffer operation.",
+      "kernel_axioms": [],
+      "ast_nodes": 800,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.supp",
+      "short_name": "supp",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192\n  Trunk.TriangleSum.Cell L \u2192\n    Trunk.TriangleSum.Label \u2192 Trunk.TriangleSum.Label \u2192 Set (Trunk.TriangleSites.Site L)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 56,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleFinite.wires",
+      "short_name": "wires",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 {\u03b9 : Type} \u2192 Trunk.TriangleFinite.Layout L \u03b9 \u2192 Set (Trunk.TriangleSites.Site L)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 254,
+      "in_deg": 7,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.TriangleIsolation.depth",
       "short_name": "depth",
       "module_key": "TriangleIsolation",
@@ -45792,8 +46177,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 4,
-      "in_deg": 37,
-      "module_reach": 3,
+      "in_deg": 55,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -45828,8 +46213,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 82,
-      "in_deg": 4,
-      "module_reach": 2,
+      "in_deg": 6,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -45846,8 +46231,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 50,
-      "in_deg": 13,
-      "module_reach": 3,
+      "in_deg": 14,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -46000,8 +46385,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 50,
-      "in_deg": 7,
-      "module_reach": 3,
+      "in_deg": 8,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -46052,8 +46437,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 54,
-      "in_deg": 11,
-      "module_reach": 3,
+      "in_deg": 15,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -46168,8 +46553,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 3,
-      "in_deg": 29,
-      "module_reach": 4,
+      "in_deg": 32,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -46488,8 +46873,8 @@
       "docstring": "Matrix element of a product of lowering and raising operators,\non one site. Unused sites carry the identity.",
       "kernel_axioms": [],
       "ast_nodes": 54,
-      "in_deg": 8,
-      "module_reach": 3,
+      "in_deg": 10,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -46568,8 +46953,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 132,
-      "in_deg": 9,
-      "module_reach": 4,
+      "in_deg": 11,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -46584,8 +46969,8 @@
       "docstring": "A legal forward move yields a closed front, even on the diagonal.",
       "kernel_axioms": [],
       "ast_nodes": 92,
-      "in_deg": 6,
-      "module_reach": 2,
+      "in_deg": 8,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -46680,8 +47065,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 126,
-      "in_deg": 8,
-      "module_reach": 3,
+      "in_deg": 10,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -46858,9 +47243,9 @@
       "docstring": "Ambient names. Only labels in the finite transition list are wired.",
       "kernel_axioms": [],
       "ast_nodes": 3,
-      "in_deg": 11,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 28,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSites.Site.ctorElimType",
@@ -46874,6 +47259,86 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 498,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleSites.Site.h.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} (i i_1 : \u2115) (e_i : i = i_1) (j j_1 : \u2115) (e_j : j = j_1) (a : 1 \u2264 j) (b : j < i)\n  (d : i \u2264 2 * L) (z z_1 : Trunk.TriangleLabels.Word),\n  z = z_1 \u2192 Trunk.TriangleSites.Site.h i j a b d z = Trunk.TriangleSites.Site.h i_1 j_1 \u22ef \u22ef \u22ef z_1",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 257,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleSites.Site.port.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} (k k_1 : \u2115) (e_k : k = k_1) (a : 1 \u2264 k) (b : k \u2264 L) (o : k % 2 = 1)\n  (z z_1 : Trunk.TriangleLabels.Word),\n  z = z_1 \u2192 Trunk.TriangleSites.Site.port k a b o z = Trunk.TriangleSites.Site.port k_1 \u22ef \u22ef \u22ef z_1",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 231,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleSites.Site.southBuf.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} (k k_1 : \u2115) (e_k : k = k_1) (a : 1 \u2264 k) (b : 2 * k < L),\n  Trunk.TriangleSites.Site.southBuf k a b = Trunk.TriangleSites.Site.southBuf k_1 \u22ef \u22ef",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 167,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleSites.Site.v.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} (i i_1 : \u2115) (e_i : i = i_1) (j j_1 : \u2115) (e_j : j = j_1) (a : 1 \u2264 j) (b : j \u2264 i)\n  (d : i < 2 * L) (z z_1 : Trunk.TriangleLabels.Word),\n  z = z_1 \u2192 Trunk.TriangleSites.Site.v i j a b d z = Trunk.TriangleSites.Site.v i_1 j_1 \u22ef \u22ef \u22ef z_1",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 257,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleSites.Site.west.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "TriangleFinite",
+      "module_label": "Analysis: Triangle Finite",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} (k k_1 : \u2115) (e_k : k = k_1) (a : 1 \u2264 k) (b : 2 * k < L),\n  Trunk.TriangleSites.Site.west k a b = Trunk.TriangleSites.Site.west k_1 \u22ef \u22ef",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 167,
       "in_deg": 0,
       "module_reach": 0,
       "is_foundation": false
@@ -46926,9 +47391,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 179,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSites.inLab",
@@ -46960,9 +47425,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 698,
-      "in_deg": 4,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 8,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSites.next",
@@ -46978,9 +47443,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 326,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSites.outLab",
@@ -47012,9 +47477,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 48,
-      "in_deg": 3,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 5,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSites.physical",
@@ -47048,9 +47513,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 292,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSites.raiseSite",
@@ -47064,9 +47529,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 850,
-      "in_deg": 4,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 8,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSites.retreat",
@@ -47080,9 +47545,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 268,
-      "in_deg": 4,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 6,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSites.retreat.congr_simp",
@@ -47114,9 +47579,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 183,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSites.state",
@@ -47132,9 +47597,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 974,
-      "in_deg": 7,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 10,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSites.undo",
@@ -47150,9 +47615,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 195,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSites.update",
@@ -47168,9 +47633,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 229,
-      "in_deg": 2,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSum.Cell",
@@ -47184,8 +47649,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 3,
-      "in_deg": 27,
-      "module_reach": 2,
+      "in_deg": 42,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47200,8 +47665,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 43,
-      "in_deg": 5,
-      "module_reach": 2,
+      "in_deg": 7,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47216,8 +47681,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 15,
-      "in_deg": 22,
-      "module_reach": 2,
+      "in_deg": 28,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47232,8 +47697,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 15,
-      "in_deg": 19,
-      "module_reach": 2,
+      "in_deg": 25,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47248,8 +47713,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 27,
-      "in_deg": 6,
-      "module_reach": 2,
+      "in_deg": 7,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47264,9 +47729,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 23,
-      "in_deg": 3,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 6,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSum.Label",
@@ -47280,8 +47745,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 6,
-      "in_deg": 17,
-      "module_reach": 2,
+      "in_deg": 23,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47298,9 +47763,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 855,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleSum.backward",
@@ -47370,8 +47835,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 152,
-      "in_deg": 6,
-      "module_reach": 2,
+      "in_deg": 12,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47458,8 +47923,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 124,
-      "in_deg": 10,
-      "module_reach": 2,
+      "in_deg": 16,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47476,8 +47941,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 294,
-      "in_deg": 3,
-      "module_reach": 2,
+      "in_deg": 6,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -90757,6 +91222,1026 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Trunk.TriangleFinite.Basis",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.Basis",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.Basis",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.Layout.cells",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.Layout.cells",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.Layout.weight",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.Layout.weight",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.Layout.words",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.Layout.words",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binary",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binary",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binary",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binary",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.words",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binary",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binary",
+      "target": "QEDCore.Trunk.TriangleFinite.pad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binary",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binary",
+      "target": "QEDCore.Trunk.TriangleLabels.address",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binary",
+      "target": "QEDCore.Trunk.TriangleLabels.read",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binary",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Basis",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.weight",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.words",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.binary",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.encode",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.matrix",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.pad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleLabels.read",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TrianglePorts.addable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TrianglePorts.advance",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TrianglePorts.removable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleSites.next",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleSites.prev",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleSites.retreat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleSites.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.binaryColumn",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleFinite.slot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleFinite.supp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleLabels.address",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleLabels.output",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleLabels.read",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleSites.outV",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.mid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleSum.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.control",
+      "target": "QEDCore.Trunk.TriangleSum.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.encode",
+      "target": "QEDCore.Trunk.TriangleFinite.Basis",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.encode",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.encode",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.encode",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.encode",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.encode",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.encode",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.encode",
+      "target": "QEDCore.Trunk.TriangleSites.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Basis",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.weight",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.words",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.encode",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.matrix",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleLabels.before",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleLabels.read",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.spin",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TrianglePorts.addable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TrianglePorts.advance",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TrianglePorts.removable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSites.enabled",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSites.lower",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSites.next",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSites.prev",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSites.raiseSite",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSites.retreat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSites.reversible",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSites.state",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSites.undo",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSites.update",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSum.assembly",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSum.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSum.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.finiteColumn",
+      "target": "QEDCore.Trunk.TriangleSum.tile",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "Matrix.ext",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleFinite.Basis",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.weight",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.words",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleFinite.matrix",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TrianglePorts.Link.spin",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleSites.lower",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleSites.raiseSite",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleSum.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleSum.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.hermitian",
+      "target": "QEDCore.Trunk.TriangleSum.tile",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteCell",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteCell",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.hi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteCell",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteCell",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteCell",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.mid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.words",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleFinite.locality",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleFinite.slot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleFinite.supp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleSum.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.instFiniteElemSiteWires",
+      "target": "QEDCore.Trunk.TriangleSum.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.layout",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.layout",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.layout",
+      "target": "QEDCore.Trunk.TriangleFinite.instFiniteCell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.layout",
+      "target": "QEDCore.Trunk.TriangleFinite.pad",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.layout",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.layout",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleFinite.slot",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleFinite.supp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleSites.Site.ctorElimType",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleSites.outV",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.hi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.lo",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.mid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.locality",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleFinite.Basis",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.weight",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.words",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleSites.lower",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleSites.raiseSite",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleSum.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleSum.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.matrix",
+      "target": "QEDCore.Trunk.TriangleSum.tile",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.pad",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.pad",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.slot",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.slot",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.slot",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.slot",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.slot",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.supp",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.supp",
+      "target": "QEDCore.Trunk.TriangleSites.lower",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.supp",
+      "target": "QEDCore.Trunk.TriangleSites.raiseSite",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.supp",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.supp",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.wires",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.wires",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.wires",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.wires",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.words",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.wires",
+      "target": "QEDCore.Trunk.TriangleFinite.supp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.wires",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.wires",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.wires",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.wires",
+      "target": "QEDCore.Trunk.TriangleSum.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleFinite.wires",
+      "target": "QEDCore.Trunk.TriangleSum.src",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Trunk.TriangleIsolation.guard",
       "target": "QEDCore.Trunk.TriangleIsolation.depth",
       "kind": "depends_on"
@@ -91683,6 +93168,46 @@
     },
     {
       "source": "QEDCore.Trunk.TriangleSites.Site.ctorElimType",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleSites.Site.h.congr_simp",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleSites.Site.h.congr_simp",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleSites.Site.port.congr_simp",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleSites.Site.port.congr_simp",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleSites.Site.southBuf.congr_simp",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleSites.Site.v.congr_simp",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleSites.Site.v.congr_simp",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleSites.Site.west.congr_simp",
       "target": "QEDCore.Trunk.TriangleSites.Site",
       "kind": "depends_on"
     },

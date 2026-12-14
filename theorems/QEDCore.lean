@@ -78,6 +78,7 @@ import QEDCore.Analysis.SpectralPath
 import QEDCore.Analysis.SpinBalance
 import QEDCore.Analysis.SquaredSelector
 import QEDCore.Analysis.TiltedTest
+import QEDCore.Analysis.TriangleFinite
 import QEDCore.Analysis.TriangleIsolation
 import QEDCore.Analysis.TriangleLabels
 import QEDCore.Analysis.TrianglePorts
