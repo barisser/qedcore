@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2716,
-    "theorems": 1455,
-    "defs": 1261,
+    "nodes": 2718,
+    "theorems": 1456,
+    "defs": 1262,
     "foundations": 519,
-    "edges": 8460,
+    "edges": 8461,
     "bridge_edges": 0,
-    "modules": 176
+    "modules": 177
   },
   "modules": [
     {
@@ -852,6 +852,11 @@
     {
       "key": "TiltedTest",
       "label": "Analysis: Tilted Test",
+      "count": 2
+    },
+    {
+      "key": "TriangleIsolation",
+      "label": "Analysis: Triangle Isolation",
       "count": 2
     },
     {
@@ -45587,6 +45592,38 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.TriangleIsolation.depth",
+      "short_name": "depth",
+      "module_key": "TriangleIsolation",
+      "module_label": "Analysis: Triangle Isolation",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u2115",
+      "docstring": "Prefix lengths on horizontal and vertical rails of the triangular grid.",
+      "kernel_axioms": [],
+      "ast_nodes": 166,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleIsolation.guard",
+      "short_name": "guard",
+      "module_key": "TriangleIsolation",
+      "module_label": "Analysis: Triangle Isolation",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (L i j b : \u2115),\n  1 \u2264 j \u2192\n    j < i \u2192\n      i \u2264 2 * L \u2192\n        1 \u2264 b \u2192\n          b \u2264 L \u2192\n            Trunk.TriangleIsolation.depth L i (j - 1) < b \u2228\n                Trunk.TriangleIsolation.depth L i j < b \u2228\n                  Trunk.TriangleIsolation.depth L j (i - 1) < b \u2228\n                    Trunk.TriangleIsolation.depth L j i < b \u2192\n              b \u2264 Trunk.TriangleIsolation.depth L i (j - 1) \u2228\n                  b \u2264 Trunk.TriangleIsolation.depth L i j \u2228\n                    b \u2264 Trunk.TriangleIsolation.depth L j (i - 1) \u2228\n                      b \u2264 Trunk.TriangleIsolation.depth L j i \u2192\n                b < L \u2227\n                  (b = min i (2 * L + 1 - i) \u2227\n                      Trunk.TriangleIsolation.depth L i (j - 1) < b \u2227\n                        Trunk.TriangleIsolation.depth L i j < b \u2227\n                          (i \u2264 L \u2228 j - 1 \u2265 b) \u2227 (i \u2264 L \u2228 1 < j) \u2228\n                    b = min j (2 * L + 1 - j) \u2227\n                      Trunk.TriangleIsolation.depth L j (i - 1) < b \u2227\n                        Trunk.TriangleIsolation.depth L j i < b \u2227\n                          (j > L \u2228 i \u2264 2 * L - j) \u2227 (j > L \u2228 i < 2 * L))",
+      "docstring": "b is the first differing address index (L if none). A strict tile\nwhose prefixes straddle that index has an inside guard in BOTH directions.\nThe guard carries precisely the wrong b-th bit, and is not a deleted port.",
+      "kernel_axioms": [],
+      "ast_nodes": 819,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.TrianglePorts.Front",
       "short_name": "Front",
       "module_key": "TrianglePorts",
@@ -88939,6 +88976,11 @@
     {
       "source": "QEDCore.Trunk.TiltedTest.product_error",
       "target": "Real.exp_le_exp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleIsolation.guard",
+      "target": "QEDCore.Trunk.TriangleIsolation.depth",
       "kind": "depends_on"
     },
     {
