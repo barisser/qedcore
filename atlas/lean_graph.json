@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2585,
-    "theorems": 1376,
+    "nodes": 2586,
+    "theorems": 1377,
     "defs": 1209,
     "foundations": 489,
     "edges": 8087,
     "bridge_edges": 0,
-    "modules": 157
+    "modules": 158
   },
   "modules": [
     {
@@ -43,6 +43,11 @@
       "key": "BandCurvature",
       "label": "Algebra: Band Curvature",
       "count": 2
+    },
+    {
+      "key": "BellFidelity",
+      "label": "Analysis: Bell Fidelity",
+      "count": 1
     },
     {
       "key": "BinaryMixture",
@@ -36491,6 +36496,22 @@
       "in_deg": 4,
       "module_reach": 2,
       "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.BellFidelity.phase_elimination",
+      "short_name": "phase_elimination",
+      "module_key": "BellFidelity",
+      "module_label": "Analysis: Bell Fidelity",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (A B c H r C K x y w z : \u211d),\n  0 < A \u2192\n    0 \u2264 c \u2192\n      0 \u2264 H \u2192\n        0 \u2264 r \u2192\n          c \u2264 C \u2192\n            H \u2264 K \u2192\n              0 \u2264 y \u2192\n                w \u2264 y ^ 2 \u2192\n                  z ^ 2 = (36 * c ^ 2 + H ^ 2) * y ^ 2 + 12 * c * H * w \u2192\n                    2 * A \u2264 3 * H \u2192\n                      (6 * C + K + 2 * r) ^ 2 < 4 * A * (B + 2 * C) \u2192\n                        0 < x \u2228 0 < y \u2192 0 < A * x ^ 2 + B * y ^ 2 + 2 * c * w - x * (z + 2 * r * y)",
+      "docstring": "For cross-block row lengths x,y, w is the real overlap of v with its\nflipped conjugate and z the length of 6 c v + H Jv. The determinant test\nat aligned phase, with upper bounds C, K, controls every phase.",
+      "kernel_axioms": [],
+      "ast_nodes": 1321,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
     },
     {
       "id": "QEDCore.Trunk.BinaryMixture.binary_risk",

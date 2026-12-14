@@ -21,6 +21,7 @@ import QEDCore.Algebra.SharedScale
 import QEDCore.Algebra.SparseCubic
 import QEDCore.Algebra.WindowScale
 import QEDCore.Analysis.AffineWalk
+import QEDCore.Analysis.BellFidelity
 import QEDCore.Analysis.BoundaryKernel
 import QEDCore.Analysis.CommonScale
 import QEDCore.Analysis.CorrelationRepair
