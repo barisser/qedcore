@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2553,
-    "theorems": 1365,
-    "defs": 1188,
-    "foundations": 477,
-    "edges": 8005,
+    "nodes": 2584,
+    "theorems": 1375,
+    "defs": 1209,
+    "foundations": 489,
+    "edges": 8087,
     "bridge_edges": 0,
-    "modules": 153
+    "modules": 156
   },
   "modules": [
     {
@@ -128,6 +128,21 @@
       "key": "EllipticCurveECDSA",
       "label": "Algebra: Elliptic Curve ECDSA",
       "count": 11
+    },
+    {
+      "key": "EntropyCompression",
+      "label": "Analysis: Entropy Compression",
+      "count": 7
+    },
+    {
+      "key": "EntropyMarginal",
+      "label": "Analysis: Entropy Marginal",
+      "count": 12
+    },
+    {
+      "key": "EntropyQubit",
+      "label": "Analysis: Entropy Qubit",
+      "count": 10
     },
     {
       "key": "EnvelopesAndScaling",
@@ -317,7 +332,7 @@
     {
       "key": "Mathlib_MeasureTheory",
       "label": "Mathlib: MeasureTheory",
-      "count": 20
+      "count": 22
     },
     {
       "key": "Mathlib_ODE",
@@ -5141,8 +5156,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 81,
-      "in_deg": 35,
-      "module_reach": 22,
+      "in_deg": 36,
+      "module_reach": 23,
       "is_foundation": true
     },
     {
@@ -5333,8 +5348,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 167,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 4,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -5351,8 +5366,26 @@
         "Classical.choice"
       ],
       "ast_nodes": 207,
-      "in_deg": 6,
-      "module_reach": 3,
+      "in_deg": 7,
+      "module_reach": 4,
+      "is_foundation": true
+    },
+    {
+      "id": "MeasureTheory.Integrable.sub",
+      "short_name": "sub",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} {m : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1}\n  [inst : NormedAddCommGroup \u03b2] {f g : \u03b1 \u2192 \u03b2},\n  MeasureTheory.Integrable f \u03bc \u2192 MeasureTheory.Integrable g \u03bc \u2192 MeasureTheory.Integrable (f - g) \u03bc",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 273,
+      "in_deg": 3,
+      "module_reach": 2,
       "is_foundation": true
     },
     {
@@ -5369,8 +5402,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 95,
-      "in_deg": 3,
-      "module_reach": 2,
+      "in_deg": 4,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -5405,8 +5438,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 307,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -5423,8 +5456,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 225,
-      "in_deg": 3,
-      "module_reach": 2,
+      "in_deg": 4,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -5441,8 +5474,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 279,
-      "in_deg": 6,
-      "module_reach": 3,
+      "in_deg": 8,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -5482,6 +5515,24 @@
       "is_foundation": true
     },
     {
+      "id": "MeasureTheory.integral_mul_const",
+      "short_name": "integral_mul_const",
+      "module_key": "Mathlib_MeasureTheory",
+      "module_label": "Mathlib: MeasureTheory",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b1 : Type u_1} {m : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1} {L : Type u_6}\n  [inst : RCLike L] (r : L) (f : \u03b1 \u2192 L), \u222b (a : \u03b1), f a * r \u2202\u03bc = (\u222b (a : \u03b1), f a \u2202\u03bc) * r",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 279,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "MeasureTheory.integral_sub",
       "short_name": "integral_sub",
       "module_key": "Mathlib_MeasureTheory",
@@ -5495,8 +5546,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 299,
-      "in_deg": 3,
-      "module_reach": 2,
+      "in_deg": 4,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -5511,8 +5562,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 47,
-      "in_deg": 3,
-      "module_reach": 2,
+      "in_deg": 4,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -34760,8 +34811,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 89,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -34778,8 +34829,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 25,
-      "in_deg": 4,
-      "module_reach": 3,
+      "in_deg": 5,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -34868,8 +34919,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 8,
-      "module_reach": 6,
+      "in_deg": 9,
+      "module_reach": 7,
       "is_foundation": true
     },
     {
@@ -40578,6 +40629,500 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.EntropyCompression.Idx",
+      "short_name": "Idx",
+      "module_key": "EntropyMarginal",
+      "module_label": "Analysis: Entropy Marginal",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Type \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 14,
+      "in_deg": 8,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.Joint",
+      "short_name": "Joint",
+      "module_key": "EntropyMarginal",
+      "module_label": "Analysis: Entropy Marginal",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Type \u2192 Type \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 24,
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.Valid",
+      "short_name": "Valid",
+      "module_key": "EntropyCompression",
+      "module_label": "Analysis: Entropy Compression",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 116,
+      "in_deg": 3,
+      "module_reach": 3,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.compression",
+      "short_name": "compression",
+      "module_key": "EntropyCompression",
+      "module_label": "Analysis: Entropy Compression",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 \u03ba : Type} [inst : Fintype \u03b9] [inst_1 : Fintype \u03ba] (x y : \u03b9 \u2192 \u211d) (a b u : \u03ba \u2192 \u211d)\n  (T : (\u03ba \u2192 \u211d) \u2192 \u03b9 \u2192 \u211d),\n  (\u2200 (v w : \u03ba \u2192 \u211d),\n      Trunk.EntropyCompression.form x (T v) (T w) = Trunk.EntropyCompression.form a v w) \u2192\n    (\u2200 (v w : \u03ba \u2192 \u211d),\n        Trunk.EntropyCompression.form y (T v) (T w) = Trunk.EntropyCompression.form b v w) \u2192\n      (\u2200 (i : \u03b9), Trunk.EntropyCompression.Valid (x i) (y i) (T u i)) \u2192\n        (\u2200 (j : \u03ba), Trunk.EntropyCompression.Valid (a j) (b j) (u j)) \u2192\n          Trunk.EntropyCompression.rate a b u \u2264 Trunk.EntropyCompression.rate x y (T u)",
+      "docstring": "A simultaneous compression of source and target population forms\ncan only decrease the directed entropy rate. Vanishing source populations\nare allowed. A positive transition into a zero population is excluded.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 185,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.dissipator",
+      "short_name": "dissipator",
+      "module_key": "EntropyMarginal",
+      "module_label": "Analysis: Entropy Marginal",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{n : Type} \u2192 [Fintype n] \u2192 [DecidableEq n] \u2192 (n \u2192 \u211d) \u2192 Matrix n n \u2102 \u2192 Matrix n n \u2102",
+      "docstring": "One jump acting on a diagonal state in the eigenbasis of that state.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 674,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.dissipator.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "EntropyMarginal",
+      "module_label": "Analysis: Entropy Marginal",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {n : Type} [inst : Fintype n] {inst_1 : DecidableEq n} [inst_2 : DecidableEq n] (p p_1 : n \u2192 \u211d),\n  p = p_1 \u2192\n    \u2200 (J J_1 : Matrix n n \u2102),\n      J = J_1 \u2192\n        \u2200 (a a_1 : n),\n          a = a_1 \u2192\n            \u2200 (a_2 a_3 : n),\n              a_2 = a_3 \u2192\n                Trunk.EntropyCompression.dissipator p J a a_2 =\n                  Trunk.EntropyCompression.dissipator p_1 J_1 a_1 a_3",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 121,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.dst",
+      "short_name": "dst",
+      "module_key": "EntropyMarginal",
+      "module_label": "Analysis: Entropy Marginal",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{n : Type} \u2192 (n \u2192 \u211d) \u2192 Trunk.EntropyCompression.Idx n \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 40,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.embed",
+      "short_name": "embed",
+      "module_key": "EntropyMarginal",
+      "module_label": "Analysis: Entropy Marginal",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{n e : Type} \u2192\n  [Fintype n] \u2192\n    [Fintype e] \u2192\n      Trunk.EntropyCompression.Joint n e \u2192 Matrix e e \u2102 \u2192 Matrix n n \u2102 \u2192 Matrix (n \u00d7 e) (n \u00d7 e) \u2102",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 356,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.factor",
+      "short_name": "factor",
+      "module_key": "EntropyQubit",
+      "module_label": "Analysis: Entropy Qubit",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 68,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.flat",
+      "short_name": "flat",
+      "module_key": "EntropyMarginal",
+      "module_label": "Analysis: Entropy Marginal",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{n : Type} \u2192 Matrix n n \u2102 \u2192 Trunk.EntropyCompression.Idx n \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 146,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.form",
+      "short_name": "form",
+      "module_key": "EntropyCompression",
+      "module_label": "Analysis: Entropy Compression",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b9 : Type} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 \u211d) \u2192 (\u03b9 \u2192 \u211d) \u2192 (\u03b9 \u2192 \u211d) \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 92,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.gain",
+      "short_name": "gain",
+      "module_key": "EntropyQubit",
+      "module_label": "Analysis: Entropy Qubit",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 172,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.integrated",
+      "short_name": "integrated",
+      "module_key": "EntropyQubit",
+      "module_label": "Analysis: Entropy Qubit",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03a9 : Type} [inst : MeasurableSpace \u03a9] (\u03bc : MeasureTheory.Measure \u03a9)\n  [MeasureTheory.IsProbabilityMeasure \u03bc] (u S F : \u03a9 \u2192 \u211d) (v : \u211d),\n  MeasureTheory.Integrable u \u03bc \u2192\n    MeasureTheory.Integrable S \u03bc \u2192\n      MeasureTheory.Integrable F \u03bc \u2192\n        \u222b (i : \u03a9), u i \u2202\u03bc = v \u2192\n          (\u2200\u1d50 (i : \u03a9) \u2202\u03bc,\n              Trunk.EntropyCompression.factor (1 - v ^ 2) * (S i - 1 + 2 * u i * v - v ^ 2) \u2264\n                2 * F i) \u2192\n            Trunk.EntropyCompression.factor (1 - v ^ 2) * (\u222b (i : \u03a9), S i \u2202\u03bc - 1 + v ^ 2) \u2264\n              2 * \u222b (i : \u03a9), F i \u2202\u03bc",
+      "docstring": "Integrate the plane under any probability measure (e.g., sites\nweighted by decay rate times normalized time). S is squared effective\nlength and u is one minus polarization. No discretization is required.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 887,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "short_name": "joint_plane",
+      "module_key": "EntropyQubit",
+      "module_label": "Analysis: Entropy Qubit",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {e : Type} [inst : Fintype e] [inst_1 : DecidableEq e] (p : Bool \u00d7 e \u2192 \u211d)\n  (V : Trunk.EntropyCompression.Joint Bool e) (U : Matrix e e \u2102),\n  V * Matrix.conjTranspose V = 1 \u2192\n    U * U.conjTranspose = 1 \u2192\n      U.conjTranspose * U = 1 \u2192\n        \u2200 (r s t m v : \u211d),\n          0 \u2264 r \u2192\n            r \u2264 1 \u2192\n              0 < v \u2192\n                s ^ 2 + t ^ 2 = 1 \u2192\n                  m = r * (s ^ 2 - t ^ 2) \u2192\n                    (r = 1 \u2192 m = 1) \u2192\n                      (\u2200 (A : Matrix Bool Bool \u2102),\n                          (V * Trunk.EntropyCompression.pop p * Matrix.conjTranspose V *\n                                Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1).trace =\n                            (Trunk.EntropyCompression.pop (Trunk.EntropyCompression.qubit r) *\n                                A).trace) \u2192\n                        (\u2200 (i : Trunk.EntropyCompression.Idx (Bool \u00d7 e)),\n                            Trunk.EntropyCompression.Valid (Trunk.EntropyCompression.src p i)\n                              (Trunk.EntropyCompression.dst p i)\n                              (Trunk.EntropyCompression.flat\n                                (Trunk.EntropyCompression.embed V U\n                                  (Trunk.EntropyCompression.jump s t))\n                                i)) \u2192\n                          Trunk.EntropyCompression.factor (1 - v ^ 2) *\n                              (m ^ 2 + (2 * r * s * t) ^ 2 - 1 + 2 * (1 - m) * v - v ^ 2) \u2264\n                            2 *\n                              Trunk.EntropyCompression.rate (Trunk.EntropyCompression.src p)\n                                (Trunk.EntropyCompression.dst p)\n                                (Trunk.EntropyCompression.flat\n                                  (Trunk.EntropyCompression.embed V U\n                                    (Trunk.EntropyCompression.jump s t)))",
+      "docstring": "Entropy-rate lower bound in the joint eigenbasis, with a diagonal\nmarginal after rotation. The rotation fixes polarization m=r(s\u00b2-t\u00b2)\nand aligned coherence 2rst.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 2059,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.jump",
+      "short_name": "jump",
+      "module_key": "EntropyQubit",
+      "module_label": "Analysis: Entropy Qubit",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 Matrix Bool Bool \u2102",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 170,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.kernel",
+      "short_name": "kernel",
+      "module_key": "EntropyCompression",
+      "module_label": "Analysis: Entropy Compression",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 160,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.lowering",
+      "short_name": "lowering",
+      "module_key": "EntropyQubit",
+      "module_label": "Analysis: Entropy Qubit",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "Matrix Bool Bool \u2102",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 64,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.marginal",
+      "short_name": "marginal",
+      "module_key": "EntropyMarginal",
+      "module_label": "Analysis: Entropy Marginal",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {n e : Type} [inst : Fintype n] [inst_1 : Fintype e] [inst_2 : DecidableEq n]\n  [inst_3 : DecidableEq e] (p : n \u00d7 e \u2192 \u211d) (a : n \u2192 \u211d) (V : Trunk.EntropyCompression.Joint n e)\n  (U : Matrix e e \u2102),\n  V * Matrix.conjTranspose V = 1 \u2192\n    U * U.conjTranspose = 1 \u2192\n      U.conjTranspose * U = 1 \u2192\n        (\u2200 (A : Matrix n n \u2102),\n            (V * Trunk.EntropyCompression.pop p * Matrix.conjTranspose V *\n                  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1).trace =\n              (Trunk.EntropyCompression.pop a * A).trace) \u2192\n          \u2200 (J : Matrix n n \u2102),\n            (\u2200 (i : Trunk.EntropyCompression.Idx (n \u00d7 e)),\n                Trunk.EntropyCompression.Valid (Trunk.EntropyCompression.src p i)\n                  (Trunk.EntropyCompression.dst p i)\n                  (Trunk.EntropyCompression.flat (Trunk.EntropyCompression.embed V U J) i)) \u2192\n              (\u2200 (j : Trunk.EntropyCompression.Idx n),\n                  Trunk.EntropyCompression.Valid (Trunk.EntropyCompression.src a j)\n                    (Trunk.EntropyCompression.dst a j) (Trunk.EntropyCompression.flat J j)) \u2192\n                Trunk.EntropyCompression.rate (Trunk.EntropyCompression.src a)\n                    (Trunk.EntropyCompression.dst a) (Trunk.EntropyCompression.flat J) \u2264\n                  Trunk.EntropyCompression.rate (Trunk.EntropyCompression.src p)\n                    (Trunk.EntropyCompression.dst p)\n                    (Trunk.EntropyCompression.flat (Trunk.EntropyCompression.embed V U J))",
+      "docstring": "Directed spectral entropy flow decreases under removal of a unitary\nspectator from a jump. V maps the joint eigenbasis into the tensor basis\nin which the marginal is diagonal. The marginal hypothesis is tested\nagainst all subsystem matrices.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1345,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.mix",
+      "short_name": "mix",
+      "module_key": "EntropyCompression",
+      "module_label": "Analysis: Entropy Compression",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 62,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.pop",
+      "short_name": "pop",
+      "module_key": "EntropyMarginal",
+      "module_label": "Analysis: Entropy Marginal",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{n : Type} \u2192 [DecidableEq n] \u2192 (n \u2192 \u211d) \u2192 Matrix n n \u2102",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 44,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.pop.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "EntropyQubit",
+      "module_label": "Analysis: Entropy Qubit",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {n : Type} {inst : DecidableEq n} [inst_1 : DecidableEq n] (p p_1 : n \u2192 \u211d),\n  p = p_1 \u2192\n    \u2200 (a a_1 : n),\n      a = a_1 \u2192\n        \u2200 (a_2 a_3 : n),\n          a_2 = a_3 \u2192\n            Trunk.EntropyCompression.pop p a a_2 = Trunk.EntropyCompression.pop p_1 a_1 a_3",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 79,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.qubit",
+      "short_name": "qubit",
+      "module_key": "EntropyQubit",
+      "module_label": "Analysis: Entropy Qubit",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 Bool \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 150,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "short_name": "qubit_plane",
+      "module_key": "EntropyQubit",
+      "module_label": "Analysis: Entropy Qubit",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (r m v : \u211d) (A : Matrix Bool Bool \u2102),\n  0 \u2264 r \u2192\n    r \u2264 1 \u2192\n      0 < v \u2192\n        (r = 0 \u2192 m = 0) \u2192\n          (r = 1 \u2192 m = 1) \u2192\n            4 * r ^ 2 * Complex.normSq (A false true) = (r - m) ^ 2 \u2192\n              4 * r ^ 2 * Complex.normSq (A true false) = (r + m) ^ 2 \u2192\n                Trunk.EntropyCompression.factor (1 - v ^ 2) *\n                    (r ^ 2 - 1 + 2 * (1 - m) * v - v ^ 2) \u2264\n                  2 *\n                    Trunk.EntropyCompression.rate\n                      (Trunk.EntropyCompression.src (Trunk.EntropyCompression.qubit r))\n                      (Trunk.EntropyCompression.dst (Trunk.EntropyCompression.qubit r))\n                      (Trunk.EntropyCompression.flat A)",
+      "docstring": "Qubit spectral entropy rate supports the network plane. The two\ntransition magnitudes are those of the lowering operator in a marginal\neigenbasis. For pure marginals the finite-rate case is ground only.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 973,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.rate",
+      "short_name": "rate",
+      "module_key": "EntropyCompression",
+      "module_label": "Analysis: Entropy Compression",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b9 : Type} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 \u211d) \u2192 (\u03b9 \u2192 \u211d) \u2192 (\u03b9 \u2192 \u211d) \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 148,
+      "in_deg": 5,
+      "module_reach": 3,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.spectral_flow",
+      "short_name": "spectral_flow",
+      "module_key": "EntropyMarginal",
+      "module_label": "Analysis: Entropy Marginal",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] (p : n \u2192 \u211d) (J : Matrix n n \u2102),\n  Trunk.EntropyCompression.rate (Trunk.EntropyCompression.src p) (Trunk.EntropyCompression.dst p)\n      (Trunk.EntropyCompression.flat J) =\n    -\u2211 i, Real.log (p i) * (Trunk.EntropyCompression.dissipator p J i i).re",
+      "docstring": "Algebraic entropy balance for one Lindblad term. For entropy-rate\ninterpretation, positive jumps into the nullspace must be excluded.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 131,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.src",
+      "short_name": "src",
+      "module_key": "EntropyMarginal",
+      "module_label": "Analysis: Entropy Marginal",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{n : Type} \u2192 (n \u2192 \u211d) \u2192 Trunk.EntropyCompression.Idx n \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 40,
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.trial",
+      "short_name": "trial",
+      "module_key": "EntropyCompression",
+      "module_label": "Analysis: Entropy Compression",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 270,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.turn",
+      "short_name": "turn",
+      "module_key": "EntropyQubit",
+      "module_label": "Analysis: Entropy Qubit",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u211d \u2192 \u211d \u2192 Matrix Bool Bool \u2102",
+      "docstring": "Real rotation into the eigenbasis of the aligned marginal.",
+      "kernel_axioms": [],
+      "ast_nodes": 72,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyCompression.unflat",
+      "short_name": "unflat",
+      "module_key": "EntropyMarginal",
+      "module_label": "Analysis: Entropy Marginal",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{n : Type} \u2192 (Trunk.EntropyCompression.Idx n \u2192 \u211d) \u2192 Matrix n n \u2102",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 76,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.FaultRadius.Consistent",
       "short_name": "Consistent",
       "module_key": "FaultRadius",
@@ -43451,8 +43996,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 127,
-      "in_deg": 3,
-      "module_reach": 2,
+      "in_deg": 4,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -46797,6 +47342,16 @@
     {
       "source": "Matrix.IsHermitian.posSemidef_iff_eigenvalues_nonneg",
       "target": "Matrix.IsHermitian.spectral_theorem",
+      "kind": "depends_on"
+    },
+    {
+      "source": "MeasureTheory.Integrable.sub",
+      "target": "MeasureTheory.Integrable.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "MeasureTheory.integral_mul_const",
+      "target": "MeasureTheory.integral_const_mul",
       "kind": "depends_on"
     },
     {
@@ -81960,6 +82515,391 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Trunk.EntropyCompression.compression",
+      "target": "QEDCore.Trunk.EntropyCompression.Valid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.compression",
+      "target": "QEDCore.Trunk.EntropyCompression.form",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.compression",
+      "target": "QEDCore.Trunk.EntropyCompression.kernel",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.compression",
+      "target": "QEDCore.Trunk.EntropyCompression.mix",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.compression",
+      "target": "QEDCore.Trunk.EntropyCompression.rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.compression",
+      "target": "QEDCore.Trunk.EntropyCompression.trial",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.dissipator",
+      "target": "QEDCore.Trunk.EntropyCompression.pop",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.dissipator.congr_simp",
+      "target": "QEDCore.Trunk.EntropyCompression.dissipator",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.dst",
+      "target": "QEDCore.Trunk.EntropyCompression.Idx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.embed",
+      "target": "QEDCore.Trunk.EntropyCompression.Joint",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.factor",
+      "target": "QEDCore.Trunk.EntropyCompression.gain",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.flat",
+      "target": "QEDCore.Trunk.EntropyCompression.Idx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.integrated",
+      "target": "HasSolidNorm.orderClosedTopology",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.integrated",
+      "target": "MeasureTheory.Integrable.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.integrated",
+      "target": "MeasureTheory.Integrable.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.integrated",
+      "target": "MeasureTheory.Integrable.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.integrated",
+      "target": "MeasureTheory.integrable_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.integrated",
+      "target": "MeasureTheory.integral_add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.integrated",
+      "target": "MeasureTheory.integral_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.integrated",
+      "target": "MeasureTheory.integral_const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.integrated",
+      "target": "MeasureTheory.integral_mul_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.integrated",
+      "target": "MeasureTheory.integral_sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.integrated",
+      "target": "MeasureTheory.probReal_univ",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.integrated",
+      "target": "QEDCore.Trunk.EntropyCompression.factor",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.Idx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.Joint",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.Valid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.embed",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.factor",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.flat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.jump",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.lowering",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.marginal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.pop",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.qubit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.joint_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.turn",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.jump",
+      "target": "QEDCore.Trunk.EntropyCompression.lowering",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.jump",
+      "target": "QEDCore.Trunk.EntropyCompression.turn",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.kernel",
+      "target": "QEDCore.Trunk.EntropyCompression.mix",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.marginal",
+      "target": "QEDCore.Trunk.EntropyCompression.Idx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.marginal",
+      "target": "QEDCore.Trunk.EntropyCompression.Joint",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.marginal",
+      "target": "QEDCore.Trunk.EntropyCompression.Valid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.marginal",
+      "target": "QEDCore.Trunk.EntropyCompression.compression",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.marginal",
+      "target": "QEDCore.Trunk.EntropyCompression.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.marginal",
+      "target": "QEDCore.Trunk.EntropyCompression.embed",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.marginal",
+      "target": "QEDCore.Trunk.EntropyCompression.flat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.marginal",
+      "target": "QEDCore.Trunk.EntropyCompression.form",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.marginal",
+      "target": "QEDCore.Trunk.EntropyCompression.pop",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.marginal",
+      "target": "QEDCore.Trunk.EntropyCompression.rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.marginal",
+      "target": "QEDCore.Trunk.EntropyCompression.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.marginal",
+      "target": "QEDCore.Trunk.EntropyCompression.unflat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.pop.congr_simp",
+      "target": "QEDCore.Trunk.EntropyCompression.pop",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "target": "Real.log_div",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "target": "Real.log_inv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "target": "Real.log_one",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.Idx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.factor",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.flat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.gain",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.qubit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "target": "QEDCore.Trunk.EntropyCompression.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.qubit_plane",
+      "target": "intervalIntegral.integral_nonneg",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.spectral_flow",
+      "target": "QEDCore.Trunk.EntropyCompression.Idx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.spectral_flow",
+      "target": "QEDCore.Trunk.EntropyCompression.dissipator",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.spectral_flow",
+      "target": "QEDCore.Trunk.EntropyCompression.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.spectral_flow",
+      "target": "QEDCore.Trunk.EntropyCompression.flat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.spectral_flow",
+      "target": "QEDCore.Trunk.EntropyCompression.rate",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.spectral_flow",
+      "target": "QEDCore.Trunk.EntropyCompression.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.src",
+      "target": "QEDCore.Trunk.EntropyCompression.Idx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.trial",
+      "target": "QEDCore.Trunk.EntropyCompression.mix",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyCompression.unflat",
+      "target": "QEDCore.Trunk.EntropyCompression.Idx",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Trunk.FaultRadius.radius_iff",
       "target": "QEDCore.Trunk.FaultRadius.Consistent",
       "kind": "depends_on"
@@ -83346,6 +84286,11 @@
     },
     {
       "source": "QEDCore.Trunk.RepeatedPhase.repeated_score",
+      "target": "MeasureTheory.integral_mul_const",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.RepeatedPhase.repeated_score",
       "target": "MeasureTheory.integral_sub",
       "kind": "depends_on"
     },
@@ -83646,6 +84591,11 @@
     },
     {
       "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
+      "target": "MeasureTheory.Integrable.sub",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_power_factor_step",
       "target": "MeasureTheory.integral_const_mul",
       "kind": "depends_on"
     },
@@ -83687,6 +84637,11 @@
     {
       "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
       "target": "MeasureTheory.Integrable.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.Thermodynamics.ThermoelectricBounds.global_bounded_tdf_zT_boxcar",
+      "target": "MeasureTheory.Integrable.sub",
       "kind": "depends_on"
     },
     {
