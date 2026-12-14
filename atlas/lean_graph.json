@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2923,
-    "theorems": 1537,
-    "defs": 1386,
-    "foundations": 613,
-    "edges": 9824,
+    "nodes": 2935,
+    "theorems": 1542,
+    "defs": 1393,
+    "foundations": 616,
+    "edges": 9925,
     "bridge_edges": 0,
-    "modules": 189
+    "modules": 190
   },
   "modules": [
     {
@@ -872,6 +872,11 @@
     {
       "key": "TriangleCount",
       "label": "Analysis: Triangle Count",
+      "count": 12
+    },
+    {
+      "key": "TriangleDegree",
+      "label": "Analysis: Triangle Degree",
       "count": 12
     },
     {
@@ -45907,8 +45912,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 24,
-      "in_deg": 14,
-      "module_reach": 3,
+      "in_deg": 15,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -46211,9 +46216,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 111,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleCount.decode",
@@ -46330,9 +46335,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 50,
-      "in_deg": 3,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 6,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleCount.rules",
@@ -46348,9 +46353,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 206,
-      "in_deg": 5,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 7,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleCount.supportList",
@@ -46389,6 +46394,207 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.TriangleDegree.Term",
+      "short_name": "Term",
+      "module_key": "TriangleDegree",
+      "module_label": "Analysis: Triangle Degree",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 16,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleDegree.active",
+      "short_name": "active",
+      "module_key": "TriangleDegree",
+      "module_label": "Analysis: Triangle Degree",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d : \u2115} \u2192 (Trunk.TriangleFinite.Addr d \u2192 Bool) \u2192 Trunk.TriangleDegree.Term (2 * d + 1) \u2192 Prop",
+      "docstring": "A controlled rule is present exactly when its bus change equals\nthe stored bit. All noncentral terms have an empty control set.",
+      "kernel_axioms": [],
+      "ast_nodes": 390,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleDegree.controls",
+      "short_name": "controls",
+      "module_key": "TriangleDegree",
+      "module_label": "Analysis: Triangle Degree",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{d : \u2115} \u2192 Trunk.TriangleFinite.Addr d \u2192 Trunk.TriangleDegree.Term (2 * d + 1) \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 598,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleDegree.horiz",
+      "short_name": "horiz",
+      "module_key": "TriangleDegree",
+      "module_label": "Analysis: Triangle Degree",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 Bool \u2192 Trunk.TriangleSites.Site L \u2192 Bool",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 234,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleDegree.listTerms",
+      "short_name": "listTerms",
+      "module_key": "TriangleDegree",
+      "module_label": "Analysis: Triangle Degree",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(L : \u2115) \u2192 Finset Trunk.TriangleLabels.Word \u2192 Finset (Trunk.TriangleDegree.Term L)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 368,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleDegree.memory",
+      "short_name": "memory",
+      "module_key": "TriangleDegree",
+      "module_label": "Analysis: Triangle Degree",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d : \u2115} (W : Finset Trunk.TriangleLabels.Word) (a : Trunk.TriangleFinite.Addr d),\n  (Finset.filter (Trunk.TriangleDegree.controls a)\n        (Trunk.TriangleDegree.listTerms (2 * d + 1) W)).card \u2264\n    4",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 255,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleDegree.nonempty",
+      "short_name": "nonempty",
+      "module_key": "TriangleDegree",
+      "module_label": "Analysis: Triangle Degree",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} (c : Trunk.TriangleSum.Cell L) (p : Trunk.TriangleSum.Label),\n  \u2203 s, Trunk.TriangleSites.lower c p s",
+      "docstring": "Every rule flips a site, so its domain and range are disjoint.",
+      "kernel_axioms": [],
+      "ast_nodes": 27,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleDegree.routing",
+      "short_name": "routing",
+      "module_key": "TriangleDegree",
+      "module_label": "Analysis: Triangle Degree",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115},\n  1 < L \u2192\n    \u2200 (W : Finset Trunk.TriangleLabels.Word) (s : Trunk.TriangleSites.Site L),\n      {r \u2208 Trunk.TriangleDegree.listTerms L W |\n            s \u2208 Trunk.TriangleFinite.supp r.1 r.2.1 r.2.2}.card \u2264\n        4",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 227,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleDegree.sector",
+      "short_name": "sector",
+      "module_key": "TriangleDegree",
+      "module_label": "Analysis: Triangle Degree",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {d : \u2115} (t : Trunk.TriangleSum.Cell (2 * d + 1) \u2192 \u211d) (W : Finset Trunk.TriangleLabels.Word)\n  (c : Trunk.TriangleSum.Cell (2 * d + 1)) (D : Trunk.TriangleFinite.Addr d \u2192 Bool),\n  {r \u2208 Trunk.TriangleCount.rules W c | Trunk.TriangleDegree.active D (c, r)} =\n    Finset.image\n      (fun u =>\n        (Trunk.TriangleSum.src c u,\n          Trunk.TriangleSum.dst c (D \u2218 (Trunk.TriangleFinite.layout d t).index) u))\n      W",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 657,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleDegree.separate",
+      "short_name": "separate",
+      "module_key": "TriangleDegree",
+      "module_label": "Analysis: Triangle Degree",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115} (c : Trunk.TriangleSum.Cell L) (p q : Trunk.TriangleSum.Label)\n  (s : Trunk.TriangleSites.Site L),\n  \u00ac(Trunk.TriangleSites.lower c p s \u2227 Trunk.TriangleSites.raiseSite c q s)",
+      "docstring": "No raising and lowering at the same site. A directed rule\ntherefore acts as an ordinary product of single-site spin operators.",
+      "kernel_axioms": [],
+      "ast_nodes": 37,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleDegree.touches",
+      "short_name": "touches",
+      "module_key": "TriangleDegree",
+      "module_label": "Analysis: Triangle Degree",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192\n  Trunk.TriangleSites.Site L \u2192\n    Bool \u2192 Trunk.TriangleSum.Cell L \u2192 Trunk.TriangleSum.Label \u00d7 Trunk.TriangleSum.Label \u2192 Prop",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 86,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleDegree.witness",
+      "short_name": "witness",
+      "module_key": "TriangleDegree",
+      "module_label": "Analysis: Triangle Degree",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192\n  Bool \u2192\n    Trunk.TriangleSites.Site L \u2192 Trunk.TriangleSum.Cell L \u2192 Trunk.TriangleLabels.Word \u2192 Bool \u2192 Bool",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 160,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.TriangleFinite.Addr",
       "short_name": "Addr",
       "module_key": "TriangleFinite",
@@ -46400,8 +46606,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 10,
-      "in_deg": 19,
-      "module_reach": 4,
+      "in_deg": 23,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -46466,8 +46672,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 25,
-      "in_deg": 10,
-      "module_reach": 2,
+      "in_deg": 11,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -46663,8 +46869,8 @@
         "Quot.sound"
       ],
       "ast_nodes": 502,
-      "in_deg": 15,
-      "module_reach": 4,
+      "in_deg": 16,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -46746,8 +46952,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 56,
-      "in_deg": 6,
-      "module_reach": 2,
+      "in_deg": 7,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -46812,8 +47018,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 4,
-      "in_deg": 65,
-      "module_reach": 6,
+      "in_deg": 75,
+      "module_reach": 7,
       "is_foundation": true
     },
     {
@@ -46848,8 +47054,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 82,
-      "in_deg": 7,
-      "module_reach": 4,
+      "in_deg": 8,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -46934,8 +47140,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 82,
-      "in_deg": 14,
-      "module_reach": 3,
+      "in_deg": 15,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -47020,8 +47226,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 50,
-      "in_deg": 9,
-      "module_reach": 5,
+      "in_deg": 11,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -47072,8 +47278,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 54,
-      "in_deg": 16,
-      "module_reach": 5,
+      "in_deg": 18,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -48623,8 +48829,8 @@
       "docstring": "Ambient names. Only labels in the finite transition list are wired.",
       "kernel_axioms": [],
       "ast_nodes": 3,
-      "in_deg": 41,
-      "module_reach": 5,
+      "in_deg": 47,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -48753,8 +48959,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 46,
-      "in_deg": 8,
-      "module_reach": 3,
+      "in_deg": 9,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -48805,8 +49011,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 698,
-      "in_deg": 8,
-      "module_reach": 2,
+      "in_deg": 12,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -48857,8 +49063,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 48,
-      "in_deg": 5,
-      "module_reach": 2,
+      "in_deg": 6,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -48909,8 +49115,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 850,
-      "in_deg": 8,
-      "module_reach": 2,
+      "in_deg": 11,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -49029,8 +49235,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 3,
-      "in_deg": 92,
-      "module_reach": 7,
+      "in_deg": 103,
+      "module_reach": 8,
       "is_foundation": true
     },
     {
@@ -49045,8 +49251,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 43,
-      "in_deg": 12,
-      "module_reach": 5,
+      "in_deg": 13,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -49061,8 +49267,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 15,
-      "in_deg": 51,
-      "module_reach": 7,
+      "in_deg": 57,
+      "module_reach": 8,
       "is_foundation": true
     },
     {
@@ -49077,8 +49283,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 15,
-      "in_deg": 48,
-      "module_reach": 7,
+      "in_deg": 54,
+      "module_reach": 8,
       "is_foundation": true
     },
     {
@@ -49093,8 +49299,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 27,
-      "in_deg": 13,
-      "module_reach": 5,
+      "in_deg": 14,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -49109,8 +49315,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 23,
-      "in_deg": 11,
-      "module_reach": 4,
+      "in_deg": 13,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -49125,8 +49331,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 241,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -49141,8 +49347,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 6,
-      "in_deg": 31,
-      "module_reach": 4,
+      "in_deg": 41,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -49231,8 +49437,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 152,
-      "in_deg": 15,
-      "module_reach": 4,
+      "in_deg": 17,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -49319,8 +49525,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 124,
-      "in_deg": 19,
-      "module_reach": 4,
+      "in_deg": 21,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -93650,6 +93856,511 @@
     {
       "source": "QEDCore.Trunk.TriangleCount.terms",
       "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.Term",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.Term",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.active",
+      "target": "QEDCore.Trunk.TriangleDegree.Term",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.active",
+      "target": "QEDCore.Trunk.TriangleDegree.controls",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.active",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.active",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.active",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.active",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.controls",
+      "target": "QEDCore.Trunk.TriangleDegree.Term",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.controls",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.controls",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.controls",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.controls",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.controls",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.controls",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.horiz",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.horiz",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.listTerms",
+      "target": "QEDCore.Trunk.TriangleBalance.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.listTerms",
+      "target": "QEDCore.Trunk.TriangleCount.rules",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.listTerms",
+      "target": "QEDCore.Trunk.TriangleDegree.Term",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.listTerms",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.listTerms",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.listTerms",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleCount.rule",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleDegree.Term",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleDegree.controls",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleDegree.listTerms",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleLabels.output",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleLabels.read",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.mk.congr_simp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleSum.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.memory",
+      "target": "QEDCore.Trunk.TriangleSum.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.nonempty",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.nonempty",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.nonempty",
+      "target": "QEDCore.Trunk.TriangleSites.atCell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.nonempty",
+      "target": "QEDCore.Trunk.TriangleSites.lower",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.nonempty",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.nonempty",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.hi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.nonempty",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.nonempty",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.nonempty",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.lo",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.nonempty",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.mid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.nonempty",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.routing",
+      "target": "QEDCore.Trunk.TriangleCount.rule",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.routing",
+      "target": "QEDCore.Trunk.TriangleDegree.Term",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.routing",
+      "target": "QEDCore.Trunk.TriangleDegree.listTerms",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.routing",
+      "target": "QEDCore.Trunk.TriangleDegree.touches",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.routing",
+      "target": "QEDCore.Trunk.TriangleDegree.witness",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.routing",
+      "target": "QEDCore.Trunk.TriangleFinite.supp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.routing",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.routing",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.routing",
+      "target": "QEDCore.Trunk.TriangleSites.lower",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.routing",
+      "target": "QEDCore.Trunk.TriangleSites.raiseSite",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.routing",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.routing",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleCount.cover",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleCount.rule",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleCount.rules",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleDegree.active",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleDegree.controls",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleFinite.Layout.index",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleLabels.address",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleLabels.output",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleLabels.read",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.mid",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleSum.dst",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.sector",
+      "target": "QEDCore.Trunk.TriangleSum.src",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.separate",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.separate",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.separate",
+      "target": "QEDCore.Trunk.TriangleSites.lower",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.separate",
+      "target": "QEDCore.Trunk.TriangleSites.outV",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.separate",
+      "target": "QEDCore.Trunk.TriangleSites.raiseSite",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.separate",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.separate",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.separate",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.separate",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.touches",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.touches",
+      "target": "QEDCore.Trunk.TriangleSites.lower",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.touches",
+      "target": "QEDCore.Trunk.TriangleSites.raiseSite",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.touches",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.touches",
+      "target": "QEDCore.Trunk.TriangleSum.Label",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.witness",
+      "target": "QEDCore.Trunk.TriangleDegree.horiz",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.witness",
+      "target": "QEDCore.Trunk.TriangleLabels.Word",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.witness",
+      "target": "QEDCore.Trunk.TriangleLabels.foldAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.witness",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.witness",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.witness",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleDegree.witness",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
       "kind": "depends_on"
     },
     {

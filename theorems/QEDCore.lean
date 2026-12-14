@@ -80,6 +80,7 @@ import QEDCore.Analysis.SquaredSelector
 import QEDCore.Analysis.TiltedTest
 import QEDCore.Analysis.TriangleBalance
 import QEDCore.Analysis.TriangleCount
+import QEDCore.Analysis.TriangleDegree
 import QEDCore.Analysis.TriangleFinite
 import QEDCore.Analysis.TriangleIsolation
 import QEDCore.Analysis.TriangleLabels
