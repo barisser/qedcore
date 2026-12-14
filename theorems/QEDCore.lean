@@ -33,6 +33,7 @@ import QEDCore.Analysis.CovarianceBox
 import QEDCore.Analysis.DecayCut
 import QEDCore.Analysis.DifferenceObstruction
 import QEDCore.Analysis.EntropyCompression
+import QEDCore.Analysis.EntropyFlux
 import QEDCore.Analysis.EntropyMarginal
 import QEDCore.Analysis.EntropyQubit
 import QEDCore.Analysis.FaultRadius

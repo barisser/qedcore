@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2657,
-    "theorems": 1423,
+    "nodes": 2658,
+    "theorems": 1424,
     "defs": 1234,
     "foundations": 515,
-    "edges": 8357,
+    "edges": 8358,
     "bridge_edges": 0,
-    "modules": 163
+    "modules": 164
   },
   "modules": [
     {
@@ -158,6 +158,11 @@
       "key": "EntropyCompression",
       "label": "Analysis: Entropy Compression",
       "count": 7
+    },
+    {
+      "key": "EntropyFlux",
+      "label": "Analysis: Entropy Flux",
+      "count": 1
     },
     {
       "key": "EntropyMarginal",
@@ -35004,8 +35009,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 9,
-      "module_reach": 7,
+      "in_deg": 10,
+      "module_reach": 8,
       "is_foundation": true
     },
     {
@@ -42389,6 +42394,24 @@
       "ast_nodes": 76,
       "in_deg": 1,
       "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.EntropyFlux.directed_cut",
+      "short_name": "directed_cut",
+      "module_key": "EntropyFlux",
+      "module_label": "Analysis: Entropy Flux",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} (s : Finset \u03b9) (cut : \u03b9 \u2192 Prop) [inst : DecidablePred cut] (x y : \u03b9 \u2192 \u211d),\n  (\u2200 i \u2208 s, 0 < x i) \u2192\n    (\u2200 i \u2208 s, 0 < y i) \u2192\n      \u2211 i \u2208 s, x i = \u2211 i \u2208 s, y i \u2192\n        \u2200 (a : \u211d),\n          0 < a \u2192\n            Real.log a * \u2211 i \u2208 s with cut i, x i - (a - 1) * \u2211 i \u2208 s with cut i, y i \u2264\n              \u2211 i \u2208 s, x i * Real.log (x i / y i)",
+      "docstring": "Bound the entire entropy production using only forward and reverse\nmass on a selected set of directed edges. No reversibility is needed.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 371,
+      "in_deg": 0,
+      "module_reach": 0,
       "is_foundation": false
     },
     {
@@ -85532,6 +85555,11 @@
     {
       "source": "QEDCore.Trunk.EntropyCompression.unflat",
       "target": "QEDCore.Trunk.EntropyCompression.Idx",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.EntropyFlux.directed_cut",
+      "target": "Real.log_one",
       "kind": "depends_on"
     },
     {
