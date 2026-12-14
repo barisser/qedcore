@@ -79,6 +79,7 @@ import QEDCore.Analysis.SpinBalance
 import QEDCore.Analysis.SquaredSelector
 import QEDCore.Analysis.TiltedTest
 import QEDCore.Analysis.TriangleBalance
+import QEDCore.Analysis.TriangleCount
 import QEDCore.Analysis.TriangleFinite
 import QEDCore.Analysis.TriangleIsolation
 import QEDCore.Analysis.TriangleLabels
