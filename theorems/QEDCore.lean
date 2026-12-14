@@ -48,6 +48,7 @@ import QEDCore.Analysis.IsotopeDrift
 import QEDCore.Analysis.IsotopeMoment
 import QEDCore.Analysis.IsotopeResponse
 import QEDCore.Analysis.LindbladCongruence
+import QEDCore.Analysis.LowExcitation
 import QEDCore.Analysis.MirrorMass
 import QEDCore.Analysis.NetworkPolarization
 import QEDCore.Analysis.ObservableCertificate
