@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2663,
-    "theorems": 1426,
-    "defs": 1237,
+    "nodes": 2668,
+    "theorems": 1429,
+    "defs": 1239,
     "foundations": 515,
-    "edges": 8362,
+    "edges": 8366,
     "bridge_edges": 0,
-    "modules": 166
+    "modules": 167
   },
   "modules": [
     {
@@ -748,6 +748,11 @@
       "key": "ShellsAndSpectra",
       "label": "Shells & Spectra",
       "count": 10
+    },
+    {
+      "key": "SignTwirling",
+      "label": "Analysis: Sign Twirling",
+      "count": 5
     },
     {
       "key": "SignedEnvelope",
@@ -44072,6 +44077,90 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.SignTwirling.character",
+      "short_name": "character",
+      "module_key": "SignTwirling",
+      "module_label": "Analysis: Sign Twirling",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b9 : Type u_1} \u2192 Finset \u03b9 \u2192 (\u03b9 \u2192 Bool) \u2192 \u211d",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 84,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.SignTwirling.diagonal_average",
+      "short_name": "diagonal_average",
+      "module_key": "SignTwirling",
+      "module_label": "Analysis: Sign Twirling",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (terms : Finset (Finset \u03b9))\n  (a : Finset \u03b9 \u2192 Finset \u03b9 \u2192 \u211d),\n  \u2211 x,\n      \u2211 s \u2208 terms,\n        \u2211 t \u2208 terms, Trunk.SignTwirling.character s x * Trunk.SignTwirling.character t x * a s t =\n    \u2191(Fintype.card (\u03b9 \u2192 Bool)) * \u2211 s \u2208 terms, a s s",
+      "docstring": "The coefficients can encode any real component of an operator block.\nThere is no symmetry or positivity condition on them.",
+      "kernel_axioms": [
+        "Quot.sound"
+      ],
+      "ast_nodes": 211,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.SignTwirling.flip",
+      "short_name": "flip",
+      "module_key": "SignTwirling",
+      "module_label": "Analysis: Sign Twirling",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{\u03b9 : Type u_1} \u2192 [DecidableEq \u03b9] \u2192 \u03b9 \u2192 (\u03b9 \u2192 Bool) \u2192 \u03b9 \u2192 Bool",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 56,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.SignTwirling.flip.congr_simp",
+      "short_name": "congr_simp",
+      "module_key": "SignTwirling",
+      "module_label": "Analysis: Sign Twirling",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} {inst : DecidableEq \u03b9} [inst_1 : DecidableEq \u03b9] (i i_1 : \u03b9),\n  i = i_1 \u2192\n    \u2200 (x x_1 : \u03b9 \u2192 Bool),\n      x = x_1 \u2192\n        \u2200 (a a_1 : \u03b9), a = a_1 \u2192 Trunk.SignTwirling.flip i x a = Trunk.SignTwirling.flip i_1 x_1 a_1",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 79,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.SignTwirling.orthogonality",
+      "short_name": "orthogonality",
+      "module_key": "SignTwirling",
+      "module_label": "Analysis: Sign Twirling",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (s t : Finset \u03b9),\n  \u2211 x, Trunk.SignTwirling.character s x * Trunk.SignTwirling.character t x =\n    if s = t then \u2191(Fintype.card (\u03b9 \u2192 Bool)) else 0",
+      "docstring": "",
+      "kernel_axioms": [
+        "Quot.sound"
+      ],
+      "ast_nodes": 151,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.SignedEnvelope.feasible",
       "short_name": "feasible",
       "module_key": "SignedEnvelope",
@@ -87100,6 +87189,26 @@
     {
       "source": "QEDCore.Trunk.RepeatedPhase.shared_component",
       "target": "real_inner_self_eq_norm_sq",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.SignTwirling.diagonal_average",
+      "target": "QEDCore.Trunk.SignTwirling.character",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.SignTwirling.diagonal_average",
+      "target": "QEDCore.Trunk.SignTwirling.orthogonality",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.SignTwirling.flip.congr_simp",
+      "target": "QEDCore.Trunk.SignTwirling.flip",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.SignTwirling.orthogonality",
+      "target": "QEDCore.Trunk.SignTwirling.character",
       "kind": "depends_on"
     },
     {

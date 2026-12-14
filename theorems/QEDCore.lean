@@ -64,6 +64,7 @@ import QEDCore.Analysis.RepeatedPhase
 import QEDCore.Analysis.ResidualPrice
 import QEDCore.Analysis.RydbergOrder
 import QEDCore.Analysis.SharedCalibration
+import QEDCore.Analysis.SignTwirling
 import QEDCore.Analysis.SignedEnvelope
 import QEDCore.Analysis.SpectralPath
 import QEDCore.Analysis.SpinBalance
