@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2703,
-    "theorems": 1449,
+    "nodes": 2706,
+    "theorems": 1452,
     "defs": 1254,
-    "foundations": 518,
-    "edges": 8422,
+    "foundations": 519,
+    "edges": 8435,
     "bridge_edges": 0,
-    "modules": 174
+    "modules": 175
   },
   "modules": [
     {
@@ -412,7 +412,7 @@
     {
       "key": "Mathlib_SpecialFunctions",
       "label": "Mathlib: SpecialFunctions",
-      "count": 43
+      "count": 44
     },
     {
       "key": "Mathlib_Topology",
@@ -488,6 +488,11 @@
       "key": "PantheonCosmology",
       "label": "Pantheon Cosmology",
       "count": 4
+    },
+    {
+      "key": "PassiveClock",
+      "label": "Analysis: Passive Clock",
+      "count": 2
     },
     {
       "key": "PepOptBounds",
@@ -4816,8 +4821,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 703,
-      "in_deg": 37,
-      "module_reach": 20,
+      "in_deg": 38,
+      "module_reach": 21,
       "is_foundation": true
     },
     {
@@ -4880,8 +4885,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 315,
-      "in_deg": 47,
-      "module_reach": 21,
+      "in_deg": 48,
+      "module_reach": 22,
       "is_foundation": true
     },
     {
@@ -4912,8 +4917,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 719,
-      "in_deg": 75,
-      "module_reach": 32,
+      "in_deg": 76,
+      "module_reach": 33,
       "is_foundation": true
     },
     {
@@ -4930,8 +4935,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 391,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -4948,8 +4953,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 289,
-      "in_deg": 41,
-      "module_reach": 14,
+      "in_deg": 42,
+      "module_reach": 15,
       "is_foundation": true
     },
     {
@@ -4964,8 +4969,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 363,
-      "in_deg": 33,
-      "module_reach": 14,
+      "in_deg": 34,
+      "module_reach": 15,
       "is_foundation": true
     },
     {
@@ -5132,8 +5137,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 1111,
-      "in_deg": 42,
-      "module_reach": 15,
+      "in_deg": 43,
+      "module_reach": 16,
       "is_foundation": true
     },
     {
@@ -5216,8 +5221,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 385,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -34631,6 +34636,24 @@
       "is_foundation": true
     },
     {
+      "id": "Real.cos_pi",
+      "short_name": "cos_pi",
+      "module_key": "Mathlib_SpecialFunctions",
+      "module_label": "Mathlib: SpecialFunctions",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "Real.cos Real.pi = -1",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 25,
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "Real.cos_zero",
       "short_name": "cos_zero",
       "module_key": "Mathlib_Analysis",
@@ -34644,8 +34667,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -35527,8 +35550,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 29,
-      "in_deg": 2,
-      "module_reach": 2,
+      "in_deg": 3,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -43452,6 +43475,42 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.PassiveClock.balance",
+      "short_name": "balance",
+      "module_key": "PassiveClock",
+      "module_label": "Analysis: Passive Clock",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (m : \u2115) (n : \u2115 \u2192 \u211d),\n  \u2191m * (\u2191m + 1) / 2 * (1 - 2 * n 1) +\n      \u2211 p \u2208 Finset.range m, (\u2191m * (\u2191m + 1) - (\u2191p + 1) * (\u2191p + 2)) * (n (p + 1) - n (p + 2)) =\n    \u2191m * (\u2191m + 1) / 2 - 2 * \u2211 p \u2208 Finset.range m, (\u2191p + 1) * n (p + 1)",
+      "docstring": "Exact diagonal of the up/down commutator. At p=0 the creation\nmove contributes half the bulk weight and changes the first spin.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 783,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.PassiveClock.mirror",
+      "short_name": "mirror",
+      "module_key": "PassiveClock",
+      "module_label": "Analysis: Passive Clock",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {A : Type u_1} [inst : NormedRing A] [inst_1 : NormedAlgebra \u211d A] [CompleteSpace A]\n  [NormedAlgebra \u211a A] (K Z X : A),\n  K * Z - Z * K = 2 \u2022 X \u2192\n    K * X - X * K = -2 \u2022 Z \u2192\n      have U := NormedSpace.exp ((Real.pi / 2) \u2022 K);\n      U * Z = -(Z * U)",
+      "docstring": "At the half-turn the clock propagator exchanges opposite rank spaces.\nK is the real skew generator after the phase change by rank.",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 756,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.PhaseRank.Binary",
       "short_name": "Binary",
       "module_key": "PhaseRank",
@@ -46182,8 +46241,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 325,
-      "in_deg": 3,
-      "module_reach": 2,
+      "in_deg": 4,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -68106,6 +68165,11 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.PowerGridSwingROA.b1_deg2_zero_pole_slip_barrier",
+      "target": "Real.cos_pi",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.PowerGridSwingROA.b1_deg4_decHi_certified",
       "target": "QEDCore.PowerGridSwingCertData.b1_deg4_decHi_blk0",
       "kind": "depends_on"
@@ -86768,6 +86832,66 @@
     {
       "source": "QEDCore.Trunk.NetworkPolarization.ellipsoid",
       "target": "tendsto_const_nhds",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PassiveClock.mirror",
+      "target": "HasDerivAt.add",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PassiveClock.mirror",
+      "target": "HasDerivAt.congr_simp",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PassiveClock.mirror",
+      "target": "HasDerivAt.const_mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PassiveClock.mirror",
+      "target": "HasDerivAt.cos",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PassiveClock.mirror",
+      "target": "HasDerivAt.deriv",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PassiveClock.mirror",
+      "target": "HasDerivAt.differentiableAt",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PassiveClock.mirror",
+      "target": "HasDerivAt.mul",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PassiveClock.mirror",
+      "target": "HasDerivAt.sin",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PassiveClock.mirror",
+      "target": "Real.cos_pi",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PassiveClock.mirror",
+      "target": "Real.cos_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PassiveClock.mirror",
+      "target": "Real.sin_zero",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.PassiveClock.mirror",
+      "target": "is_const_of_deriv_eq_zero",
       "kind": "depends_on"
     },
     {

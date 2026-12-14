@@ -53,6 +53,7 @@ import QEDCore.Analysis.LowExcitation
 import QEDCore.Analysis.MirrorMass
 import QEDCore.Analysis.NetworkPolarization
 import QEDCore.Analysis.ObservableCertificate
+import QEDCore.Analysis.PassiveClock
 import QEDCore.Analysis.PolarizationStability
 import QEDCore.Analysis.PredictionOverlap
 import QEDCore.Analysis.ProductBudget
