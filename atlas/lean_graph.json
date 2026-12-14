@@ -1,12 +1,12 @@
 {
   "stats": {
-    "nodes": 2896,
-    "theorems": 1526,
-    "defs": 1370,
-    "foundations": 588,
-    "edges": 9567,
+    "nodes": 2911,
+    "theorems": 1533,
+    "defs": 1378,
+    "foundations": 607,
+    "edges": 9737,
     "bridge_edges": 0,
-    "modules": 187
+    "modules": 188
   },
   "modules": [
     {
@@ -377,7 +377,7 @@
     {
       "key": "Mathlib_Analysis",
       "label": "Mathlib: Analysis",
-      "count": 46
+      "count": 47
     },
     {
       "key": "Mathlib_Calculus",
@@ -883,6 +883,11 @@
       "key": "TriangleLabels",
       "label": "Analysis: Triangle Labels",
       "count": 22
+    },
+    {
+      "key": "TriangleLadder",
+      "label": "Analysis: Triangle Ladder",
+      "count": 14
     },
     {
       "key": "TriangleOperator",
@@ -5567,8 +5572,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 55,
-      "in_deg": 7,
-      "module_reach": 4,
+      "in_deg": 11,
+      "module_reach": 5,
       "is_foundation": true
     },
     {
@@ -34620,6 +34625,22 @@
       "is_foundation": true
     },
     {
+      "id": "PiLp.completeSpace",
+      "short_name": "completeSpace",
+      "module_key": "Mathlib_Analysis",
+      "module_label": "Mathlib: Analysis",
+      "tier": "mathlib_canon",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (p : ENNReal) {\u03b9 : Type u_2} (\u03b2 : \u03b9 \u2192 Type u_4) [inst : (i : \u03b9) \u2192 UniformSpace (\u03b2 i)]\n  [\u2200 (i : \u03b9), CompleteSpace (\u03b2 i)], CompleteSpace (PiLp p \u03b2)",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 47,
+      "in_deg": 6,
+      "module_reach": 2,
+      "is_foundation": true
+    },
+    {
       "id": "ProbabilityTheory.HasSubgaussianMGF.measure_ge_le",
       "short_name": "measure_ge_le",
       "module_key": "Mathlib_Probability",
@@ -45827,9 +45848,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 38,
-      "in_deg": 7,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 8,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleBalance.byDiagonal",
@@ -45881,9 +45902,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 24,
-      "in_deg": 5,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 11,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleBalance.coupling",
@@ -45899,9 +45920,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 40,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleBalance.divergence",
@@ -45917,8 +45938,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 625,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -45971,9 +45992,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 42,
-      "in_deg": 4,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 9,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleBalance.normalized",
@@ -45989,8 +46010,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 91,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -46025,9 +46046,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 236,
-      "in_deg": 3,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 7,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleBalance.ranks",
@@ -46043,8 +46064,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 519,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -46077,9 +46098,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 10,
-      "in_deg": 2,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleBalance.square",
@@ -46149,9 +46170,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 44,
-      "in_deg": 3,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 8,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleFinite.Addr",
@@ -46165,8 +46186,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 10,
-      "in_deg": 17,
-      "module_reach": 2,
+      "in_deg": 18,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -46391,8 +46412,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 7,
-      "in_deg": 8,
-      "module_reach": 3,
+      "in_deg": 9,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -46428,8 +46449,8 @@
         "Quot.sound"
       ],
       "ast_nodes": 502,
-      "in_deg": 13,
-      "module_reach": 2,
+      "in_deg": 14,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -46529,8 +46550,8 @@
         "Classical.choice"
       ],
       "ast_nodes": 254,
-      "in_deg": 15,
-      "module_reach": 2,
+      "in_deg": 16,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -46942,6 +46963,257 @@
       "is_foundation": false
     },
     {
+      "id": "QEDCore.Trunk.TriangleLadder.D",
+      "short_name": "D",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(L : \u2115) \u2192 Trunk.TriangleLadder.Mat L",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 44,
+      "in_deg": 5,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.Mat",
+      "short_name": "Mat",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "\u2115 \u2192 Type",
+      "docstring": "",
+      "kernel_axioms": [],
+      "ast_nodes": 16,
+      "in_deg": 12,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.R",
+      "short_name": "R",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(L : \u2115) \u2192 Trunk.TriangleLadder.Mat L",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 44,
+      "in_deg": 6,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.U",
+      "short_name": "U",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 Trunk.TriangleSum.Cell L \u2192 Trunk.TriangleLadder.Mat L",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1308,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.V",
+      "short_name": "V",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 Trunk.TriangleSum.Cell L \u2192 Trunk.TriangleLadder.Mat L",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 1308,
+      "in_deg": 3,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.Z",
+      "short_name": "Z",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "(L : \u2115) \u2192 Trunk.TriangleLadder.Mat L",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 286,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.adjoint",
+      "short_name": "adjoint",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115}, star (Trunk.TriangleLadder.R L) = Trunk.TriangleLadder.D L",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 79,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.bracket",
+      "short_name": "bracket",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115},\n  0 < 2 * L \u2192\n    Trunk.TriangleLadder.D L * Trunk.TriangleLadder.R L -\n        Trunk.TriangleLadder.R L * Trunk.TriangleLadder.D L =\n      Trunk.TriangleLadder.Z L",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 235,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "short_name": "exactRead",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 (d : \u2115),\n  let L := 2 * d + 1;\n  have t := Trunk.TriangleBalance.coupling;\n  \u2203 a,\n    \u2016a\u2016 = 1 \u2227\n      \u2200 (Q : Finset (Trunk.TriangleOperator.Query d)) (b : Trunk.TriangleOperator.Query d \u2192 \u2102),\n        (NormedSpace.exp\n              ((Real.pi / 2 * Trunk.TriangleBalance.speed L) \u2022\n                -Complex.I \u2022 Trunk.TriangleOperator.H t))\n            (\u2211 q \u2208 Q, b q \u2022 Trunk.TriangleOperator.ket (Trunk.TriangleOperator.io t q false)) =\n          a \u2022\n            \u2211 q \u2208 Q,\n              b q \u2022\n                Trunk.TriangleOperator.ket\n                  (Trunk.TriangleOperator.io t (Trunk.TriangleOperator.xorRead q) true)",
+      "docstring": "Exact passive XOR read, with one global phase across memory tables,\naddresses and answer bits. For d address bits the triangle has 4d+2 rows.",
+      "kernel_axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ast_nodes": 22941,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.level",
+      "short_name": "level",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192 Trunk.TriangleOperator.Ideal L \u2192 \u2102",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 68,
+      "in_deg": 4,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "short_name": "lowerLevel",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115},\n  Trunk.TriangleLadder.Z L * Trunk.TriangleLadder.D L -\n      Trunk.TriangleLadder.D L * Trunk.TriangleLadder.Z L =\n    2 \u2022 Trunk.TriangleLadder.D L",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 271,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.op",
+      "short_name": "op",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "definition",
+      "kb_kind": "definition",
+      "lean_type": "{L : \u2115} \u2192\n  Trunk.TriangleLadder.Mat L \u2192\n    EuclideanSpace \u2102 (Trunk.TriangleOperator.Ideal L) \u2192L[\u2102]\n      EuclideanSpace \u2102 (Trunk.TriangleOperator.Ideal L)",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 9758,
+      "in_deg": 0,
+      "module_reach": 0,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "short_name": "raiseLevel",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115},\n  Trunk.TriangleLadder.Z L * Trunk.TriangleLadder.R L -\n      Trunk.TriangleLadder.R L * Trunk.TriangleLadder.Z L =\n    -2 \u2022 Trunk.TriangleLadder.R L",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 277,
+      "in_deg": 2,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
+      "id": "QEDCore.Trunk.TriangleLadder.scaled",
+      "short_name": "scaled",
+      "module_key": "TriangleLadder",
+      "module_label": "Analysis: Triangle Ladder",
+      "tier": "trunk",
+      "decl_kind": "theorem",
+      "kb_kind": "theorem",
+      "lean_type": "\u2200 {L : \u2115},\n  \u2191(Trunk.TriangleBalance.speed L) \u2022 Trunk.TriangleOperator.clock Trunk.TriangleBalance.coupling =\n    Trunk.TriangleLadder.R L + Trunk.TriangleLadder.D L",
+      "docstring": "",
+      "kernel_axioms": [
+        "Classical.choice"
+      ],
+      "ast_nodes": 135,
+      "in_deg": 1,
+      "module_reach": 1,
+      "is_foundation": false
+    },
+    {
       "id": "QEDCore.Trunk.TriangleOperator.Device",
       "short_name": "Device",
       "module_key": "TriangleOperator",
@@ -46956,9 +47228,9 @@
         "Quot.sound"
       ],
       "ast_nodes": 174,
-      "in_deg": 11,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 12,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleOperator.H",
@@ -46975,9 +47247,9 @@
         "Quot.sound"
       ],
       "ast_nodes": 11018,
-      "in_deg": 3,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleOperator.Ideal",
@@ -46991,8 +47263,8 @@
       "docstring": "Remove irrelevant values of a front outside the triangle.",
       "kernel_axioms": [],
       "ast_nodes": 166,
-      "in_deg": 26,
-      "module_reach": 2,
+      "in_deg": 40,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47028,9 +47300,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 28582,
-      "in_deg": 3,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleOperator.Query",
@@ -47044,9 +47316,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 20,
-      "in_deg": 10,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 11,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleOperator.Space",
@@ -47060,9 +47332,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 18,
-      "in_deg": 5,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 6,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleOperator.action",
@@ -47097,9 +47369,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 2504,
-      "in_deg": 3,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 5,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleOperator.code",
@@ -47135,9 +47407,9 @@
         "Quot.sound"
       ],
       "ast_nodes": 132,
-      "in_deg": 6,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 7,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleOperator.distinct",
@@ -47170,8 +47442,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 774,
-      "in_deg": 4,
-      "module_reach": 2,
+      "in_deg": 7,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47274,9 +47546,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 18,
-      "in_deg": 6,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 11,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleOperator.instFiniteIdeal",
@@ -47328,9 +47600,9 @@
         "Quot.sound"
       ],
       "ast_nodes": 832,
-      "in_deg": 3,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 4,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleOperator.ket",
@@ -47346,9 +47618,9 @@
         "Classical.choice"
       ],
       "ast_nodes": 52,
-      "in_deg": 2,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 3,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TriangleOperator.portState",
@@ -47383,8 +47655,8 @@
         "Quot.sound"
       ],
       "ast_nodes": 238779,
-      "in_deg": 0,
-      "module_reach": 0,
+      "in_deg": 1,
+      "module_reach": 1,
       "is_foundation": false
     },
     {
@@ -47399,8 +47671,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 808,
-      "in_deg": 4,
-      "module_reach": 2,
+      "in_deg": 7,
+      "module_reach": 3,
       "is_foundation": true
     },
     {
@@ -47431,9 +47703,9 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 154,
-      "in_deg": 1,
-      "module_reach": 1,
-      "is_foundation": false
+      "in_deg": 2,
+      "module_reach": 2,
+      "is_foundation": true
     },
     {
       "id": "QEDCore.Trunk.TrianglePorts.Front",
@@ -47447,8 +47719,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 3,
-      "in_deg": 54,
-      "module_reach": 7,
+      "in_deg": 63,
+      "module_reach": 8,
       "is_foundation": true
     },
     {
@@ -47479,8 +47751,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 19,
-      "in_deg": 44,
-      "module_reach": 6,
+      "in_deg": 53,
+      "module_reach": 7,
       "is_foundation": true
     },
     {
@@ -47847,8 +48119,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 132,
-      "in_deg": 18,
-      "module_reach": 7,
+      "in_deg": 22,
+      "module_reach": 8,
       "is_foundation": true
     },
     {
@@ -47959,8 +48231,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 126,
-      "in_deg": 17,
-      "module_reach": 6,
+      "in_deg": 21,
+      "module_reach": 7,
       "is_foundation": true
     },
     {
@@ -48137,8 +48409,8 @@
       "docstring": "Ambient names. Only labels in the finite transition list are wired.",
       "kernel_axioms": [],
       "ast_nodes": 3,
-      "in_deg": 37,
-      "module_reach": 3,
+      "in_deg": 38,
+      "module_reach": 4,
       "is_foundation": true
     },
     {
@@ -48543,8 +48815,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 3,
-      "in_deg": 71,
-      "module_reach": 5,
+      "in_deg": 80,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -48575,8 +48847,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 15,
-      "in_deg": 42,
-      "module_reach": 5,
+      "in_deg": 47,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -48591,8 +48863,8 @@
       "docstring": "",
       "kernel_axioms": [],
       "ast_nodes": 15,
-      "in_deg": 39,
-      "module_reach": 5,
+      "in_deg": 44,
+      "module_reach": 6,
       "is_foundation": true
     },
     {
@@ -94162,6 +94434,836 @@
       "kind": "depends_on"
     },
     {
+      "source": "QEDCore.Trunk.TriangleLadder.D",
+      "target": "QEDCore.Trunk.TriangleBalance.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.D",
+      "target": "QEDCore.Trunk.TriangleLadder.Mat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.D",
+      "target": "QEDCore.Trunk.TriangleLadder.V",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.D",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.D",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.Mat",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.R",
+      "target": "QEDCore.Trunk.TriangleBalance.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.R",
+      "target": "QEDCore.Trunk.TriangleLadder.Mat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.R",
+      "target": "QEDCore.Trunk.TriangleLadder.U",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.R",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.R",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.U",
+      "target": "QEDCore.Trunk.TriangleBalance.weight",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.U",
+      "target": "QEDCore.Trunk.TriangleLadder.Mat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.U",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.U",
+      "target": "QEDCore.Trunk.TriangleOperator.up",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.U",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.U",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.U",
+      "target": "QEDCore.Trunk.TrianglePorts.addable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.U",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.U",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.U",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.V",
+      "target": "QEDCore.Trunk.TriangleBalance.weight",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.V",
+      "target": "QEDCore.Trunk.TriangleLadder.Mat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.V",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.V",
+      "target": "QEDCore.Trunk.TriangleOperator.down",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.V",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.V",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.V",
+      "target": "QEDCore.Trunk.TrianglePorts.removable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.V",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.V",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.V",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.Z",
+      "target": "QEDCore.Trunk.TriangleLadder.Mat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.Z",
+      "target": "QEDCore.Trunk.TriangleLadder.level",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.Z",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.Z",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.Z",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.adjoint",
+      "target": "QEDCore.Trunk.TriangleBalance.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.adjoint",
+      "target": "QEDCore.Trunk.TriangleLadder.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.adjoint",
+      "target": "QEDCore.Trunk.TriangleLadder.Mat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.adjoint",
+      "target": "QEDCore.Trunk.TriangleLadder.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.adjoint",
+      "target": "QEDCore.Trunk.TriangleLadder.U",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.adjoint",
+      "target": "QEDCore.Trunk.TriangleLadder.V",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.adjoint",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.adjoint",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "Matrix.ext",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleBalance.bit",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleBalance.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleBalance.divergence",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleBalance.mass",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleBalance.rank",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleBalance.weight",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleLadder.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleLadder.Mat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleLadder.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleLadder.U",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleLadder.V",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleLadder.Z",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleLadder.level",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TrianglePorts.addable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TrianglePorts.removable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.bracket",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "PiLp.completeSpace",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleBalance.coupling",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleBalance.mass",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleBalance.speed",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleFinite.Addr",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleFinite.layout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleFinite.wires",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleLadder.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleLadder.Mat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleLadder.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleLadder.Z",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleLadder.adjoint",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleLadder.bracket",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleLadder.scaled",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.Device",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.H",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.K",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.Query",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.Space",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.clock",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.deviceFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.io",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.ket",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.readout",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleOperator.xorRead",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleSites.Site",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.exactRead",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.level",
+      "target": "QEDCore.Trunk.TriangleBalance.mass",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.level",
+      "target": "QEDCore.Trunk.TriangleBalance.rank",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.level",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "Matrix.ext",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TriangleBalance.mass",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TriangleBalance.rank",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TriangleLadder.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TriangleLadder.Mat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TriangleLadder.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TriangleLadder.Z",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TriangleLadder.adjoint",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TriangleLadder.level",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.lowerLevel",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.op",
+      "target": "PiLp.completeSpace",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.op",
+      "target": "QEDCore.Trunk.TriangleLadder.Mat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.op",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.op",
+      "target": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.op",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.op",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "Matrix.ext",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleBalance.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleBalance.mass",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleBalance.rank",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleBalance.ranks",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleBalance.weight",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleLadder.Mat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleLadder.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleLadder.U",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleLadder.Z",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleLadder.level",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleOperator.down",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleOperator.idealFintype",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleOperator.up",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TrianglePorts.addable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TrianglePorts.removable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.raiseLevel",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "Matrix.ext",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleBalance.cells",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleBalance.coupling",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleBalance.normalized",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleBalance.speed",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleBalance.weight",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleFinite.instFiniteCell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleLadder.D",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleLadder.Mat",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleLadder.R",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleOperator.Ideal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleOperator.clock",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleOperator.down",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleOperator.up",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TrianglePorts.Front",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TrianglePorts.Front.done",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TrianglePorts.addable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TrianglePorts.removable",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.i",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleLadder.scaled",
+      "target": "QEDCore.Trunk.TriangleSum.Cell.j",
+      "kind": "depends_on"
+    },
+    {
       "source": "QEDCore.Trunk.TriangleOperator.Device",
       "target": "QEDCore.Trunk.TriangleFinite.Addr",
       "kind": "depends_on"
@@ -94179,6 +95281,11 @@
     {
       "source": "QEDCore.Trunk.TriangleOperator.Device",
       "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.H",
+      "target": "PiLp.completeSpace",
       "kind": "depends_on"
     },
     {
@@ -94274,6 +95381,11 @@
     {
       "source": "QEDCore.Trunk.TriangleOperator.J",
       "target": "QEDCore.Trunk.TriangleSum.Cell",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.K",
+      "target": "PiLp.completeSpace",
       "kind": "depends_on"
     },
     {
@@ -94748,6 +95860,11 @@
     },
     {
       "source": "QEDCore.Trunk.TriangleOperator.evolution",
+      "target": "PiLp.completeSpace",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.evolution",
       "target": "QEDCore.Trunk.CoherentRead.expIntertwine",
       "kind": "depends_on"
     },
@@ -95144,6 +96261,11 @@
     {
       "source": "QEDCore.Trunk.TriangleOperator.readout",
       "target": "IsScalarTower.complexToReal",
+      "kind": "depends_on"
+    },
+    {
+      "source": "QEDCore.Trunk.TriangleOperator.readout",
+      "target": "PiLp.completeSpace",
       "kind": "depends_on"
     },
     {

@@ -1,14 +1,14 @@
 # QEDCore — Machine-Verified Mathematical Theorems & Scientific Papers
 
 [![Site](https://img.shields.io/badge/QEDCore-qedcore.com-14171c)](https://qedcore.com)
-[![Atlas](https://img.shields.io/badge/Knowledge%20Atlas-2896%20Statements-0f6b5b)](https://qedcore.com/atlas/)
-[![Lean 4](https://img.shields.io/badge/Lean%204-508%20Standalone%20Theorems-2d5a8c)](theorems/)
+[![Atlas](https://img.shields.io/badge/Knowledge%20Atlas-2911%20Statements-0f6b5b)](https://qedcore.com/atlas/)
+[![Lean 4](https://img.shields.io/badge/Lean%204-514%20Standalone%20Theorems-2d5a8c)](theorems/)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
 
 Open-source flagship repository of **QEDCore** ([`qedcore.com`](https://qedcore.com)), unifying:
-1. **`theorems/`** — Standalone Mathlib-only **Lean 4** library (`106` modules, **`508` machine-checked theorems**, `0 sorry`, `0 native_decide`) spanning analysis, algebra/ECDSA, optimization, dynamical systems, spectral graph theory, thermodynamics, and power-grid stability.
+1. **`theorems/`** — Standalone Mathlib-only **Lean 4** library (`107` modules, **`514` machine-checked theorems**, `0 sorry`, `0 native_decide`) spanning analysis, algebra/ECDSA, optimization, dynamical systems, spectral graph theory, thermodynamics, and power-grid stability.
 2. **`papers/`** — Published manuscripts (`manuscript.pdf`) and minimal standalone verification packages.
-3. **`atlas/`** — Lean 4 theorem dependency graph (**`2896` statements**, **`1526` theorems**, **`9567` verified kernel edges** across **`187` modules**), visualized interactively at [`qedcore.com/atlas/`](https://qedcore.com/atlas/).
+3. **`atlas/`** — Lean 4 theorem dependency graph (**`2911` statements**, **`1533` theorems**, **`9737` verified kernel edges** across **`188` modules**), visualized interactively at [`qedcore.com/atlas/`](https://qedcore.com/atlas/).
 4. **`community/`** — Community-contributed Lean 4 theorems, verification audits, and extensions (never overwritten by automated upstream syncs).
 
 ## Standalone Lean 4 Mathematical Library (`theorems/`)
@@ -104,6 +104,7 @@ lake build QEDCore
 | [`QEDCore.Analysis.TriangleFinite`](theorems/QEDCore/Analysis/TriangleFinite.lean) | `6` |
 | [`QEDCore.Analysis.TriangleIsolation`](theorems/QEDCore/Analysis/TriangleIsolation.lean) | `1` |
 | [`QEDCore.Analysis.TriangleLabels`](theorems/QEDCore/Analysis/TriangleLabels.lean) | `10` |
+| [`QEDCore.Analysis.TriangleLadder`](theorems/QEDCore/Analysis/TriangleLadder.lean) | `6` |
 | [`QEDCore.Analysis.TriangleOperator`](theorems/QEDCore/Analysis/TriangleOperator.lean) | `5` |
 | [`QEDCore.Analysis.TrianglePorts`](theorems/QEDCore/Analysis/TrianglePorts.lean) | `1` |
 | [`QEDCore.Analysis.TriangleReservoir`](theorems/QEDCore/Analysis/TriangleReservoir.lean) | `3` |
