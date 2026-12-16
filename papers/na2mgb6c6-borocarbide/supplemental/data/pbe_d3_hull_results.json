@@ -1,0 +1,368 @@
+{
+  "method": "Quantum ESPRESSO v7.6 PBE-D3(BJ) (dftd3_version=4, PSLibrary 1.0.0 PAW, 65/450 Ry)",
+  "phases": {
+    "Na": {
+      "name": "Na",
+      "n_atoms": 2,
+      "composition": {
+        "Na": 2
+      },
+      "kmesh": [
+        8,
+        8,
+        8
+      ],
+      "e_final_ry": -218.51542994,
+      "e_final_ev_atom": -1486.526941,
+      "final_pressure_kbar": -1.18,
+      "final_total_force_ry_bohr": 0.0,
+      "bfgs_converged": true,
+      "cell_lengths_ang": [
+        3.9756,
+        3.9756,
+        3.9756
+      ],
+      "cell_angles_deg": [
+        90.0,
+        90.0,
+        90.0
+      ],
+      "bc_buckling_pbe_d3": null,
+      "relaxed_cif": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase8_revision/tier2_compute/pbe_d3_hull/relaxed_cifs/Na_pbe_d3_relaxed.cif",
+      "elapsed_s": 36.4
+    },
+    "Mg": {
+      "name": "Mg",
+      "n_atoms": 2,
+      "composition": {
+        "Mg": 2
+      },
+      "kmesh": [
+        9,
+        9,
+        6
+      ],
+      "e_final_ry": -282.83177398,
+      "e_final_ev_atom": -1924.061161,
+      "final_pressure_kbar": 0.84,
+      "final_total_force_ry_bohr": 0.0,
+      "bfgs_converged": true,
+      "cell_lengths_ang": [
+        3.1322,
+        3.1322,
+        5.0324
+      ],
+      "cell_angles_deg": [
+        90.0,
+        90.0,
+        120.0
+      ],
+      "bc_buckling_pbe_d3": null,
+      "relaxed_cif": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase8_revision/tier2_compute/pbe_d3_hull/relaxed_cifs/Mg_pbe_d3_relaxed.cif",
+      "elapsed_s": 17.4
+    },
+    "C_graphite": {
+      "name": "C_graphite",
+      "n_atoms": 4,
+      "composition": {
+        "C": 4
+      },
+      "kmesh": [
+        12,
+        12,
+        4
+      ],
+      "e_final_ry": -73.81432535,
+      "e_final_ev_atom": -251.073765,
+      "final_pressure_kbar": 0.02,
+      "final_total_force_ry_bohr": 0.0,
+      "bfgs_converged": true,
+      "cell_lengths_ang": [
+        2.4657,
+        2.4657,
+        6.7497
+      ],
+      "cell_angles_deg": [
+        90.0,
+        90.0,
+        120.0
+      ],
+      "bc_buckling_pbe_d3": null,
+      "relaxed_cif": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase8_revision/tier2_compute/pbe_d3_hull/relaxed_cifs/C_graphite_pbe_d3_relaxed.cif",
+      "elapsed_s": 31.9
+    },
+    "MgB2": {
+      "name": "MgB2",
+      "n_atoms": 3,
+      "composition": {
+        "Mg": 1,
+        "B": 2
+      },
+      "kmesh": [
+        10,
+        10,
+        8
+      ],
+      "e_final_ry": -164.40242916,
+      "e_final_ev_atom": -745.603,
+      "final_pressure_kbar": 0.44,
+      "final_total_force_ry_bohr": 0.0,
+      "bfgs_converged": true,
+      "cell_lengths_ang": [
+        3.0538,
+        3.0538,
+        3.4566
+      ],
+      "cell_angles_deg": [
+        90.0,
+        90.0,
+        120.0
+      ],
+      "bc_buckling_pbe_d3": null,
+      "relaxed_cif": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase8_revision/tier2_compute/pbe_d3_hull/relaxed_cifs/MgB2_pbe_d3_relaxed.cif",
+      "elapsed_s": 20.3
+    },
+    "NaBC": {
+      "name": "NaBC",
+      "n_atoms": 6,
+      "composition": {
+        "Na": 2,
+        "B": 2,
+        "C": 2
+      },
+      "kmesh": [
+        10,
+        10,
+        4
+      ],
+      "e_final_ry": -278.40335392,
+      "e_final_ev_atom": -631.311766,
+      "final_pressure_kbar": -0.35,
+      "final_total_force_ry_bohr": 0.0,
+      "bfgs_converged": true,
+      "cell_lengths_ang": [
+        2.7964,
+        2.7964,
+        8.2363
+      ],
+      "cell_angles_deg": [
+        90.0,
+        90.0,
+        120.0
+      ],
+      "bc_buckling_pbe_d3": null,
+      "relaxed_cif": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase8_revision/tier2_compute/pbe_d3_hull/relaxed_cifs/NaBC_pbe_d3_relaxed.cif",
+      "elapsed_s": 56.3
+    },
+    "NaB6": {
+      "name": "NaB6",
+      "n_atoms": 7,
+      "composition": {
+        "Na": 1,
+        "B": 6
+      },
+      "kmesh": [
+        7,
+        7,
+        7
+      ],
+      "e_final_ry": -178.10132633,
+      "e_final_ev_atom": -346.170284,
+      "final_pressure_kbar": 0.04,
+      "final_total_force_ry_bohr": 0.000488,
+      "bfgs_converged": true,
+      "cell_lengths_ang": [
+        4.1361,
+        4.1361,
+        4.1361
+      ],
+      "cell_angles_deg": [
+        90.0,
+        90.0,
+        90.0
+      ],
+      "bc_buckling_pbe_d3": null,
+      "relaxed_cif": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase8_revision/tier2_compute/pbe_d3_hull/relaxed_cifs/NaB6_pbe_d3_relaxed.cif",
+      "elapsed_s": 31.4
+    },
+    "MgB2C2": {
+      "name": "MgB2C2",
+      "n_atoms": 10,
+      "composition": {
+        "Mg": 2,
+        "B": 4,
+        "C": 4
+      },
+      "kmesh": [
+        5,
+        9,
+        4
+      ],
+      "e_final_ry": -402.64961687,
+      "e_final_ev_atom": -547.832712,
+      "final_pressure_kbar": 0.12,
+      "final_total_force_ry_bohr": 7.5e-05,
+      "bfgs_converged": true,
+      "cell_lengths_ang": [
+        5.3747,
+        2.7641,
+        7.1129
+      ],
+      "cell_angles_deg": [
+        90.0,
+        90.0,
+        120.95
+      ],
+      "bc_buckling_pbe_d3": null,
+      "relaxed_cif": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase8_revision/tier2_compute/pbe_d3_hull/relaxed_cifs/MgB2C2_pbe_d3_relaxed.cif",
+      "elapsed_s": 342.6
+    },
+    "B4C": {
+      "name": "B4C",
+      "n_atoms": 15,
+      "composition": {
+        "C": 3,
+        "B": 12
+      },
+      "kmesh": [
+        5,
+        5,
+        5
+      ],
+      "e_final_ry": -193.15207906,
+      "e_final_ev_atom": -175.197861,
+      "final_pressure_kbar": 0.09,
+      "final_total_force_ry_bohr": 0.001223,
+      "bfgs_converged": true,
+      "cell_lengths_ang": [
+        5.1809,
+        5.1809,
+        5.0296
+      ],
+      "cell_angles_deg": [
+        66.08,
+        66.08,
+        65.17
+      ],
+      "bc_buckling_pbe_d3": null,
+      "relaxed_cif": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase8_revision/tier2_compute/pbe_d3_hull/relaxed_cifs/B4C_pbe_d3_relaxed.cif",
+      "elapsed_s": 203.3
+    },
+    "Mg2B6C6": {
+      "name": "Mg2B6C6",
+      "n_atoms": 14,
+      "composition": {
+        "Mg": 2,
+        "B": 6,
+        "C": 6
+      },
+      "kmesh": [
+        6,
+        6,
+        4
+      ],
+      "e_final_ry": -462.34966496,
+      "e_final_ev_atom": -449.32769,
+      "final_pressure_kbar": 0.06,
+      "final_total_force_ry_bohr": 0.000251,
+      "bfgs_converged": true,
+      "cell_lengths_ang": [
+        4.674,
+        4.674,
+        7.319
+      ],
+      "cell_angles_deg": [
+        90.0,
+        90.0,
+        120.0
+      ],
+      "bc_buckling_pbe_d3": {
+        "rms_buckling_ang": 0.0,
+        "max_buckling_ang": 0.0
+      },
+      "relaxed_cif": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase8_revision/tier2_compute/pbe_d3_hull/relaxed_cifs/Mg2B6C6_pbe_d3_relaxed.cif",
+      "elapsed_s": 159.6
+    },
+    "Na2MgB6C6": {
+      "name": "Na2MgB6C6",
+      "n_atoms": 15,
+      "composition": {
+        "Na": 2,
+        "Mg": 1,
+        "B": 6,
+        "C": 6
+      },
+      "kmesh": [
+        6,
+        6,
+        4
+      ],
+      "e_final_ry": -539.42913911,
+      "e_final_ev_atom": -489.287155,
+      "final_pressure_kbar": -0.19,
+      "final_total_force_ry_bohr": 0.000178,
+      "bfgs_converged": true,
+      "cell_lengths_ang": [
+        4.7072,
+        4.7072,
+        8.2812
+      ],
+      "cell_angles_deg": [
+        90.0,
+        90.0,
+        120.0
+      ],
+      "bc_buckling_pbe_d3": {
+        "rms_buckling_ang": 0.0174,
+        "max_buckling_ang": 0.0174
+      },
+      "relaxed_cif": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase8_revision/tier2_compute/pbe_d3_hull/relaxed_cifs/Na2MgB6C6_pbe_d3_relaxed.cif",
+      "elapsed_s": 398.6
+    }
+  },
+  "lp_hull_pbe_d3": {
+    "Mg2B6C6": {
+      "target": "Mg2B6C6",
+      "e_above_hull_pbe_d3_mev_atom": 167.48,
+      "decomposition_atom_fractions": {
+        "C_graphite": 0.1071,
+        "MgB2C2": 0.7143,
+        "B4C": 0.1786
+      }
+    },
+    "Na2MgB6C6": {
+      "target": "Na2MgB6C6",
+      "e_above_hull_pbe_d3_mev_atom": 155.48,
+      "decomposition_atom_fractions": {
+        "C_graphite": 0.1,
+        "NaBC": 0.4,
+        "MgB2C2": 0.3333,
+        "B4C": 0.1667
+      }
+    }
+  },
+  "lp_hull_pbe_d3_no_b4c": {
+    "Na2MgB6C6": {
+      "target": "Na2MgB6C6",
+      "e_above_hull_pbe_d3_mev_atom": 133.77,
+      "decomposition_atom_fractions": {
+        "C_graphite": 0.16,
+        "NaBC": 0.32,
+        "NaB6": 0.1867,
+        "MgB2C2": 0.3333
+      }
+    }
+  },
+  "topochemical_exchange_pbe_d3": {
+    "reaction": "Mg2B6C6 + 2 Na -> Na2MgB6C6 + Mg",
+    "dH_ev_per_fu": 0.2731,
+    "dH_mev_per_atom_product_15at": 18.2,
+    "dH_mev_per_atom_total_16at": 17.07
+  },
+  "topochemical_exchange_plain_pbe": {
+    "reaction": "Mg2B6C6 + 2 Na -> Na2MgB6C6 + Mg",
+    "dH_ev_per_fu": 0.4392,
+    "dH_mev_per_atom_product_15at": 29.28,
+    "dH_mev_per_atom_total_16at": 27.45
+  }
+}
