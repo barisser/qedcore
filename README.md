@@ -134,7 +134,6 @@ lake build QEDCore
 
 | ID | Publication | Domain | Links |
 | :---: | :--- | :--- | :--- |
-| **QED-23** | [Falsification-First Screening of Ambient-Pressure Layered Borocarbide Superconductor Candidate Na2MgB6C6: Dispersion-Corrected DFT Hulls, Self-Consistent Sigma-Band Electronic Structure, and Systematic MLIP-to-DFT Shifts](papers/na2mgb6c6-borocarbide/) | Condensed Matter | [PDF](papers/na2mgb6c6-borocarbide/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/na2mgb6c6-borocarbide/) |
 | **QED-15** | [Certifying the Universal Non-i.i.d. Berry-Esseen Constant Strictly Below 0.544 via Trigonometric Supporting-Hyperplane Duality](papers/noniid-berry-esseen/) | Probability & Statistics | [PDF](papers/noniid-berry-esseen/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/noniid-berry-esseen/) |
 | **QED-13** | [Global Convergence in the Lorenz System for 0 <= rho <= 13.922](papers/lorenz-global-convergence/) | Dynamical Systems | [PDF](papers/lorenz-global-convergence/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/lorenz-global-convergence/) |
 | **QED-06** | [Exact Second-Order Asymptotics and Non-Asymptotic O(1/x^2) Gaussian Tail Bounds for Weighted Rademacher Sums](papers/rademacher-sharp-asymptotics/) | Probability & Statistics | [PDF](papers/rademacher-sharp-asymptotics/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/rademacher-sharp-asymptotics/) |
