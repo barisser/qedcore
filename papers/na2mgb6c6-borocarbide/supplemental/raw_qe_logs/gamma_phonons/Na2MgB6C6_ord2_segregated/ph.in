@@ -1,0 +1,12 @@
+Gamma-point phonon for Na2MgB6C6_ord2_segregated
+&INPUTPH
+  prefix   = 'Na2MgB6C6_ord2_segregated'
+  outdir   = './tmp'
+  fildyn   = 'Na2MgB6C6_ord2_segregated.dynG'
+  tr2_ph   = 1.0d-12
+  alpha_mix(1) = 0.3
+  epsil    = .false.
+  trans    = .true.
+  recover  = .true.
+/
+0.0 0.0 0.0

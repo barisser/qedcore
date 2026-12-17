@@ -1,0 +1,48 @@
+&CONTROL
+  calculation   = 'scf'
+  prefix        = 'Mg2B6C6_hP7'
+  outdir        = './tmp'
+  pseudo_dir    = '/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase6/pseudos_paw'
+  tprnfor       = .true.
+  tstress       = .true.
+  nstep         = 60
+  etot_conv_thr = 1.0d-5
+  forc_conv_thr = 1.0d-3
+/
+&SYSTEM
+  ibrav         = 0
+  nat           = 7
+  ntyp          = 3
+  ecutwfc       = 65.0
+  ecutrho       = 450.0
+  occupations   = 'smearing'
+  smearing      = 'mv'
+  degauss       = 0.02
+/
+&ELECTRONS
+  conv_thr      = 1.0d-10
+  mixing_mode   = 'local-TF'
+  mixing_beta   = 0.2
+  electron_maxstep = 150
+/
+ATOMIC_SPECIES
+  Mg    24.305  Mg.upf
+  B     10.811  B.upf
+  C     12.011  C.upf
+
+CELL_PARAMETERS angstrom
+      4.6766544470     0.0000000000     0.0000000000
+     -2.3383272235     4.0501015558     0.0000000000
+      0.0000000000     0.0000000000     3.6654199570
+
+ATOMIC_POSITIONS crystal
+  Mg    0.0000000000   0.0000000000   0.0000000000
+  B     0.3399719420   0.0000000000   0.5000000000
+  B     0.0000000000   0.3399719420   0.5000000000
+  B     0.6600280580   0.6600280580   0.5000000000
+  C     0.6709489062   0.0000000000   0.5000000000
+  C     0.0000000000   0.6709489062   0.5000000000
+  C     0.3290510938   0.3290510938   0.5000000000
+
+K_POINTS automatic
+  6 6 8 0 0 0

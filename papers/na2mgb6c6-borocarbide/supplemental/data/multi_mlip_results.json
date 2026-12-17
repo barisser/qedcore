@@ -1,0 +1,1590 @@
+{
+  "updated_at": "2026-12-16",
+  "fixed_geom_disentanglement": {
+    "dft_baselines": {
+      "PBE-PAW": {
+        "energies_ev_atom": {
+          "Na": -1486.374923,
+          "Mg": -1923.787133,
+          "C_graphite": -250.940552,
+          "MgB2": -745.338651,
+          "NaBC": -631.087532,
+          "NaB6": -345.999114,
+          "MgB2C2": -547.637564,
+          "B4C": -175.014896,
+          "Mg2B6C6": -449.167725,
+          "Na2MgB6C6": -489.124776
+        },
+        "matched_reactions_mev_atom": {
+          "R1_Na2MgB6C6_noB4C": 106.08,
+          "R2_Na2MgB6C6_PBE_B4C": 130.81,
+          "R3_Na2MgB6C6_D3_B4C": 119.3,
+          "R4_Mg2B6C6_B4C": 141.11
+        },
+        "rel_form_mev_atom_vs_Na_Mg_C_MgB2": {
+          "Na": 0.0,
+          "Mg": 0.0,
+          "C_graphite": 0.0,
+          "MgB2": 0.0,
+          "NaBC": 55.76,
+          "NaB6": 152.51,
+          "MgB2C2": -58.15,
+          "B4C": 64.74,
+          "Mg2B6C6": 111.13,
+          "Na2MgB6C6": 133.01
+        }
+      },
+      "PBE-D3(BJ)": {
+        "energies_ev_atom": {
+          "Na": -1486.526941,
+          "Mg": -1924.061161,
+          "C_graphite": -251.073765,
+          "MgB2": -745.603,
+          "NaBC": -631.311766,
+          "NaB6": -346.170284,
+          "MgB2C2": -547.832712,
+          "B4C": -175.197861,
+          "Mg2B6C6": -449.32769,
+          "Na2MgB6C6": -489.287155
+        },
+        "matched_reactions_mev_atom": {
+          "R1_Na2MgB6C6_noB4C": 133.77,
+          "R2_Na2MgB6C6_PBE_B4C": 141.38,
+          "R3_Na2MgB6C6_D3_B4C": 155.48,
+          "R4_Mg2B6C6_B4C": 167.48
+        },
+        "rel_form_mev_atom_vs_Na_Mg_C_MgB2": {
+          "Na": 0.0,
+          "Mg": 0.0,
+          "C_graphite": 0.0,
+          "MgB2": 0.0,
+          "NaBC": 13.11,
+          "NaB6": 225.5,
+          "MgB2C2": -41.41,
+          "B4C": 116.03,
+          "Mg2B6C6": 158.63,
+          "Na2MgB6C6": 166.25
+        }
+      }
+    },
+    "models": {
+      "MACE-MP-0": {
+        "runtime_s": 379.8,
+        "relaxed": {
+          "energies_ev_atom": {
+            "Na": -1.308496,
+            "Mg": -1.606766,
+            "C_graphite": -9.212888,
+            "MgB2": -5.098853,
+            "NaBC": -5.767209,
+            "NaB6": -5.975348,
+            "MgB2C2": -6.830061,
+            "B4C": -7.2274,
+            "Mg2B6C6": -7.104602,
+            "Na2MgB6C6": -6.714517
+          },
+          "matched_reactions_mev_atom": {
+            "R1_Na2MgB6C6_noB4C": -2.86,
+            "R2_Na2MgB6C6_PBE_B4C": -11.65,
+            "R3_Na2MgB6C6_D3_B4C": -5.09,
+            "R4_Mg2B6C6_B4C": 51.71
+          },
+          "lp_hull_10phase": {
+            "Na2MgB6C6": {
+              "e_above_hull_mev_atom": -2.86,
+              "e_hull_ev_atom": -6.711654,
+              "decomp": {
+                "C_graphite": 0.16,
+                "NaBC": 0.32,
+                "NaB6": 0.1867,
+                "MgB2C2": 0.3333
+              }
+            },
+            "Mg2B6C6": {
+              "e_above_hull_mev_atom": 51.71,
+              "e_hull_ev_atom": -7.156317,
+              "decomp": {
+                "C_graphite": 0.1071,
+                "MgB2C2": 0.7143,
+                "B4C": 0.1786
+              }
+            }
+          },
+          "rel_form_mev_atom": {
+            "Na": 0.0,
+            "Mg": 0.0,
+            "C_graphite": 0.0,
+            "MgB2": 0.0,
+            "NaBC": 21.55,
+            "NaB6": 78.63,
+            "MgB2C2": -85.59,
+            "B4C": 91.09,
+            "Mg2B6C6": 6.84,
+            "Na2MgB6C6": -9.82
+          },
+          "buckling_ang": {
+            "NaBC": 0.0,
+            "MgB2C2": 0.2182,
+            "Mg2B6C6": 0.0,
+            "Na2MgB6C6": 0.0506
+          }
+        },
+        "fixed_geom_on_PBE_PAW": {
+          "energies_ev_atom": {
+            "Na": -1.303174,
+            "Mg": -1.605832,
+            "C_graphite": -9.212495,
+            "MgB2": -5.098316,
+            "NaBC": -5.766275,
+            "NaB6": -5.971711,
+            "MgB2C2": -6.825876,
+            "B4C": -7.224696,
+            "Mg2B6C6": -7.103911,
+            "Na2MgB6C6": -6.705096
+          },
+          "matched_reactions_mev_atom": {
+            "R1_Na2MgB6C6_noB4C": 4.12,
+            "R2_Na2MgB6C6_PBE_B4C": -5.32,
+            "R3_Na2MgB6C6_D3_B4C": 2.07,
+            "R4_Mg2B6C6_B4C": 48.89
+          },
+          "phase_error_vs_PBE_mev_atom": {
+            "Na": 0.0,
+            "Mg": 0.0,
+            "C_graphite": 0.0,
+            "MgB2": 0.0,
+            "NaBC": -35.29,
+            "NaB6": -71.29,
+            "MgB2C2": -23.74,
+            "B4C": 28.71,
+            "Mg2B6C6": -104.04,
+            "Na2MgB6C6": -134.47
+          }
+        },
+        "fixed_geom_on_PBE_D3": {
+          "energies_ev_atom": {
+            "Na": -1.285561,
+            "Mg": -1.595565,
+            "C_graphite": -9.206607,
+            "MgB2": -5.093911,
+            "NaBC": -5.761129,
+            "NaB6": -5.968142,
+            "MgB2C2": -6.824297,
+            "B4C": -7.225575,
+            "Mg2B6C6": -7.103513,
+            "Na2MgB6C6": -6.7073
+          },
+          "matched_reactions_mev_atom": {
+            "R1_Na2MgB6C6_noB4C": -1.86,
+            "R2_Na2MgB6C6_PBE_B4C": -11.28,
+            "R3_Na2MgB6C6_D3_B4C": -3.16,
+            "R4_Mg2B6C6_B4C": 47.69
+          },
+          "lp_hull_10phase": {
+            "Na2MgB6C6": {
+              "e_above_hull_mev_atom": -1.86,
+              "e_hull_ev_atom": -6.705437,
+              "decomp": {
+                "C_graphite": 0.16,
+                "NaBC": 0.32,
+                "NaB6": 0.1867,
+                "MgB2C2": 0.3333
+              }
+            },
+            "Mg2B6C6": {
+              "e_above_hull_mev_atom": 47.69,
+              "e_hull_ev_atom": -7.151201,
+              "decomp": {
+                "C_graphite": 0.1071,
+                "MgB2C2": 0.7143,
+                "B4C": 0.1786
+              }
+            }
+          },
+          "phase_error_vs_D3_mev_atom": {
+            "Na": 0.0,
+            "Mg": 0.0,
+            "C_graphite": 0.0,
+            "MgB2": 0.0,
+            "NaBC": 4.18,
+            "NaB6": -144.49,
+            "MgB2C2": -43.9,
+            "B4C": -25.82,
+            "Mg2B6C6": -155.77,
+            "Na2MgB6C6": -175.89
+          }
+        }
+      },
+      "MACE-MPA-0": {
+        "runtime_s": 20.7,
+        "relaxed": {
+          "energies_ev_atom": {
+            "Na": -1.307861,
+            "Mg": -1.601663,
+            "C_graphite": -9.229031,
+            "MgB2": -5.118642,
+            "NaBC": -5.758177,
+            "NaB6": -5.952884,
+            "MgB2C2": -6.816833,
+            "B4C": -7.218214,
+            "Mg2B6C6": -7.043762,
+            "Na2MgB6C6": -6.602879
+          },
+          "matched_reactions_mev_atom": {
+            "R1_Na2MgB6C6_noB4C": 99.87,
+            "R2_Na2MgB6C6_PBE_B4C": 95.66,
+            "R3_Na2MgB6C6_D3_B4C": 98.61,
+            "R4_Mg2B6C6_B4C": 103.2
+          },
+          "lp_hull_10phase": {
+            "Na2MgB6C6": {
+              "e_above_hull_mev_atom": 99.87,
+              "e_hull_ev_atom": -6.702745,
+              "decomp": {
+                "C_graphite": 0.16,
+                "NaBC": 0.32,
+                "NaB6": 0.1867,
+                "MgB2C2": 0.3333
+              }
+            },
+            "Mg2B6C6": {
+              "e_above_hull_mev_atom": 103.2,
+              "e_hull_ev_atom": -7.146958,
+              "decomp": {
+                "C_graphite": 0.1071,
+                "MgB2C2": 0.7143,
+                "B4C": 0.1786
+              }
+            }
+          },
+          "rel_form_mev_atom": {
+            "Na": 0.0,
+            "Mg": 0.0,
+            "C_graphite": 0.0,
+            "MgB2": 0.0,
+            "NaBC": 46.5,
+            "NaB6": 128.64,
+            "MgB2C2": -54.04,
+            "B4C": 129.3,
+            "Mg2B6C6": 87.69,
+            "Na2MgB6C6": 120.74
+          },
+          "buckling_ang": {
+            "NaBC": 0.0,
+            "MgB2C2": 0.1723,
+            "Mg2B6C6": 0.0,
+            "Na2MgB6C6": 0.0177
+          }
+        },
+        "fixed_geom_on_PBE_PAW": {
+          "energies_ev_atom": {
+            "Na": -1.303859,
+            "Mg": -1.600851,
+            "C_graphite": -9.22757,
+            "MgB2": -5.115412,
+            "NaBC": -5.749013,
+            "NaB6": -5.948585,
+            "MgB2C2": -6.815007,
+            "B4C": -7.216984,
+            "Mg2B6C6": -7.034097,
+            "Na2MgB6C6": -6.59671
+          },
+          "matched_reactions_mev_atom": {
+            "R1_Na2MgB6C6_noB4C": 101.46,
+            "R2_Na2MgB6C6_PBE_B4C": 99.98,
+            "R3_Na2MgB6C6_D3_B4C": 100.15,
+            "R4_Mg2B6C6_B4C": 111.18
+          },
+          "phase_error_vs_PBE_mev_atom": {
+            "Na": 0.0,
+            "Mg": 0.0,
+            "C_graphite": 0.0,
+            "MgB2": 0.0,
+            "NaBC": -3.4,
+            "NaB6": -23.95,
+            "MgB2C2": 3.42,
+            "B4C": 61.94,
+            "Mg2B6C6": -16.42,
+            "Na2MgB6C6": -9.04
+          }
+        },
+        "fixed_geom_on_PBE_D3": {
+          "energies_ev_atom": {
+            "Na": -1.285869,
+            "Mg": -1.589999,
+            "C_graphite": -9.204491,
+            "MgB2": -5.113993,
+            "NaBC": -5.738286,
+            "NaB6": -5.951871,
+            "MgB2C2": -6.816108,
+            "B4C": -7.215383,
+            "Mg2B6C6": -7.040055,
+            "Na2MgB6C6": -6.588894
+          },
+          "matched_reactions_mev_atom": {
+            "R1_Na2MgB6C6_noB4C": 103.13,
+            "R2_Na2MgB6C6_PBE_B4C": 100.62,
+            "R3_Na2MgB6C6_D3_B4C": 101.47,
+            "R4_Mg2B6C6_B4C": 103.25
+          },
+          "lp_hull_10phase": {
+            "Na2MgB6C6": {
+              "e_above_hull_mev_atom": 103.67,
+              "e_hull_ev_atom": -6.692559,
+              "decomp": {
+                "Na": 0.0889,
+                "C_graphite": 0.2667,
+                "NaB6": 0.3111,
+                "MgB2C2": 0.3333
+              }
+            },
+            "Mg2B6C6": {
+              "e_above_hull_mev_atom": 103.25,
+              "e_hull_ev_atom": -7.143305,
+              "decomp": {
+                "C_graphite": 0.1071,
+                "MgB2C2": 0.7143,
+                "B4C": 0.1786
+              }
+            }
+          },
+          "phase_error_vs_D3_mev_atom": {
+            "Na": 0.0,
+            "Mg": 0.0,
+            "C_graphite": 0.0,
+            "MgB2": 0.0,
+            "NaBC": 37.39,
+            "NaB6": -99.97,
+            "MgB2C2": -24.51,
+            "B4C": 10.28,
+            "Mg2B6C6": -79.91,
+            "Na2MgB6C6": -45.5
+          }
+        }
+      },
+      "CHGNet": {
+        "runtime_s": 22.5,
+        "relaxed": {
+          "energies_ev_atom": {
+            "Na": -1.289033,
+            "Mg": -1.596326,
+            "C_graphite": -9.180716,
+            "MgB2": -5.09368,
+            "NaBC": -5.709997,
+            "NaB6": -5.977783,
+            "MgB2C2": -6.804356,
+            "B4C": -7.194383,
+            "Mg2B6C6": -7.0926,
+            "Na2MgB6C6": -6.658924
+          },
+          "matched_reactions_mev_atom": {
+            "R1_Na2MgB6C6_noB4C": 21.16,
+            "R2_Na2MgB6C6_PBE_B4C": 15.34,
+            "R3_Na2MgB6C6_D3_B4C": 10.33,
+            "R4_Mg2B6C6_B4C": 36.01
+          },
+          "lp_hull_10phase": {
+            "Na2MgB6C6": {
+              "e_above_hull_mev_atom": 31.72,
+              "e_hull_ev_atom": -6.690645,
+              "decomp": {
+                "Na": 0.0889,
+                "C_graphite": 0.2667,
+                "NaB6": 0.3111,
+                "MgB2C2": 0.3333
+              }
+            },
+            "Mg2B6C6": {
+              "e_above_hull_mev_atom": 36.01,
+              "e_hull_ev_atom": -7.128614,
+              "decomp": {
+                "C_graphite": 0.1071,
+                "MgB2C2": 0.7143,
+                "B4C": 0.1786
+              }
+            }
+          },
+          "rel_form_mev_atom": {
+            "Na": 0.0,
+            "Mg": 0.0,
+            "C_graphite": 0.0,
+            "MgB2": 0.0,
+            "NaBC": 60.71,
+            "NaB6": 71.24,
+            "MgB2C2": -75.86,
+            "B4C": 115.65,
+            "Mg2B6C6": 2.48,
+            "Na2MgB6C6": 28.6
+          },
+          "buckling_ang": {
+            "NaBC": 0.0,
+            "MgB2C2": 0.174,
+            "Mg2B6C6": 0.0,
+            "Na2MgB6C6": 0.0293
+          }
+        },
+        "fixed_geom_on_PBE_PAW": {
+          "energies_ev_atom": {
+            "Na": -1.283517,
+            "Mg": -1.595421,
+            "C_graphite": -9.17898,
+            "MgB2": -5.093564,
+            "NaBC": -5.708527,
+            "NaB6": -5.977038,
+            "MgB2C2": -6.802395,
+            "B4C": -7.191298,
+            "Mg2B6C6": -7.087196,
+            "Na2MgB6C6": -6.652528
+          },
+          "matched_reactions_mev_atom": {
+            "R1_Na2MgB6C6_noB4C": 26.02,
+            "R2_Na2MgB6C6_PBE_B4C": 18.97,
+            "R3_Na2MgB6C6_D3_B4C": 14.8,
+            "R4_Mg2B6C6_B4C": 39.28
+          },
+          "phase_error_vs_PBE_mev_atom": {
+            "Na": 0.0,
+            "Mg": 0.0,
+            "C_graphite": 0.0,
+            "MgB2": 0.0,
+            "NaBC": 4.09,
+            "NaB6": -81.07,
+            "MgB2C2": -16.51,
+            "B4C": 53.87,
+            "Mg2B6C6": -104.0,
+            "Na2MgB6C6": -99.39
+          }
+        },
+        "fixed_geom_on_PBE_D3": {
+          "energies_ev_atom": {
+            "Na": -1.266257,
+            "Mg": -1.584748,
+            "C_graphite": -9.165583,
+            "MgB2": -5.08896,
+            "NaBC": -5.703901,
+            "NaB6": -5.976438,
+            "MgB2C2": -6.798032,
+            "B4C": -7.189595,
+            "Mg2B6C6": -7.091469,
+            "Na2MgB6C6": -6.653926
+          },
+          "matched_reactions_mev_atom": {
+            "R1_Na2MgB6C6_noB4C": 19.43,
+            "R2_Na2MgB6C6_PBE_B4C": 10.57,
+            "R3_Na2MgB6C6_D3_B4C": 8.47,
+            "R4_Mg2B6C6_B4C": 30.15
+          },
+          "lp_hull_10phase": {
+            "Na2MgB6C6": {
+              "e_above_hull_mev_atom": 28.13,
+              "e_hull_ev_atom": -6.682059,
+              "decomp": {
+                "Na": 0.0889,
+                "C_graphite": 0.2667,
+                "NaB6": 0.3111,
+                "MgB2C2": 0.3333
+              }
+            },
+            "Mg2B6C6": {
+              "e_above_hull_mev_atom": 30.15,
+              "e_hull_ev_atom": -7.12162,
+              "decomp": {
+                "C_graphite": 0.1071,
+                "MgB2C2": 0.7143,
+                "B4C": 0.1786
+              }
+            }
+          },
+          "phase_error_vs_D3_mev_atom": {
+            "Na": 0.0,
+            "Mg": 0.0,
+            "C_graphite": 0.0,
+            "MgB2": 0.0,
+            "NaBC": 40.62,
+            "NaB6": -157.27,
+            "MgB2C2": -37.01,
+            "B4C": 0.34,
+            "Mg2B6C6": -163.71,
+            "Na2MgB6C6": -143.03
+          }
+        }
+      }
+    }
+  },
+  "dataset_benchmark": {
+    "n_structures": 26,
+    "models": {
+      "MACE-MP-0": {
+        "runtime_s": 1145.1,
+        "structures": {
+          "Mg2B6C6_hP7": {
+            "formula": "C3B3Mg",
+            "n_atoms": 7,
+            "e_ev_atom": -7.118499,
+            "vol_ang3_atom": 10.08,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 17.35,
+            "hull_decomp": {
+              "B_alpha": 0.1429,
+              "C_graphite": 0.1429,
+              "MgB2C2": 0.7143
+            }
+          },
+          "Mg2B6C6_hP14": {
+            "formula": "C6B6Mg2",
+            "n_atoms": 14,
+            "e_ev_atom": -7.104601,
+            "vol_ang3_atom": 10.05,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 31.25,
+            "hull_decomp": {
+              "B_alpha": 0.1429,
+              "C_graphite": 0.1429,
+              "MgB2C2": 0.7143
+            }
+          },
+          "Na2B4C4": {
+            "formula": "C4B4Na2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.732462,
+            "vol_ang3_atom": 10.768,
+            "bc_buckling_ang": 0.1072,
+            "e_above_hull_mev_atom": -112.02,
+            "hull_decomp": {
+              "B_alpha": 0.2,
+              "C_graphite": 0.2,
+              "NaBC": 0.6
+            }
+          },
+          "NaBC": {
+            "formula": "C2B2Na2",
+            "n_atoms": 6,
+            "e_ev_atom": -5.767209,
+            "vol_ang3_atom": 9.685,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": -64.19,
+            "hull_decomp": {
+              "B_alpha": 0.3333,
+              "C_graphite": 0.3333,
+              "Na": 0.3333
+            }
+          },
+          "Na3B4C4": {
+            "formula": "C4B4Na3",
+            "n_atoms": 11,
+            "e_ev_atom": -6.20656,
+            "vol_ang3_atom": 10.271,
+            "bc_buckling_ang": 0.0406,
+            "e_above_hull_mev_atom": -51.52,
+            "hull_decomp": {
+              "B_alpha": 0.0909,
+              "C_graphite": 0.0909,
+              "NaBC": 0.8182
+            }
+          },
+          "LiBC": {
+            "formula": "C2B2Li2",
+            "n_atoms": 6,
+            "e_ev_atom": -6.308935,
+            "vol_ang3_atom": 7.683,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": -406.49,
+            "hull_decomp": {
+              "B_alpha": 0.3333,
+              "C_graphite": 0.3333,
+              "Li": 0.3333
+            }
+          },
+          "Li2B4C4": {
+            "formula": "C4B4Li2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.911149,
+            "vol_ang3_atom": 9.419,
+            "bc_buckling_ang": 0.1121,
+            "e_above_hull_mev_atom": 34.32,
+            "hull_decomp": {
+              "B_alpha": 0.2,
+              "C_graphite": 0.2,
+              "LiBC": 0.6
+            }
+          },
+          "Li3B4C4": {
+            "formula": "C4B4Li3",
+            "n_atoms": 11,
+            "e_ev_atom": -6.582621,
+            "vol_ang3_atom": 8.582,
+            "bc_buckling_ang": 0.0531,
+            "e_above_hull_mev_atom": 15.65,
+            "hull_decomp": {
+              "B_alpha": 0.0909,
+              "C_graphite": 0.0909,
+              "LiBC": 0.8182
+            }
+          },
+          "MgB2C2": {
+            "formula": "C4B4Mg2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.830077,
+            "vol_ang3_atom": 9.251,
+            "bc_buckling_ang": 0.2178,
+            "e_above_hull_mev_atom": -85.64,
+            "hull_decomp": {
+              "C_graphite": 0.4,
+              "MgB2": 0.6
+            }
+          },
+          "MgB4C4": {
+            "formula": "C4B4Mg",
+            "n_atoms": 9,
+            "e_ev_atom": -7.183527,
+            "vol_ang3_atom": 10.523,
+            "bc_buckling_ang": 0.1308,
+            "e_above_hull_mev_atom": 122.2,
+            "hull_decomp": {
+              "B_alpha": 0.2222,
+              "C_graphite": 0.2222,
+              "MgB2C2": 0.5556
+            }
+          },
+          "CaB2C2_I4mcm": {
+            "formula": "C8B8Ca4",
+            "n_atoms": 20,
+            "e_ev_atom": -7.085816,
+            "vol_ang3_atom": 10.816,
+            "bc_buckling_ang": 1.8114,
+            "e_above_hull_mev_atom": 0.0,
+            "hull_decomp": {
+              "CaB2C2": 1.0
+            }
+          },
+          "CaB2C2_planar": {
+            "formula": "C4B4Ca2",
+            "n_atoms": 10,
+            "e_ev_atom": -7.050156,
+            "vol_ang3_atom": 10.78,
+            "bc_buckling_ang": 0.2229,
+            "e_above_hull_mev_atom": 35.66,
+            "hull_decomp": {
+              "CaB2C2": 1.0
+            }
+          },
+          "Ca2B6C6_hP7": {
+            "formula": "C3B3Ca",
+            "n_atoms": 7,
+            "e_ev_atom": -7.368183,
+            "vol_ang3_atom": 11.857,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": -49.66,
+            "hull_decomp": {
+              "B_alpha": 0.1429,
+              "C_graphite": 0.1429,
+              "CaB2C2": 0.7143
+            }
+          },
+          "Ca2B6C6_hP14": {
+            "formula": "C6B6Ca2",
+            "n_atoms": 14,
+            "e_ev_atom": -7.364686,
+            "vol_ang3_atom": 11.843,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": -46.17,
+            "hull_decomp": {
+              "B_alpha": 0.1429,
+              "C_graphite": 0.1429,
+              "CaB2C2": 0.7143
+            }
+          },
+          "Na2MgB6C6_ord1_P312": {
+            "formula": "C6B6MgNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.714592,
+            "vol_ang3_atom": 10.532,
+            "bc_buckling_ang": 0.0504,
+            "e_above_hull_mev_atom": -24.27,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "Na2MgB6C6_ord2_segregated": {
+            "formula": "C6B6MgNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.765213,
+            "vol_ang3_atom": 10.131,
+            "bc_buckling_ang": 0.0012,
+            "e_above_hull_mev_atom": -74.9,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "Na2MgB6C6_ord3_striped": {
+            "formula": "C6B6MgNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.718038,
+            "vol_ang3_atom": 10.538,
+            "bc_buckling_ang": 0.2028,
+            "e_above_hull_mev_atom": -27.72,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "Na2MgB6C6_ord4_AA": {
+            "formula": "C6B6MgNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.764605,
+            "vol_ang3_atom": 10.13,
+            "bc_buckling_ang": 0.0001,
+            "e_above_hull_mev_atom": -74.29,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "KBC": {
+            "formula": "C2B2K2",
+            "n_atoms": 6,
+            "e_ev_atom": -5.458599,
+            "vol_ang3_atom": 12.088,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 161.8,
+            "hull_decomp": {
+              "B_alpha": 0.3333,
+              "C_graphite": 0.3333,
+              "K": 0.3333
+            }
+          },
+          "K2B4C4": {
+            "formula": "C4B4K2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.648319,
+            "vol_ang3_atom": 12.84,
+            "bc_buckling_ang": 0.1306,
+            "e_above_hull_mev_atom": -115.97,
+            "hull_decomp": {
+              "B_alpha": 0.4,
+              "C_graphite": 0.4,
+              "K": 0.2
+            }
+          },
+          "NaMgB4C4": {
+            "formula": "C4B4MgNa",
+            "n_atoms": 10,
+            "e_ev_atom": -6.790018,
+            "vol_ang3_atom": 10.049,
+            "bc_buckling_ang": 0.1578,
+            "e_above_hull_mev_atom": -64.76,
+            "hull_decomp": {
+              "B_alpha": 0.1,
+              "C_graphite": 0.1,
+              "MgB2C2": 0.5,
+              "NaBC": 0.3
+            }
+          },
+          "Li2MgB6C6": {
+            "formula": "C6B6Li2Mg",
+            "n_atoms": 15,
+            "e_ev_atom": -6.894071,
+            "vol_ang3_atom": 9.403,
+            "bc_buckling_ang": 0.0047,
+            "e_above_hull_mev_atom": 12.94,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "LiBC": 0.4
+            }
+          },
+          "Li2CaB6C6": {
+            "formula": "C6B6CaLi2",
+            "n_atoms": 15,
+            "e_ev_atom": -7.01079,
+            "vol_ang3_atom": 10.262,
+            "bc_buckling_ang": 0.0011,
+            "e_above_hull_mev_atom": -18.54,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "CaB2C2": 0.3333,
+              "LiBC": 0.4
+            }
+          },
+          "K2MgB6C6": {
+            "formula": "C6B6K2Mg",
+            "n_atoms": 15,
+            "e_ev_atom": -6.700042,
+            "vol_ang3_atom": 11.21,
+            "bc_buckling_ang": 0.002,
+            "e_above_hull_mev_atom": -68.45,
+            "hull_decomp": {
+              "B_alpha": 0.2667,
+              "C_graphite": 0.2667,
+              "MgB2C2": 0.3333,
+              "K": 0.1333
+            }
+          },
+          "Na2CaB6C6": {
+            "formula": "C6B6CaNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.799158,
+            "vol_ang3_atom": 11.062,
+            "bc_buckling_ang": 0.0452,
+            "e_above_hull_mev_atom": -23.59,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "CaB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "Li2NaB4C4": {
+            "formula": "C4B4Li2Na",
+            "n_atoms": 11,
+            "e_ev_atom": -6.497233,
+            "vol_ang3_atom": 9.307,
+            "bc_buckling_ang": 0.0386,
+            "e_above_hull_mev_atom": -46.71,
+            "hull_decomp": {
+              "B_alpha": 0.0909,
+              "C_graphite": 0.0909,
+              "NaBC": 0.2727,
+              "LiBC": 0.5455
+            }
+          }
+        },
+        "constrained_layered_Na2MgB6C6_mev_atom": {
+          "Na2MgB6C6_ord1_P312": 50.41,
+          "Na2MgB6C6_ord2_segregated": -0.21,
+          "Na2MgB6C6_ord3_striped": 46.96,
+          "Na2MgB6C6_ord4_AA": 0.4
+        },
+        "stacking_diffs": {
+          "Mg2B6C6_hP7_minus_hP14_mev_atom": -13.9
+        }
+      },
+      "MACE-MPA-0": {
+        "runtime_s": 285.1,
+        "structures": {
+          "Mg2B6C6_hP7": {
+            "formula": "C3B3Mg",
+            "n_atoms": 7,
+            "e_ev_atom": -7.058347,
+            "vol_ang3_atom": 9.889,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 80.7,
+            "hull_decomp": {
+              "B_alpha": 0.1429,
+              "C_graphite": 0.1429,
+              "MgB2C2": 0.7143
+            }
+          },
+          "Mg2B6C6_hP14": {
+            "formula": "C6B6Mg2",
+            "n_atoms": 14,
+            "e_ev_atom": -7.043762,
+            "vol_ang3_atom": 9.674,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 95.28,
+            "hull_decomp": {
+              "B_alpha": 0.1429,
+              "C_graphite": 0.1429,
+              "MgB2C2": 0.7143
+            }
+          },
+          "Na2B4C4": {
+            "formula": "C4B4Na2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.602666,
+            "vol_ang3_atom": 11.747,
+            "bc_buckling_ang": 0.1604,
+            "e_above_hull_mev_atom": 30.07,
+            "hull_decomp": {
+              "B_alpha": 0.2,
+              "C_graphite": 0.2,
+              "NaBC": 0.6
+            }
+          },
+          "NaBC": {
+            "formula": "C2B2Na2",
+            "n_atoms": 6,
+            "e_ev_atom": -5.758175,
+            "vol_ang3_atom": 9.873,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": -25.85,
+            "hull_decomp": {
+              "B_alpha": 0.3333,
+              "C_graphite": 0.3333,
+              "Na": 0.3333
+            }
+          },
+          "Na3B4C4": {
+            "formula": "C4B4Na3",
+            "n_atoms": 11,
+            "e_ev_atom": -6.130599,
+            "vol_ang3_atom": 10.767,
+            "bc_buckling_ang": 0.0397,
+            "e_above_hull_mev_atom": 25.1,
+            "hull_decomp": {
+              "B_alpha": 0.0909,
+              "C_graphite": 0.0909,
+              "NaBC": 0.8182
+            }
+          },
+          "LiBC": {
+            "formula": "C2B2Li2",
+            "n_atoms": 6,
+            "e_ev_atom": -6.306156,
+            "vol_ang3_atom": 7.673,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": -373.76,
+            "hull_decomp": {
+              "B_alpha": 0.3333,
+              "C_graphite": 0.3333,
+              "Li": 0.3333
+            }
+          },
+          "Li2B4C4": {
+            "formula": "C4B4Li2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.789229,
+            "vol_ang3_atom": 9.191,
+            "bc_buckling_ang": 0.1322,
+            "e_above_hull_mev_atom": 172.29,
+            "hull_decomp": {
+              "B_alpha": 0.2,
+              "C_graphite": 0.2,
+              "LiBC": 0.6
+            }
+          },
+          "Li3B4C4": {
+            "formula": "C4B4Li3",
+            "n_atoms": 11,
+            "e_ev_atom": -6.533886,
+            "vol_ang3_atom": 8.397,
+            "bc_buckling_ang": 0.0364,
+            "e_above_hull_mev_atom": 70.16,
+            "hull_decomp": {
+              "B_alpha": 0.0909,
+              "C_graphite": 0.0909,
+              "LiBC": 0.8182
+            }
+          },
+          "MgB2C2": {
+            "formula": "C4B4Mg2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.816837,
+            "vol_ang3_atom": 9.139,
+            "bc_buckling_ang": 0.1728,
+            "e_above_hull_mev_atom": -54.04,
+            "hull_decomp": {
+              "C_graphite": 0.4,
+              "MgB2": 0.6
+            }
+          },
+          "MgB4C4": {
+            "formula": "C4B4Mg",
+            "n_atoms": 9,
+            "e_ev_atom": -7.116223,
+            "vol_ang3_atom": 8.208,
+            "bc_buckling_ang": 0.2362,
+            "e_above_hull_mev_atom": 201.83,
+            "hull_decomp": {
+              "B_alpha": 0.2222,
+              "C_graphite": 0.2222,
+              "MgB2C2": 0.5556
+            }
+          },
+          "CaB2C2_I4mcm": {
+            "formula": "C8B8Ca4",
+            "n_atoms": 20,
+            "e_ev_atom": -7.102732,
+            "vol_ang3_atom": 10.496,
+            "bc_buckling_ang": 1.6338,
+            "e_above_hull_mev_atom": 0.0,
+            "hull_decomp": {
+              "CaB2C2": 1.0
+            }
+          },
+          "CaB2C2_planar": {
+            "formula": "C4B4Ca2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.99781,
+            "vol_ang3_atom": 11.102,
+            "bc_buckling_ang": 0.1504,
+            "e_above_hull_mev_atom": 104.92,
+            "hull_decomp": {
+              "CaB2C2": 1.0
+            }
+          },
+          "Ca2B6C6_hP7": {
+            "formula": "C3B3Ca",
+            "n_atoms": 7,
+            "e_ev_atom": -7.273523,
+            "vol_ang3_atom": 11.738,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 69.74,
+            "hull_decomp": {
+              "B_alpha": 0.1429,
+              "C_graphite": 0.1429,
+              "CaB2C2": 0.7143
+            }
+          },
+          "Ca2B6C6_hP14": {
+            "formula": "C6B6Ca2",
+            "n_atoms": 14,
+            "e_ev_atom": -7.29129,
+            "vol_ang3_atom": 12.586,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 51.97,
+            "hull_decomp": {
+              "B_alpha": 0.1429,
+              "C_graphite": 0.1429,
+              "CaB2C2": 0.7143
+            }
+          },
+          "Na2MgB6C6_ord1_P312": {
+            "formula": "C6B6MgNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.602903,
+            "vol_ang3_atom": 11.483,
+            "bc_buckling_ang": 0.0172,
+            "e_above_hull_mev_atom": 91.2,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "Na2MgB6C6_ord2_segregated": {
+            "formula": "C6B6MgNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.641581,
+            "vol_ang3_atom": 10.593,
+            "bc_buckling_ang": 0.0002,
+            "e_above_hull_mev_atom": 52.52,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "Na2MgB6C6_ord3_striped": {
+            "formula": "C6B6MgNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.622183,
+            "vol_ang3_atom": 11.161,
+            "bc_buckling_ang": 0.2645,
+            "e_above_hull_mev_atom": 71.92,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "Na2MgB6C6_ord4_AA": {
+            "formula": "C6B6MgNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.637855,
+            "vol_ang3_atom": 10.684,
+            "bc_buckling_ang": 0.0003,
+            "e_above_hull_mev_atom": 56.25,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "KBC": {
+            "formula": "C2B2K2",
+            "n_atoms": 6,
+            "e_ev_atom": -5.32949,
+            "vol_ang3_atom": 12.177,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 331.85,
+            "hull_decomp": {
+              "B_alpha": 0.3333,
+              "C_graphite": 0.3333,
+              "K": 0.3333
+            }
+          },
+          "K2B4C4": {
+            "formula": "C4B4K2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.5193,
+            "vol_ang3_atom": 14.85,
+            "bc_buckling_ang": 0.0243,
+            "e_above_hull_mev_atom": 55.33,
+            "hull_decomp": {
+              "B_alpha": 0.4,
+              "C_graphite": 0.4,
+              "K": 0.2
+            }
+          },
+          "NaMgB4C4": {
+            "formula": "C4B4MgNa",
+            "n_atoms": 10,
+            "e_ev_atom": -6.686234,
+            "vol_ang3_atom": 10.57,
+            "bc_buckling_ang": 0.1527,
+            "e_above_hull_mev_atom": 38.55,
+            "hull_decomp": {
+              "B_alpha": 0.1,
+              "C_graphite": 0.1,
+              "MgB2C2": 0.5,
+              "NaBC": 0.3
+            }
+          },
+          "Li2MgB6C6": {
+            "formula": "C6B6Li2Mg",
+            "n_atoms": 15,
+            "e_ev_atom": -6.801499,
+            "vol_ang3_atom": 9.06,
+            "bc_buckling_ang": 0.0003,
+            "e_above_hull_mev_atom": 111.79,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "LiBC": 0.4
+            }
+          },
+          "Li2CaB6C6": {
+            "formula": "C6B6CaLi2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.913891,
+            "vol_ang3_atom": 10.35,
+            "bc_buckling_ang": 0.004,
+            "e_above_hull_mev_atom": 94.7,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "CaB2C2": 0.3333,
+              "LiBC": 0.4
+            }
+          },
+          "K2MgB6C6": {
+            "formula": "C6B6K2Mg",
+            "n_atoms": 15,
+            "e_ev_atom": -6.553643,
+            "vol_ang3_atom": 12.053,
+            "bc_buckling_ang": 0.0001,
+            "e_above_hull_mev_atom": 101.72,
+            "hull_decomp": {
+              "B_alpha": 0.2667,
+              "C_graphite": 0.2667,
+              "MgB2C2": 0.3333,
+              "K": 0.1333
+            }
+          },
+          "Na2CaB6C6": {
+            "formula": "C6B6CaNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.686905,
+            "vol_ang3_atom": 11.942,
+            "bc_buckling_ang": 0.0154,
+            "e_above_hull_mev_atom": 102.49,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "CaB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "Li2NaB4C4": {
+            "formula": "C4B4Li2Na",
+            "n_atoms": 11,
+            "e_ev_atom": -6.414877,
+            "vol_ang3_atom": 9.248,
+            "bc_buckling_ang": 0.0431,
+            "e_above_hull_mev_atom": 39.72,
+            "hull_decomp": {
+              "B_alpha": 0.0909,
+              "C_graphite": 0.0909,
+              "NaBC": 0.2727,
+              "LiBC": 0.5455
+            }
+          }
+        },
+        "constrained_layered_Na2MgB6C6_mev_atom": {
+          "Na2MgB6C6_ord1_P312": 71.15,
+          "Na2MgB6C6_ord2_segregated": 32.47,
+          "Na2MgB6C6_ord3_striped": 51.87,
+          "Na2MgB6C6_ord4_AA": 36.2
+        },
+        "stacking_diffs": {
+          "Mg2B6C6_hP7_minus_hP14_mev_atom": -14.59
+        }
+      },
+      "CHGNet": {
+        "runtime_s": 132.5,
+        "structures": {
+          "Mg2B6C6_hP7": {
+            "formula": "C3B3Mg",
+            "n_atoms": 7,
+            "e_ev_atom": -7.084591,
+            "vol_ang3_atom": 9.842,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 25.64,
+            "hull_decomp": {
+              "B_alpha": 0.1429,
+              "C_graphite": 0.1429,
+              "MgB2C2": 0.7143
+            }
+          },
+          "Mg2B6C6_hP14": {
+            "formula": "C6B6Mg2",
+            "n_atoms": 14,
+            "e_ev_atom": -7.0926,
+            "vol_ang3_atom": 9.765,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 17.63,
+            "hull_decomp": {
+              "B_alpha": 0.1429,
+              "C_graphite": 0.1429,
+              "MgB2C2": 0.7143
+            }
+          },
+          "Na2B4C4": {
+            "formula": "C4B4Na2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.614095,
+            "vol_ang3_atom": 11.009,
+            "bc_buckling_ang": 0.1317,
+            "e_above_hull_mev_atom": -38.18,
+            "hull_decomp": {
+              "B_alpha": 0.2,
+              "C_graphite": 0.2,
+              "NaBC": 0.6
+            }
+          },
+          "NaBC": {
+            "formula": "C2B2Na2",
+            "n_atoms": 6,
+            "e_ev_atom": -5.709997,
+            "vol_ang3_atom": 9.714,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": -30.45,
+            "hull_decomp": {
+              "B_alpha": 0.3333,
+              "C_graphite": 0.3333,
+              "Na": 0.3333
+            }
+          },
+          "Na3B4C4": {
+            "formula": "C4B4Na3",
+            "n_atoms": 11,
+            "e_ev_atom": -6.133811,
+            "vol_ang3_atom": 10.326,
+            "bc_buckling_ang": 0.0421,
+            "e_above_hull_mev_atom": -30.22,
+            "hull_decomp": {
+              "B_alpha": 0.0909,
+              "C_graphite": 0.0909,
+              "NaBC": 0.8182
+            }
+          },
+          "LiBC": {
+            "formula": "C2B2Li2",
+            "n_atoms": 6,
+            "e_ev_atom": -6.19549,
+            "vol_ang3_atom": 7.719,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": -318.85,
+            "hull_decomp": {
+              "B_alpha": 0.3333,
+              "C_graphite": 0.3333,
+              "Li": 0.3333
+            }
+          },
+          "Li2B4C4": {
+            "formula": "C4B4Li2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.847481,
+            "vol_ang3_atom": 9.014,
+            "bc_buckling_ang": 0.083,
+            "e_above_hull_mev_atom": 19.73,
+            "hull_decomp": {
+              "B_alpha": 0.2,
+              "C_graphite": 0.2,
+              "LiBC": 0.6
+            }
+          },
+          "Li3B4C4": {
+            "formula": "C4B4Li3",
+            "n_atoms": 11,
+            "e_ev_atom": -6.511304,
+            "vol_ang3_atom": 8.351,
+            "bc_buckling_ang": 0.0449,
+            "e_above_hull_mev_atom": -10.49,
+            "hull_decomp": {
+              "B_alpha": 0.0909,
+              "C_graphite": 0.0909,
+              "LiBC": 0.8182
+            }
+          },
+          "MgB2C2": {
+            "formula": "C4B4Mg2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.804408,
+            "vol_ang3_atom": 9.464,
+            "bc_buckling_ang": 0.1646,
+            "e_above_hull_mev_atom": -75.91,
+            "hull_decomp": {
+              "C_graphite": 0.4,
+              "MgB2": 0.6
+            }
+          },
+          "MgB4C4": {
+            "formula": "C4B4Mg",
+            "n_atoms": 9,
+            "e_ev_atom": -7.188283,
+            "vol_ang3_atom": 9.894,
+            "bc_buckling_ang": 0.0861,
+            "e_above_hull_mev_atom": 91.85,
+            "hull_decomp": {
+              "B_alpha": 0.2222,
+              "C_graphite": 0.2222,
+              "MgB2C2": 0.5556
+            }
+          },
+          "CaB2C2_I4mcm": {
+            "formula": "C8B8Ca4",
+            "n_atoms": 20,
+            "e_ev_atom": -7.105486,
+            "vol_ang3_atom": 10.746,
+            "bc_buckling_ang": 1.853,
+            "e_above_hull_mev_atom": -0.0,
+            "hull_decomp": {
+              "CaB2C2": 1.0
+            }
+          },
+          "CaB2C2_planar": {
+            "formula": "C4B4Ca2",
+            "n_atoms": 10,
+            "e_ev_atom": -7.001501,
+            "vol_ang3_atom": 10.647,
+            "bc_buckling_ang": 0.2322,
+            "e_above_hull_mev_atom": 103.98,
+            "hull_decomp": {
+              "CaB2C2_I4mcm": 1.0
+            }
+          },
+          "Ca2B6C6_hP7": {
+            "formula": "C3B3Ca",
+            "n_atoms": 7,
+            "e_ev_atom": -7.292505,
+            "vol_ang3_atom": 11.443,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 32.78,
+            "hull_decomp": {
+              "B_alpha": 0.1429,
+              "C_graphite": 0.1429,
+              "CaB2C2_I4mcm": 0.7143
+            }
+          },
+          "Ca2B6C6_hP14": {
+            "formula": "C6B6Ca2",
+            "n_atoms": 14,
+            "e_ev_atom": -7.290776,
+            "vol_ang3_atom": 11.472,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 34.51,
+            "hull_decomp": {
+              "B_alpha": 0.1429,
+              "C_graphite": 0.1429,
+              "CaB2C2_I4mcm": 0.7143
+            }
+          },
+          "Na2MgB6C6_ord1_P312": {
+            "formula": "C6B6MgNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.658924,
+            "vol_ang3_atom": 10.57,
+            "bc_buckling_ang": 0.0299,
+            "e_above_hull_mev_atom": -6.85,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "Na2MgB6C6_ord2_segregated": {
+            "formula": "C6B6MgNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.680005,
+            "vol_ang3_atom": 10.231,
+            "bc_buckling_ang": 0.0062,
+            "e_above_hull_mev_atom": -27.93,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "Na2MgB6C6_ord3_striped": {
+            "formula": "C6B6MgNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.667981,
+            "vol_ang3_atom": 10.58,
+            "bc_buckling_ang": 0.1865,
+            "e_above_hull_mev_atom": -15.9,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "Na2MgB6C6_ord4_AA": {
+            "formula": "C6B6MgNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.677125,
+            "vol_ang3_atom": 10.259,
+            "bc_buckling_ang": 0.0068,
+            "e_above_hull_mev_atom": -25.05,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "NaBC": 0.4
+            }
+          },
+          "KBC": {
+            "formula": "C2B2K2",
+            "n_atoms": 6,
+            "e_ev_atom": -5.384722,
+            "vol_ang3_atom": 11.673,
+            "bc_buckling_ang": 0.0,
+            "e_above_hull_mev_atom": 227.43,
+            "hull_decomp": {
+              "B_alpha": 0.3333,
+              "C_graphite": 0.3333,
+              "K": 0.3333
+            }
+          },
+          "K2B4C4": {
+            "formula": "C4B4K2",
+            "n_atoms": 10,
+            "e_ev_atom": -6.52514,
+            "vol_ang3_atom": 13.716,
+            "bc_buckling_ang": 0.0249,
+            "e_above_hull_mev_atom": -7.93,
+            "hull_decomp": {
+              "B_alpha": 0.4,
+              "C_graphite": 0.4,
+              "K": 0.2
+            }
+          },
+          "NaMgB4C4": {
+            "formula": "C4B4MgNa",
+            "n_atoms": 10,
+            "e_ev_atom": -6.725979,
+            "vol_ang3_atom": 10.077,
+            "bc_buckling_ang": 0.1596,
+            "e_above_hull_mev_atom": -35.82,
+            "hull_decomp": {
+              "B_alpha": 0.1,
+              "C_graphite": 0.1,
+              "MgB2C2": 0.5,
+              "NaBC": 0.3
+            }
+          },
+          "Li2MgB6C6": {
+            "formula": "C6B6Li2Mg",
+            "n_atoms": 15,
+            "e_ev_atom": -6.84833,
+            "vol_ang3_atom": 9.111,
+            "bc_buckling_ang": 0.0014,
+            "e_above_hull_mev_atom": -2.05,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "MgB2C2": 0.3333,
+              "LiBC": 0.4
+            }
+          },
+          "Li2CaB6C6": {
+            "formula": "C6B6CaLi2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.935547,
+            "vol_ang3_atom": 9.854,
+            "bc_buckling_ang": 0.0054,
+            "e_above_hull_mev_atom": 11.09,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "LiBC": 0.4,
+              "CaB2C2_I4mcm": 0.3333
+            }
+          },
+          "K2MgB6C6": {
+            "formula": "C6B6K2Mg",
+            "n_atoms": 15,
+            "e_ev_atom": -6.600033,
+            "vol_ang3_atom": 11.585,
+            "bc_buckling_ang": 0.002,
+            "e_above_hull_mev_atom": 12.91,
+            "hull_decomp": {
+              "B_alpha": 0.2667,
+              "C_graphite": 0.2667,
+              "MgB2C2": 0.3333,
+              "K": 0.1333
+            }
+          },
+          "Na2CaB6C6": {
+            "formula": "C6B6CaNa2",
+            "n_atoms": 15,
+            "e_ev_atom": -6.733265,
+            "vol_ang3_atom": 11.142,
+            "bc_buckling_ang": 0.0292,
+            "e_above_hull_mev_atom": 19.17,
+            "hull_decomp": {
+              "B_alpha": 0.1333,
+              "C_graphite": 0.1333,
+              "NaBC": 0.4,
+              "CaB2C2_I4mcm": 0.3333
+            }
+          },
+          "Li2NaB4C4": {
+            "formula": "C4B4Li2Na",
+            "n_atoms": 11,
+            "e_ev_atom": -6.407517,
+            "vol_ang3_atom": 9.221,
+            "bc_buckling_ang": 0.0522,
+            "e_above_hull_mev_atom": -39.11,
+            "hull_decomp": {
+              "B_alpha": 0.0909,
+              "C_graphite": 0.0909,
+              "NaBC": 0.2727,
+              "LiBC": 0.5455
+            }
+          }
+        },
+        "constrained_layered_Na2MgB6C6_mev_atom": {
+          "Na2MgB6C6_ord1_P312": 18.61,
+          "Na2MgB6C6_ord2_segregated": -2.47,
+          "Na2MgB6C6_ord3_striped": 9.55,
+          "Na2MgB6C6_ord4_AA": 0.41
+        },
+        "stacking_diffs": {
+          "Mg2B6C6_hP7_minus_hP14_mev_atom": 8.01
+        }
+      }
+    }
+  }
+}

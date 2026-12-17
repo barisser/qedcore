@@ -1,0 +1,55 @@
+&CONTROL
+  calculation   = 'scf'
+  prefix        = 'Na2MgB6C6_pbe_d3_on_mace'
+  outdir        = './tmp'
+  pseudo_dir    = '/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase6/pseudos_paw'
+  verbosity     = 'low'
+/
+&SYSTEM
+  ibrav         = 0
+  nat           = 15
+  ntyp          = 4
+  ecutwfc       = 65.0
+  ecutrho       = 450.0
+  occupations   = 'smearing'
+  smearing      = 'mv'
+  degauss       = 0.02
+  vdw_corr      = 'dft-d3'
+  dftd3_version = 4
+/
+&ELECTRONS
+  conv_thr      = 1.0d-8
+  mixing_mode   = 'local-TF'
+  mixing_beta   = 0.2
+  electron_maxstep = 150
+/
+ATOMIC_SPECIES
+  Na    22.990  Na.upf
+  Mg    24.305  Mg.upf
+  B     10.811  B.upf
+  C     12.011  C.upf
+
+CELL_PARAMETERS angstrom
+      4.7050807947     0.0000000000     0.0000000000
+     -2.3525403974     4.0747194951     0.0000000000
+      0.0000000000     0.0000000000     8.2399648205
+
+ATOMIC_POSITIONS crystal
+  Na    0.9999999420   0.0000000580   0.0000000000
+  Mg    0.3333334862   0.6666665138   1.0000000000
+  Na    0.6666666280   0.3333333720   0.5000000000
+  B     0.3346200897   0.0023884636   0.2407131853
+  B     0.9976115202   0.3322316362   0.2407131421
+  B     0.6677683972   0.6653799370   0.2407132294
+  C     0.6637636761   0.9978361897   0.2284997271
+  C     0.0021638217   0.6659275163   0.2284997548
+  C     0.3340725084   0.3362363267   0.2284998387
+  B     0.6677683638   0.0023884798   0.7592868579
+  B     0.9976115364   0.6653799103   0.7592868147
+  B     0.3346200630   0.3322316028   0.7592867706
+  C     0.3340724837   0.9978361783   0.7715002452
+  C     0.0021638103   0.3362363239   0.7715002729
+  C     0.6637636733   0.6659274916   0.7715001613
+
+K_POINTS automatic
+  6 6 4 0 0 0

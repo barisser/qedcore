@@ -1,0 +1,87 @@
+{
+  "method": "Self-consistent PSLibrary 1.0.0 PBE-PAW (65/450 Ry, mv 0.02/0.015 Ry) on PBE-PAW vc-relaxed geometries",
+  "Na2MgB6C6": {
+    "cif": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase6/pbe_hull/relaxed_cifs/Na2MgB6C6_pbe_relaxed.cif",
+    "scf": {
+      "total_energy_ry": -539.25011924,
+      "total_energy_ev": -7336.871638917362,
+      "fermi_energy_ev": 5.123,
+      "total_mag_muB": null,
+      "abs_mag_muB": null,
+      "n_electrons": 70.0
+    },
+    "nscf_fermi_ev": 5.1368,
+    "pdos": {
+      "n_ef_total_states_ev_fu": 4.0963,
+      "n_ef_total_states_ev_bc": 0.6827,
+      "n_ef_bc_sigma_states_ev_fu": 1.8764,
+      "n_ef_bc_sigma_states_ev_bc": 0.3127,
+      "n_ef_b_sigma_states_ev_fu": 0.63,
+      "n_ef_c_sigma_states_ev_fu": 1.2464,
+      "n_ef_bc_pi_states_ev_fu": 2.1203,
+      "n_ef_bc_pi_states_ev_bc": 0.3534,
+      "n_ef_bc_s_states_ev_fu": 0.0282,
+      "n_ef_metal_sp_states_ev_fu": 0.0126,
+      "n_ef_residual_states_ev_fu": 0.0588,
+      "sigma_fraction_pct": 45.8,
+      "pi_fraction_pct": 51.8,
+      "residual_pct": 1.4,
+      "pdos_csv": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase8_revision/tier2_compute/Na2MgB6C6_pbe_paw_pdos.csv"
+    },
+    "fm_check": {
+      "total_mag_muB": 0.0,
+      "abs_mag_muB": 0.0,
+      "dE_fm_minus_nm_mev_atom": 0.0188,
+      "strictly_nonmagnetic": true
+    },
+    "timings_s": {
+      "scf": 47.9,
+      "nscf": 55.0,
+      "dos": 2.0,
+      "projwfc": 3.1,
+      "fm": 84.9
+    }
+  },
+  "Mg2B6C6": {
+    "cif": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase6/pbe_hull/relaxed_cifs/Mg2B6C6_pbe_relaxed.cif",
+    "scf": {
+      "total_energy_ry": -462.18506428,
+      "total_energy_ev": -6288.348150624935,
+      "fermi_energy_ev": 5.6964,
+      "total_mag_muB": null,
+      "abs_mag_muB": null,
+      "n_electrons": 62.0
+    },
+    "nscf_fermi_ev": 5.7108,
+    "pdos": {
+      "n_ef_total_states_ev_fu": 4.0281,
+      "n_ef_total_states_ev_bc": 0.6714,
+      "n_ef_bc_sigma_states_ev_fu": 1.8645,
+      "n_ef_bc_sigma_states_ev_bc": 0.3108,
+      "n_ef_b_sigma_states_ev_fu": 0.6155,
+      "n_ef_c_sigma_states_ev_fu": 1.2491,
+      "n_ef_bc_pi_states_ev_fu": 2.063,
+      "n_ef_bc_pi_states_ev_bc": 0.3438,
+      "n_ef_bc_s_states_ev_fu": 0.0328,
+      "n_ef_metal_sp_states_ev_fu": 0.0101,
+      "n_ef_residual_states_ev_fu": 0.0577,
+      "sigma_fraction_pct": 46.3,
+      "pi_fraction_pct": 51.2,
+      "residual_pct": 1.4,
+      "pdos_csv": "/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase8_revision/tier2_compute/Mg2B6C6_pbe_paw_pdos.csv"
+    },
+    "fm_check": {
+      "total_mag_muB": 0.0,
+      "abs_mag_muB": 0.0,
+      "dE_fm_minus_nm_mev_atom": 0.0177,
+      "strictly_nonmagnetic": true
+    },
+    "timings_s": {
+      "scf": 26.6,
+      "nscf": 31.0,
+      "dos": 1.9,
+      "projwfc": 2.7,
+      "fm": 54.1
+    }
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "phase": "9A",
+  "n_structures": 26,
+  "structures": [
+    {
+      "name": "Mg2B6C6_hP7",
+      "cif": "Mg2B6C6_hP7.cif",
+      "formula": "C3B3Mg",
+      "composition": {
+        "Mg": 1,
+        "B": 3,
+        "C": 3
+      },
+      "n_atoms": 7,
+      "spacegroup_init": "P-62m (189)",
+      "d_min_ang": 1.59,
+      "family": "Mg-B-C",
+      "holes_per_bc": 0.333,
+      "stacking": "AA",
+      "description": "Exact Tomassetti hP7 (P-62m) Mg2/3B2C2"
+    },
+    {
+      "name": "Mg2B6C6_hP14",
+      "cif": "Mg2B6C6_hP14.cif",
+      "formula": "C6B6Mg2",
+      "composition": {
+        "Mg": 2,
+        "B": 6,
+        "C": 6
+      },
+      "n_atoms": 14,
+      "spacegroup_init": "P6_322 (182)",
+      "d_min_ang": 1.59,
+      "family": "Mg-B-C",
+      "holes_per_bc": 0.333,
+      "stacking": "AAprime",
+      "description": "hP14 (P6_322) AA' stacked Mg2/3B2C2"
+    },
+    {
+      "name": "Na2B4C4",
+      "cif": "Na2B4C4.cif",
+      "formula": "C4B4Na2",
+      "composition": {
+        "Na": 2,
+        "B": 4,
+        "C": 4
+      },
+      "n_atoms": 10,
+      "spacegroup_init": "Pnnm (58)",
+      "d_min_ang": 1.5906,
+      "family": "Na-B-C",
+      "holes_per_bc": 0.5,
+      "stacking": "AAprime",
+      "description": "Half-filled Na0.5BC (Na2B4C4) for constrained layered hull"
+    },
+    {
+      "name": "NaBC",
+      "cif": "NaBC.cif",
+      "formula": "C2B2Na2",
+      "composition": {
+        "Na": 2,
+        "B": 2,
+        "C": 2
+      },
+      "n_atoms": 6,
+      "spacegroup_init": "P6_3/mmc (194)",
+      "d_min_ang": 1.5906,
+      "family": "Na-B-C",
+      "holes_per_bc": 0.0,
+      "stacking": "AAprime",
+      "description": "Parent insulating layered NaBC (P63/mmc)"
+    },
+    {
+      "name": "Na3B4C4",
+      "cif": "Na3B4C4.cif",
+      "formula": "C4B4Na3",
+      "composition": {
+        "Na": 3,
+        "B": 4,
+        "C": 4
+      },
+      "n_atoms": 11,
+      "spacegroup_init": "P2/m (10)",
+      "d_min_ang": 1.5906,
+      "family": "Na-B-C",
+      "holes_per_bc": 0.25,
+      "stacking": "AAprime",
+      "description": "Hole-doped Na3/4BC (Na3B4C4)"
+    },
+    {
+      "name": "LiBC",
+      "cif": "LiBC.cif",
+      "formula": "C2B2Li2",
+      "composition": {
+        "Li": 2,
+        "B": 2,
+        "C": 2
+      },
+      "n_atoms": 6,
+      "spacegroup_init": "P6_3/mmc (194)",
+      "d_min_ang": 1.5889,
+      "family": "Li-B-C",
+      "holes_per_bc": 0.0,
+      "stacking": "AAprime",
+      "description": "Known insulating layered LiBC (P63/mmc)"
+    },
+    {
+      "name": "Li2B4C4",
+      "cif": "Li2B4C4.cif",
+      "formula": "C4B4Li2",
+      "composition": {
+        "Li": 2,
+        "B": 4,
+        "C": 4
+      },
+      "n_atoms": 10,
+      "spacegroup_init": "Pnnm (58)",
+      "d_min_ang": 1.5889,
+      "family": "Li-B-C",
+      "holes_per_bc": 0.5,
+      "stacking": "AAprime",
+      "description": "Delithiated Li0.5BC (Li2B4C4)"
+    },
+    {
+      "name": "Li3B4C4",
+      "cif": "Li3B4C4.cif",
+      "formula": "C4B4Li3",
+      "composition": {
+        "Li": 3,
+        "B": 4,
+        "C": 4
+      },
+      "n_atoms": 11,
+      "spacegroup_init": "P2/m (10)",
+      "d_min_ang": 1.5889,
+      "family": "Li-B-C",
+      "holes_per_bc": 0.25,
+      "stacking": "AAprime",
+      "description": "Hole-doped Li3/4BC (Li3B4C4)"
+    },
+    {
+      "name": "MgB2C2",
+      "cif": "MgB2C2.cif",
+      "formula": "C4B4Mg2",
+      "composition": {
+        "Mg": 2,
+        "B": 4,
+        "C": 4
+      },
+      "n_atoms": 10,
+      "spacegroup_init": "Pnnm (58)",
+      "d_min_ang": 1.5791,
+      "family": "Mg-B-C",
+      "holes_per_bc": 0.0,
+      "stacking": "AAprime",
+      "description": "Known insulating parent MgB2C2"
+    },
+    {
+      "name": "MgB4C4",
+      "cif": "MgB4C4.cif",
+      "formula": "C4B4Mg",
+      "composition": {
+        "Mg": 1,
+        "B": 4,
+        "C": 4
+      },
+      "n_atoms": 9,
+      "spacegroup_init": "P2/m (10)",
+      "d_min_ang": 1.5791,
+      "family": "Mg-B-C",
+      "holes_per_bc": 0.5,
+      "stacking": "AAprime",
+      "description": "Heavily hole-doped Mg0.5B2C2 (MgB4C4)"
+    },
+    {
+      "name": "CaB2C2_I4mcm",
+      "cif": "CaB2C2_I4mcm.cif",
+      "formula": "C8B8Ca4",
+      "composition": {
+        "Ca": 4,
+        "B": 8,
+        "C": 8
+      },
+      "n_atoms": 20,
+      "spacegroup_init": "I4/mcm (140)",
+      "d_min_ang": 1.5298,
+      "family": "Ca-B-C",
+      "holes_per_bc": 0.0,
+      "stacking": "I4/mcm",
+      "description": "Experimental tetragonal CaB2C2 (I4/mcm, 4+8-rings)"
+    },
+    {
+      "name": "CaB2C2_planar",
+      "cif": "CaB2C2_planar.cif",
+      "formula": "C4B4Ca2",
+      "composition": {
+        "Ca": 2,
+        "B": 4,
+        "C": 4
+      },
+      "n_atoms": 10,
+      "spacegroup_init": "Pnnm (58)",
+      "d_min_ang": 1.5935,
+      "family": "Ca-B-C",
+      "holes_per_bc": 0.0,
+      "stacking": "AAprime",
+      "description": "Planar honeycomb polymorph of CaB2C2"
+    },
+    {
+      "name": "Ca2B6C6_hP7",
+      "cif": "Ca2B6C6_hP7.cif",
+      "formula": "C3B3Ca",
+      "composition": {
+        "Ca": 1,
+        "B": 3,
+        "C": 3
+      },
+      "n_atoms": 7,
+      "spacegroup_init": "P-62m (189)",
+      "d_min_ang": 1.5933,
+      "family": "Ca-B-C",
+      "holes_per_bc": 0.333,
+      "stacking": "AA",
+      "description": "AA-stacked hP7 (P-62m) CaB3C3 (Ca2/3B2C2)"
+    },
+    {
+      "name": "Ca2B6C6_hP14",
+      "cif": "Ca2B6C6_hP14.cif",
+      "formula": "C6B6Ca2",
+      "composition": {
+        "Ca": 2,
+        "B": 6,
+        "C": 6
+      },
+      "n_atoms": 14,
+      "spacegroup_init": "P6_322 (182)",
+      "d_min_ang": 1.5933,
+      "family": "Ca-B-C",
+      "holes_per_bc": 0.333,
+      "stacking": "AAprime",
+      "description": "AA'-stacked hP14 (P6_322) CaB3C3 (Ca2/3B2C2)"
+    },
+    {
+      "name": "Na2MgB6C6_ord1_P312",
+      "cif": "Na2MgB6C6_ord1_P312.cif",
+      "formula": "C6B6MgNa2",
+      "composition": {
+        "Na": 2,
+        "Mg": 1,
+        "B": 6,
+        "C": 6
+      },
+      "n_atoms": 15,
+      "spacegroup_init": "P312 (149)",
+      "d_min_ang": 1.5933,
+      "family": "Na-Mg-B-C",
+      "holes_per_bc": 0.333,
+      "stacking": "AAprime",
+      "description": "Na2MgB6C6 ordering 1 (original P312: Na+Mg gallery + Na gallery)"
+    },
+    {
+      "name": "Na2MgB6C6_ord2_segregated",
+      "cif": "Na2MgB6C6_ord2_segregated.cif",
+      "formula": "C6B6MgNa2",
+      "composition": {
+        "Na": 2,
+        "Mg": 1,
+        "B": 6,
+        "C": 6
+      },
+      "n_atoms": 15,
+      "spacegroup_init": "P-31m (162)",
+      "d_min_ang": 1.5933,
+      "family": "Na-Mg-B-C",
+      "holes_per_bc": 0.333,
+      "stacking": "AAprime",
+      "description": "Na2MgB6C6 ordering 2 (alternating 2-Na gallery & 1-Mg gallery)"
+    },
+    {
+      "name": "Na2MgB6C6_ord3_striped",
+      "cif": "Na2MgB6C6_ord3_striped.cif",
+      "formula": "C6B6MgNa2",
+      "composition": {
+        "Na": 2,
+        "Mg": 1,
+        "B": 6,
+        "C": 6
+      },
+      "n_atoms": 15,
+      "spacegroup_init": "Cm (8)",
+      "d_min_ang": 1.5935,
+      "family": "Na-Mg-B-C",
+      "holes_per_bc": 0.333,
+      "stacking": "AAprime",
+      "description": "Na2MgB6C6 ordering 3 (3x1 in-plane stripe ordering)"
+    },
+    {
+      "name": "Na2MgB6C6_ord4_AA",
+      "cif": "Na2MgB6C6_ord4_AA.cif",
+      "formula": "C6B6MgNa2",
+      "composition": {
+        "Na": 2,
+        "Mg": 1,
+        "B": 6,
+        "C": 6
+      },
+      "n_atoms": 15,
+      "spacegroup_init": "P-62m (189)",
+      "d_min_ang": 1.5933,
+      "family": "Na-Mg-B-C",
+      "holes_per_bc": 0.333,
+      "stacking": "AA",
+      "description": "Na2MgB6C6 ordering 4 (AA BC-sheet stacking, segregated galleries)"
+    },
+    {
+      "name": "KBC",
+      "cif": "KBC.cif",
+      "formula": "C2B2K2",
+      "composition": {
+        "K": 2,
+        "B": 2,
+        "C": 2
+      },
+      "n_atoms": 6,
+      "spacegroup_init": "P6_3/mmc (194)",
+      "d_min_ang": 1.5993,
+      "family": "K-B-C",
+      "holes_per_bc": 0.0,
+      "stacking": "AAprime",
+      "description": "Layered honeycomb KBC (P63/mmc)"
+    },
+    {
+      "name": "K2B4C4",
+      "cif": "K2B4C4.cif",
+      "formula": "C4B4K2",
+      "composition": {
+        "K": 2,
+        "B": 4,
+        "C": 4
+      },
+      "n_atoms": 10,
+      "spacegroup_init": "Pnnm (58)",
+      "d_min_ang": 1.5993,
+      "family": "K-B-C",
+      "holes_per_bc": 0.5,
+      "stacking": "AAprime",
+      "description": "Half-filled K0.5BC (K2B4C4)"
+    },
+    {
+      "name": "NaMgB4C4",
+      "cif": "NaMgB4C4.cif",
+      "formula": "C4B4MgNa",
+      "composition": {
+        "Na": 1,
+        "Mg": 1,
+        "B": 4,
+        "C": 4
+      },
+      "n_atoms": 10,
+      "spacegroup_init": "P2/m (10)",
+      "d_min_ang": 1.5848,
+      "family": "Na-Mg-B-C",
+      "holes_per_bc": 0.25,
+      "stacking": "AAprime",
+      "description": "Heterovalent Na0.5Mg0.5B2C2 (NaMgB4C4, 0.25 holes/BC)"
+    },
+    {
+      "name": "Li2MgB6C6",
+      "cif": "Li2MgB6C6.cif",
+      "formula": "C6B6Li2Mg",
+      "composition": {
+        "Li": 2,
+        "Mg": 1,
+        "B": 6,
+        "C": 6
+      },
+      "n_atoms": 15,
+      "spacegroup_init": "P-31m (162)",
+      "d_min_ang": 1.59,
+      "family": "Li-Mg-B-C",
+      "holes_per_bc": 0.333,
+      "stacking": "AAprime",
+      "description": "Heterovalent Li2MgB6C6 (segregated galleries, 0.333 holes/BC)"
+    },
+    {
+      "name": "Li2CaB6C6",
+      "cif": "Li2CaB6C6.cif",
+      "formula": "C6B6CaLi2",
+      "composition": {
+        "Li": 2,
+        "Ca": 1,
+        "B": 6,
+        "C": 6
+      },
+      "n_atoms": 15,
+      "spacegroup_init": "P-31m (162)",
+      "d_min_ang": 1.5933,
+      "family": "Li-Ca-B-C",
+      "holes_per_bc": 0.333,
+      "stacking": "AAprime",
+      "description": "Heterovalent Li2CaB6C6 (segregated galleries, 0.333 holes/BC)"
+    },
+    {
+      "name": "K2MgB6C6",
+      "cif": "K2MgB6C6.cif",
+      "formula": "C6B6K2Mg",
+      "composition": {
+        "K": 2,
+        "Mg": 1,
+        "B": 6,
+        "C": 6
+      },
+      "n_atoms": 15,
+      "spacegroup_init": "P-31m (162)",
+      "d_min_ang": 1.5967,
+      "family": "K-Mg-B-C",
+      "holes_per_bc": 0.333,
+      "stacking": "AAprime",
+      "description": "Heterovalent K2MgB6C6 (segregated galleries, 0.333 holes/BC)"
+    },
+    {
+      "name": "Na2CaB6C6",
+      "cif": "Na2CaB6C6.cif",
+      "formula": "C6B6CaNa2",
+      "composition": {
+        "Na": 2,
+        "Ca": 1,
+        "B": 6,
+        "C": 6
+      },
+      "n_atoms": 15,
+      "spacegroup_init": "P312 (149)",
+      "d_min_ang": 1.595,
+      "family": "Na-Ca-B-C",
+      "holes_per_bc": 0.333,
+      "stacking": "AAprime",
+      "description": "Heterovalent Na2CaB6C6 (P312, 0.333 holes/BC)"
+    },
+    {
+      "name": "Li2NaB4C4",
+      "cif": "Li2NaB4C4.cif",
+      "formula": "C4B4Li2Na",
+      "composition": {
+        "Li": 2,
+        "Na": 1,
+        "B": 4,
+        "C": 4
+      },
+      "n_atoms": 11,
+      "spacegroup_init": "P2/m (10)",
+      "d_min_ang": 1.5894,
+      "family": "Li-Na-B-C",
+      "holes_per_bc": 0.25,
+      "stacking": "AAprime",
+      "description": "Isovalent reintercalated Li1/2Na1/4BC (Li2NaB4C4, Tomassetti 2024)"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Gamma-point phonon for Mg2B6C6_hP7
+&INPUTPH
+  prefix   = 'Mg2B6C6_hP7'
+  outdir   = './tmp'
+  fildyn   = 'Mg2B6C6_hP7.dynG'
+  tr2_ph   = 1.0d-12
+  alpha_mix(1) = 0.3
+  epsil    = .false.
+  trans    = .true.
+/
+0.0 0.0 0.0

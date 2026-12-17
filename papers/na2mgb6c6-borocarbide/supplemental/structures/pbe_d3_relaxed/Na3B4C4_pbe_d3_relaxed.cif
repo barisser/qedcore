@@ -1,0 +1,36 @@
+data_image0
+_chemical_formula_structural       Na3B2C2B2C2
+_chemical_formula_sum              "Na3 B4 C4"
+_cell_length_a       5.473666406068295
+_cell_length_b       2.766395137641675
+_cell_length_c       8.473227827099716
+_cell_angle_alpha    89.99999999913827
+_cell_angle_beta     89.02866159051887
+_cell_angle_gamma    120.35795903034604
+
+_space_group_name_H-M_alt    "P 1"
+_space_group_IT_number       1
+
+loop_
+  _space_group_symop_operation_xyz
+  'x, y, z'
+
+loop_
+  _atom_site_type_symbol
+  _atom_site_label
+  _atom_site_symmetry_multiplicity
+  _atom_site_fract_x
+  _atom_site_fract_y
+  _atom_site_fract_z
+  _atom_site_occupancy
+  Na  Na1       1.0  0.9999999999999999  0.0  0.0  1.0000
+  Na  Na2       1.0  0.49999999999999994  2.220446049250313e-16  2.220446049250313e-16  1.0000
+  Na  Na3       1.0  0.0  0.0  0.5  1.0000
+  B   B1        1.0  0.1613438966  0.6613438966000001  0.2453541701  1.0000
+  B   B2        1.0  0.6569881222999999  0.6569881223000003  0.25329053470000007  1.0000
+  C   C1        1.0  0.32102383399999995  0.32102383400000006  0.24197379640000002  1.0000
+  C   C2        1.0  0.8204212601  0.3204212601  0.249826945  1.0000
+  B   B3        1.0  0.3430118777  0.34301187770000013  0.7467094653  1.0000
+  B   B4        1.0  0.8386561033999999  0.3386561034  0.7546458299  1.0000
+  C   C3        1.0  0.17957873990000003  0.6795787399000001  0.750173055  1.0000
+  C   C4        1.0  0.678976166  0.6789761660000001  0.7580262036  1.0000

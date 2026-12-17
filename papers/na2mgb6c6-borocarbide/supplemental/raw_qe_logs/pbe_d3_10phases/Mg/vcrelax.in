@@ -1,0 +1,51 @@
+&CONTROL
+  calculation   = 'vc-relax'
+  prefix        = 'Mg'
+  outdir        = './tmp'
+  pseudo_dir    = '/Users/barisser/.gemini/antigravity/scratch/rtsc-discovery/phase6/pseudos_paw'
+  tprnfor       = .true.
+  tstress       = .true.
+  nstep         = 60
+  etot_conv_thr = 1.0d-5
+  forc_conv_thr = 1.0d-3
+/
+&SYSTEM
+  ibrav         = 0
+  nat           = 2
+  ntyp          = 1
+  ecutwfc       = 65.0
+  ecutrho       = 450.0
+  occupations   = 'smearing'
+  smearing      = 'mv'
+  degauss       = 0.02
+  vdw_corr      = 'dft-d3'
+  dftd3_version = 4
+/
+&ELECTRONS
+  conv_thr      = 1.0d-7
+  mixing_mode   = 'local-TF'
+  mixing_beta   = 0.2
+  electron_maxstep = 150
+/
+&IONS
+  ion_dynamics  = 'bfgs'
+/
+&CELL
+  cell_dynamics  = 'bfgs'
+  press          = 0.0
+  press_conv_thr = 0.3
+/
+ATOMIC_SPECIES
+  Mg    24.305  Mg.upf
+
+CELL_PARAMETERS angstrom
+      3.1820003049     0.0000000000     0.0000000000
+     -1.5910001524     2.7556930989     0.0000000000
+      0.0000000000     0.0000000000     5.1164072990
+
+ATOMIC_POSITIONS crystal
+  Mg    0.3333330000   0.6666670000   0.2500000000
+  Mg    0.6666670000   0.3333330000   0.7500000000
+
+K_POINTS automatic
+  9 9 6 0 0 0

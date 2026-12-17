@@ -1,0 +1,30 @@
+{
+  "B.upf": {
+    "bytes": 848121,
+    "sha256": "4a41b06dfc361efde113fc033a06b9103e6d09df58f6f167c44b47e5ed082135"
+  },
+  "C.upf": {
+    "bytes": 858332,
+    "sha256": "8a25fbf64c4fa257c68c01dc9a96e5b23c6a5ac0b09f45f271e1c946a65ed657"
+  },
+  "Ca.upf": {
+    "bytes": 1786249,
+    "sha256": "12bd73f4429e0b30784368e5c19703c8a0f0e959b712a2cba24ddbc2627ee3e5"
+  },
+  "K.upf": {
+    "bytes": 1783090,
+    "sha256": "97fd1473cd2760bc8ca02f526a6a2c826b191970172207a42befc6933261c037"
+  },
+  "Li.upf": {
+    "bytes": 787900,
+    "sha256": "3833fa602cd3fce43a547282c63ebd7b3183c391ad332a2535cdf6293a22147f"
+  },
+  "Mg.upf": {
+    "bytes": 958554,
+    "sha256": "c6420b82107b1fe96a798a0232093dacb0e0917dbb49bccbff5f845525b2810a"
+  },
+  "Na.upf": {
+    "bytes": 926998,
+    "sha256": "2ef613181778bf298af56327b0ac4ee4c85a8714d7c2967cb3e7e250e3a3404f"
+  }
+}

@@ -1,0 +1,34 @@
+data_image0
+_chemical_formula_structural       MgB2C2B2C2
+_chemical_formula_sum              "Mg1 B4 C4"
+_cell_length_a       5.357273072532701
+_cell_length_b       2.766880847469447
+_cell_length_c       5.5512329538885625
+_cell_angle_alpha    89.99999999814534
+_cell_angle_beta     99.81160371134851
+_cell_angle_gamma    121.09588773417957
+
+_space_group_name_H-M_alt    "P 1"
+_space_group_IT_number       1
+
+loop_
+  _space_group_symop_operation_xyz
+  'x, y, z'
+
+loop_
+  _atom_site_type_symbol
+  _atom_site_label
+  _atom_site_symmetry_multiplicity
+  _atom_site_fract_x
+  _atom_site_fract_y
+  _atom_site_fract_z
+  _atom_site_occupancy
+  Mg  Mg1       1.0  0.0  0.9999999999999999  0.0  1.0000
+  B   B1        1.0  0.176663952  0.676663952  0.39615636730000003  1.0000
+  B   B2        1.0  0.6640508964000001  0.6640508964000001  0.29007016769999994  1.0000
+  C   C1        1.0  0.356620104  0.356620104  0.3805002922  1.0000
+  C   C2        1.0  0.8259149024  0.32591490239999993  0.25977351199999993  1.0000
+  B   B3        1.0  0.3359491036000001  0.3359491036000001  0.7099298323  1.0000
+  B   B4        1.0  0.823336048  0.32333604799999993  0.6038436327  1.0000
+  C   C3        1.0  0.17408509759999996  0.6740850975999999  0.7402264879999999  1.0000
+  C   C4        1.0  0.6433798960000001  0.643379896  0.6194997077999999  1.0000
