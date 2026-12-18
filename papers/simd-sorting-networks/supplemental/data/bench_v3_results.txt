@@ -1,0 +1,82 @@
+=== SUITE A1: SORT64 VERIFICATION & MICROBENCHMARKS (Apple M2 Max) ===
+Candidate                          | Proof            | RegLat(ns) | MemLat(ns) | Batch50k(ns)
+--------------------------------------------------------------------------------------------
+std::sort (libc++)                 | PASS (200k+1M)   |        N/A |     346.16 |       845.44
+Upstream hwy::VQSort(p, 64)        | PASS (200k+1M)   |        N/A |      89.58 |        70.43
+Upstream Hwy sort64 (584/82c/2sp)  | PASS (200k+1M)   |      62.06 |      59.11 |        60.07
+ML: sort64_384ops_54c_0c        | SAT UNSAT + 1M   |      39.11 |      49.80 |        36.40
+ML: sort64_376ops_54c_1c        | SAT UNSAT + 1M   |      37.94 |      48.59 |        38.54
+
+=== SUITE A3: FULL hwy::VQSort DROP-IN (sort8+16+32+64) SCALING (int32, Random) ===
+N          |    std::sort |   Stock VQSort |  VQSort+ML(0c) |  VQSort+ML(1c) | ML vs Stock
+--------------------------------------------------------------------------------------
+8          |      58.3 ns |        16.4 ns |        15.0 ns |        15.0 ns |      1.09x
+16         |     161.3 ns |        23.8 ns |        19.2 ns |        18.5 ns |      1.29x
+24         |     280.3 ns |        39.8 ns |        28.4 ns |        27.9 ns |      1.42x
+32         |     405.1 ns |        36.9 ns |        26.7 ns |        25.9 ns |      1.43x
+48         |     671.1 ns |        73.9 ns |        52.6 ns |        51.9 ns |      1.42x
+64         |     977.1 ns |        74.9 ns |        53.9 ns |        52.5 ns |      1.43x
+128        |    2037.5 ns |       526.4 ns |       473.4 ns |       483.7 ns |      1.11x
+1024       |   20395.1 ns |      7779.6 ns |      6745.9 ns |      6577.5 ns |      1.18x
+10000      |  225368.3 ns |    105967.1 ns |     99128.3 ns |     96747.9 ns |      1.10x
+100000     |     2.437 ms |       1.283 ms |       1.226 ms |       1.236 ms |      1.05x
+1000000    |    26.349 ms |      15.013 ms |      15.286 ms |      14.146 ms |      1.06x
+
+=== SUITE A4: FULL hwy::VQSort 100k & 1M DISTRIBUTIONS (ms, median of 9) ===
+Algorithm (size)                 |    Random |    Nearly |   Reverse | FewUnique
+--------------------------------------------------------------------------------
+std::sort (libc++) (100k)        |     2.357 |     0.968 |     0.216 |     0.741
+Stock hwy::VQSort (100k)         |     1.297 |     1.429 |     1.193 |     0.271
+VQSort + ML (full 0c) (100k)     |     1.145 |     1.252 |     1.192 |     0.271
+VQSort + ML (full 1c) (100k)     |     1.148 |     1.233 |     1.194 |     0.272
+std::sort (libc++) (1M)          |    26.051 |    11.548 |     2.160 |     7.831
+Stock hwy::VQSort (1M)           |    14.796 |    17.199 |    15.750 |     2.804
+VQSort + ML (full 0c) (1M)       |    15.474 |    16.665 |    14.123 |     2.974
+VQSort + ML (full 1c) (1M)       |    15.174 |    15.475 |    14.142 |     2.715
+
+=== SUITE B: MULTI-TYPE (uint32_t & float32) VERIFICATION & BENCHMARKS ===
+Type / N       |    std::sort | Stock VQSort |     VQSort+ML |     ML Direct | ML vs Stock
+----------------------------------------------------------------------------------------
+uint32 N=8     |     58.35 ns |     15.99 ns |      15.94 ns |       2.55 ns |      1.00x
+uint32 N=16    |    151.51 ns |     22.62 ns |      17.93 ns |       5.54 ns |      1.26x
+uint32 N=32    |    365.47 ns |     35.49 ns |      24.37 ns |      16.22 ns |      1.46x
+uint32 N=64    |    907.84 ns |     69.67 ns |      49.63 ns |      38.25 ns |      1.40x
+uint32 N=100k  |     2.298 ms |     1.201 ms |      1.151 ms |           N/A |      1.04x
+uint32 N=1M    |    26.600 ms |    15.145 ms |     14.325 ms |           N/A |      1.06x
+float  N=8     |     75.76 ns |     19.12 ns |      16.85 ns |       2.29 ns |      1.13x
+float  N=16    |    178.23 ns |     35.56 ns |      19.84 ns |       5.23 ns |      1.79x
+float  N=32    |    452.65 ns |     44.14 ns |      30.45 ns |      15.75 ns |      1.45x
+float  N=64    |   1080.15 ns |     79.52 ns |      58.85 ns |      37.23 ns |      1.35x
+float  N=100k  |     2.612 ms |     1.255 ms |      1.171 ms |           N/A |      1.07x
+float  N=1M    |    29.660 ms |    15.305 ms |     14.793 ms |           N/A |      1.03x
+
+=== SUITE C1: SIMD MERGE16 (8+8->16) & MERGE32 (16+16->32) BENCHMARKS ===
+Merge16 Candidate                | Proof            | RegLat(ns) | Batch100k(ns)
+------------------------------------------------------------------------------
+std::inplace_merge               | PASS (81+1M)     |        N/A |        95.25
+baseline: oddeven (35/0c)        | PASS (81+1M)     |       9.03 |         3.59
+baseline: bitonic_notbl (32/0c)  | PASS (81+1M)     |       7.89 |         3.21
+baseline: bitonic_tbl (30/1c)    | PASS (81+1M)     |       7.10 |         2.81
+ML: merge16_30ops_16c_0c      | PASS (81+1M)     |       7.40 |         2.82
+ML: merge16_28ops_16c_1c      | PASS (81+1M)     |       6.80 |         2.67
+
+Merge32 Candidate                | Proof            | RegLat(ns) | Batch100k(ns)
+------------------------------------------------------------------------------
+std::inplace_merge               | PASS (289+1M)    |        N/A |       165.14
+baseline: oddeven (77/0c)        | PASS (289+1M)    |      11.58 |         7.85
+baseline: bitonic_notbl (72/0c)  | PASS (289+1M)    |      10.38 |         7.33
+baseline: bitonic_tbl (68/1c)    | PASS (289+1M)    |       9.95 |         7.33
+ML: merge32_66ops_18c_0c      | PASS (289+1M)    |       9.29 |         6.60
+ML: merge32_62ops_18c_1c      | PASS (289+1M)    |       9.74 |         6.32
+
+=== SUITE C2: END-TO-END VECTORIZED SIMD MERGESORT (100k & 1M int32, ms, median of 9) ===
+MergeSort Algorithm                          |  100k Rand |    1M Rand | vs std::sort
+------------------------------------------------------------------------------------
+std::sort (Apple libc++)                     |   2.423 ms |  26.658 ms |      1.00x
+std::stable_sort (Apple libc++ MergeSort)    |   5.743 ms |  69.393 ms |      0.38x
+SIMD MergeSort (Base vq_s16 + Bitonic m16)   |   1.130 ms |  13.944 ms |      1.91x
+SIMD MergeSort (ML s16_53 + ML merge16_28)   |   1.123 ms |  13.673 ms |      1.95x
+SIMD MergeSort (Base vq_s32 + Bitonic m32)   |   0.863 ms |  10.264 ms |      2.60x
+SIMD MergeSort (ML s32_142 + ML merge32_62)  |   0.783 ms |   9.309 ms |      2.86x
+SIMD MergeSort (Hwy s64 + Bitonic m32)       |   0.694 ms |   8.457 ms |      3.15x
+SIMD MergeSort (ML s64_376 + ML merge32_62)  |   0.613 ms |   7.478 ms |      3.56x

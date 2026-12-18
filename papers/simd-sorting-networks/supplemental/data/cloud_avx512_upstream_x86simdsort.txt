@@ -1,0 +1,55 @@
+=== Upstream intel/x86-simd-sort Real Sapphire Rapids Head-to-Head ===
+
+$ lscpu | grep -E 'Vendor|CPU family|Model:|Flags'
+Vendor ID:           GenuineIntel
+CPU family:          6
+Model:               143
+Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq la57 rdpid cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk pconfig arch_lbr ibt avx512_fp16 flush_l1d arch_capabilities
+
+$ git clone --depth 1 https://github.com/intel/x86-simd-sort.git /tmp/work/x86-simd-sort
+Cloning into '/tmp/work/x86-simd-sort'...
+
+$ git -C /tmp/work/x86-simd-sort rev-parse HEAD
+a96a61d788a4cfacb50d182052186a8c36da5269
+
+--- Compiler: clang++ ---
+
+$ clang++ -O3 -std=c++20 -march=native -mavx512f -mavx512vl -mavx512dq -mavx512bw -I/tmp/work/x86-simd-sort/src bench_up.cpp -o bench_up_clang
+
+$ ./bench_up_clang
+[PASS] Bit-exact match with upstream intel/x86-simd-sort (qsort & sort_reg_16lanes) across 10,000 blocks!
+
+--- Batch 100k x sort16 (15-trial Median [Q25-Q75], ns/sort) ---
+  Upstream intel/x86-simd-sort qsort(p,16)      9.64 ns [9.63-9.68]
+  Upstream intel/x86-simd-sort sort_reg_16lanes 8.79 ns [8.77-8.81]
+  Our Intel/Bramas Bitonic 10-stage batch       8.81 ns [8.79-8.82]
+  OURS Discovered 9-stage AVX-512 batch         8.54 ns [8.53-8.66]
+
+--- In-Register Serial & 4x-ILP Tput (15-trial Median [Q25-Q75], ns/sort) ---
+  Serial: Upstream sort_reg_16lanes             14.45 ns [14.45-14.47]
+  Serial: OURS 9-stage AVX-512                  15.46 ns [15.45-15.47]
+  Tput4x: Upstream sort_reg_16lanes             7.01 ns [7.00-7.01]
+  Tput4x: OURS 9-stage AVX-512                  7.51 ns [7.51-7.53]
+
+[objdump clang] upstream_sort_reg16_batch: tot=55, vec=41 (pshufd=7, shuf/permq=2, permd=2)
+
+--- Compiler: g++ ---
+
+$ g++ -O3 -std=c++20 -march=native -mavx512f -mavx512vl -mavx512dq -mavx512bw -I/tmp/work/x86-simd-sort/src bench_up.cpp -o bench_up_gcc
+
+$ ./bench_up_gcc
+[PASS] Bit-exact match with upstream intel/x86-simd-sort (qsort & sort_reg_16lanes) across 10,000 blocks!
+
+--- Batch 100k x sort16 (15-trial Median [Q25-Q75], ns/sort) ---
+  Upstream intel/x86-simd-sort qsort(p,16)      10.65 ns [10.46-10.80]
+  Upstream intel/x86-simd-sort sort_reg_16lanes 8.42 ns [8.40-8.43]
+  Our Intel/Bramas Bitonic 10-stage batch       8.43 ns [8.41-8.48]
+  OURS Discovered 9-stage AVX-512 batch         8.14 ns [8.13-8.15]
+
+--- In-Register Serial & 4x-ILP Tput (15-trial Median [Q25-Q75], ns/sort) ---
+  Serial: Upstream sort_reg_16lanes             13.10 ns [13.09-13.11]
+  Serial: OURS 9-stage AVX-512                  13.43 ns [13.42-13.44]
+  Tput4x: Upstream sort_reg_16lanes             6.72 ns [6.72-6.73]
+  Tput4x: OURS 9-stage AVX-512                  6.05 ns [6.04-6.05]
+
+[objdump gcc] upstream_sort_reg16_batch: tot=56, vec=36 (pshufd=6, shuf/permq=1, permd=3)

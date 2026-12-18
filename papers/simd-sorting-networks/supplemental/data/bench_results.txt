@@ -1,0 +1,37 @@
+Building independent verification corpora (rand_cases=1000000)...
+
+=== SORT8 VERIFICATION & MICROBENCHMARKS (Apple M2 Max) ===
+Candidate                        | Exact Silicon Proof | RegLat(ns) | MemLat(ns) | RegTput(ns) |  Tput8x(ns) | Batch100k(ns)
+------------------------------------------------------------------------------------------------------------------------
+std::sort (libc++)               | PASS (256+1M)      |        N/A |      18.78 |         N/A |       14.26 |        46.93
+baseline: oddeven                | PASS (256+1M)      |       9.29 |      17.27 |        2.04 |        2.43 |         2.30
+baseline: bitonic_classic        | PASS (256+1M)      |       7.87 |      16.70 |        1.86 |        2.22 |         2.10
+baseline: vqsort_notbl           | PASS (256+1M)      |       7.87 |      17.31 |        1.77 |        2.03 |         1.82
+baseline: vqsort_tbl             | PASS (256+1M)      |       7.64 |      15.96 |        1.70 |        1.94 |         1.74
+ML: sort8_ml_22ops_24cyc_0c      | PASS (256+1M)      |       7.32 |      16.16 |        1.70 |        2.08 |         1.90
+ML: sort8_ml_22ops_0c (stp-fix)  | PASS (256+1M)      |       7.28 |      16.80 |        1.69 |        1.94 |         1.73
+
+=== SORT16 VERIFICATION & MICROBENCHMARKS (Apple M2 Max) ===
+Candidate                        | Exact Silicon Proof | RegLat(ns) | MemLat(ns) | RegTput(ns) |  Tput8x(ns) | Batch100k(ns)
+------------------------------------------------------------------------------------------------------------------------
+std::sort (libc++)               | PASS (65536+1M)    |        N/A |      39.63 |         N/A |       41.39 |       133.14
+baseline: oddeven                | PASS (65536+1M)    |      15.43 |      22.06 |        6.65 |        7.28 |         7.65
+baseline: bitonic_4x4T           | PASS (65536+1M)    |      15.13 |      22.86 |        5.90 |        7.48 |         6.92
+baseline: vqsort_notbl           | PASS (65536+1M)    |      13.53 |      21.95 |        5.26 |        5.73 |         5.45
+baseline: vqsort_tbl             | PASS (65536+1M)    |      12.24 |      21.28 |        4.91 |        5.96 |         5.77
+ML: sort16_ml_56ops_32cyc_0c     | PASS (65536+1M)    |      11.04 |      19.47 |        4.39 |        5.00 |         4.50
+ML: sort16_ml_54ops_32cyc_1c     | PASS (65536+1M)    |      11.07 |      19.58 |        4.19 |        4.84 |         4.38
+
+=== END-TO-END QUICKSORT / INTROSORT BASE-CASE BENCHMARK (ms, median of 9) ===
+Algorithm                                  | 100k Rand |   1M Rand |   1M Dups | 1M Nearly
+------------------------------------------------------------------------------------------
+std::sort (libc++)                         |     1.753 |    19.676 |     7.846 |     8.584
+Introsort + InsertionSort (<=16)           |     2.583 |    28.637 |    15.902 |    12.858
+Introsort + base vqsort_tbl s8             |     2.511 |    28.459 |    17.749 |    15.410
+Introsort + base ML s8 (22ops/0c)          |     2.713 |    32.084 |    19.045 |    15.610
+Introsort + base vqsort_tbl s16            |     2.278 |    24.700 |    16.508 |    12.986
+Introsort + base ML s16 (56ops/0c)         |     2.063 |    23.708 |    16.529 |    12.965
+Introsort + base ML s16 (54ops/1c)         |     2.019 |    23.650 |    16.542 |    12.985
+Introsort + hybrid vqsort_tbl (s8+s16)     |     2.014 |    23.505 |    16.422 |    15.251
+Introsort + hybrid ML 0c (s8+s16)          |     2.523 |    26.679 |    16.505 |    12.934
+Introsort + hybrid ML 1c (s8+s16)          |     2.070 |    24.459 |    16.547 |    13.019

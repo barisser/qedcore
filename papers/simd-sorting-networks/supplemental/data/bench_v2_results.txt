@@ -1,0 +1,39 @@
+Building independent verification corpora (rand_cases=1000000)...
+
+=== SORT16 VERIFICATION & MICROBENCHMARKS (Apple M2 Max) ===
+Candidate                          | Proof              | RegLat(ns) | MemLat(ns) |   RegTput4x |  Tput8x(ns) | Batch100k(ns)
+--------------------------------------------------------------------------------------------------------------------------
+std::sort (libc++)                 | PASS (65536+1M)    |        N/A |      34.73 |         N/A |       36.13 |       112.19
+Upstream Hwy sort16 (BaseCase)     | PASS (65536+1M)    |        N/A |      18.32 |         N/A |        8.87 |         8.09
+Hand SOTA: vqsort_notbl (66/0c)    | PASS (65536+1M)    |      13.38 |      21.70 |        5.24 |        5.65 |         5.35
+Hand SOTA: vqsort_tbl (62/1c)      | PASS (65536+1M)    |      12.01 |      20.47 |        4.81 |        5.36 |         4.77
+ML: sort16_54ops_32c_1c         | PASS (65536+1M)    |      10.80 |      19.08 |        4.10 |        4.77 |         4.37
+ML: sort16_55ops_30c_0c (0-seed) | PASS (65536+1M)    |      10.51 |      19.47 |        4.20 |        4.84 |         4.44
+ML: sort16_54ops_32c_0c         | PASS (65536+1M)    |      10.84 |      19.68 |        4.08 |        4.84 |         4.20
+ML: sort16_53ops_30c_2c (TBL2)  | PASS (65536+1M)    |      10.15 |      19.32 |        4.04 |        4.76 |         4.17
+
+=== SORT32 VERIFICATION & MICROBENCHMARKS (Apple M2 Max) ===
+Candidate                          | Proof              | RegLat(ns) | MemLat(ns) |   RegTput2x |  Tput8x(ns) | Batch100k(ns)
+--------------------------------------------------------------------------------------------------------------------------
+std::sort (libc++)                 | PASS (200k+1M)     |        N/A |      94.36 |         N/A |      164.74 |       278.10
+Upstream hwy::VQSort(p, 32)        | PASS (200k+1M)     |        N/A |      39.79 |         N/A |       27.30 |        26.18
+Upstream Hwy sort32 (242/66c/0c)   | PASS (200k+1M)     |      25.18 |      30.49 |       20.49 |       20.84 |        22.04
+Hand-Fused vqsort_notbl (178/0c)   | PASS (200k+1M)     |      19.65 |      27.39 |       14.15 |       15.06 |        15.15
+Hand-Fused vqsort_tbl (166/1c)     | PASS (200k+1M)     |      17.82 |      26.23 |       13.02 |       14.17 |        13.96
+ML: sort32_146ops_44c_0c        | SAT UNSAT + 1M     |      15.92 |      24.87 |       11.13 |       12.64 |        11.84
+ML: sort32_142ops_42c_1c        | SAT UNSAT + 1M     |      15.28 |      25.14 |       10.91 |       12.44 |        11.55
+
+=== END-TO-END FULL-ARRAY BENCHMARKS (ms, median of 9) ===
+Algorithm                                      | 100k Rand |   1M Rand |   1M Dups | 1M Nearly
+----------------------------------------------------------------------------------------------
+std::sort (Apple libc++)                       |     1.696 |    19.095 |     7.409 |     8.305
+Upstream google/highway VQSort (stock)         |     0.884 |    10.907 |     4.402 |    11.707
+google/highway VQSort + ML BaseCase (0c)       |     0.886 |    10.881 |     4.379 |    11.398
+google/highway VQSort + ML BaseCase (1c/TBL2)  |     0.883 |    10.871 |     4.450 |    11.461
+----------------------------------------------------------------------------------------------
+BlockQS + InsertionSort (<=32)                 |     2.222 |    25.542 |    14.259 |    11.236
+BlockQS + Upstream Hwy sort32 (242ops)         |     1.690 |    19.924 |    15.351 |    11.574
+BlockQS + Hand-Fused sort32_tbl (166ops)       |     1.672 |    19.629 |    15.003 |    11.213
+BlockQS + ML sort32 (146ops/0c)             |     1.659 |    19.574 |    14.952 |    11.349
+BlockQS + ML sort32 (142ops/1c)             |     1.661 |    20.038 |    15.149 |    11.457
+BlockQS + ML hybrid (s16_53 + s32_142)      |     1.647 |    19.785 |    14.975 |    11.391

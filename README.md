@@ -134,6 +134,7 @@ lake build QEDCore
 
 | ID | Publication | Domain | Links |
 | :---: | :--- | :--- | :--- |
+| **QED-24** | [Hardware-Aware SIMD and GPU Warp Sorting Networks via Exact 0-1 Inversion-Matrix Search, Zero-Shuffle Odd-Even Reduction, and SAT-Verified CEGAR](papers/simd-sorting-networks/) | Computer Science & Systems | [PDF](papers/simd-sorting-networks/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/simd-sorting-networks/) |
 | **QED-23** | [Machine-Learned Stability and First-Principles Metastability in Hole-Doped Layered Borocarbides](papers/na2mgb6c6-borocarbide/) | Condensed Matter | [PDF](papers/na2mgb6c6-borocarbide/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/na2mgb6c6-borocarbide/) |
 | **QED-15** | [Certifying the Universal Non-i.i.d. Berry-Esseen Constant Strictly Below 0.544 via Trigonometric Supporting-Hyperplane Duality](papers/noniid-berry-esseen/) | Probability & Statistics | [PDF](papers/noniid-berry-esseen/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/noniid-berry-esseen/) |
 | **QED-13** | [Global Convergence in the Lorenz System for 0 <= rho <= 13.922](papers/lorenz-global-convergence/) | Dynamical Systems | [PDF](papers/lorenz-global-convergence/manuscript.pdf) · [QEDCore Page](https://qedcore.com/papers/lorenz-global-convergence/) |

@@ -1,0 +1,382 @@
+=== AVX-512 REAL SILICON RUN: Intel Xeon Sapphire Rapids (L40S host, Family 6 Model 143) ===
+
+$ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 x86_64 x86_64 GNU/Linux
+
+$ lscpu
+Architecture:        x86_64
+CPU op-mode(s):      32-bit, 64-bit
+Address sizes:       46 bits physical, 48 bits virtual
+Byte Order:          Little Endian
+CPU(s):              17
+On-line CPU(s) list: 0-16
+Vendor ID:           GenuineIntel
+Model name:          unknown
+CPU family:          6
+Model:               143
+Thread(s) per core:  1
+Core(s) per socket:  17
+Socket(s):           1
+Stepping:            unknown
+BogoMIPS:            2984.09
+Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq la57 rdpid cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk pconfig arch_lbr ibt avx512_fp16 flush_l1d arch_capabilities
+Virtualization:      VT-x
+NUMA node(s):        1
+NUMA node0 CPU(s):   0-16
+
+[CPU CHECK] vendor='GenuineIntel' family=6 model=143 name='unknown' | avx512f=True | avx512vl=True
+
+$ clang++ --version
+Ubuntu clang version 14.0.0-1ubuntu1.1
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+
+$ g++ --version
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+$ g++ -march=native -Q --help=target | grep -E 'march=|mtune=|avx512' | head -n 20
+  -march=                     		sapphirerapids
+  -mavx5124fmaps              		[disabled]
+  -mavx5124vnniw              		[disabled]
+  -mavx512bf16                		[enabled]
+  -mavx512bitalg              		[enabled]
+  -mavx512bw                  		[enabled]
+  -mavx512cd                  		[enabled]
+  -mavx512dq                  		[enabled]
+  -mavx512er                  		[disabled]
+  -mavx512f                   		[enabled]
+  -mavx512ifma                		[enabled]
+  -mavx512pf                  		[disabled]
+  -mavx512vbmi                		[enabled]
+  -mavx512vbmi2               		[enabled]
+  -mavx512vl                  		[enabled]
+  -mavx512vnni                		[enabled]
+  -mavx512vp2intersect        		[disabled]
+  -mavx512vpopcntdq           		[enabled]
+  -mtune=                     		sapphirerapids
+  Known valid arguments for -march= option:
+
+$ clang++ -O3 -std=c++20 -march=native -mavx512f -mavx512vl -mavx512dq -mavx512bw bench_cloud_avx512.cpp -o bench_clang
+
+$ ./bench_clang
+============================================================================
+ x86-64 AVX-512 Cloud Silicon Verification & Benchmark Kit (sort16 & merge16)
+============================================================================
+
+--- 1. Formal 0-1 Principle & 1M int32 Verification ---
+  [PASS] sort16_avx512_bitonic_intel (10st)   | 65,536/65,536 binary (0-1) + 1,000,000/1,000,000 int32
+  [PASS] sort16_avx512_bitonic_0const (10st)  | 65,536/65,536 binary (0-1) + 1,000,000/1,000,000 int32
+  [PASS] sort16_avx512_oddeven (10st)         | 65,536/65,536 binary (0-1) + 1,000,000/1,000,000 int32
+  [PASS] sort16_avx512_discovered_lat (9st)   | 65,536/65,536 binary (0-1) + 1,000,000/1,000,000 int32
+  [PASS] merge16_avx512_bitonic (4st)         | 81/81 sorted-pair binary (0-1) + 200,000/200,000 int32
+  [PASS] merge16_avx512_oddeven (4st)         | 81/81 sorted-pair binary (0-1) + 200,000/200,000 int32
+
+--- 2. AVX-512 sort16 Benchmarks (median [Q25-Q75] of 15 trials, ns/sort) ---
+Kernel                                  SerLat(ns)  Tput4x(ns)     Batch100k Med [IQR]
+--------------------------------------------------------------------------------------
+std::sort (16 int32)                           N/A         N/A    176.98 [176.52-177.12]
+Intel/Bramas Bitonic (10st, 2 vpermd)        14.45        7.61      8.96 [8.95-8.98]
+Zero-Const Bitonic (10st, 0 vpermd)          14.56        8.36      9.42 [9.40-9.44]
+Batcher Odd-Even (10st, 63 comps)            17.81        8.39      9.58 [9.54-9.60]
+OURS Discovered (9st opt, 27 vec insts)       15.46        7.51      8.66 [8.63-8.70]
+
+--- 3. AVX-512 merge16 (8+8->16) Benchmarks (median [Q25-Q75] of 15 trials, ns/merge) ---
+Kernel                                  SerLat(ns)  Tput4x(ns)     Batch100k Med [IQR]
+--------------------------------------------------------------------------------------
+std::inplace_merge (8+8->16)                   N/A         N/A     97.70 [97.63-97.84]
+AVX-512 Odd-Even merge16 (4st, 20c)           8.73        3.80      6.93 [6.89-6.99]
+AVX-512 Bitonic merge16 (4st, 16c)            6.72        3.58      6.81 [6.78-6.85]
+
+Done. (anti-DCE sink=48943969102)
+
+=== objdump -d Audit (/tmp/work/bench_clang) ===
+  sort16_avx512_bitonic_intel              | tot= 46 | vec=38 (pshufd=7, shuf/permq=2, permd=2, min=10, max=10, mov=7) | kmov=3
+  sort16_avx512_bitonic_intel_batch        | tot= 55 | vec=41 (pshufd=7, shuf/permq=2, permd=2, min=10, max=10, mov=9) | kmov=3
+  --- Full disassembly of _Z33sort16_avx512_bitonic_intel_batchPim ---
+     1: test   %rsi,%rsi
+     2: je     14f6 <_Z33sort16_avx512_bitonic_intel_batchPim+0x136>
+     3: mov    $0xaaaa,%ax
+     4: mov    $0xaa,%cl
+     5: vmovdqa64 0x7ce7(%rip),%zmm0        # 90c0 <_IO_stdin_used+0xc0>
+     6: mov    $0xcc,%dl
+     7: vmovdqa64 0x7d1b(%rip),%zmm1        # 9100 <_IO_stdin_used+0x100>
+     8: data16 cs nopw 0x0(%rax,%rax,1)
+     9: vmovdqu64 (%rdi),%zmm2
+    10: vpshufd $0xb1,%zmm2,%zmm3
+    11: vpminsd %zmm3,%zmm2,%zmm4
+    12: kmovd  %eax,%k1
+    13: vpmaxsd %zmm3,%zmm2,%zmm4{%k1}
+    14: vpshufd $0x1b,%zmm4,%zmm2
+    15: vpminsd %zmm2,%zmm4,%zmm3
+    16: vpmaxsd %zmm2,%zmm4,%zmm2
+    17: kmovd  %ecx,%k2
+    18: vmovdqa64 %zmm2,%zmm3{%k2}
+    19: vpshufd $0xb1,%zmm3,%zmm2
+    20: vpminsd %zmm2,%zmm3,%zmm4
+    21: vpmaxsd %zmm2,%zmm3,%zmm4{%k1}
+    22: vpermd %zmm4,%zmm0,%zmm2
+    23: vpminsd %zmm2,%zmm4,%zmm3
+    24: vpmaxsd %zmm2,%zmm4,%zmm2
+    25: kmovd  %edx,%k3
+    26: vmovdqa64 %zmm2,%zmm3{%k3}
+    27: vpshufd $0x4e,%zmm3,%zmm2
+    28: vpminsd %zmm2,%zmm3,%zmm4
+    29: vpmaxsd %zmm2,%zmm3,%zmm2
+    30: vmovdqa64 %zmm2,%zmm4{%k2}
+    31: vpshufd $0xb1,%zmm4,%zmm2
+    32: vpminsd %zmm2,%zmm4,%zmm3
+    33: vpmaxsd %zmm2,%zmm4,%zmm3{%k1}
+    34: vpermd %zmm3,%zmm1,%zmm2
+    35: vpminsd %zmm2,%zmm3,%zmm4
+    36: vpmaxsd %zmm2,%zmm3,%zmm2
+    37: vshufi64x2 $0xe4,%zmm2,%zmm4,%zmm3
+    38: vshufi64x2 $0xb1,%zmm2,%zmm4,%zmm2
+    39: vpminsd %zmm2,%zmm3,%zmm4
+    40: vpmaxsd %zmm2,%zmm3,%zmm2
+    41: vmovdqa64 %zmm2,%zmm4{%k3}
+    42: vpshufd $0x4e,%zmm4,%zmm2
+    43: vpminsd %zmm2,%zmm4,%zmm3
+    44: vpmaxsd %zmm2,%zmm4,%zmm2
+    45: vmovdqa64 %zmm2,%zmm3{%k2}
+    46: vpshufd $0xb1,%zmm3,%zmm2
+    47: vpminsd %zmm2,%zmm3,%zmm4
+    48: vpmaxsd %zmm2,%zmm3,%zmm4{%k1}
+    49: vmovdqu64 %zmm4,(%rdi)
+    50: add    $0x40,%rdi
+    51: dec    %rsi
+    52: jne    13f0 <_Z33sort16_avx512_bitonic_intel_batchPim+0x30>
+    53: vzeroupper
+    54: ret
+    55: nopw   0x0(%rax,%rax,1)
+  sort16_avx512_bitonic_0const             | tot= 56 | vec=36 (pshufd=7, shuf/permq=4, permd=0, min=10, max=10, mov=5) | kmov=9
+  sort16_avx512_bitonic_0const_batch       | tot= 69 | vec=39 (pshufd=7, shuf/permq=4, permd=0, min=10, max=10, mov=7) | kmov=9
+  sort16_avx512_discovered_lat             | tot= 51 | vec=35 (pshufd=3, shuf/permq=3, permd=4, min=9, max=9, mov=7) | kmov=7
+  sort16_avx512_discovered_lat_batch       | tot= 60 | vec=38 (pshufd=3, shuf/permq=3, permd=4, min=9, max=9, mov=9) | kmov=7
+  --- Full disassembly of _Z34sort16_avx512_discovered_lat_batchPim ---
+     1: test   %rsi,%rsi
+     2: je     19f9 <_Z34sort16_avx512_discovered_lat_batchPim+0x149>
+     3: mov    $0xcc,%r8b
+     4: vmovdqa64 0x797a(%rip),%zmm0        # 9240 <_IO_stdin_used+0x240>
+     5: mov    $0xaa,%r9b
+     6: mov    $0xbb22,%r10w
+     7: vmovdqa64 0x79a8(%rip),%zmm1        # 9280 <_IO_stdin_used+0x280>
+     8: vmovdqa64 0x79de(%rip),%zmm2        # 92c0 <_IO_stdin_used+0x2c0>
+     9: mov    $0x6698,%r11w
+    10: mov    $0x1710,%cx
+    11: mov    $0xaaaa,%dx
+    12: vmovdqa64 0x7a07(%rip),%zmm3        # 9300 <_IO_stdin_used+0x300>
+    13: mov    $0x1550,%ax
+    14: nopl   (%rax)
+    15: vmovdqu64 (%rdi),%zmm4
+    16: vpermq $0x4e,%zmm4,%zmm5
+    17: vpminsd %zmm5,%zmm4,%zmm6
+    18: vpmaxsd %zmm5,%zmm4,%zmm4
+    19: kmovd  %r8d,%k1
+    20: vmovdqa64 %zmm4,%zmm6{%k1}
+    21: vshufi64x2 $0x4e,%zmm6,%zmm6,%zmm4
+    22: vpminsd %zmm4,%zmm6,%zmm5
+    23: vpmaxsd %zmm4,%zmm6,%zmm4
+    24: vshufi64x2 $0xe4,%zmm4,%zmm5,%zmm4
+    25: vpshufd $0x4e,%zmm4,%zmm5
+    26: vpminsd %zmm5,%zmm4,%zmm6
+    27: vpmaxsd %zmm5,%zmm4,%zmm4
+    28: kmovd  %r9d,%k1
+    29: vmovdqa64 %zmm4,%zmm6{%k1}
+    30: vpermd %zmm6,%zmm0,%zmm4
+    31: vpminsd %zmm4,%zmm6,%zmm5
+    32: kmovd  %r10d,%k2
+    33: vpmaxsd %zmm4,%zmm6,%zmm5{%k2}
+    34: vpermd %zmm5,%zmm1,%zmm4
+    35: vpminsd %zmm4,%zmm5,%zmm6
+    36: kmovd  %r11d,%k2
+    37: vpmaxsd %zmm4,%zmm5,%zmm6{%k2}
+    38: vpermd %zmm6,%zmm2,%zmm4
+    39: vpminsd %zmm4,%zmm6,%zmm5
+    40: kmovd  %ecx,%k2
+    41: vpmaxsd %zmm4,%zmm6,%zmm5{%k2}
+    42: vpshufd $0x1b,%zmm5,%zmm4
+    43: vpminsd %zmm4,%zmm5,%zmm6
+    44: vpmaxsd %zmm4,%zmm5,%zmm4
+    45: vmovdqa64 %zmm4,%zmm6{%k1}
+    46: vpshufd $0xb1,%zmm6,%zmm4
+    47: vpminsd %zmm4,%zmm6,%zmm5
+    48: kmovd  %edx,%k1
+    49: vpmaxsd %zmm4,%zmm6,%zmm5{%k1}
+    50: vpermd %zmm5,%zmm3,%zmm4
+    51: vpminsd %zmm4,%zmm5,%zmm6
+    52: kmovd  %eax,%k1
+    53: vpmaxsd %zmm4,%zmm5,%zmm6{%k1}
+    54: vmovdqu64 %zmm6,(%rdi)
+    55: add    $0x40,%rdi
+    56: dec    %rsi
+    57: jne    1900 <_Z34sort16_avx512_discovered_lat_batchPim+0x50>
+    58: vzeroupper
+    59: ret
+    60: nopl   (%rax)
+  sort16_avx512_oddeven_batch              | tot= 20 | vec= 3 (pshufd=0, shuf/permq=0, permd=0, min=0, max=0, mov=2) | kmov=0
+
+$ g++ -O3 -std=c++20 -march=native -mavx512f -mavx512vl -mavx512dq -mavx512bw bench_cloud_avx512.cpp -o bench_gcc
+
+$ ./bench_gcc
+============================================================================
+ x86-64 AVX-512 Cloud Silicon Verification & Benchmark Kit (sort16 & merge16)
+============================================================================
+
+--- 1. Formal 0-1 Principle & 1M int32 Verification ---
+  [PASS] sort16_avx512_bitonic_intel (10st)   | 65,536/65,536 binary (0-1) + 1,000,000/1,000,000 int32
+  [PASS] sort16_avx512_bitonic_0const (10st)  | 65,536/65,536 binary (0-1) + 1,000,000/1,000,000 int32
+  [PASS] sort16_avx512_oddeven (10st)         | 65,536/65,536 binary (0-1) + 1,000,000/1,000,000 int32
+  [PASS] sort16_avx512_discovered_lat (9st)   | 65,536/65,536 binary (0-1) + 1,000,000/1,000,000 int32
+  [PASS] merge16_avx512_bitonic (4st)         | 81/81 sorted-pair binary (0-1) + 200,000/200,000 int32
+  [PASS] merge16_avx512_oddeven (4st)         | 81/81 sorted-pair binary (0-1) + 200,000/200,000 int32
+
+--- 2. AVX-512 sort16 Benchmarks (median [Q25-Q75] of 15 trials, ns/sort) ---
+Kernel                                  SerLat(ns)  Tput4x(ns)     Batch100k Med [IQR]
+--------------------------------------------------------------------------------------
+std::sort (16 int32)                           N/A         N/A    175.27 [173.80-176.20]
+Intel/Bramas Bitonic (10st, 2 vpermd)        12.43        6.84      9.86 [9.83-9.95]
+Zero-Const Bitonic (10st, 0 vpermd)          12.45        7.05     10.87 [10.81-10.92]
+Batcher Odd-Even (10st, 63 comps)            15.12        7.51     10.13 [10.10-10.16]
+OURS Discovered (9st opt, 27 vec insts)       13.43        6.25      9.55 [9.50-9.57]
+
+--- 3. AVX-512 merge16 (8+8->16) Benchmarks (median [Q25-Q75] of 15 trials, ns/merge) ---
+Kernel                                  SerLat(ns)  Tput4x(ns)     Batch100k Med [IQR]
+--------------------------------------------------------------------------------------
+std::inplace_merge (8+8->16)                   N/A         N/A     95.92 [95.47-96.04]
+AVX-512 Odd-Even merge16 (4st, 20c)           7.06        3.63      7.60 [7.53-7.65]
+AVX-512 Bitonic merge16 (4st, 16c)            5.71        3.32      7.43 [7.41-7.47]
+
+Done. (anti-DCE sink=48943969102)
+
+=== objdump -d Audit (/tmp/work/bench_gcc) ===
+  sort16_avx512_bitonic_intel              | tot= 11 | vec= 0 (pshufd=0, shuf/permq=0, permd=0, min=0, max=0, mov=0) | kmov=0
+  sort16_avx512_bitonic_intel              | tot= 43 | vec=32 (pshufd=7, shuf/permq=1, permd=2, min=10, max=10, mov=2) | kmov=4
+  sort16_avx512_bitonic_intel_batch        | tot= 54 | vec=35 (pshufd=7, shuf/permq=1, permd=2, min=10, max=10, mov=4) | kmov=4
+  --- Full disassembly of _Z33sort16_avx512_bitonic_intel_batchPim ---
+     1: endbr64
+     2: test   %rsi,%rsi
+     3: je     21cb <_Z33sort16_avx512_bitonic_intel_batchPim+0x12b>
+     4: mov    $0xffffaaaa,%edx
+     5: mov    $0xffffcccc,%ecx
+     6: vmovdqa32 0x54ff(%rip),%zmm4        # 75c0 <_IO_stdin_used+0x5c0>
+     7: vmovdqa32 0x5535(%rip),%zmm3        # 7600 <_IO_stdin_used+0x600>
+     8: kmovw  %edx,%k1
+     9: kmovw  %ecx,%k2
+    10: mov    $0xfffff0f0,%edx
+    11: mov    $0xffffff00,%ecx
+    12: xor    %eax,%eax
+    13: kmovw  %edx,%k3
+    14: kmovw  %ecx,%k4
+    15: nopw   0x0(%rax,%rax,1)
+    16: vmovdqu64 (%rdi),%zmm1
+    17: inc    %rax
+    18: vpshufd $0xb1,%zmm1,%zmm2
+    19: vpminsd %zmm1,%zmm2,%zmm0
+    20: vpmaxsd %zmm1,%zmm2,%zmm0{%k1}
+    21: vpshufd $0x1b,%zmm0,%zmm2
+    22: vpminsd %zmm2,%zmm0,%zmm1
+    23: vpmaxsd %zmm2,%zmm0,%zmm1{%k2}
+    24: vpshufd $0xb1,%zmm1,%zmm2
+    25: vpminsd %zmm2,%zmm1,%zmm0
+    26: vpmaxsd %zmm2,%zmm1,%zmm0{%k1}
+    27: vpermd %zmm0,%zmm4,%zmm2
+    28: vpminsd %zmm2,%zmm0,%zmm1
+    29: vpmaxsd %zmm2,%zmm0,%zmm1{%k3}
+    30: vpshufd $0x4e,%zmm1,%zmm2
+    31: vpminsd %zmm2,%zmm1,%zmm0
+    32: vpmaxsd %zmm2,%zmm1,%zmm0{%k2}
+    33: vpshufd $0xb1,%zmm0,%zmm2
+    34: vpminsd %zmm2,%zmm0,%zmm1
+    35: vpmaxsd %zmm2,%zmm0,%zmm1{%k1}
+    36: vpermd %zmm1,%zmm3,%zmm2
+    37: vpminsd %zmm2,%zmm1,%zmm0
+    38: vpmaxsd %zmm2,%zmm1,%zmm0{%k4}
+    39: vshufi32x4 $0xb1,%zmm0,%zmm0,%zmm2
+    40: vpminsd %zmm2,%zmm0,%zmm1
+    41: vpmaxsd %zmm2,%zmm0,%zmm1{%k3}
+    42: vpshufd $0x4e,%zmm1,%zmm2
+    43: vpminsd %zmm2,%zmm1,%zmm0
+    44: vpmaxsd %zmm2,%zmm1,%zmm0{%k2}
+    45: vpshufd $0xb1,%zmm0,%zmm2
+    46: vpminsd %zmm2,%zmm0,%zmm1
+    47: vpmaxsd %zmm2,%zmm0,%zmm1{%k1}
+    48: vmovdqu64 %zmm1,(%rdi)
+    49: add    $0x40,%rdi
+    50: cmp    %rax,%rsi
+    51: jne    20f0 <_Z33sort16_avx512_bitonic_intel_batchPim+0x50>
+    52: vzeroupper
+    53: ret
+    54: nopl   0x0(%rax)
+  sort16_avx512_bitonic_0const             | tot= 53 | vec=30 (pshufd=7, shuf/permq=3, permd=0, min=10, max=10, mov=0) | kmov=10
+  sort16_avx512_bitonic_0const_batch       | tot= 65 | vec=33 (pshufd=7, shuf/permq=3, permd=0, min=10, max=10, mov=2) | kmov=11
+  sort16_avx512_discovered_lat             | tot= 50 | vec=31 (pshufd=3, shuf/permq=2, permd=4, min=9, max=9, mov=4) | kmov=8
+  sort16_avx512_discovered_lat_batch       | tot= 62 | vec=34 (pshufd=3, shuf/permq=2, permd=4, min=9, max=9, mov=6) | kmov=9
+  --- Full disassembly of _Z34sort16_avx512_discovered_lat_batchPim ---
+     1: endbr64
+     2: test   %rsi,%rsi
+     3: je     26be <_Z34sort16_avx512_discovered_lat_batchPim+0x14e>
+     4: mov    $0xfffff0f0,%edx
+     5: kmovw  %edx,%k0
+     6: mov    $0xffffcccc,%edx
+     7: mov    $0xffffff00,%ecx
+     8: kmovw  %edx,%k1
+     9: mov    $0x6698,%edx
+    10: kmovw  %ecx,%k7
+    11: kmovw  %edx,%k5
+    12: mov    $0xffffbb22,%ecx
+    13: mov    $0xffffaaaa,%edx
+    14: vmovdqa32 0x508b(%rip),%zmm6        # 7640 <_IO_stdin_used+0x640>
+    15: vmovdqa32 0x50c1(%rip),%zmm5        # 7680 <_IO_stdin_used+0x680>
+    16: vmovdqa32 0x50f7(%rip),%zmm4        # 76c0 <_IO_stdin_used+0x6c0>
+    17: vmovdqa32 0x512d(%rip),%zmm3        # 7700 <_IO_stdin_used+0x700>
+    18: kmovw  %ecx,%k6
+    19: kmovw  %edx,%k3
+    20: mov    $0x1710,%ecx
+    21: xor    %eax,%eax
+    22: mov    $0x1550,%edx
+    23: kmovw  %ecx,%k4
+    24: nopl   0x0(%rax,%rax,1)
+    25: vmovdqu64 (%rdi),%zmm1
+    26: kmovw  %k0,%k2
+    27: vshufi32x4 $0xb1,%zmm1,%zmm1,%zmm2
+    28: vpminsd %zmm1,%zmm2,%zmm0
+    29: vpmaxsd %zmm1,%zmm2,%zmm0{%k2}
+    30: vshufi32x4 $0x4e,%zmm0,%zmm0,%zmm1
+    31: vpminsd %zmm1,%zmm0,%zmm2
+    32: vpmaxsd %zmm1,%zmm0,%zmm2{%k7}
+    33: vpshufd $0x4e,%zmm2,%zmm0
+    34: vpminsd %zmm0,%zmm2,%zmm1
+    35: vpmaxsd %zmm0,%zmm2,%zmm1{%k1}
+    36: vpermd %zmm1,%zmm6,%zmm2
+    37: vpminsd %zmm2,%zmm1,%zmm0
+    38: vpmaxsd %zmm2,%zmm1,%zmm0{%k6}
+    39: vpermd %zmm0,%zmm5,%zmm2
+    40: vpminsd %zmm2,%zmm0,%zmm1
+    41: vpmaxsd %zmm2,%zmm0,%zmm1{%k5}
+    42: vpermd %zmm1,%zmm4,%zmm2
+    43: vpminsd %zmm2,%zmm1,%zmm0
+    44: vpmaxsd %zmm2,%zmm1,%zmm0{%k4}
+    45: vpshufd $0x1b,%zmm0,%zmm2
+    46: vpminsd %zmm2,%zmm0,%zmm1
+    47: vpmaxsd %zmm2,%zmm0,%zmm1{%k1}
+    48: vpshufd $0xb1,%zmm1,%zmm2
+    49: vpminsd %zmm2,%zmm1,%zmm0
+    50: vpmaxsd %zmm2,%zmm1,%zmm0{%k3}
+    51: vpermd %zmm0,%zmm3,%zmm2
+    52: vpminsd %zmm2,%zmm0,%zmm1
+    53: kmovw  %edx,%k2
+    54: inc    %rax
+    55: vpmaxsd %zmm2,%zmm0,%zmm1{%k2}
+    56: vmovdqu64 %zmm1,(%rdi)
+    57: add    $0x40,%rdi
+    58: cmp    %rax,%rsi
+    59: jne    25f0 <_Z34sort16_avx512_discovered_lat_batchPim+0x80>
+    60: vzeroupper
+    61: ret
+    62: nop
+  sort16_avx512_oddeven_batch              | tot= 29 | vec= 3 (pshufd=0, shuf/permq=0, permd=0, min=0, max=0, mov=2) | kmov=0

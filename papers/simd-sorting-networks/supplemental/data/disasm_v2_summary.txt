@@ -1,0 +1,20 @@
+Symbol                                     |  Tot | NEON | CAS | Shuf | vMov | Mem | Cst | Spl | Br/Sc | Notes
+--------------------------------------------------------------------------------------------------------------
+audit_mem_s16_highway_basecase             |  114 |  106 |  78 |   28 |    0 |   8 |   0 |   0 |     0 | 
+audit_mem_s16_ml_54_32c_1c              |   59 |   54 |  34 |   20 |    0 |   4 |   1 |   0 |     0 | 1 const_ld (1 ops), 2 tbl1
+audit_mem_s16_ml_53_30c_2c              |   59 |   53 |  36 |   17 |    0 |   4 |   2 |   0 |     0 | 2 const_ld (2 ops), 2 tbl2
+audit_mem_s16_ml_54_32c_0c              |   58 |   54 |  36 |   18 |    0 |   4 |   0 |   0 |     0 | 
+audit_mem_s16_ml_55_30c_0c              |   59 |   55 |  36 |   19 |    0 |   4 |   0 |   0 |     0 | 
+audit_mem_s16_vqsort_notbl                 |   70 |   66 |  38 |   28 |    0 |   4 |   0 |   0 |     0 | 
+audit_mem_s16_vqsort_tbl                   |   67 |   62 |  38 |   24 |    0 |   4 |   1 |   0 |     0 | 1 const_ld (1 ops), 4 tbl1
+audit_mem_s32_highway                      |  250 |  242 | 134 |  108 |    0 |   8 |   0 |   0 |     0 | 
+audit_mem_s32_ml_142_42c_1c                |  151 |  142 | 102 |   40 |    0 |   8 |   1 |   0 |     0 | 1 const_ld (1 ops), 4 tbl1
+audit_mem_s32_ml_146_44c_0c                |  154 |  146 | 102 |   44 |    0 |   8 |   0 |   0 |     0 | 
+audit_mem_s32_vqsort_fused_notbl           |  186 |  178 | 110 |   68 |    0 |   8 |   0 |   0 |     0 | 
+audit_mem_s32_vqsort_fused_tbl             |  175 |  166 | 110 |   56 |    0 |   8 |   1 |   0 |     0 | 1 const_ld (1 ops), 12 tbl1
+audit_reg_s16_ml_54_32c_1c              |   55 |   54 |  34 |   20 |    0 |   0 |   1 |   0 |     0 | 1 const_ld (1 ops), 2 tbl1
+audit_reg_s16_ml_53_30c_2c              |   55 |   53 |  36 |   17 |    0 |   0 |   2 |   0 |     0 | 2 const_ld (2 ops), 2 tbl2
+audit_reg_s16_ml_54_32c_0c              |   54 |   54 |  36 |   18 |    0 |   0 |   0 |   0 |     0 | 
+audit_reg_s16_ml_55_30c_0c              |   55 |   55 |  36 |   19 |    0 |   0 |   0 |   0 |     0 | 
+audit_reg_s16_vqsort_notbl                 |   66 |   66 |  38 |   28 |    0 |   0 |   0 |   0 |     0 | 
+audit_reg_s16_vqsort_tbl                   |   63 |   62 |  38 |   24 |    0 |   0 |   1 |   0 |     0 | 1 const_ld (1 ops), 4 tbl1

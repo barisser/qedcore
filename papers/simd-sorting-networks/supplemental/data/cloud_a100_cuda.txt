@@ -1,0 +1,299 @@
+
+$ nvidia-smi
+Thu Dec 17 21:50:15 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-80GB          On  |   00000001:00:00.0 Off |                    0 |
+| N/A   31C    P0             59W /  400W |       4MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+$ nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2024 NVIDIA Corporation
+Built on Thu_Mar_28_02:18:24_PDT_2024
+Cuda compilation tools, release 12.4, V12.4.131
+Build cuda_12.4.r12.4/compiler.34097967_0
+
+$ nvcc -O3 -std=c++17 -arch=sm_80 bench_cloud_cuda.cu -o bench_cuda_sm_80
+
+$ ./bench_cuda_sm_80
+============================================================================
+ NVIDIA CUDA Warp Sort Cloud Silicon Verification & Benchmark Kit
+ GPU: NVIDIA A100-SXM4-80GB (SM 8.0, 108 SMs)
+============================================================================
+
+--- 1. GPU Device-Side Exhaustive 0-1 & 1M-Warp int32 Verification ---
+  [PASS] warp_sort16_bitonic_10step               | 65,536/65,536 binary (0-1)
+  [PASS] warp_sort16_discovered_9step_fast        | 65,536/65,536 binary (0-1)
+  [PASS] warp_sort16_discovered_9step_mincomp     | 65,536/65,536 binary (0-1)
+  [PASS] warp_sort32_bitonic_15step               | 1,048,576/1,048,576 random int32 warps
+  [PASS] warp_sort32_oddeven_15step               | 1,048,576/1,048,576 random int32 warps
+  [PASS] warp_sort32_discovered_14step_fast       | 1,048,576/1,048,576 random int32 warps
+  [PASS] warp_sort32_discovered_14step_mincomp    | 1,048,576/1,048,576 random int32 warps
+
+--- 2. GPU Warp Latency & Saturated Throughput (15-trial Median [Q25-Q75], 2x16 sub-warps for N=16) ---
+Kernel                                           WarpLat(ns) [IQR]      Tput(Gsorts/s) [IQR]
+--------------------------------------------------------------------------------------------
+sort16: Bitonic (10st, 10 XOR, 2x16/w)      268.33 [268.31-269.31]       14.67 [14.67-14.73]
+sort16: OURS 9-step Fast (5 XOR, 65c)       240.65 [240.65-240.66]       20.70 [20.70-20.70]
+sort16: OURS 9-step MinComp (61c)           250.61 [250.58-250.64]       19.94 [19.93-19.94]
+sort32: Bitonic (15st, 15 XOR, 240c)        399.74 [399.60-399.75]          6.27 [6.26-6.27]
+sort32: Odd-Even (15st, 191c)               459.99 [459.97-461.18]          5.86 [5.86-5.86]
+sort32: OURS 14-step Fast (10 XOR, 210c)    372.05 [372.01-372.09]          6.83 [6.83-6.83]
+sort32: OURS 14-step MinComp (187c)         406.07 [406.03-406.12]          6.33 [6.33-6.33]
+merge16: Bitonic (4st, 4 XOR, 2x16/w)          95.89 [95.88-95.90]       53.87 [53.85-53.89]
+merge32: Bitonic (5st, 5 XOR)               118.61 [118.60-118.62]       22.92 [22.91-22.92]
+
+Done.
+
+=== cuobjdump --dump-sass Exact Per-Kernel Loop-Body & Whole-Kernel SASS Audit (/tmp/work/bench_cuda_sm_80) ===
+
+--- [A] Hot Loop Body ONLY (inside #pragma unroll 1 loop, excluding post-loop 5-SHFL anti-DCE reduction) ---
+  sort16: Bitonic (10st, 10 XOR, 2x16/w)     | tot= 44 | SHFL=10 (BFLY=10, IDX= 0) | (V)IMNMX=20 | WSYNC/BSSY= 0 | ISETP/SEL= 9 | ALU= 14 | MOV= 0
+  sort16: OURS 9-step Fast (5 XOR, 65c)      | tot= 39 | SHFL= 9 (BFLY= 5, IDX= 4) | (V)IMNMX=18 | WSYNC/BSSY= 0 | ISETP/SEL= 7 | ALU= 13 | MOV= 0
+  sort16: OURS 9-step MinComp (61c)          | tot= 40 | SHFL= 9 (BFLY= 3, IDX= 6) | (V)IMNMX=18 | WSYNC/BSSY= 0 | ISETP/SEL= 8 | ALU= 13 | MOV= 0
+  sort32: Bitonic (15st, 15 XOR, 240c)       | tot= 64 | SHFL=15 (BFLY=15, IDX= 0) | (V)IMNMX=30 | WSYNC/BSSY= 0 | ISETP/SEL=14 | ALU= 19 | MOV= 0
+  sort32: Odd-Even (15st, 191c)              | tot= 75 | SHFL=15 (BFLY= 9, IDX= 6) | (V)IMNMX=30 | WSYNC/BSSY= 8 | ISETP/SEL= 5 | ALU= 27 | MOV= 0
+  sort32: OURS 14-step Fast (10 XOR, 210c)   | tot= 59 | SHFL=14 (BFLY=10, IDX= 4) | (V)IMNMX=28 | WSYNC/BSSY= 0 | ISETP/SEL=12 | ALU= 18 | MOV= 0
+  sort32: OURS 14-step MinComp (187c)        | tot= 65 | SHFL=14 (BFLY= 5, IDX= 9) | (V)IMNMX=28 | WSYNC/BSSY= 2 | ISETP/SEL=12 | ALU= 21 | MOV= 0
+  merge16: Bitonic (4st, 4 XOR, 2x16/w)      | tot= 16 | SHFL= 4 (BFLY= 4, IDX= 0) | (V)IMNMX= 8 | WSYNC/BSSY= 0 | ISETP/SEL= 1 | ALU=  6 | MOV= 0
+  merge32: Bitonic (5st, 5 XOR)              | tot= 19 | SHFL= 5 (BFLY= 5, IDX= 0) | (V)IMNMX=10 | WSYNC/BSSY= 0 | ISETP/SEL= 1 | ALU=  7 | MOV= 0
+
+--- [B] Whole Kernel (prologue + hot loop + 5-SHFL post-loop anti-DCE XOR reduction + store) ---
+  sort16: Bitonic (10st, 10 XOR, 2x16/w)     | tot=112 | SHFL=15 (BFLY=15, IDX= 0) | (V)IMNMX=20 | WSYNC/BSSY= 0 | ISETP/SEL=10 | ALU= 65 | MOV= 0
+  sort16: OURS 9-step Fast (5 XOR, 65c)      | tot=120 | SHFL=14 (BFLY=10, IDX= 4) | (V)IMNMX=18 | WSYNC/BSSY= 0 | ISETP/SEL= 8 | ALU= 72 | MOV= 0
+  sort16: OURS 9-step MinComp (61c)          | tot=128 | SHFL=14 (BFLY= 8, IDX= 6) | (V)IMNMX=18 | WSYNC/BSSY= 0 | ISETP/SEL= 9 | ALU= 81 | MOV= 0
+  sort32: Bitonic (15st, 15 XOR, 240c)       | tot=152 | SHFL=20 (BFLY=20, IDX= 0) | (V)IMNMX=30 | WSYNC/BSSY= 0 | ISETP/SEL=15 | ALU= 84 | MOV= 0
+  sort32: Odd-Even (15st, 191c)              | tot=168 | SHFL=20 (BFLY=14, IDX= 6) | (V)IMNMX=30 | WSYNC/BSSY= 8 | ISETP/SEL=19 | ALU= 86 | MOV= 0
+  sort32: OURS 14-step Fast (10 XOR, 210c)   | tot=160 | SHFL=19 (BFLY=15, IDX= 4) | (V)IMNMX=28 | WSYNC/BSSY= 0 | ISETP/SEL=13 | ALU= 95 | MOV= 0
+  sort32: OURS 14-step MinComp (187c)        | tot=224 | SHFL=19 (BFLY=10, IDX= 9) | (V)IMNMX=28 | WSYNC/BSSY= 2 | ISETP/SEL=13 | ALU=156 | MOV= 0
+  merge16: Bitonic (4st, 4 XOR, 2x16/w)      | tot= 72 | SHFL= 9 (BFLY= 9, IDX= 0) | (V)IMNMX= 8 | WSYNC/BSSY= 0 | ISETP/SEL= 5 | ALU= 40 | MOV= 0
+  merge32: Bitonic (5st, 5 XOR)              | tot= 80 | SHFL=10 (BFLY=10, IDX= 0) | (V)IMNMX=10 | WSYNC/BSSY= 0 | ISETP/SEL= 6 | ALU= 43 | MOV= 0
+
+--- Full Loop-Body SASS: sort16: Bitonic (10st, 10 XOR, 2x16/w) (44 insts) [Function : _Z17bench_warp_kernelILi0ELi100000EEvPii] ---
+    1 /*02a0*/  LOP3.LUT R15, R16, R11, RZ, 0x3c, !PT
+    2 /*02b0*/  LOP3.LUT P0, RZ, R3, 0x1, RZ, 0xc0, !PT
+    3 /*02c0*/  IADD3 R5, R5, 0x1, RZ
+    4 /*02d0*/  SHFL.BFLY PT, R16, R15, 0x1, 0x101f
+    5 /*02e0*/  ISETP.NE.AND P1, PT, R5, 0x186a0, PT
+    6 /*02f0*/  IMNMX R17, R15, R16, !PT
+    7 /*0300*/  @!P0 IMNMX R17, R15, R16, PT
+    8 /*0310*/  ISETP.NE.AND P0, PT, R6, RZ, PT
+    9 /*0320*/  SHFL.BFLY PT, R16, R17, 0x2, 0x101f
+   10 /*0330*/  IMNMX R18, R17, R16, !PT
+   11 /*0340*/  @!P0 IMNMX R18, R17, R16, PT
+   12 /*0350*/  ISETP.NE.AND P0, PT, R7, RZ, PT
+   13 /*0360*/  SHFL.BFLY PT, R19, R18, 0x1, 0x101f
+   14 /*0370*/  IMNMX R16, R18, R19, !PT
+   15 /*0380*/  @!P0 IMNMX R16, R18, R19, PT
+   16 /*0390*/  ISETP.NE.AND P0, PT, R8, RZ, PT
+   17 /*03a0*/  SHFL.BFLY PT, R15, R16, 0x4, 0x101f
+   18 /*03b0*/  IMNMX R19, R16, R15, !PT
+   19 /*03c0*/  @!P0 IMNMX R19, R16, R15, PT
+   20 /*03d0*/  ISETP.NE.AND P0, PT, R9, RZ, PT
+   21 /*03e0*/  SHFL.BFLY PT, R20, R19, 0x2, 0x101f
+   22 /*03f0*/  IMNMX R15, R19, R20, !PT
+   23 /*0400*/  @!P0 IMNMX R15, R19, R20, PT
+   24 /*0410*/  ISETP.NE.AND P0, PT, R10, RZ, PT
+   25 /*0420*/  SHFL.BFLY PT, R18, R15, 0x1, 0x101f
+   26 /*0430*/  IMNMX R17, R15, R18, !PT
+   27 /*0440*/  @!P0 IMNMX R17, R15, R18, PT
+   28 /*0450*/  ISETP.NE.AND P0, PT, R12, RZ, PT
+   29 /*0460*/  SHFL.BFLY PT, R16, R17, 0x8, 0x101f
+   30 /*0470*/  IMNMX R18, R17, R16, !PT
+   31 /*0480*/  @!P0 IMNMX R18, R17, R16, PT
+   32 /*0490*/  ISETP.NE.AND P0, PT, R13, RZ, PT
+   33 /*04a0*/  SHFL.BFLY PT, R19, R18, 0x4, 0x101f
+   34 /*04b0*/  IMNMX R20, R18, R19, !PT
+   35 /*04c0*/  @!P0 IMNMX R20, R18, R19, PT
+   36 /*04d0*/  ISETP.NE.AND P0, PT, R14, RZ, PT
+   37 /*04e0*/  SHFL.BFLY PT, R15, R20, 0x2, 0x101f
+   38 /*04f0*/  IMNMX R19, R20, R15, !PT
+   39 /*0500*/  @!P0 IMNMX R19, R20, R15, PT
+   40 /*0510*/  LOP3.LUT P0, RZ, R4, 0x1, RZ, 0xc0, !PT
+   41 /*0520*/  SHFL.BFLY PT, R22, R19, 0x1, 0x101f
+   42 /*0530*/  IMNMX R16, R19, R22, !PT
+   43 /*0540*/  @!P0 IMNMX R16, R19, R22, PT
+   44 /*0550*/  @P1 BRA 0x2a0
+
+--- Full Loop-Body SASS: sort16: OURS 9-step Fast (5 XOR, 65c) (39 insts) [Function : _Z17bench_warp_kernelILi1ELi100000EEvPii] ---
+    1 /*0320*/  LOP3.LUT R17, R18, R13, RZ, 0x3c, !PT
+    2 /*0330*/  LOP3.LUT P0, RZ, R3, 0x1, RZ, 0xc0, !PT
+    3 /*0340*/  ISETP.NE.AND P1, PT, R7, RZ, PT
+    4 /*0350*/  SHFL.BFLY PT, R18, R17, 0x7, 0x101f
+    5 /*0360*/  IADD3 R5, R5, 0x1, RZ
+    6 /*0370*/  IMNMX R19, R17, R18, !PT
+    7 /*0380*/  @!P0 IMNMX R19, R17, R18, PT
+    8 /*0390*/  ISETP.NE.AND P0, PT, R6, RZ, PT
+    9 /*03a0*/  SHFL.BFLY PT, R18, R19, 0x3, 0x101f
+   10 /*03b0*/  IMNMX R20, R19, R18, !PT
+   11 /*03c0*/  @!P0 IMNMX R20, R19, R18, PT
+   12 /*03d0*/  SHFL.BFLY PT, R21, R20, 0x9, 0x101f
+   13 /*03e0*/  IMNMX R23, R20.reuse, R21.reuse, !PT
+   14 /*03f0*/  @!P1 IMNMX R23, R20, R21, PT
+   15 /*0400*/  ISETP.NE.AND P1, PT, R8, RZ, PT
+   16 /*0410*/  SHFL.IDX PT, R18, R23, R12, 0x101f
+   17 /*0420*/  IMNMX R17, R23, R18, !PT
+   18 /*0430*/  @!P1 IMNMX R17, R23, R18, PT
+   19 /*0440*/  ISETP.NE.AND P1, PT, R9, RZ, PT
+   20 /*0450*/  SHFL.IDX PT, R18, R17, R14, 0x101f
+   21 /*0460*/  IMNMX R22, R17, R18, !PT
+   22 /*0470*/  @!P1 IMNMX R22, R17, R18, PT
+   23 /*0480*/  ISETP.NE.AND P1, PT, R10, RZ, PT
+   24 /*0490*/  SHFL.IDX PT, R19, R22, R15, 0x101f
+   25 /*04a0*/  IMNMX R18, R22, R19, !PT
+   26 /*04b0*/  @!P1 IMNMX R18, R22, R19, PT
+   27 /*04c0*/  ISETP.NE.AND P1, PT, R5, 0x186a0, PT
+   28 /*04d0*/  SHFL.BFLY PT, R19, R18, 0x2, 0x101f
+   29 /*04e0*/  IMNMX R20, R18.reuse, R19.reuse, !PT
+   30 /*04f0*/  @!P0 IMNMX R20, R18, R19, PT
+   31 /*0500*/  ISETP.NE.AND P0, PT, R11, RZ, PT
+   32 /*0510*/  SHFL.BFLY PT, R17, R20, 0x1, 0x101f
+   33 /*0520*/  IMNMX R19, R20, R17, !PT
+   34 /*0530*/  @!P0 IMNMX R19, R20, R17, PT
+   35 /*0540*/  LOP3.LUT P0, RZ, R4, 0x1, RZ, 0xc0, !PT
+   36 /*0550*/  SHFL.IDX PT, R22, R19, R16, 0x101f
+   37 /*0560*/  IMNMX R18, R19, R22, !PT
+   38 /*0570*/  @!P0 IMNMX R18, R19, R22, PT
+   39 /*0580*/  @P1 BRA 0x320
+
+--- Full Loop-Body SASS: sort32: Bitonic (15st, 15 XOR, 240c) (64 insts) [Function : _Z17bench_warp_kernelILi3ELi100000EEvPii] ---
+    1 /*0380*/  LOP3.LUT R20, R20, R19, RZ, 0x3c, !PT
+    2 /*0390*/  LOP3.LUT P0, RZ, R3, 0x1, RZ, 0xc0, !PT
+    3 /*03a0*/  IADD3 R0, R0, 0x1, RZ
+    4 /*03b0*/  SHFL.BFLY PT, R21, R20, 0x1, 0x1f
+    5 /*03c0*/  ISETP.NE.AND P1, PT, R0, 0x186a0, PT
+    6 /*03d0*/  IMNMX R22, R20, R21, !PT
+    7 /*03e0*/  @!P0 IMNMX R22, R20, R21, PT
+    8 /*03f0*/  ISETP.NE.AND P0, PT, R6, RZ, PT
+    9 /*0400*/  SHFL.BFLY PT, R21, R22, 0x2, 0x1f
+   10 /*0410*/  IMNMX R23, R22, R21, !PT
+   11 /*0420*/  @!P0 IMNMX R23, R22, R21, PT
+   12 /*0430*/  ISETP.NE.AND P0, PT, R8, RZ, PT
+   13 /*0440*/  SHFL.BFLY PT, R24, R23, 0x1, 0x1f
+   14 /*0450*/  IMNMX R21, R23, R24, !PT
+   15 /*0460*/  @!P0 IMNMX R21, R23, R24, PT
+   16 /*0470*/  ISETP.NE.AND P0, PT, R14, RZ, PT
+   17 /*0480*/  SHFL.BFLY PT, R20, R21, 0x4, 0x1f
+   18 /*0490*/  IMNMX R24, R21, R20, !PT
+   19 /*04a0*/  @!P0 IMNMX R24, R21, R20, PT
+   20 /*04b0*/  ISETP.NE.AND P0, PT, R16, RZ, PT
+   21 /*04c0*/  SHFL.BFLY PT, R25, R24, 0x2, 0x1f
+   22 /*04d0*/  IMNMX R20, R24, R25, !PT
+   23 /*04e0*/  @!P0 IMNMX R20, R24, R25, PT
+   24 /*04f0*/  ISETP.NE.AND P0, PT, R17, RZ, PT
+   25 /*0500*/  SHFL.BFLY PT, R23, R20, 0x1, 0x1f
+   26 /*0510*/  IMNMX R22, R20, R23, !PT
+   27 /*0520*/  @!P0 IMNMX R22, R20, R23, PT
+   28 /*0530*/  ISETP.NE.AND P0, PT, R18, RZ, PT
+   29 /*0540*/  SHFL.BFLY PT, R21, R22, 0x8, 0x1f
+   30 /*0550*/  IMNMX R23, R22, R21, !PT
+   31 /*0560*/  @!P0 IMNMX R23, R22, R21, PT
+   32 /*0570*/  ISETP.NE.AND P0, PT, R15, RZ, PT
+   33 /*0580*/  SHFL.BFLY PT, R24, R23, 0x4, 0x1f
+   34 /*0590*/  IMNMX R21, R23, R24, !PT
+   35 /*05a0*/  @!P0 IMNMX R21, R23, R24, PT
+   36 /*05b0*/  ISETP.NE.AND P0, PT, R13, RZ, PT
+   37 /*05c0*/  SHFL.BFLY PT, R20, R21, 0x2, 0x1f
+   38 /*05d0*/  IMNMX R24, R21, R20, !PT
+   39 /*05e0*/  @!P0 IMNMX R24, R21, R20, PT
+   40 /*05f0*/  ISETP.NE.AND P0, PT, R12, RZ, PT
+   41 /*0600*/  SHFL.BFLY PT, R25, R24, 0x1, 0x1f
+   42 /*0610*/  IMNMX R20, R24, R25, !PT
+   43 /*0620*/  @!P0 IMNMX R20, R24, R25, PT
+   44 /*0630*/  ISETP.NE.AND P0, PT, R11, RZ, PT
+   45 /*0640*/  SHFL.BFLY PT, R23, R20, 0x10, 0x1f
+   46 /*0650*/  IMNMX R22, R20, R23, !PT
+   47 /*0660*/  @!P0 IMNMX R22, R20, R23, PT
+   48 /*0670*/  ISETP.NE.AND P0, PT, R10, RZ, PT
+   49 /*0680*/  SHFL.BFLY PT, R21, R22, 0x8, 0x1f
+   50 /*0690*/  IMNMX R23, R22, R21, !PT
+   51 /*06a0*/  @!P0 IMNMX R23, R22, R21, PT
+   52 /*06b0*/  ISETP.NE.AND P0, PT, R9, RZ, PT
+   53 /*06c0*/  SHFL.BFLY PT, R24, R23, 0x4, 0x1f
+   54 /*06d0*/  IMNMX R21, R23, R24, !PT
+   55 /*06e0*/  @!P0 IMNMX R21, R23, R24, PT
+   56 /*06f0*/  ISETP.NE.AND P0, PT, R7, RZ, PT
+   57 /*0700*/  SHFL.BFLY PT, R20, R21, 0x2, 0x1f
+   58 /*0710*/  IMNMX R24, R21, R20, !PT
+   59 /*0720*/  @!P0 IMNMX R24, R21, R20, PT
+   60 /*0730*/  LOP3.LUT P0, RZ, R2, 0x1, RZ, 0xc0, !PT
+   61 /*0740*/  SHFL.BFLY PT, R25, R24, 0x1, 0x1f
+   62 /*0750*/  IMNMX R20, R24, R25, !PT
+   63 /*0760*/  @!P0 IMNMX R20, R24, R25, PT
+   64 /*0770*/  @P1 BRA 0x380
+
+--- Full Loop-Body SASS: sort32: OURS 14-step Fast (10 XOR, 210c) (59 insts) [Function : _Z17bench_warp_kernelILi5ELi100000EEvPii] ---
+    1 /*0440*/  LOP3.LUT R22, R22, R15, RZ, 0x3c, !PT
+    2 /*0450*/  LOP3.LUT P0, RZ, R2, 0x1, RZ, 0xc0, !PT
+    3 /*0460*/  ISETP.NE.AND P1, PT, R17, RZ, PT
+    4 /*0470*/  SHFL.BFLY PT, R23, R22, 0x7, 0x1f
+    5 /*0480*/  IADD3 R13, R13, 0x1, RZ
+    6 /*0490*/  IMNMX R24, R22, R23, !PT
+    7 /*04a0*/  @!P0 IMNMX R24, R22, R23, PT
+    8 /*04b0*/  ISETP.NE.AND P0, PT, R16, RZ, PT
+    9 /*04c0*/  SHFL.BFLY PT, R23, R24, 0x3, 0x1f
+   10 /*04d0*/  IMNMX R25, R24, R23, !PT
+   11 /*04e0*/  @!P0 IMNMX R25, R24, R23, PT
+   12 /*04f0*/  SHFL.BFLY PT, R26, R25, 0x9, 0x1f
+   13 /*0500*/  IMNMX R28, R25.reuse, R26.reuse, !PT
+   14 /*0510*/  @!P1 IMNMX R28, R25, R26, PT
+   15 /*0520*/  ISETP.NE.AND P1, PT, R18, RZ, PT
+   16 /*0530*/  SHFL.IDX PT, R23, R28, R9, 0x1f
+   17 /*0540*/  IMNMX R27, R28, R23, !PT
+   18 /*0550*/  @!P1 IMNMX R27, R28, R23, PT
+   19 /*0560*/  ISETP.NE.AND P1, PT, R19, RZ, PT
+   20 /*0570*/  SHFL.IDX PT, R22, R27, R10, 0x1f
+   21 /*0580*/  IMNMX R24, R27, R22, !PT
+   22 /*0590*/  @!P1 IMNMX R24, R27, R22, PT
+   23 /*05a0*/  ISETP.NE.AND P1, PT, R20, RZ, PT
+   24 /*05b0*/  SHFL.IDX PT, R23, R24, R11, 0x1f
+   25 /*05c0*/  IMNMX R22, R24, R23, !PT
+   26 /*05d0*/  @!P1 IMNMX R22, R24, R23, PT
+   27 /*05e0*/  ISETP.NE.AND P1, PT, R13, 0x186a0, PT
+   28 /*05f0*/  SHFL.BFLY PT, R23, R22, 0x2, 0x1f
+   29 /*0600*/  IMNMX R25, R22.reuse, R23.reuse, !PT
+   30 /*0610*/  @!P0 IMNMX R25, R22, R23, PT
+   31 /*0620*/  ISETP.NE.AND P0, PT, R21, RZ, PT
+   32 /*0630*/  SHFL.BFLY PT, R26, R25, 0x1, 0x1f
+   33 /*0640*/  IMNMX R23, R25, R26, !PT
+   34 /*0650*/  @!P0 IMNMX R23, R25, R26, PT
+   35 /*0660*/  ISETP.NE.AND P0, PT, R12, RZ, PT
+   36 /*0670*/  SHFL.IDX PT, R24, R23, R14, 0x1f
+   37 /*0680*/  IMNMX R26, R23, R24, !PT
+   38 /*0690*/  @!P0 IMNMX R26, R23, R24, PT
+   39 /*06a0*/  ISETP.NE.AND P0, PT, R5, RZ, PT
+   40 /*06b0*/  SHFL.BFLY PT, R27, R26, 0x10, 0x1f
+   41 /*06c0*/  IMNMX R22, R26, R27, !PT
+   42 /*06d0*/  @!P0 IMNMX R22, R26, R27, PT
+   43 /*06e0*/  ISETP.NE.AND P0, PT, R6, RZ, PT
+   44 /*06f0*/  SHFL.BFLY PT, R25, R22, 0x8, 0x1f
+   45 /*0700*/  IMNMX R24, R22, R25, !PT
+   46 /*0710*/  @!P0 IMNMX R24, R22, R25, PT
+   47 /*0720*/  ISETP.NE.AND P0, PT, R7, RZ, PT
+   48 /*0730*/  SHFL.BFLY PT, R23, R24, 0x4, 0x1f
+   49 /*0740*/  IMNMX R25, R24, R23, !PT
+   50 /*0750*/  @!P0 IMNMX R25, R24, R23, PT
+   51 /*0760*/  ISETP.NE.AND P0, PT, R8, RZ, PT
+   52 /*0770*/  SHFL.BFLY PT, R26, R25, 0x2, 0x1f
+   53 /*0780*/  IMNMX R23, R25, R26, !PT
+   54 /*0790*/  @!P0 IMNMX R23, R25, R26, PT
+   55 /*07a0*/  LOP3.LUT P0, RZ, R0, 0x1, RZ, 0xc0, !PT
+   56 /*07b0*/  SHFL.BFLY PT, R26, R23, 0x1, 0x1f
+   57 /*07c0*/  IMNMX R22, R23, R26, !PT
+   58 /*07d0*/  @!P0 IMNMX R22, R23, R26, PT
+   59 /*07e0*/  @P1 BRA 0x440

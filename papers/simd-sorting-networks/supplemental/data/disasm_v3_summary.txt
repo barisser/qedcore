@@ -1,0 +1,22 @@
+Symbol                                     |  Tot | NEON | CAS | Shuf | vMov | Mem | Cst | Spl | Br/Sc | Notes
+--------------------------------------------------------------------------------------------------------------
+audit_mem_m16_bitonic_notbl                |   36 |   32 |  16 |   16 |    0 |   4 |   0 |   0 |     0 | 
+audit_mem_m16_bitonic_tbl                  |   35 |   30 |  16 |   14 |    0 |   4 |   1 |   0 |     0 | 1 const_ld (1 ops), 2 tbl1
+audit_mem_m16_ml_28_16c_1c                 |   33 |   28 |  14 |   14 |    0 |   4 |   1 |   0 |     0 | 1 const_ld (1 ops), 2 tbl1
+audit_mem_m16_ml_30_16c_0c                 |   34 |   30 |  14 |   16 |    0 |   4 |   0 |   0 |     0 | 
+audit_mem_m16_oddeven                      |   39 |   35 |  14 |   21 |    0 |   4 |   0 |   0 |     0 | 
+audit_mem_m32_bitonic_notbl                |   80 |   72 |  40 |   32 |    0 |   8 |   0 |   0 |     0 | 
+audit_mem_m32_bitonic_tbl                  |   77 |   68 |  40 |   28 |    0 |   8 |   1 |   0 |     0 | 1 const_ld (1 ops), 4 tbl1
+audit_mem_m32_ml_62_18c_1c                 |   71 |   62 |  34 |   28 |    0 |   8 |   1 |   0 |     0 | 1 const_ld (1 ops), 4 tbl1
+audit_mem_m32_ml_66_18c_0c                 |   74 |   66 |  34 |   32 |    0 |   8 |   0 |   0 |     0 | 
+audit_mem_m32_oddeven                      |   85 |   77 |  34 |   43 |    0 |   8 |   0 |   0 |     0 | 
+audit_mem_s64_highway                      |  602 |  584 | 344 |  240 |    0 |  16 |   0 |   2 |     0 | 2 STACK_SPILL!
+audit_mem_s64_ml_376_54c_1c                |  393 |  376 | 296 |   80 |    0 |  16 |   1 |   0 |     0 | 1 const_ld (1 ops), 8 tbl1
+audit_mem_s64_ml_376_f32                   |  393 |  376 | 296 |   80 |    0 |  16 |   1 |   0 |     0 | 1 const_ld (1 ops), 8 tbl1
+audit_mem_s64_ml_376_u32                   |  393 |  376 | 296 |   80 |    0 |  16 |   1 |   0 |     0 | 1 const_ld (1 ops), 8 tbl1
+audit_mem_s64_ml_384_54c_0c                |  400 |  384 | 296 |   88 |    0 |  16 |   0 |   0 |     0 | 
+audit_reg_m16_bitonic_notbl                |   32 |   32 |  16 |   16 |    0 |   0 |   0 |   0 |     0 | 
+audit_reg_m16_bitonic_tbl                  |   31 |   30 |  16 |   14 |    0 |   0 |   1 |   0 |     0 | 1 const_ld (1 ops), 2 tbl1
+audit_reg_m16_ml_28_16c_1c                 |   29 |   28 |  14 |   14 |    0 |   0 |   1 |   0 |     0 | 1 const_ld (1 ops), 2 tbl1
+audit_reg_m16_ml_30_16c_0c                 |   30 |   30 |  14 |   16 |    0 |   0 |   0 |   0 |     0 | 
+audit_reg_m16_oddeven                      |   35 |   35 |  14 |   21 |    0 |   0 |   0 |   0 |     0 | 
