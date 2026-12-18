@@ -261,7 +261,8 @@ __attribute__((always_inline)) static inline void sort64_hand_408ops_58c_1c(int3
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_hand_408ops_58c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -298,7 +299,8 @@ __attribute__((noinline)) void sort64_hand_408ops_58c_1c_abi(int32_t* __restrict
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_hand_408ops_58c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -577,7 +579,8 @@ __attribute__((always_inline)) static inline void sort64_hand_416ops_60c_0c(int3
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_hand_416ops_60c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -614,7 +617,8 @@ __attribute__((noinline)) void sort64_hand_416ops_60c_0c_abi(int32_t* __restrict
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_hand_416ops_60c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -871,7 +875,8 @@ __attribute__((always_inline)) static inline void sort64_fused_376ops_54c_1c(int
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_fused_376ops_54c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -908,7 +913,8 @@ __attribute__((noinline)) void sort64_fused_376ops_54c_1c_abi(int32_t* __restric
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_fused_376ops_54c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -1171,7 +1177,8 @@ __attribute__((always_inline)) static inline void sort64_fused_384ops_54c_0c(int
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_fused_384ops_54c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -1208,7 +1215,8 @@ __attribute__((noinline)) void sort64_fused_384ops_54c_0c_abi(int32_t* __restric
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_fused_384ops_54c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -1466,7 +1474,8 @@ __attribute__((always_inline)) static inline void sort64_det_378ops_52c_1c(int32
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_det_378ops_52c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -1503,7 +1512,8 @@ __attribute__((noinline)) void sort64_det_378ops_52c_1c_abi(int32_t* __restrict 
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_det_378ops_52c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -1767,7 +1777,8 @@ __attribute__((always_inline)) static inline void sort64_det_386ops_52c_0c(int32
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_det_386ops_52c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -1804,7 +1815,8 @@ __attribute__((noinline)) void sort64_det_386ops_52c_0c_abi(int32_t* __restrict 
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_det_386ops_52c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -2054,7 +2066,8 @@ __attribute__((always_inline)) static inline void sort64_oe_hyb_362ops_54c_1c(in
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_hyb_362ops_54c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -2091,7 +2104,8 @@ __attribute__((noinline)) void sort64_oe_hyb_362ops_54c_1c_abi(int32_t* __restri
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_hyb_362ops_54c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -2347,7 +2361,8 @@ __attribute__((always_inline)) static inline void sort64_oe_hyb_370ops_54c_0c(in
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_hyb_370ops_54c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -2384,7 +2399,8 @@ __attribute__((noinline)) void sort64_oe_hyb_370ops_54c_0c_abi(int32_t* __restri
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_hyb_370ops_54c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -2635,7 +2651,8 @@ __attribute__((always_inline)) static inline void sort64_oe_hyb_364ops_52c_1c(in
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_hyb_364ops_52c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -2672,7 +2689,8 @@ __attribute__((noinline)) void sort64_oe_hyb_364ops_52c_1c_abi(int32_t* __restri
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_hyb_364ops_52c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -2929,7 +2947,8 @@ __attribute__((always_inline)) static inline void sort64_oe_hyb_372ops_52c_0c(in
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_hyb_372ops_52c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -2966,7 +2985,8 @@ __attribute__((noinline)) void sort64_oe_hyb_372ops_52c_0c_abi(int32_t* __restri
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_hyb_372ops_52c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -3217,7 +3237,8 @@ __attribute__((always_inline)) static inline void sort64_oe_dbl_364ops_56c_1c(in
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_dbl_364ops_56c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -3254,7 +3275,8 @@ __attribute__((noinline)) void sort64_oe_dbl_364ops_56c_1c_abi(int32_t* __restri
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_dbl_364ops_56c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -3511,7 +3533,8 @@ __attribute__((always_inline)) static inline void sort64_oe_dbl_372ops_56c_0c(in
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_dbl_372ops_56c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -3548,7 +3571,8 @@ __attribute__((noinline)) void sort64_oe_dbl_372ops_56c_0c_abi(int32_t* __restri
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_dbl_372ops_56c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -3800,7 +3824,8 @@ __attribute__((always_inline)) static inline void sort64_oe_dbl_366ops_54c_1c(in
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_dbl_366ops_54c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -3837,7 +3862,8 @@ __attribute__((noinline)) void sort64_oe_dbl_366ops_54c_1c_abi(int32_t* __restri
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_dbl_366ops_54c_1c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -4095,7 +4121,8 @@ __attribute__((always_inline)) static inline void sort64_oe_dbl_374ops_54c_0c(in
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_dbl_374ops_54c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -4132,7 +4159,8 @@ __attribute__((noinline)) void sort64_oe_dbl_374ops_54c_0c_abi(int32_t* __restri
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_dbl_374ops_54c_0c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -4379,7 +4407,8 @@ __attribute__((always_inline)) static inline void sort64_oe_tbl2_356ops_54c_3c(i
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_tbl2_356ops_54c_3c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -4416,7 +4445,8 @@ __attribute__((noinline)) void sort64_oe_tbl2_356ops_54c_3c_abi(int32_t* __restr
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_tbl2_356ops_54c_3c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -4664,7 +4694,8 @@ __attribute__((always_inline)) static inline void sort64_oe_tbl2_358ops_52c_3c(i
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_tbl2_358ops_52c_3c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -4701,7 +4732,8 @@ __attribute__((noinline)) void sort64_oe_tbl2_358ops_52c_3c_abi(int32_t* __restr
     int32x4_t v14 = vld1q_s32(p + 56);
     int32x4_t v15 = vld1q_s32(p + 60);
     sort64_oe_tbl2_358ops_52c_3c_regs(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7), "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3), "+w"(v4), "+w"(v5), "+w"(v6), "+w"(v7));
+    asm volatile("" : "+w"(v8), "+w"(v9), "+w"(v10), "+w"(v11), "+w"(v12), "+w"(v13), "+w"(v14), "+w"(v15));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);

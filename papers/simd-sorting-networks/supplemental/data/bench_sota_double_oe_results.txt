@@ -1,0 +1,109 @@
+[PASS] Bit-exact parity verified across all 9 algorithms (N=0..4096).
+
+Paired 25-Trial Round-Robin Full-Array Double Odd-Even (356/364) Benchmark on Apple M2 Max
+Trials: 25 timed (+ 3 warmup), paired round-robin across all 9 algorithms per dataset
+
+=== 100k Random int32 (N=100000, 25 paired round-robin trials, ms) ===
+Algorithm                              |   Median |   IQR (Q25-Q75) |     Min |  vs Base | PairedWins
+----------------------------------------------------------------------------------------------------
+Stock google/highway VQSort            |    1.201 |     1.152-1.219 |   1.121 |   1.000x |       base
+VQSort + Fused Bitonic (376 1c)        |    1.154 |     1.117-1.176 |   1.081 |   1.041x |      22/25
+VQSort + Fused Bitonic (384 0c)        |    1.154 |     1.125-1.169 |   1.085 |   1.041x |      22/25
+VQSort + Double OE (356 1c)            |    1.156 |     1.144-1.165 |   1.083 |   1.039x |      24/25
+VQSort + Double OE (364 0c)            |    1.152 |     1.133-1.173 |   1.083 |   1.043x |      23/25
+MergeSort (Hwy s64 + Bit m32)          |    0.893 |     0.859-0.920 |   0.839 |   1.000x |       base
+MergeSort (Fused 376 + m32_62)         |    0.806 |     0.779-0.816 |   0.749 |   1.108x |      25/25
+MergeSort (Double OE 356 + m32_62)     |    0.803 |     0.785-0.815 |   0.742 |   1.113x |      24/25
+MergeSort (Double OE 364 0c + m32_66)  |    0.862 |     0.825-0.869 |   0.797 |   1.037x |      22/25
+
+=== 100k Nearly-Sorted int32 (N=100000, 25 paired round-robin trials, ms) ===
+Algorithm                              |   Median |   IQR (Q25-Q75) |     Min |  vs Base | PairedWins
+----------------------------------------------------------------------------------------------------
+Stock google/highway VQSort            |    1.318 |     1.250-1.345 |   0.916 |   1.000x |       base
+VQSort + Fused Bitonic (376 1c)        |    1.256 |     0.986-1.299 |   0.888 |   1.049x |      16/25
+VQSort + Fused Bitonic (384 0c)        |    1.260 |     1.203-1.298 |   0.861 |   1.046x |      21/25
+VQSort + Double OE (356 1c)            |    1.279 |     1.197-1.302 |   0.861 |   1.030x |      19/25
+VQSort + Double OE (364 0c)            |    1.266 |     1.196-1.299 |   0.846 |   1.041x |      20/25
+MergeSort (Hwy s64 + Bit m32)          |    0.821 |     0.775-0.834 |   0.765 |   1.000x |       base
+MergeSort (Fused 376 + m32_62)         |    0.729 |     0.686-0.739 |   0.681 |   1.126x |      25/25
+MergeSort (Double OE 356 + m32_62)     |    0.726 |     0.690-0.736 |   0.678 |   1.131x |      25/25
+MergeSort (Double OE 364 0c + m32_66)  |    0.781 |     0.732-0.789 |   0.726 |   1.051x |      24/25
+
+=== 100k Reverse int32 (N=100000, 25 paired round-robin trials, ms) ===
+Algorithm                              |   Median |   IQR (Q25-Q75) |     Min |  vs Base | PairedWins
+----------------------------------------------------------------------------------------------------
+Stock google/highway VQSort            |    1.271 |     1.227-1.301 |   1.178 |   1.000x |       base
+VQSort + Fused Bitonic (376 1c)        |    1.232 |     1.166-1.261 |   1.129 |   1.032x |      20/25
+VQSort + Fused Bitonic (384 0c)        |    1.248 |     1.185-1.288 |   1.119 |   1.019x |      20/25
+VQSort + Double OE (356 1c)            |    1.237 |     1.175-1.259 |   1.146 |   1.028x |      20/25
+VQSort + Double OE (364 0c)            |    1.217 |     1.160-1.265 |   1.118 |   1.044x |      20/25
+MergeSort (Hwy s64 + Bit m32)          |    0.487 |     0.468-0.495 |   0.452 |   1.000x |       base
+MergeSort (Fused 376 + m32_62)         |    0.427 |     0.401-0.434 |   0.393 |   1.140x |      25/25
+MergeSort (Double OE 356 + m32_62)     |    0.423 |     0.402-0.432 |   0.391 |   1.152x |      25/25
+MergeSort (Double OE 364 0c + m32_66)  |    0.449 |     0.428-0.458 |   0.419 |   1.083x |      25/25
+
+=== 100k Few-Unique int32 (N=100000, 25 paired round-robin trials, ms) ===
+Algorithm                              |   Median |   IQR (Q25-Q75) |     Min |  vs Base | PairedWins
+----------------------------------------------------------------------------------------------------
+Stock google/highway VQSort            |    0.291 |     0.290-0.298 |   0.278 |   1.000x |       base
+VQSort + Fused Bitonic (376 1c)        |    0.291 |     0.290-0.298 |   0.278 |   1.001x |      13/25
+VQSort + Fused Bitonic (384 0c)        |    0.291 |     0.281-0.299 |   0.278 |   1.002x |      10/25
+VQSort + Double OE (356 1c)            |    0.291 |     0.288-0.299 |   0.278 |   1.002x |      14/25
+VQSort + Double OE (364 0c)            |    0.291 |     0.291-0.298 |   0.278 |   1.000x |      12/25
+MergeSort (Hwy s64 + Bit m32)          |    0.833 |     0.825-0.850 |   0.819 |   1.000x |       base
+MergeSort (Fused 376 + m32_62)         |    0.734 |     0.728-0.747 |   0.725 |   1.135x |      25/25
+MergeSort (Double OE 356 + m32_62)     |    0.730 |     0.723-0.745 |   0.721 |   1.141x |      25/25
+MergeSort (Double OE 364 0c + m32_66)  |    0.792 |     0.782-0.812 |   0.779 |   1.051x |      25/25
+
+=== 1M Random int32 (N=1000000, 25 paired round-robin trials, ms) ===
+Algorithm                              |   Median |   IQR (Q25-Q75) |     Min |  vs Base | PairedWins
+----------------------------------------------------------------------------------------------------
+Stock google/highway VQSort            |   17.075 |   15.773-19.283 |  13.898 |   1.000x |       base
+VQSort + Fused Bitonic (376 1c)        |   16.531 |   15.089-18.580 |  13.324 |   1.033x |      22/25
+VQSort + Fused Bitonic (384 0c)        |   16.689 |   15.255-18.579 |  13.353 |   1.023x |      18/25
+VQSort + Double OE (356 1c)            |   16.493 |   15.138-18.198 |  13.485 |   1.035x |      22/25
+VQSort + Double OE (364 0c)            |   15.551 |   15.283-18.774 |  13.470 |   1.098x |      17/25
+MergeSort (Hwy s64 + Bit m32)          |   12.584 |   11.700-13.900 |  10.095 |   1.000x |       base
+MergeSort (Fused 376 + m32_62)         |   11.081 |   10.352-12.458 |   9.085 |   1.136x |      24/25
+MergeSort (Double OE 356 + m32_62)     |   11.086 |   10.411-12.551 |   9.149 |   1.135x |      23/25
+MergeSort (Double OE 364 0c + m32_66)  |   12.065 |   11.125-13.519 |   9.832 |   1.043x |      23/25
+
+=== 1M Nearly-Sorted int32 (N=1000000, 25 paired round-robin trials, ms) ===
+Algorithm                              |   Median |   IQR (Q25-Q75) |     Min |  vs Base | PairedWins
+----------------------------------------------------------------------------------------------------
+Stock google/highway VQSort            |   16.236 |   15.567-17.051 |  10.949 |   1.000x |       base
+VQSort + Fused Bitonic (376 1c)        |   15.982 |   14.449-17.413 |  10.859 |   1.016x |      16/25
+VQSort + Fused Bitonic (384 0c)        |   15.332 |   14.181-17.302 |  10.183 |   1.059x |      18/25
+VQSort + Double OE (356 1c)            |   15.642 |   15.063-17.101 |  10.705 |   1.038x |      17/25
+VQSort + Double OE (364 0c)            |   16.157 |   15.188-16.889 |  10.288 |   1.005x |      18/25
+MergeSort (Hwy s64 + Bit m32)          |   10.116 |    9.532-10.546 |   9.071 |   1.000x |       base
+MergeSort (Fused 376 + m32_62)         |    9.002 |     8.520-9.210 |   7.989 |   1.124x |      25/25
+MergeSort (Double OE 356 + m32_62)     |    8.836 |     8.507-9.447 |   7.993 |   1.145x |      25/25
+MergeSort (Double OE 364 0c + m32_66)  |    9.665 |    9.170-10.615 |   8.608 |   1.047x |      22/25
+
+=== 1M Reverse int32 (N=1000000, 25 paired round-robin trials, ms) ===
+Algorithm                              |   Median |   IQR (Q25-Q75) |     Min |  vs Base | PairedWins
+----------------------------------------------------------------------------------------------------
+Stock google/highway VQSort            |   17.666 |   16.417-21.745 |  15.518 |   1.000x |       base
+VQSort + Fused Bitonic (376 1c)        |   17.130 |   15.632-20.096 |  14.765 |   1.031x |      21/25
+VQSort + Fused Bitonic (384 0c)        |   16.922 |   15.349-20.865 |  14.696 |   1.044x |      22/25
+VQSort + Double OE (356 1c)            |   17.168 |   15.322-20.303 |  13.886 |   1.029x |      22/25
+VQSort + Double OE (364 0c)            |   16.648 |   15.222-19.490 |  14.001 |   1.061x |      24/25
+MergeSort (Hwy s64 + Bit m32)          |    7.009 |     6.257-8.333 |   5.744 |   1.000x |       base
+MergeSort (Fused 376 + m32_62)         |    6.066 |     5.555-6.872 |   5.082 |   1.155x |      25/25
+MergeSort (Double OE 356 + m32_62)     |    5.880 |     5.474-7.333 |   5.136 |   1.192x |      24/25
+MergeSort (Double OE 364 0c + m32_66)  |    6.346 |     5.980-7.689 |   5.270 |   1.104x |      25/25
+
+=== 1M Few-Unique int32 (N=1000000, 25 paired round-robin trials, ms) ===
+Algorithm                              |   Median |   IQR (Q25-Q75) |     Min |  vs Base | PairedWins
+----------------------------------------------------------------------------------------------------
+Stock google/highway VQSort            |    3.139 |     2.916-3.275 |   2.784 |   1.000x |       base
+VQSort + Fused Bitonic (376 1c)        |    2.982 |     2.928-3.194 |   2.722 |   1.052x |      12/25
+VQSort + Fused Bitonic (384 0c)        |    2.973 |     2.904-3.274 |   2.720 |   1.056x |      16/25
+VQSort + Double OE (356 1c)            |    3.001 |     2.865-3.252 |   2.612 |   1.046x |      15/25
+VQSort + Double OE (364 0c)            |    2.976 |     2.871-3.139 |   2.743 |   1.055x |      19/25
+MergeSort (Hwy s64 + Bit m32)          |   10.348 |   10.144-11.090 |   9.635 |   1.000x |       base
+MergeSort (Fused 376 + m32_62)         |    9.160 |     9.043-9.894 |   8.412 |   1.130x |      25/25
+MergeSort (Double OE 356 + m32_62)     |    9.149 |     8.950-9.815 |   8.231 |   1.131x |      25/25
+MergeSort (Double OE 364 0c + m32_66)  |    9.977 |    9.781-10.824 |   9.160 |   1.037x |      24/25
+

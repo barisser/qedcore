@@ -21,7 +21,7 @@ g++ -O3 -std=c++20 -march=native -mavx512f -mavx512vl bench_cloud_avx512.cpp -o 
 1. **Formal 0--1 Principle Verification (On-Silicon):** Exhaustively verifies **all 65,536 binary inputs** ($2^{16}$, proving all $16!$ permutations) + **1,000,000 random & adversarial `int32_t` arrays** for every `sort16` kernel, and **all 81 sorted-half binary inputs** + **200,000 `int32_t` pairs** for every `merge16` kernel.
 2. **Microbenchmarks (median of 15 trials):**
    - `SerLat (ns)`: Dependent serial single-vector latency chain.
-   - `Tput4x (ns)`: 4-way independent ZMM throughput (highlights our 9-stage network's **-9.1% Port-5 shuffle reduction** and **-13.9% hot-loop vector instruction reduction**).
+   - `Tput4x (ns)`: 4-way independent ZMM throughput (highlights our 9-stage network's **-10.0% GCC vector compute/shuffle reduction** [27 vs. 30 ops] and **-7.3% Clang vector op reduction**).
    - `Batch100k (ns)`: Batched in-memory sorting of 100,000 x 16 `int32_t` blocks (1.6M elements), where the compiler hoists all 4 `vpermd` index vectors outside the loop.
 3. **Kernels Compared:** `std::sort`, Intel `x86-simd-sort`/Bramas 10-stage Bitonic, Zero-Const 10-stage Bitonic, Batcher 10-stage Odd-Even Mergesort, **Ours (9-stage depth-optimal `sort16_avx512_discovered_lat`)**, plus `merge16` (`std::inplace_merge`, Odd-Even, Bitonic).
 

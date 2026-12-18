@@ -1,0 +1,70 @@
+============================================================================
+Real NVIDIA A100-SXM4 (SM 8.0) and H200 (SM 9.0) Production-Baseline Audit:
+Symmetric XOR Bitonic (CUB WarpShuffleSort), One-Shot L2-Warm Grids,
+and CUB WarpBitonicTopK vs. 9-Step sort16 / 14-Step sort32 LUT Networks
+Toolchain: nvcc 12.8.93 (-O3 -std=c++20), 15-trial Median [Q25-Q75]
+============================================================================
+
+--- PART 1: NVIDIA A100-SXM4-40GB (SM 8.0, 108 SMs) ---
+Register & SASS footprint (hoisted_chained_kernel, nvcc 12.8.93 -Xptxas -v):
+  LWT=16 f32:         Sym10 = 15 regs,  96 SASS | Ours9  = 22 regs, 128 SASS (+7 regs, +32 SASS)
+  LWT=32 f32:         Sym15 = 16 regs, 120 SASS | Ours14 = 23 regs, 152 SASS (+7 regs, +32 SASS)
+  LWT=16 u32 (IMNMX): Sym10 = 17 regs,  88 SASS | Ours9  = 27 regs, 112 SASS (+10 regs, +24 SASS)
+  LWT=32 u32 (IMNMX): Sym15 = 18 regs, 104 SASS | Ours14 = 27 regs, 136 SASS (+9 regs, +32 SASS)
+
+[1A] Hoisted Chained (1w x 20k Lat, 131072w x 64 Tput) -- Sym10/15 vs Ours9/14 (ms):
+  Config                     | Sym(choose) | Ours(choose)   | Sym(IMNMX)     | Ours(IMNMX)
+  LWT=16 u32 Lat             |       7.039 |  5.298(+24.7%) |  4.645(+34.0%) |  4.830(+31.4%) [Ours/Sym MM:  -4.0%]
+  LWT=16 u32 Tput            |       1.047 |  1.083( -3.5%) |  0.768(+26.6%) |  0.833(+20.5%) [Ours/Sym MM:  -8.4%]
+  LWT=32 u32 Lat             |       8.092 |  7.907( +2.3%) |  6.829(+15.6%) |  6.687(+17.4%) [Ours/Sym MM:  +2.1%]
+  LWT=32 u32 Tput            |       1.489 |  1.525( -2.4%) |  1.072(+28.0%) |  1.136(+23.7%) [Ours/Sym MM:  -5.9%]
+  LWT=16 f32 Lat             |       5.467 |  5.283( +3.4%) |  5.467( +0.0%) |  5.283( +3.4%) [Ours/Sym MM:  +3.4%]
+  LWT=16 f32 Tput            |       1.032 |  1.069( -3.6%) |  1.033( -0.1%) |  1.069( -3.6%) [Ours/Sym MM:  -3.5%]
+  LWT=32 f32 Lat             |       8.092 |  7.907( +2.3%) |  8.092( +0.0%) |  7.907( +2.3%) [Ours/Sym MM:  +2.3%]
+  LWT=32 f32 Tput            |       1.478 |  1.514( -2.5%) |  1.478( +0.0%) |  1.514( -2.5%) [Ours/Sym MM:  -2.5%]
+
+[1B] One-Shot L2-Warm Grid (65536 warps = 8 MB, non-hoisted) -- Sym10/15 vs Ours9/14 (ms):
+  1Shot LWT=16 u32           |       0.019 |  0.023(-15.8%) |  0.018( +5.3%) |  0.019( +0.0%) [Ours/Sym MM:  -5.6%]
+  1Shot LWT=32 u32           |       0.022 |  0.027(-23.8%) |  0.019( +9.5%) |  0.022( +0.0%) [Ours/Sym MM: -10.5%]
+
+[1C] CUB WarpBitonicTopK (A100, Stock vs Ours9/14, 15-trial Median [Q25-Q75], ms):
+  CUB-Lat  TopK<f32, MaxK=16, Len=64, LWT=16>      | Stock: 1.797 [1.797-1.798] | Opt: 2.073 [2.073-2.073] (-15.3%)
+  CUB-Tput TopK<f32, MaxK=16, Len=64, LWT=16>      | Stock: 2.205 [2.204-2.205] | Opt: 2.115 [2.115-2.115] ( +4.1%)
+  CUB-Lat  TopK<f32, MaxK=32, Len=128, LWT=32>     | Stock: 1.972 [1.971-1.972] | Opt: 2.543 [2.543-2.543] (-28.9%)
+  CUB-Tput TopK<f32, MaxK=32, Len=128, LWT=32>     | Stock: 3.058 [3.056-3.058] | Opt: 2.967 [2.964-2.968] ( +3.0%)
+  CUB-Lat  TopK<f32, MaxK=32, Len=160, LWT=32>     | Stock: 2.390 [2.390-2.390] | Opt: 3.091 [3.090-3.091] (-29.3%)
+  CUB-Tput TopK<f32, MaxK=32, Len=160, LWT=32>     | Stock: 3.079 [3.079-3.079] | Opt: 2.909 [2.908-2.909] ( +5.5%)
+  CUB-Lat  TopK<f32/i32, MaxK=32, Len=160, LWT=32> | Stock: 3.406 [3.406-3.407] | Opt: 3.785 [3.785-3.785] (-11.1%)
+  CUB-Tput TopK<f32/i32, MaxK=32, Len=160, LWT=32> | Stock: 3.842 [3.841-3.842] | Opt: 3.642 [3.642-3.643] ( +5.2%)
+
+--- PART 2: NVIDIA H200 (SM 9.0, 132 SMs) ---
+Register & SASS footprint (hoisted_chained_kernel, nvcc 12.8.93 -Xptxas -v):
+  LWT=16 f32:         Sym10 = 12 regs, 104 SASS | Ours9  = 18 regs, 128 SASS (+6 regs, +24 SASS)
+  LWT=32 f32:         Sym15 = 13 regs, 120 SASS | Ours14 = 19 regs, 152 SASS (+6 regs, +32 SASS)
+  LWT=16 u32 (IMNMX): Sym10 = 15 regs,  88 SASS | Ours9  = 19 regs, 120 SASS (+4 regs, +32 SASS)
+  LWT=32 u32 (IMNMX): Sym15 = 15 regs, 104 SASS | Ours14 = 21 regs, 144 SASS (+6 regs, +40 SASS)
+
+[2A] Hoisted Chained (1w x 20k Lat, 131072w x 64 Tput) -- Sym10/15 vs Ours9/14 (ms):
+  Config                     | Sym(choose) | Ours(choose)   | Sym(IMNMX)     | Ours(IMNMX)
+  LWT=16 u32 Lat             |       3.877 |  3.705( +4.4%) |  3.271(+15.6%) |  3.079(+20.6%) [Ours/Sym MM:  +5.9%]
+  LWT=16 u32 Tput            |       0.539 |  0.524( +2.8%) |  0.373(+30.8%) |  0.376(+30.2%) [Ours/Sym MM:  -0.8%]
+  LWT=32 u32 Lat             |       5.725 |  5.594( +2.3%) |  4.817(+15.9%) |  4.776(+16.6%) [Ours/Sym MM:  +0.9%]
+  LWT=32 u32 Tput            |       0.779 |  0.820( -5.2%) |  0.535(+31.4%) |  0.622(+20.2%) [Ours/Sym MM: -16.3%]
+  LWT=16 f32 Lat             |       3.869 |  3.719( +3.9%) |  3.857( +0.3%) |  3.715( +4.0%) [Ours/Sym MM:  +3.7%]
+  LWT=16 f32 Tput            |       0.531 |  0.519( +2.2%) |  0.531( +0.1%) |  0.519( +2.2%) [Ours/Sym MM:  +2.1%]
+  LWT=32 f32 Lat             |       5.726 |  5.574( +2.6%) |  5.726( -0.0%) |  5.574( +2.6%) [Ours/Sym MM:  +2.7%]
+  LWT=32 f32 Tput            |       0.776 |  0.808( -4.2%) |  0.775( +0.1%) |  0.808( -4.2%) [Ours/Sym MM:  -4.2%]
+
+[2B] One-Shot L2-Warm Grid (65536 warps = 8 MB, non-hoisted) -- Sym10/15 vs Ours9/14 (ms):
+  1Shot LWT=16 u32           |       0.017 |  0.017( -0.2%) |  0.017( +0.4%) |  0.017( -0.4%) [Ours/Sym MM:  -0.8%]
+  1Shot LWT=32 u32           |       0.017 |  0.018( -5.4%) |  0.017( +0.4%) |  0.017( +0.7%) [Ours/Sym MM:  +0.4%]
+
+[2C] CUB WarpBitonicTopK (H200, Stock vs Ours9/14, 15-trial Median [Q25-Q75], ms):
+  CUB-Lat  TopK<f32, MaxK=16, Len=64, LWT=16>      | Stock: 1.126 [1.126-1.126] | Opt: 1.717 [1.717-1.717] (-52.5%)
+  CUB-Tput TopK<f32, MaxK=16, Len=64, LWT=16>      | Stock: 1.261 [1.261-1.261] | Opt: 1.182 [1.182-1.182] ( +6.3%)
+  CUB-Lat  TopK<f32, MaxK=32, Len=128, LWT=32>     | Stock: 1.399 [1.399-1.399] | Opt: 1.754 [1.754-1.755] (-25.4%)
+  CUB-Tput TopK<f32, MaxK=32, Len=128, LWT=32>     | Stock: 1.780 [1.780-1.780] | Opt: 1.701 [1.701-1.701] ( +4.4%)
+  CUB-Lat  TopK<f32, MaxK=32, Len=160, LWT=32>     | Stock: 1.716 [1.716-1.716] | Opt: 2.175 [2.174-2.175] (-26.7%)
+  CUB-Tput TopK<f32, MaxK=32, Len=160, LWT=32>     | Stock: 1.798 [1.798-1.798] | Opt: 1.680 [1.679-1.680] ( +6.6%)
+  CUB-Lat  TopK<f32/i32, MaxK=32, Len=160, LWT=32> | Stock: 2.417 [2.412-2.418] | Opt: 2.671 [2.666-2.672] (-10.5%)
+  CUB-Tput TopK<f32/i32, MaxK=32, Len=160, LWT=32> | Stock: 2.233 [2.232-2.233] | Opt: 2.130 [2.130-2.131] ( +4.6%)

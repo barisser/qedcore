@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Standalone Verification Suite for:
-"Hardware-Aware SIMD and GPU Warp Sorting Networks via Exact 0-1 Inversion-Matrix
- Search, Zero-Shuffle Odd-Even Reduction, and SAT-Verified CEGAR"
+"Hardware-Aware SIMD and GPU Warp Sorting Networks via Parity-Alternating Odd-Even
+ Merging, Exact 0-1 Inversion-Matrix Search, and SAT-CEGAR"
 
 Independently verifies:
   Stage 1: Exact bit-parallel 0-1 Principle proofs for all ARM64 NEON sort8 (2^8),
@@ -560,7 +560,7 @@ def stage3_archived_parity() -> None:
         f"(0 hidden vMov, 0 spills); Hwy sort64 = 584 ops / 2 spills; exploratory 3c TBL2 52c = 2 spills"
     )
 
-    # 3b. 5-Seed Ablation JSON parity (Table 6)
+    # 3b. 5-Seed Ablation JSON parity (Table 12)
     ab = json.loads((DATA_DIR / "ablation_5seed.json").read_text())
     by_key = {(r["task"], r["method"]): r for r in ab}
     assert by_key[("sort8_scratch", "Method0_Random")]["seeds_solved"] == 0
@@ -829,6 +829,326 @@ int main() {
             check=True,
         )
         subprocess.run([str(exe)], check=True)
+        # Also compile-check portable standalone bench_arm64_neon.cpp (zero external deps)
+        bench_exe = td_path / "bench_arm64_neon"
+        subprocess.run(
+            ["clang++", "-O3", "-std=c++20", str(NET_DIR / "bench_arm64_neon.cpp"), "-o", str(bench_exe)],
+            check=True,
+        )
+        print("  PASS Portable bench_arm64_neon.cpp compiled cleanly on ARM64 (zero external deps)")
+
+
+def stage2b_theorems_and_bounds(skip_sat: bool) -> None:
+    print("\n=== Stage 2B: Theorem 4 (13 Configs up to N=128), Proposition 2 Lower Bounds, & AVX-512 Audit ===")
+    # 1. AVX-512 9-stage sort16: verify 65 total cmps, 4 never-swap padding cmps, 61 active cmps
+    avx_path = NET_DIR / "avx512_best_lat.json"
+    avx_data = json.loads(avx_path.read_text())
+    stages = avx_data["stages"]
+    total_cmps = sum(len(st) for st in stages)
+    assert total_cmps == 65, f"Expected 65 AVX-512 cmps, got {total_cmps}"
+    swapped = [[False] * len(st) for st in stages]
+    for mask in range(1 << 16):
+        arr = [(mask >> i) & 1 for i in range(16)]
+        for si, st in enumerate(stages):
+            for ci, (a, b) in enumerate(st):
+                if arr[a] > arr[b]:
+                    arr[a], arr[b] = arr[b], arr[a]
+                    swapped[si][ci] = True
+    never_swap = [(si, st[ci]) for si, st in enumerate(stages) for ci in range(len(st)) if not swapped[si][ci]]
+    assert len(never_swap) == 4, f"Expected 4 never-swap padding cmps, got {never_swap}"
+    print(f"  PASS AVX-512 sort16 audit: 65 total cmps, {len(never_swap)} never-swap padding {never_swap}, 61 active cmps")
+
+    if skip_sat:
+        print("  SKIP Theorem 4 & Proposition 2 SAT certificates (--no-sat)")
+        return
+
+    from itertools import combinations
+    from pysat.solvers import Cadical195
+
+    def verify_sat_with_out(n: int, comps: list[tuple[int, int]], out_order: list[int]) -> float:
+        clauses = []
+        nxt = n + 1
+        wires = list(range(1, n + 1))
+        for i, j in comps:
+            a, b = wires[i], wires[j]
+            mn, mx = nxt, nxt + 1
+            nxt += 2
+            clauses.extend([[-mn, a], [-mn, b], [mn, -a, -b], [mx, -a], [mx, -b], [-mx, a, b]])
+            wires[i], wires[j] = mn, mx
+        bad = []
+        for k in range(n - 1):
+            bv = nxt
+            nxt += 1
+            a, b = wires[out_order[k]], wires[out_order[k + 1]]
+            clauses.extend([[-bv, a], [-bv, -b]])
+            bad.append(bv)
+        clauses.append(bad)
+        t0 = time.perf_counter()
+        with Cadical195(bootstrap_with=clauses) as s:
+            sat = s.solve()
+        dt = time.perf_counter() - t0
+        assert not sat, f"SAT counterexample for N={n}!"
+        return dt
+
+    def build_k_level_oe(H: int, W: int):
+        N = H * W
+        regs = [[r * W + l for l in range(W)] for r in range(H)]
+        comps = []
+        # Vertical bitonic sort on H registers
+        size = 2
+        while size <= H:
+            step = size // 2
+            while step >= 1:
+                for i in range(H):
+                    j = i ^ step
+                    if j > i:
+                        ra, rb = (i, j) if ((i & size) == 0) else (j, i)
+                        for l in range(W):
+                            comps.append((regs[ra][l], regs[rb][l]))
+                step //= 2
+            size *= 2
+        mcas = 0
+        k = W.bit_length() - 1
+        for s in range(k):
+            B = 1 << s
+            G = 2 * B
+            for j in range(H // 2):
+                r0, r1 = 2 * j, 2 * j + 1
+                new0, new1 = list(regs[r0]), list(regs[r1])
+                for base in range(0, W, G):
+                    xe, ye = regs[r0][base:base + B], regs[r0][base + B:base + G]
+                    xo, yo = regs[r1][base:base + B], regs[r1][base + B:base + G]
+                    new0[base:base + B] = xe
+                    new0[base + B:base + G] = xo
+                    new1[base:base + G] = list(reversed(ye + yo))
+                regs[r0], regs[r1] = new0, new1
+            order = list(range(0, H, 2)) + list(range(1, H, 2))
+            half = H // 2
+            for i in range(half):
+                ra, rb = order[i], order[i + half]
+                for l in range(W):
+                    comps.append((regs[ra][l], regs[rb][l]))
+                mcas += 1
+            step = half // 2
+            while step >= 1:
+                for base in range(step, H - step, 2 * step):
+                    for off in range(step):
+                        ra, rb = order[base + off], order[base + off + step]
+                        for l in range(W):
+                            comps.append((regs[ra][l], regs[rb][l]))
+                        mcas += 1
+                step //= 2
+            regs = [regs[idx] for idx in order]
+            stride = B
+            while stride >= 1:
+                for r in range(H):
+                    for base in range(0, W, G):
+                        for blk in range(0, G, 2 * stride):
+                            for off in range(stride):
+                                comps.append((regs[r][base + blk + off], regs[r][base + blk + off + stride]))
+                mcas += H // 2
+                stride //= 2
+        return N, comps, [w for r in regs for w in r], mcas
+
+    configs = [
+        (2, 4), (2, 8), (2, 16), (2, 32),
+        (4, 4), (4, 8), (4, 16), (4, 32),
+        (8, 4), (8, 8), (8, 16),
+        (16, 4), (16, 8),
+    ]
+    for W, H in configs:
+        k = W.bit_length() - 1
+        m = H.bit_length() - 1
+        N, comps, out_order, mcas = build_k_level_oe(H, W)
+        expected = k * (2 * m + k - 1) * H // 4 + k
+        assert mcas == expected, f"Theorem 4 CAS mismatch for W={W}, H={H}: {mcas} != {expected}"
+        dt = verify_sat_with_out(N, comps, out_order)
+        print(f"  PASS Theorem 4 (W={W:2d}, H={H:2d}, N={N:3d}): merge_CAS={mcas:3d} (saves {k*(H//2-1):2d} vec / {W*k*(H//2-1):3d} scalar) UNSAT ({dt*1000:.1f} ms)")
+
+    # Reference 21-op 2-constant TBL2 sort8 witness (tightness of Proposition 2)
+    ref21_path = NET_DIR / "sort8_tbl2_21ops_2c_ref.ir.txt"
+    ref21_lines = [ln.strip() for ln in ref21_path.read_text().splitlines() if ln.strip() and not ln.strip().startswith("#")]
+    ref21_ops = parse_ir_text(" ".join(ref21_lines))
+    ref21_cmps, ref21_out, ref21_st = compile_neon_ir(8, ref21_ops)
+    assert ref21_st["neon_ops"] == 21 and ref21_st["const_tables"] == 2 and len(ref21_cmps) == 24, (ref21_st, len(ref21_cmps))
+    assert verify_01_exhaustive_sort(8, ref21_cmps, ref21_out), "21-op sort8 witness failed 0-1 verification!"
+    print(f"  PASS Reference 21-op TBL2 sort8 witness: {ref21_st['neon_ops']} ops, {ref21_st['const_tables']} consts, {len(ref21_cmps)} cmps -> 256/256 exact 0-1")
+
+    # Proposition 2: 100% unconditional 2-register NEON sort8 architectural lower-bound UNSAT certificate
+    # Quantifies freely over ALL 8! = 40,320 output permutations sigma_out in S_8 across ALL 79 = 3^4 - 2
+    # non-constant binary states reachable after CAS_0 = (l -> l+4).
+    states_79 = []
+    for mask in range(1, 255):
+        v = [(mask >> i) & 1 for i in range(8)]
+        for l in range(4):
+            if v[l] > v[l + 4]:
+                v[l], v[l + 4] = v[l + 4], v[l]
+        if v not in states_79:
+            states_79.append(v)
+    assert len(states_79) == 79
+
+    def check_sort8_unconditional_cross1_unsat() -> float:
+        N, K = 8, 6
+        t0 = time.perf_counter()
+        vid = 1
+        dc = {(d, i, j): (vid := vid + 1) - 1 for d in range(K) for i in range(N) for j in range(N) if i != j}
+        avar = {(d, i): (vid := vid + 1) - 1 for d in range(K) for i in range(N)}
+        cross = {d: (vid := vid + 1) - 1 for d in range(1, K)}
+        same_pol = {d: (vid := vid + 1) - 1 for d in range(1, K)}
+        pos = {(w, r): (vid := vid + 1) - 1 for w in range(N) for r in range(N)}
+        solver = Cadical195()
+        for l in range(4):
+            solver.add_clause([dc[(0, l, l + 4)]])
+        for w in range(N):
+            row = [pos[(w, r)] for r in range(N)]
+            solver.add_clause(row)
+            for a in range(N):
+                for b in range(a + 1, N):
+                    solver.add_clause([-row[a], -row[b]])
+        for r in range(N):
+            col = [pos[(w, r)] for w in range(N)]
+            solver.add_clause(col)
+            for a in range(N):
+                for b in range(a + 1, N):
+                    solver.add_clause([-col[a], -col[b]])
+        for d in range(K):
+            for i in range(N):
+                out_e = [dc[(d, i, j)] for j in range(N) if j != i]
+                in_e = [dc[(d, j, i)] for j in range(N) if j != i]
+                all_e = out_e + in_e
+                solver.add_clause(all_e)
+                for p in range(len(all_e)):
+                    for q in range(p + 1, len(all_e)):
+                        solver.add_clause([-all_e[p], -all_e[q]])
+                for e in out_e:
+                    solver.add_clause([-e, avar[(d, i)]])
+                for e in in_e:
+                    solver.add_clause([-e, -avar[(d, i)]])
+        for d in range(1, K):
+            c, sp = cross[d], same_pol[d]
+            for i in range(N):
+                a0, a1 = avar[(d - 1, i)], avar[(d, i)]
+                solver.add_clause([c, -sp, -a0, a1])
+                solver.add_clause([c, -sp, a0, -a1])
+                solver.add_clause([c, sp, a0, a1])
+                solver.add_clause([c, sp, -a0, -a1])
+        # Forbid >= 2 internal cross-register transitions among S_1..S_5
+        for comb in combinations(range(1, K), 2):
+            solver.add_clause([-cross[d] for d in comb])
+
+        def neg(lit):
+            return False if lit is True else (True if lit is False else -lit)
+
+        def emit(lits):
+            out = []
+            for lit in lits:
+                if lit is True:
+                    return
+                if lit is False:
+                    continue
+                out.append(lit)
+            solver.add_clause(out)
+
+        def add_x(x):
+            nonlocal vid
+            ones = sum(x)
+            wp = [bool(b) for b in x]
+            for d in range(1, K):
+                wc = [vid + i for i in range(N)]
+                vid += N
+                for i in range(N):
+                    for j in range(N):
+                        if i == j:
+                            continue
+                        c = dc[(d, i, j)]
+                        emit([-c, neg(wc[i]), wp[i]])
+                        emit([-c, neg(wc[i]), wp[j]])
+                        emit([-c, wc[i], neg(wp[i]), neg(wp[j])])
+                        emit([-c, wc[j], neg(wp[i])])
+                        emit([-c, wc[j], neg(wp[j])])
+                        emit([-c, neg(wc[j]), wp[i], wp[j]])
+                wp = wc
+            for w in range(N):
+                for r in range(N):
+                    if r >= N - ones:
+                        solver.add_clause([-pos[(w, r)], wp[w]])
+                    else:
+                        solver.add_clause([-pos[(w, r)], -wp[w]])
+
+        for x in states_79[::5][:16]:
+            add_x(x)
+        while True:
+            if not solver.solve():
+                dt = time.perf_counter() - t0
+                solver.delete()
+                return dt
+            model = set(solver.get_model())
+            layers = [[(i, j) for i in range(N) for j in range(N) if i != j and dc[(d, i, j)] in model] for d in range(K)]
+            sigma = [next(w for w in range(N) if pos[(w, r)] in model) for r in range(N)]
+            cex = []
+            for x in states_79:
+                arr = list(x)
+                for d in range(1, K):
+                    nxt = list(arr)
+                    for i, j in layers[d]:
+                        nxt[i], nxt[j] = min(arr[i], arr[j]), max(arr[i], arr[j])
+                    arr = nxt
+                if [arr[sigma[r]] for r in range(N)] != sorted(x):
+                    cex.append(x)
+            assert cex, "Unexpected SAT for unconditional max_cross<=1!"
+            for x in cex[:8]:
+                add_x(x)
+
+    dt1 = check_sort8_unconditional_cross1_unsat()
+    print(f"  PASS Proposition 2 (unconditional K=6, all 8!=40320 S_6, 79 states, max_cross<=1): UNSAT ({dt1:.2f} s)")
+
+
+def stage3b_gcc14_and_new_logs() -> None:
+    print("\n=== Stage 3B: GCC-14 Inline-Asm Limit Audit & New Evidence Log Parity ===")
+    max_gcc_ops = 0
+    for hpp in sorted(NET_DIR.glob("*.hpp")):
+        for ln_no, line in enumerate(hpp.read_text().splitlines(), 1):
+            if "asm volatile" in line:
+                n_rw = line.count('"+')
+                n_ops = 2 * n_rw
+                max_gcc_ops = max(max_gcc_ops, n_ops)
+                assert n_ops <= 30, f"GCC >30 asm operand limit violated in {hpp.name}:{ln_no} ({n_ops} ops)"
+    print(f"  PASS GCC-14 inline-asm operand limit: max={max_gcc_ops} <= 30 across all shipped headers")
+
+    # Verify exact content parity in the new logs (Double OE full-array, equal-time ablation, GPU CUB audit)
+    doe_txt = (DATA_DIR / "bench_sota_double_oe_results.txt").read_text()
+    for needle in [
+        "VQSort + Double OE (356 1c)            |    1.156",
+        "24/25",
+        "VQSort + Double OE (356 1c)            |   16.493",
+        "MergeSort (Double OE 356 + m32_62)     |    5.880",
+        "MergeSort (Double OE 356 + m32_62)     |    9.149",
+    ]:
+        assert needle in doe_txt, f"Missing expected Double OE full-array line: {needle}"
+
+    eq_txt = (DATA_DIR / "ablation_equal_time.txt").read_text()
+    for needle in [
+        "Analytic_NoMLP (Equal-Time)        solved=5/5 best_ops=24.00",
+        "LearnedMLP (4 iters)               solved=5/5 best_ops=22.00",
+        "Analytic_NoMLP (Equal-Time)        solved=5/5 best_ops=54.00",
+        "valid/s=425.7",
+        "valid/s=99.0",
+    ]:
+        assert needle in eq_txt, f"Missing expected equal-time ablation line: {needle}"
+
+    cub_txt = (DATA_DIR / "cloud_gpu_cub_oneshot_audit.txt").read_text()
+    for needle in [
+        "Sym10 = 12 regs, 104 SASS",
+        "Sym15 = 18 regs, 104 SASS",
+        "LWT=32 u32 Tput",
+        "1Shot LWT=32 u32",
+        "TopK<f32, MaxK=32, Len=160, LWT=32>",
+    ]:
+        assert needle in cub_txt, f"Missing expected GPU CUB audit line: {needle}"
+
+    arm_kit = NET_DIR / "bench_arm64_neon.cpp"
+    assert arm_kit.is_file() and "sort64_oe_dbl_364ops_56c_1c" in arm_kit.read_text()
+    print("  PASS Content parity verified for Double OE full-array, equal-time ablation, GPU CUB audit, and bench_arm64_neon.cpp")
 
 
 def main() -> None:
@@ -839,7 +1159,9 @@ def main() -> None:
 
     stage1_neon_exhaustive()
     stage2_formal_sat(skip_sat=args.no_sat)
+    stage2b_theorems_and_bounds(skip_sat=args.no_sat)
     stage3_archived_parity()
+    stage3b_gcc14_and_new_logs()
     if args.silicon:
         stage4_arm64_silicon()
     print("\nALL VERIFICATION CHECKS PASSED.")

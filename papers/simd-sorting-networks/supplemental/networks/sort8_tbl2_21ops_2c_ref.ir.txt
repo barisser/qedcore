@@ -1,0 +1,4 @@
+# Reference 2-constant TBL2 ARM64 NEON sort8 witness (outside the 0-constant Pareto class)
+# N=8, exact_neon_ops=21, const_tables=2 (TBL2 perm8 Lehmer code 7970), comparators=24
+# Demonstrates tightness of Proposition 2's 21-op lower bound when trailing S_6 is non-identity.
+CAS(0,1); EXT2(0); CAS(0,1); ZIP(0,1); CAS(0,1); EXT2(0); CAS(0,1); EXT1(0); CAS(0,1); TRN64(0,1); CAS(0,1); TBL2(0,1,7970)

@@ -158,9 +158,10 @@ __global__ void bench_warp_kernel(int32_t* out, int n_warps) {
         if constexpr (Kind == 7) { val = warp_merge16_bitonic_4step(val, sublane); }
         if constexpr (Kind == 8) { val = warp_merge32_bitonic_5step(val, lane); }
     }
-    // Full-warp anti-DCE reduction so ALL 32 lanes of the final step remain strictly live!
-    for (int s = 16; s >= 1; s >>= 1) val ^= __shfl_xor_sync(0xFFFFFFFFu, val, s);
-    if (lane == 0) out[warp_id] = val;
+    // Order-sensitive full-warp anti-DCE checksum (not permutation-invariant) so ALL 32 lanes remain strictly live!
+    uint32_t acc = static_cast<uint32_t>(val) * (static_cast<uint32_t>(lane) + 1u);
+    for (int s = 16; s >= 1; s >>= 1) acc ^= __shfl_xor_sync(0xFFFFFFFFu, acc, s);
+    if (lane == 0) out[warp_id] = static_cast<int32_t>(acc);
 }
 
 struct BenchStats { float med, q25, q75; };

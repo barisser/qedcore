@@ -1,0 +1,39 @@
+=== EQUAL-WALL-CLOCK-TIME 5-SEED ABLATION: sort8_scratch ===
+Analytic_NoMLP (4 iters)           solved=5/5 best_ops=24.00 (min=24) best_cyc=26.00 valid=99.6 valid/s=164.4 evals=382274 t=0.612s
+    seed=0 ops=24 cyc=26 valid=98 iters=4 evals=381965 t=0.613s
+    seed=1 ops=24 cyc=26 valid=94 iters=4 evals=382482 t=0.677s
+    seed=2 ops=24 cyc=26 valid=98 iters=4 evals=382464 t=0.499s
+    seed=3 ops=24 cyc=26 valid=96 iters=4 evals=382168 t=0.593s
+    seed=4 ops=24 cyc=26 valid=112 iters=4 evals=382290 t=0.679s
+Analytic_NoMLP (Equal-Time)        solved=5/5 best_ops=24.00 (min=24) best_cyc=26.00 valid=319.2 valid/s=162.5 evals=1265273 t=2.003s
+    seed=0 ops=24 cyc=26 valid=330 iters=14 evals=1287718 t=2.703s
+    seed=1 ops=24 cyc=26 valid=334 iters=15 evals=1394466 t=1.941s
+    seed=2 ops=24 cyc=26 valid=376 iters=16 evals=1489265 t=1.988s
+    seed=3 ops=24 cyc=26 valid=288 iters=13 evals=1162071 t=1.639s
+    seed=4 ops=24 cyc=26 valid=268 iters=11 evals=992843 t=1.746s
+LearnedMLP (4 iters)               solved=5/5 best_ops=22.00 (min=22) best_cyc=24.00 valid=356.0 valid/s=185.7 evals=425730 t=1.993s
+    seed=0 ops=22 cyc=24 valid=310 iters=4 evals=433606 t=2.696s
+    seed=1 ops=22 cyc=24 valid=356 iters=4 evals=423708 t=1.928s
+    seed=2 ops=22 cyc=24 valid=382 iters=4 evals=427079 t=1.979s
+    seed=3 ops=22 cyc=24 valid=374 iters=4 evals=431121 t=1.634s
+    seed=4 ops=22 cyc=24 valid=358 iters=4 evals=413137 t=1.730s
+
+=== EQUAL-WALL-CLOCK-TIME 5-SEED ABLATION: sort16_suffix ===
+Analytic_NoMLP (4 iters)           solved=5/5 best_ops=54.00 (min=54) best_cyc=32.00 valid=453.2 valid/s=492.1 evals=156417 t=0.837s
+    seed=0 ops=54 cyc=32 valid=770 iters=4 evals=156161 t=1.087s
+    seed=1 ops=54 cyc=32 valid=193 iters=4 evals=156522 t=0.516s
+    seed=2 ops=54 cyc=32 valid=431 iters=4 evals=156404 t=0.885s
+    seed=3 ops=54 cyc=32 valid=753 iters=4 evals=156298 t=1.078s
+    seed=4 ops=54 cyc=32 valid=119 iters=4 evals=156701 t=0.618s
+Analytic_NoMLP (Equal-Time)        solved=5/5 best_ops=54.00 (min=54) best_cyc=32.00 valid=1107.8 valid/s=425.7 evals=546608 t=2.637s
+    seed=0 ops=54 cyc=32 valid=1515 iters=20 evals=743535 t=3.770s
+    seed=1 ops=54 cyc=32 valid=1397 iters=15 evals=547941 t=2.114s
+    seed=2 ops=54 cyc=32 valid=652 iters=10 evals=383766 t=1.986s
+    seed=3 ops=54 cyc=32 valid=1248 iters=13 evals=482453 t=2.747s
+    seed=4 ops=54 cyc=32 valid=727 iters=15 evals=575344 t=2.566s
+LearnedMLP (4 iters)               solved=5/5 best_ops=54.00 (min=54) best_cyc=32.00 valid=261.6 valid/s=99.0 evals=158488 t=2.629s
+    seed=0 ops=54 cyc=32 valid=374 iters=4 evals=154519 t=3.761s
+    seed=1 ops=54 cyc=32 valid=349 iters=4 evals=161876 t=2.100s
+    seed=2 ops=54 cyc=32 valid=92 iters=4 evals=159673 t=1.979s
+    seed=3 ops=54 cyc=32 valid=385 iters=4 evals=158001 t=2.738s
+    seed=4 ops=54 cyc=32 valid=108 iters=4 evals=158373 t=2.565s
