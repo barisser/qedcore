@@ -49,6 +49,7 @@ __attribute__((always_inline)) static inline void sort16_ml_54ops_32cyc_1c(int32
     int32x4_t v2 = vld1q_s32(p + 8);
     int32x4_t v3 = vld1q_s32(p + 12);
     sort16_ml_54ops_32cyc_1c_regs(v0, v1, v2, v3);
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);
@@ -109,6 +110,7 @@ __attribute__((always_inline)) static inline void sort16_ml_56ops_32cyc_0c(int32
     int32x4_t v2 = vld1q_s32(p + 8);
     int32x4_t v3 = vld1q_s32(p + 12);
     sort16_ml_56ops_32cyc_0c_regs(v0, v1, v2, v3);
+    asm volatile("" : "+w"(v0), "+w"(v1), "+w"(v2), "+w"(v3));
     vst1q_s32(p + 0, v0);
     vst1q_s32(p + 4, v1);
     vst1q_s32(p + 8, v2);

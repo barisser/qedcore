@@ -62,7 +62,7 @@ template <int N, typename Fn>
 static void verify_sort_n(const char* name, Fn fn) {
     alignas(64) int32_t buf[N], ref[N];
     std::mt19937 rng(0x12345678u + N);
-    // Exhaustive binary for N <= 16; 200k random int32 for N > 16
+    // Exhaustive binary for N <= 16; 20k random int32 for all N
     if constexpr (N <= 16) {
         const uint32_t total = 1u << N;
         for (uint32_t m = 0; m < total; ++m) {
@@ -223,7 +223,7 @@ int main() {
     show("sort16 : ML 53ops 2c (TBL2)",            bench_batch_ns<16>(discovered::sort16_ml_53ops_30cyc_2c, 50000));
     show("sort32 : SAT-CEGAR 142ops 42c 1c",       bench_batch_ns<32>(discovered::sort32_ml_142ops_42cyc_1c, 50000));
     show("sort32 : Double OE 142 real ops 1c",     bench_batch_ns<32>(sort32_cmp::sort32_oe_dbl_146ops_46c_1c, 50000));
-    show("sort64 : Hand-Tuned 128b NEON (400ops)", bench_batch_ns<64>(sort64_cmp::sort64_hand_408ops_58c_1c, 50000));
+    show("sort64 : Hand-Tuned NEON (400 real/408 IR)", bench_batch_ns<64>(sort64_cmp::sort64_hand_408ops_58c_1c, 50000));
     show("sort64 : Fused Bitonic (376ops 1c)",     bench_batch_ns<64>(discovered::sort64_ml_376ops_54cyc_1c, 50000));
     show("sort64 : Double OE (356 real ops 1c)",   bench_batch_ns<64>(sort64_cmp::sort64_oe_dbl_364ops_56c_1c, 50000));
     show("sort64 : Double OE (364 real ops 0c)",   bench_batch_ns<64>(sort64_cmp::sort64_oe_dbl_372ops_56c_0c, 50000));

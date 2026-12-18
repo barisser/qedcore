@@ -601,6 +601,8 @@ def stage3_archived_parity() -> None:
     # 3d. Structural C++ header-to-IR CAS count parity across all shipped NEON headers
     header_cas_checks = [
         ("discovered_sort8.hpp", "sort8_ml_22ops_24cyc_0c_regs", "vminq_s32", 6),
+        ("discovered_sort16.hpp", "sort16_ml_54ops_32cyc_1c_regs", "vminq_s32", 17),
+        ("discovered_sort16.hpp", "sort16_ml_56ops_32cyc_0c_regs", "vminq_s32", 17),
         ("discovered_sort16_v2.hpp", "sort16_ml_53ops_30cyc_2c_regs", "vminq_s32", 18),
         ("discovered_sort16_v2.hpp", "sort16_ml_54ops_32cyc_0c_regs", "vminq_s32", 18),
         ("discovered_sort16_v2.hpp", "sort16_ml_55ops_30cyc_0c_regs", "vminq_s32", 18),
@@ -617,7 +619,9 @@ def stage3_archived_parity() -> None:
         ("sort64_comparison_variants.hpp", "sort64_oe_dbl_366ops_54c_1c_regs", "vminq_s32", 135),
         ("sort64_comparison_variants.hpp", "sort64_oe_dbl_374ops_54c_0c_regs", "vminq_s32", 135),
         ("discovered_merge.hpp", "merge16_ml_28ops_16cyc_1c_regs", "vminq_s32", 7),
+        ("discovered_merge.hpp", "merge16_ml_30ops_16cyc_0c_regs", "vminq_s32", 7),
         ("discovered_merge.hpp", "merge32_ml_62ops_18cyc_1c_regs", "vminq_s32", 17),
+        ("discovered_merge.hpp", "merge32_ml_66ops_18cyc_0c_regs", "vminq_s32", 17),
         ("discovered_multitype.hpp", "sort64_ml_376ops_54cyc_1c_u32_regs", "vminq_u32", 148),
         ("discovered_multitype.hpp", "sort64_ml_376ops_54cyc_1c_f32_regs", "vminnmq_f32", 148),
     ]
@@ -648,6 +652,7 @@ def stage4_arm64_silicon() -> None:
 #include <vector>
 
 #include "discovered_sort8.hpp"
+#include "discovered_sort16.hpp"
 #include "discovered_sort16_v2.hpp"
 #include "discovered_sort32.hpp"
 #include "discovered_sort64.hpp"
@@ -672,14 +677,17 @@ int main() {
         sort8_ml_22ops_24cyc_0c(a);
         if (!is_sorted_i32(a, 8)) return 1;
     }
-    // 2. Exhaustive 2^16 for sort16 (53-op TBL2, 54-op 0c, 55-op scratch)
+    // 2. Exhaustive 2^16 for sort16 (53-op TBL2, 54-op 0c, 55-op scratch, 17-CAS 54-op 1c & 56-op 0c)
     for (uint32_t m = 0; m < 65536; ++m) {
-        int32_t a[16], b[16], c[16];
-        for (int i = 0; i < 16; ++i) a[i] = b[i] = c[i] = (m >> i) & 1;
+        int32_t a[16], b[16], c[16], d[16], e[16];
+        for (int i = 0; i < 16; ++i) a[i] = b[i] = c[i] = d[i] = e[i] = (m >> i) & 1;
         sort16_ml_53ops_30cyc_2c(a);
         sort16_ml_54ops_32cyc_0c(b);
         sort16_ml_55ops_30cyc_0c(c);
-        if (!is_sorted_i32(a, 16) || !is_sorted_i32(b, 16) || !is_sorted_i32(c, 16)) return 2;
+        sort16_ml_54ops_32cyc_1c(d);
+        sort16_ml_56ops_32cyc_0c(e);
+        if (!is_sorted_i32(a, 16) || !is_sorted_i32(b, 16) || !is_sorted_i32(c, 16)
+            || !is_sorted_i32(d, 16) || !is_sorted_i32(e, 16)) return 2;
     }
     // 3. Exhaustive 81 pairs for merge16 & 289 pairs for merge32
     for (int a0 = 0; a0 <= 8; ++a0) {
