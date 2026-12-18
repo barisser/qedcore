@@ -1,0 +1,118 @@
+Google Highway PR #3631 Upstream Adoption Audit Log
+===================================================
+Upstream PR:       https://github.com/google/highway/pull/3631
+Upstream Merge:    393ee93a7ee51f21192c85782a18fe2fe30165f6 (merged 2026-12-18 via Google Copybara, approved by Jan Wassenberg)
+Branch Head SHA:   d5174959fcb02ebbaa327c3605ed3e8aa698bb44 (prior PR #3631 leaf commit: fb0580d6)
+Baseline Master:   8524170b (pre-PR #3631 google/highway master)
+Host & Compiler:   Apple M2 Max (arm64 + Rosetta 2 x86_64), Apple Clang 14.0.3, -O3 -std=c++17
+
+1. Cross-Target Static Codegen Audit (objdump -d -C on vqsort_i32a.o / vqsort_f32a.o)
+-------------------------------------------------------------------------------------
+Baseline 8524170b vs. PR #3631 (d5174959 / merged 393ee93a):
+
+ARM64 N_NEON (vqsort_i32a):
+  N<= 8: stock= 135 ins ( 18 sp, 3 calls) -> patched=  35 ins (  0 sp, 0 calls) [-74.1%]
+  N<=16: stock= 185 ins ( 15 sp, 3 calls) -> patched=  81 ins (  0 sp, 0 calls) [-56.2%]
+  N<=32: stock= 322 ins ( 13 sp, 3 calls) -> patched= 193 ins (  0 sp, 0 calls) [-40.1%]
+  N<=64: stock= 683 ins ( 19 sp, 3 calls) -> patched= 459 ins (  2 sp*, 0 calls) [-32.8%]
+  TOTAL: stock=1325 ins ( 65 sp, 12 calls) -> patched= 768 ins (  2 sp*, 0 calls) [-42.0%]
+  (*2 stack ops in N<=64 are a single ABI callee-saved stp/ldp d9, d8 pair; 0 128-bit vector spills.)
+
+ARM64 N_NEON (vqsort_f32a):
+  N<= 8: stock= 135 ins ( 18 sp, 3 calls) -> patched=  36 ins (  0 sp, 0 calls) [-73.3%]
+  N<=16: stock= 185 ins ( 15 sp, 3 calls) -> patched=  82 ins (  0 sp, 0 calls) [-55.7%]
+  N<=32: stock= 322 ins ( 13 sp, 3 calls) -> patched= 196 ins (  0 sp, 0 calls) [-39.1%]
+  N<=64: stock= 683 ins ( 19 sp, 3 calls) -> patched= 466 ins (  2 sp*, 0 calls) [-31.8%]
+  TOTAL: stock=1325 ins ( 65 sp, 12 calls) -> patched= 780 ins (  2 sp*, 0 calls) [-41.1%]
+
+x86-64 N_SSE4 (vqsort_i32a):
+  N<= 8: stock= 156 ins (  8 sp, 3 calls) -> patched=  49 ins (  0 sp, 0 calls) [-68.6%]
+  N<=16: stock= 245 ins (  8 sp, 3 calls) -> patched= 106 ins (  0 sp, 0 calls) [-56.7%]
+  N<=32: stock= 373 ins (  8 sp, 3 calls) -> patched= 281 ins (  0 sp, 0 calls) [-24.7%]
+  N<=64: stock= 890 ins (104 sp, 3 calls) -> patched= 783 ins ( 94 sp, 0 calls) [-12.0%]
+  TOTAL: stock=1664 ins (128 sp, 12 calls) -> patched=1219 ins ( 94 sp, 0 calls) [-26.7%]
+
+x86-64 N_SSE4 (vqsort_f32a):
+  N<= 8: stock= 155 ins (  8 sp, 3 calls) -> patched=  49 ins (  0 sp, 0 calls) [-68.4%]
+  N<=16: stock= 252 ins (  8 sp, 3 calls) -> patched= 108 ins (  0 sp, 0 calls) [-57.1%]
+  N<=32: stock= 399 ins ( 10 sp, 3 calls) -> patched= 289 ins (  0 sp, 0 calls) [-27.6%]
+  N<=64: stock= 999 ins (156 sp, 3 calls) -> patched= 838 ins (110 sp, 0 calls) [-16.1%]
+  TOTAL: stock=1805 ins (182 sp, 12 calls) -> patched=1284 ins (110 sp, 0 calls) [-28.9%]
+
+x86-64 N_SSSE3 (vqsort_i32a):
+  TOTAL: stock=1665 ins (136 sp, 12 calls) -> patched=1215 ins ( 90 sp, 0 calls) [-27.0%]
+
+x86-64 N_SSE2 (vqsort_i32a):
+  N<= 8: stock= 307 ins (  8 sp, 3 calls) -> patched=  98 ins (  0 sp, 0 calls) [-68.1%]
+  N<=16: stock= 564 ins (  8 sp, 3 calls) -> patched= 250 ins (  0 sp, 0 calls) [-55.7%]
+  N<=32: stock= 943 ins (  8 sp, 3 calls) -> patched= 705 ins (  0 sp, 0 calls) [-25.2%]
+  N<=64: stock=2359 ins (152 sp, 3 calls) -> patched=1906 ins ( 94 sp, 0 calls) [-19.2%]
+  TOTAL: stock=4173 ins (176 sp, 12 calls) -> patched=2959 ins ( 94 sp, 0 calls) [-29.1%]
+
+N_EMU128 (vqsort_i32a):
+  ARM64:  stock=6080 ins (1046 sp, 4 calls) -> patched=4306 ins (1322 sp, 2 calls) [-29.2%]
+  x86-64: stock=8841 ins (2994 sp, 4 calls) -> patched=6173 ins (2261 sp, 0 calls) [-30.2%]
+
+Byte-identical object parity (cmp vs. baseline 8524170b):
+  static AVX2 vqsort_i32a.o: BYTE-IDENTICAL
+  arm64 vqsort_{i16a,i64a,128a}.o: BYTE-IDENTICAL
+  x86_64 vqsort_{i16a,i64a,128a}.o: BYTE-IDENTICAL
+
+2. Official libhwy_vqsort 3-Way Round-Robin Benchmark on Apple M2 Max
+---------------------------------------------------------------------
+Three symbol-isolated shared libraries (Stock master 8524170b, Prior PR #3631 fb0580d6,
+Updated PR #3631 d5174959), 15 interleaved 3-way round-robin trials, Median [IQR].
+Note: native x86-64 silicon timing was not measured locally.
+
+=== VQSort int32_t asc (15 round-robin 3-way trials, Median [IQR]) ===
+N         |     Stock (master) |        Prior #3631 |   New #3631 (leaf) |  New/Stk |  New/Pri
+----------+--------------------+--------------------+--------------------+----------+----------
+8         |   13.22ns [ 1.21] |    4.18ns [ 0.17] |    3.87ns [ 0.20] |   3.417x |   1.080x
+12        |   17.22ns [ 0.93] |    7.00ns [ 0.53] |    7.06ns [ 0.34] |   2.438x |   0.992x
+16        |   18.88ns [ 0.65] |    7.04ns [ 0.28] |    7.05ns [ 0.20] |   2.678x |   0.999x
+24        |   31.46ns [ 0.73] |   15.24ns [ 0.42] |   15.05ns [ 0.32] |   2.090x |   1.013x
+32        |   30.41ns [ 1.60] |   16.25ns [ 0.63] |   16.23ns [ 0.34] |   1.873x |   1.001x
+48        |   60.53ns [ 1.74] |   35.57ns [ 1.13] |   35.36ns [ 0.62] |   1.712x |   1.006x
+64        |   60.21ns [ 1.53] |   36.49ns [ 1.48] |   36.35ns [ 1.05] |   1.656x |   1.004x
+1024      |    6.37us [ 0.17] |    5.49us [ 0.14] |    5.43us [ 0.21] |   1.175x |   1.012x
+100000    |   1.099ms [0.059] |   1.019ms [0.051] |   1.008ms [0.055] |   1.090x |   1.011x
+1000000   |  13.918ms [0.225] |  12.960ms [0.310] |  12.984ms [0.288] |   1.072x |   0.998x
+
+=== VQSort uint32_t asc (15 round-robin 3-way trials, Median [IQR]) ===
+N         |     Stock (master) |        Prior #3631 |   New #3631 (leaf) |  New/Stk |  New/Pri
+----------+--------------------+--------------------+--------------------+----------+----------
+8         |   15.99ns [ 0.28] |    4.79ns [ 0.03] |    4.42ns [ 0.02] |   3.616x |   1.082x
+16        |   22.19ns [ 0.53] |    8.10ns [ 0.15] |    8.09ns [ 0.03] |   2.742x |   1.001x
+32        |   34.42ns [ 0.66] |   18.02ns [ 0.51] |   17.90ns [ 0.59] |   1.923x |   1.007x
+64        |   69.89ns [ 4.55] |   42.03ns [ 3.49] |   42.06ns [ 2.71] |   1.662x |   0.999x
+100000    |   1.138ms [0.006] |   1.052ms [0.009] |   1.050ms [0.026] |   1.084x |   1.002x
+
+=== VQSort float asc (15 round-robin 3-way trials, Median [IQR]) ===
+N         |     Stock (master) |        Prior #3631 |   New #3631 (leaf) |  New/Stk |  New/Pri
+----------+--------------------+--------------------+--------------------+----------+----------
+8         |   17.70ns [ 0.23] |    8.10ns [ 0.03] |    7.74ns [ 0.04] |   2.287x |   1.047x
+16        |   27.91ns [ 0.42] |   12.51ns [ 0.03] |   12.52ns [ 0.30] |   2.230x |   1.000x
+32        |   42.71ns [ 1.02] |   25.44ns [ 1.26] |   25.58ns [ 0.70] |   1.670x |   0.995x
+64        |   75.95ns [ 1.04] |   50.80ns [ 0.83] |   50.51ns [ 1.85] |   1.503x |   1.006x
+100000    |   1.175ms [0.031] |   1.067ms [0.032] |   1.082ms [0.018] |   1.087x |   0.986x
+
+3. Formal Verification & Multi-Target Test Summary
+--------------------------------------------------
+Strict fail-closed C++ parser (supplemental/verify_net32x4.py) on hwy/contrib/sort/sorting_networks-inl.h:
+  [PASS] Fail-closed parser rejects unrecognized statements
+  [PASS] Helper definitions (Trn32, Trn32Rev, Zip32, Trn64, Ext) match semantics
+  [PASS] Sort8_32x4 (asc/desc): 16 stmts, 24 cmps, 256/256 binary + 40320/40320 permutations
+  [PASS] Sort16_32x4 (asc/desc): 30 stmts, 72 cmps, 65536/65536 binary inputs (sorted + exact popcount)
+  [PASS] Sort32_32x4 (asc/desc): 79 stmts, 204 cmps, CaDiCaL UNSAT over 2^32 inputs (0.014s / 0.008s)
+  [PASS] Sort64_32x4 (asc/desc): 191 stmts, 540 cmps, CaDiCaL UNSAT over 2^64 inputs (0.327s / 0.242s)
+
+Official Highway CMake test suites (-DHWY_WARNINGS_ARE_ERRORS=ON -DCMAKE_CXX_STANDARD=17):
+  ARM64 (NEON, NEON_WITHOUT_AES, EMU128): sort_unit_test 24/24, sort_test 24/24, argsort_test 6/6 PASS
+  x86-64 via Rosetta 2 (SSE4, SSSE3, SSE2, EMU128): sort_unit_test 32/32, sort_test 32/32, argsort_test 8/8 PASS
+
+UBSan + -O3 -fno-builtin + leading/trailing PROT_NONE guard-page torture suite:
+  Targets NEON, SSE4, SSSE3: PASS across N=0..80 (i32/u32/f32 asc/desc, -0.0/+0.0 exact bit count, +/-inf,
+  subnormals), 40320 Sort8 permutations (asc/desc), 2^8 and 2^16 binary inputs, and 100x4096 random arrays.
+
+Debug -O0 -g -Wall -Wextra -Werror -Wshadow compilation:
+  PASS on arm64 and x86_64 across vqsort_{i32a,f32a,i16a,i64a}.cc (0 Sort8Rows/Sort16Rows instantiations on 32-bit NEON at -O0).
